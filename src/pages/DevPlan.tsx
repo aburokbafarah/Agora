@@ -62,7 +62,7 @@ export default function DevPlan() {
                 <tbody>
                   <tr>
                     <td className="member-name">Farah Aburokba</td>
-                    <td><ul><li>Product design and all frontend pages</li><li>User accounts and login</li><li>Insert, update, and delete for issues, comments, and contributions</li><li>Scoring algorithm for the Local Matching &amp; Recommendation Engine</li></ul></td>
+                    <td><ul><li>Product design and all frontend pages</li><li>User accounts and login</li><li>Insert, update, and delete for issues, comments, and contributions</li><li>Scoring algorithm for the Local Matching &amp; Recommendation Engine</li><li>Deployment</li></ul></td>
                   </tr>
                   <tr>
                     <td className="member-name">Appo Nikiema</td>
@@ -74,7 +74,7 @@ export default function DevPlan() {
                   </tr>
                   <tr>
                     <td className="member-name">Zelalem Haile</td>
-                    <td><ul><li>Ranking of local issues and nearby users for the Local Matching &amp; Recommendation Engine</li><li>Opt-in visibility and privacy logic</li><li>Deployment</li></ul></td>
+                    <td><ul><li>Ranking of local issues and nearby users for the Local Matching &amp; Recommendation Engine</li><li>Opt-in visibility and privacy logic</li><li>Scoring algorithm for the Local Matching &amp; Recommendation Engine</li></ul></td>
                   </tr>
                 </tbody>
               </table>
