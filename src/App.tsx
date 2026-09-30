@@ -1,8 +1,9 @@
 import { CssBaseline, ThemeProvider } from '@mui/material'
 import { useState } from 'react'
-import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import LoginSignupDrawer from './components/auth/LoginSignupDrawer'
 import Navbar from './Navbar'
+import DevPlan from './pages/DevPlan'
 import Home from './pages/Home'
 import theme from './theme'
 
@@ -25,6 +26,8 @@ function App() {
         <Navbar onOpenAuth={openAuthDrawer} />
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/devplan" element={<DevPlan />} />
+          <Route path="/devplan.html" element={<Navigate to="/devplan" replace />} />
         </Routes>
         <LoginSignupDrawer
           open={drawerOpen}

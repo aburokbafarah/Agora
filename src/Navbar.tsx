@@ -7,8 +7,8 @@ type NavbarProps = {
 }
 
 const navItems = [
-  { label: 'Home', path: '/', standalone: false },
-  { label: 'Development Plan', path: '/devplan.html', standalone: true },
+  { label: 'Home', path: '/' },
+  { label: 'Development Plan', path: '/devplan' },
 ]
 
 function PageLink({
@@ -20,14 +20,6 @@ function PageLink({
   active: boolean
   onClick?: () => void
 }) {
-  if (item.standalone) {
-    return (
-      <a className="nav-link" href={item.path} aria-current={active ? 'page' : undefined} onClick={onClick}>
-        {item.label}
-      </a>
-    )
-  }
-
   return (
     <RouterLink className="nav-link" to={item.path} aria-current={active ? 'page' : undefined} onClick={onClick}>
       {item.label}

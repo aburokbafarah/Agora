@@ -17,10 +17,6 @@
   padding-top: 80px;
 }
 
-.site-navbar + .development-plan {
-  margin-top: 80px;
-}
-
 body.navbar-scrolled .site-navbar {
   border-bottom-color: rgba(0, 0, 0, 0.06);
   background: rgba(255, 255, 255, 0.92);
