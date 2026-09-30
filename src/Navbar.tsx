@@ -1,20 +1,21 @@
 import MenuIcon from '@mui/icons-material/Menu'
 import { AppBar, Box, Button, Container, Drawer, IconButton, Stack, Toolbar, Typography } from '@mui/material'
 import { useEffect, useState } from 'react'
+import { Link as RouterLink, useLocation } from 'react-router-dom'
 
 type NavbarProps = {
   onOpenAuth: (mode: 'login' | 'signup') => void
 }
 
 const navItems = [
-  { label: 'Home', path: '/' },
-  { label: 'Development Plan', path: '/devplan.html' },
+  { label: 'Home', path: '/', standalone: false },
+  { label: 'Development Plan', path: '/devplan.html', standalone: true },
 ]
 
 export default function Navbar({ onOpenAuth }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
-  const currentPath = window.location.pathname
+  const { pathname } = useLocation()
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20)
@@ -39,8 +40,8 @@ export default function Navbar({ onOpenAuth }: NavbarProps) {
         <Container maxWidth="lg">
           <Toolbar disableGutters sx={{ minHeight: 80, display: 'flex', justifyContent: 'space-between' }}>
             <Button
-              component="a"
-              href="/"
+              component={RouterLink}
+              to="/"
               sx={{
                 display: 'flex',
                 alignItems: 'center',
@@ -63,14 +64,15 @@ export default function Navbar({ onOpenAuth }: NavbarProps) {
               {navItems.map((item) => (
                 <Button
                   key={item.path}
-                  component="a"
-                  href={item.path}
-                  aria-current={currentPath === item.path ? 'page' : undefined}
+                  component={item.standalone ? 'a' : RouterLink}
+                  href={item.standalone ? item.path : undefined}
+                  to={item.standalone ? undefined : item.path}
+                  aria-current={pathname === item.path ? 'page' : undefined}
                   sx={{
                     color: 'inherit',
                     p: 0,
                     minWidth: 0,
-                    fontWeight: currentPath === item.path ? 700 : 500,
+                    fontWeight: pathname === item.path ? 700 : 500,
                     letterSpacing: '0.02em',
                     '&:hover': { backgroundColor: 'transparent' },
                   }}
@@ -102,16 +104,17 @@ export default function Navbar({ onOpenAuth }: NavbarProps) {
             {navItems.map((item) => (
               <Button
                 key={item.path}
-                component="a"
-                href={item.path}
+                component={item.standalone ? 'a' : RouterLink}
+                href={item.standalone ? item.path : undefined}
+                to={item.standalone ? undefined : item.path}
                 onClick={() => setMobileOpen(false)}
-                aria-current={currentPath === item.path ? 'page' : undefined}
+                aria-current={pathname === item.path ? 'page' : undefined}
                 sx={{
                   color: 'inherit',
                   justifyContent: 'flex-start',
                   p: 0,
                   minWidth: 0,
-                  fontWeight: currentPath === item.path ? 700 : 500,
+                  fontWeight: pathname === item.path ? 700 : 500,
                   '&:hover': { backgroundColor: 'transparent' },
                 }}
               >

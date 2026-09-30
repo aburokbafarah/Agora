@@ -8,7 +8,7 @@ export default defineConfig({
   build: {
     rollupOptions: {
       input: {
-        main: fileURLToPath(new URL('./index.html', import.meta.url)),
+        app: fileURLToPath(new URL('./index.html', import.meta.url)),
         devplan: fileURLToPath(new URL('./devplan.html', import.meta.url)),
       },
     },

@@ -5,9 +5,36 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>agora</title>
+    <link rel="stylesheet" href="/devplan.css" />
   </head>
   <body>
-    <div id="root"></div>
+    <nav class="site-navbar" aria-label="Main navigation">
+      <div class="navbar-inner">
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true">A</span>
+          <span class="brand-name">Agora</span>
+        </a>
+        <div class="nav-links">
+          <a href="/">Home</a>
+          <a href="/devplan.html" aria-current="page">Development Plan</a>
+        </div>
+        <div class="nav-actions">
+          <a class="login-link" href="/?auth=login">Log In</a>
+          <a class="signup-link" href="/?auth=signup">Sign Up</a>
+        </div>
+        <details class="mobile-menu">
+          <summary aria-label="Open navigation">
+            <span></span><span></span><span></span>
+          </summary>
+          <div class="mobile-menu-panel">
+            <a href="/">Home</a>
+            <a href="/devplan.html" aria-current="page">Development Plan</a>
+            <a class="mobile-login" href="/?auth=login">Log In</a>
+            <a class="mobile-signup" href="/?auth=signup">Sign Up</a>
+          </div>
+        </details>
+      </div>
+    </nav>
     <main class="development-plan">
       <div class="plan-container">
         <header class="plan-header">
@@ -129,6 +156,5 @@
         </div>
       </div>
     </main>
-    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
