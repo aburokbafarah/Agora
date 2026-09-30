@@ -1,32 +1,28 @@
-# React + TypeScript + Vite
+# Agora
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Agora is a civic participation site with a home page, a development plan, and shared login and sign-up forms.
 
-Currently, two official plugins are available:
+## Structure
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```text
+index.html                 Home page content
+devplan.html               Development plan content
+src/
+  App.tsx                  Shared React shell, auth drawer, and home overlay behavior
+  Navbar.tsx               Shared navigation
+  theme.ts                 Shared colors and typography
+  index.css                Shared and page-specific styles
+  main.tsx                 React entry point
+  components/auth/         Login, sign-up, and password reset forms
+public/favicon.svg         Site icon
+vite.config.ts             Vite build entries
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Where to edit things
+
+- Home page content: `index.html`
+- Development Plan content: `devplan.html`
+- Navbar: `src/Navbar.tsx`
+- Colors and fonts: `src/theme.ts`
+- Shared and page styles: `src/index.css`
+- Login and sign-up: `src/components/auth/`
