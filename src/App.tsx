@@ -1,15 +1,18 @@
 import { CssBaseline, ThemeProvider } from '@mui/material'
 import { useState } from 'react'
-import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import LoginSignupDrawer from './components/auth/LoginSignupDrawer'
-import Navbar from './components/layout/Navbar'
-import DevelopmentPlan from './pages/DevelopmentPlan'
+import Navbar from './Navbar'
+import DevPlan from './pages/DevPlan'
 import Home from './pages/Home'
-import theme from './theme/theme'
+import theme from './theme'
 
 function App() {
-  const [drawerOpen, setDrawerOpen] = useState(false)
-  const [initialMode, setInitialMode] = useState<'login' | 'signup'>('login')
+  const requestedMode = new URLSearchParams(window.location.search).get('auth')
+  const [drawerOpen, setDrawerOpen] = useState(requestedMode === 'login' || requestedMode === 'signup')
+  const [initialMode, setInitialMode] = useState<'login' | 'signup'>(
+    requestedMode === 'signup' ? 'signup' : 'login',
+  )
 
   const openAuthDrawer = (mode: 'login' | 'signup') => {
     setInitialMode(mode)
@@ -23,7 +26,8 @@ function App() {
         <Navbar onOpenAuth={openAuthDrawer} />
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/devplan.html" element={<DevelopmentPlan />} />
+          <Route path="/devplan" element={<DevPlan />} />
+          <Route path="/devplan.html" element={<Navigate to="/devplan" replace />} />
         </Routes>
         <LoginSignupDrawer
           open={drawerOpen}
