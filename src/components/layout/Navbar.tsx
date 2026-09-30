@@ -1,23 +1,22 @@
 import MenuIcon from '@mui/icons-material/Menu'
 import { AppBar, Box, Button, Container, Drawer, IconButton, Stack, Toolbar, Typography } from '@mui/material'
 import { useEffect, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 
 type NavbarProps = {
   onOpenAuth: (mode: 'login' | 'signup') => void
 }
 
 const navItems = [
-  { label: 'Home', id: 'home' },
-  { label: 'World Issues', id: 'world-issues' },
-  { label: 'Local', id: 'local' },
-  { label: 'Data Analytics', id: 'data-analytics' },
+  { label: 'Home', path: '/' },
+  { label: 'Development Plan', path: '/devplan.html' },
 ]
 
 export default function Navbar({ onOpenAuth }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
   const navigate = useNavigate()
+  const location = useLocation()
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20)
@@ -26,20 +25,14 @@ export default function Navbar({ onOpenAuth }: NavbarProps) {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  const scrollToSection = (sectionId: string) => {
-    navigate('/')
-    window.setTimeout(() => {
-      const target = document.getElementById(sectionId)
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' })
-      } else {
-        window.scrollTo({ top: 0, behavior: 'smooth' })
-      }
-    }, 0)
+  const navigateToPage = (path: string) => {
+    setMobileOpen(false)
+    navigate(path)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
   const handleLogoClick = () => {
-    scrollToSection('home')
+    navigateToPage('/')
   }
 
   return (
@@ -80,13 +73,14 @@ export default function Navbar({ onOpenAuth }: NavbarProps) {
             <Stack direction="row" spacing={3} sx={{ display: { xs: 'none', md: 'flex' }, alignItems: 'center' }}>
               {navItems.map((item) => (
                 <Button
-                  key={item.id}
-                  onClick={() => scrollToSection(item.id)}
+                  key={item.path}
+                  onClick={() => navigateToPage(item.path)}
+                  aria-current={location.pathname === item.path ? 'page' : undefined}
                   sx={{
                     color: 'inherit',
                     p: 0,
                     minWidth: 0,
-                    fontWeight: 500,
+                    fontWeight: location.pathname === item.path ? 700 : 500,
                     letterSpacing: '0.02em',
                     '&:hover': { backgroundColor: 'transparent' },
                   }}
@@ -117,17 +111,17 @@ export default function Navbar({ onOpenAuth }: NavbarProps) {
           <Stack spacing={2}>
             {navItems.map((item) => (
               <Button
-                key={item.id}
+                key={item.path}
                 onClick={() => {
-                  setMobileOpen(false)
-                  scrollToSection(item.id)
+                  navigateToPage(item.path)
                 }}
+                aria-current={location.pathname === item.path ? 'page' : undefined}
                 sx={{
                   color: 'inherit',
                   justifyContent: 'flex-start',
                   p: 0,
                   minWidth: 0,
-                  fontWeight: 500,
+                  fontWeight: location.pathname === item.path ? 700 : 500,
                   '&:hover': { backgroundColor: 'transparent' },
                 }}
               >

@@ -2,8 +2,8 @@ import { CssBaseline, ThemeProvider } from '@mui/material'
 import { useState } from 'react'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import LoginSignupDrawer from './components/auth/LoginSignupDrawer'
-import Footer from './components/layout/Footer'
 import Navbar from './components/layout/Navbar'
+import DevelopmentPlan from './pages/DevelopmentPlan'
 import Home from './pages/Home'
 import theme from './theme/theme'
 
@@ -23,8 +23,8 @@ function App() {
         <Navbar onOpenAuth={openAuthDrawer} />
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/devplan.html" element={<DevelopmentPlan />} />
         </Routes>
-        <Footer />
         <LoginSignupDrawer
           open={drawerOpen}
           onClose={() => setDrawerOpen(false)}
