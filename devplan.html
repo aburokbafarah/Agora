@@ -5,6 +5,7 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>agora</title>
+    <link rel="stylesheet" href="/navbar.css" />
     <link rel="stylesheet" href="/devplan.css" />
   </head>
   <body>
@@ -15,24 +16,31 @@
           <span class="brand-name">Agora</span>
         </a>
         <div class="nav-links">
-          <a href="/">Home</a>
-          <a href="/devplan.html" aria-current="page">Development Plan</a>
+          <a class="nav-link" href="/">Home</a>
+          <a class="nav-link" href="/devplan.html" aria-current="page">Development Plan</a>
         </div>
         <div class="nav-actions">
-          <a class="login-link" href="/?auth=login">Log In</a>
-          <a class="signup-link" href="/?auth=signup">Sign Up</a>
+          <a class="auth-button auth-login" href="/?auth=login">Log In</a>
+          <a class="auth-button auth-signup" href="/?auth=signup">Sign Up</a>
         </div>
         <details class="mobile-menu">
-          <summary aria-label="Open navigation">
+          <summary class="mobile-menu-toggle" aria-label="Open navigation">
             <span></span><span></span><span></span>
           </summary>
           <div class="mobile-menu-panel">
-            <a href="/">Home</a>
-            <a href="/devplan.html" aria-current="page">Development Plan</a>
-            <a class="mobile-login" href="/?auth=login">Log In</a>
-            <a class="mobile-signup" href="/?auth=signup">Sign Up</a>
+            <div class="mobile-drawer-content">
+              <div class="mobile-links">
+                <a class="nav-link" href="/">Home</a>
+                <a class="nav-link" href="/devplan.html" aria-current="page">Development Plan</a>
+              </div>
+              <div class="mobile-actions">
+                <a class="auth-button auth-login" href="/?auth=login">Log In</a>
+                <a class="auth-button auth-signup" href="/?auth=signup">Sign Up</a>
+              </div>
+            </div>
           </div>
         </details>
+        <button class="navbar-backdrop" type="button" aria-label="Close navigation"></button>
       </div>
     </nav>
     <main class="development-plan">
@@ -156,5 +164,6 @@
         </div>
       </div>
     </main>
+    <script src="/navbar-scroll.js"></script>
   </body>
 </html>
