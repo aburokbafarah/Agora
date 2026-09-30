@@ -8,6 +8,33 @@
   </head>
   <body>
     <div id="root"></div>
+    <main id="home-page">
+      <section class="hero-section" id="home">
+        <div class="hero-content">
+          <div class="hero-mark" aria-hidden="true">A</div>
+          <h1>Agora</h1>
+          <p class="hero-tagline">By the People, For the People</p>
+          <button class="primary-button" type="button" data-open-about>Explore Agora</button>
+        </div>
+      </section>
+
+      <section class="about-overlay" id="about-overlay" aria-hidden="true" inert>
+        <div class="about-panel" role="dialog" aria-modal="true" aria-labelledby="about-title">
+          <div class="about-close-row">
+            <button class="icon-button" type="button" aria-label="Close overlay" data-close-about>×</button>
+          </div>
+          <div class="about-heading">
+            <p class="about-eyebrow">ABOUT AGORA</p>
+            <h2 id="about-title">A civic platform built for public participation.</h2>
+          </div>
+          <div class="about-copy">
+            <p>Placeholder content: this overlay can introduce the mission, values, and guiding principles behind Agora.</p>
+            <p>The goal is to provide a shared civic space where people can learn, discuss, and act on issues that affect their communities and the wider world.</p>
+            <p>This panel is a front-end placeholder for future storytelling, value propositions, and onboarding content.</p>
+          </div>
+        </div>
+      </section>
+    </main>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
