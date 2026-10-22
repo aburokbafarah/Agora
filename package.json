@@ -14,9 +14,15 @@
     "@emotion/styled": "^11.14.1",
     "@mui/icons-material": "^9.4.0",
     "@mui/material": "^9.4.0",
+    "@supabase/supabase-js": "^2.117.2",
+    "framer-motion": "^14.5.0",
+    "lucide-react": "^1.61.0",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
-    "react-router-dom": "^7.18.4"
+    "react-router-dom": "^7.18.4",
+    "react-simple-maps": "^5.0.5",
+    "recharts": "^3.10.1",
+    "us-atlas": "^3.0.1"
   },
   "devDependencies": {
     "@types/node": "^24.13.3",

@@ -1,0 +1,105 @@
+.filter {
+  position: relative;
+}
+
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  border: var(--border-strong);
+  border-radius: var(--radius-pill);
+  transition: transform var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out);
+}
+
+.filter-chip:hover {
+  transform: translateY(-2px);
+}
+
+.filter-chip:active {
+  transform: scale(0.97);
+}
+
+.filter-chip.is-set {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.filter-chip button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: 700 0.95rem var(--font-text);
+}
+
+.filter-chip-main {
+  padding: 8px 16px;
+}
+
+.filter-chip.is-set .filter-chip-main {
+  padding-right: 4px;
+}
+
+.filter-chip-clear {
+  padding: 8px 12px 8px 4px;
+}
+
+.filter-popover {
+  position: absolute;
+  z-index: 50;
+  top: calc(100% + 8px);
+  left: 0;
+  width: min(300px, calc(100vw - 32px));
+  max-height: 340px;
+  overflow-y: auto;
+  padding: 8px;
+  border: var(--border-strong);
+  border-radius: var(--radius-card);
+  background: var(--paper);
+  box-shadow: 6px 6px 0 var(--ink);
+  transform-origin: top left;
+}
+
+.filter-option {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  font: 600 0.95rem var(--font-text);
+  text-align: left;
+}
+
+.filter-option:hover,
+.filter-option[aria-pressed='true'] {
+  background: var(--line);
+}
+
+.filter-input {
+  width: 100%;
+  margin-bottom: 4px;
+  padding: 10px 12px;
+  border: var(--border-strong);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink);
+  font: 500 0.95rem var(--font-text);
+}
+
+.filter-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 4px;
+}
+
+.filter-form .btn {
+  padding: 8px 16px;
+}

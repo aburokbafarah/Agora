@@ -1,58 +1,76 @@
-import { Box, Button, Stack, TextField, Typography } from '@mui/material'
+import { Alert, Box, Button, Stack, TextField, Typography } from '@mui/material'
 import { useMemo, useState } from 'react'
 import type { FormEvent } from 'react'
+import { useAuth } from '../../context/useAuth.js'
 
 type SignupFormProps = {
-  onSuccess: () => void
+  onSuccess: (needsConfirmation: boolean) => void
 }
 
 const passwordRules = [
   { label: 'At least 8 characters', test: (value: string) => value.length >= 8 },
-  { label: 'One uppercase letter', test: (value: string) => /[A-Z]/.test(value) },
-  { label: 'One number', test: (value: string) => /\d/.test(value) },
-  { label: 'One special character', test: (value: string) => /[^A-Za-z0-9]/.test(value) },
 ]
 
 export default function SignupForm({ onSuccess }: SignupFormProps) {
-  const [firstName, setFirstName] = useState('')
-  const [lastName, setLastName] = useState('')
+  const [displayName, setDisplayName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [confirmPassword, setConfirmPassword] = useState('')
+  const [error, setError] = useState('')
+  const [loading, setLoading] = useState(false)
+  const { signUp } = useAuth()
 
   const passwordStatus = useMemo(
     () => passwordRules.map((rule) => ({ ...rule, passed: rule.test(password) })),
     [password],
   )
 
-  const handleSubmit = (event: FormEvent) => {
+  const handleSubmit = async (event: FormEvent) => {
     event.preventDefault()
-    if (
-      firstName.trim().length > 0 &&
-      email.includes('@') &&
-      passwordStatus.every((rule) => rule.passed) &&
-      password === confirmPassword &&
-      password.length > 0
-    ) {
-      onSuccess()
+    setError('')
+    if (!displayName.trim()) {
+      setError('Enter your display name.')
+      return
     }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setError('Enter a valid email address.')
+      return
+    }
+    if (password.length < 8) {
+      setError('Your password must be at least 8 characters.')
+      return
+    }
+    if (password !== confirmPassword) {
+      setError('Your passwords do not match.')
+      return
+    }
+    setLoading(true)
+    const { data, error: authError } = await signUp({ email, password, displayName: displayName.trim() })
+    setLoading(false)
+    if (authError) {
+      setError(authError.message.toLowerCase().includes('already registered')
+        ? 'An account already exists for this email.'
+        : `We could not create your account: ${authError.message}`)
+      return
+    }
+    // With email confirmation on, Supabase hides duplicate sign-ups by returning a user with no identities.
+    if (data.user && data.user.identities?.length === 0) {
+      setError('An account already exists for this email.')
+      return
+    }
+    onSuccess(!data.session)
   }
 
   return (
     <Box component="form" onSubmit={handleSubmit} noValidate>
       <Stack spacing={2.5}>
+        {error && <Alert severity="error">{error}</Alert>}
         <TextField
-          label="First Name"
+          label="Display Name"
           required
           fullWidth
-          value={firstName}
-          onChange={(event) => setFirstName(event.target.value)}
-        />
-        <TextField
-          label="Last Name"
-          fullWidth
-          value={lastName}
-          onChange={(event) => setLastName(event.target.value)}
+          value={displayName}
+          onChange={(event) => setDisplayName(event.target.value)}
         />
         <TextField
           label="Email"
@@ -103,8 +121,8 @@ export default function SignupForm({ onSuccess }: SignupFormProps) {
           }
         />
 
-        <Button type="submit" variant="contained" fullWidth size="large">
-          Create account
+        <Button type="submit" variant="contained" fullWidth size="large" disabled={loading}>
+          {loading ? 'Creating account...' : 'Create account'}
         </Button>
       </Stack>
     </Box>

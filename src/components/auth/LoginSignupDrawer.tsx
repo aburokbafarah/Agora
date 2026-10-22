@@ -1,6 +1,6 @@
 import CloseIcon from '@mui/icons-material/Close'
 import { Box, Button, Drawer, IconButton, Typography } from '@mui/material'
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import ForgotPasswordForm from './ForgotPasswordForm'
 import LoginForm from './LoginForm'
 import SignupForm from './SignupForm'
@@ -21,12 +21,16 @@ export default function LoginSignupDrawer({
   const [mode, setMode] = useState<AuthMode>(initialMode)
   const [confirmationState, setConfirmationState] = useState<'none' | 'email-sent' | 'reset-sent'>('none')
 
-  useEffect(() => {
+  const [wasOpen, setWasOpen] = useState(open)
+
+  // Reset to the requested mode each time the drawer opens (adjusting state during render, not in an effect).
+  if (open !== wasOpen) {
+    setWasOpen(open)
     if (open) {
       setMode(initialMode)
       setConfirmationState('none')
     }
-  }, [open, initialMode])
+  }
 
   const title = useMemo(() => {
     switch (mode) {
@@ -97,10 +101,10 @@ export default function LoginSignupDrawer({
         {confirmationState === 'email-sent' && (
           <Box sx={{ p: 2, borderRadius: 2, backgroundColor: '#eafaf1', border: '1px solid #bfe3cf' }}>
             <Typography variant="h6" sx={{ color: '#135c3b', mb: 1 }}>
-              Email confirmation sent
+              Check your email to confirm your account
             </Typography>
             <Typography variant="body2" sx={{ color: '#1d5b41' }}>
-              Placeholder: a confirmation email would appear here in a real app.
+              We sent a confirmation link to the email address you provided.
             </Typography>
           </Box>
         )}
@@ -111,7 +115,7 @@ export default function LoginSignupDrawer({
               Reset link sent
             </Typography>
             <Typography variant="body2" sx={{ color: '#1f4a8f' }}>
-              Placeholder: a reset link would be delivered to the address entered.
+              If an account exists for that email, a password reset link is on its way.
             </Typography>
           </Box>
         )}
@@ -125,11 +129,16 @@ export default function LoginSignupDrawer({
             {mode === 'login' && (
               <LoginForm
                 onForgotPassword={() => setMode('forgot')}
-                onSuccess={() => setConfirmationState('email-sent')}
+                onSuccess={onClose}
               />
             )}
 
-            {mode === 'signup' && <SignupForm onSuccess={() => setConfirmationState('email-sent')} />}
+            {mode === 'signup' && (
+              <SignupForm onSuccess={(needsConfirmation) => {
+                if (needsConfirmation) setConfirmationState('email-sent')
+                else onClose()
+              }} />
+            )}
 
             {mode === 'forgot' && (
               <ForgotPasswordForm onSuccess={() => setConfirmationState('reset-sent')} />

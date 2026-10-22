@@ -1,0 +1,47 @@
+.us-map svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.map-state {
+  cursor: pointer;
+  fill: var(--line);
+  stroke: var(--paper);
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+  outline: none;
+  transition: fill var(--dur-fast) var(--ease-out);
+}
+
+.map-state:hover {
+  fill: rgba(13, 13, 13, 0.18);
+}
+
+.map-state.is-home {
+  fill: rgba(13, 13, 13, 0.28);
+}
+
+.map-state.is-selected {
+  fill: rgba(13, 13, 13, 0.32);
+  stroke: var(--ink);
+  stroke-width: 2px;
+}
+
+.map-state:focus-visible {
+  stroke: var(--accent);
+  stroke-width: 3px;
+}
+
+.map-dot {
+  cursor: pointer;
+  stroke: var(--paper);
+}
+
+.map-dot.is-issue {
+  fill: var(--accent);
+}
+
+.map-dot.is-person {
+  fill: var(--ink);
+}

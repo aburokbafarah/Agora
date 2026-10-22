@@ -1,6 +1,7 @@
-import { Box, Button, Link, Stack, TextField } from '@mui/material'
+import { Alert, Box, Button, Link, Stack, TextField } from '@mui/material'
 import { useState } from 'react'
 import type { FormEvent } from 'react'
+import { useAuth } from '../../context/useAuth.js'
 
 type LoginFormProps = {
   onForgotPassword: () => void
@@ -10,10 +11,29 @@ type LoginFormProps = {
 export default function LoginForm({ onForgotPassword, onSuccess }: LoginFormProps) {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [error, setError] = useState('')
+  const [loading, setLoading] = useState(false)
+  const { signIn } = useAuth()
 
-  const handleSubmit = (event: FormEvent) => {
+  const handleSubmit = async (event: FormEvent) => {
     event.preventDefault()
-    if (email.includes('@') && password.length > 0) {
+    setError('')
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setError('Enter a valid email address.')
+      return
+    }
+    if (!password) {
+      setError('Enter your password.')
+      return
+    }
+    setLoading(true)
+    const { error: authError } = await signIn({ email, password })
+    setLoading(false)
+    if (authError) {
+      setError(authError.message.toLowerCase().includes('invalid login credentials')
+        ? 'That email and password combination was not recognized.'
+        : `We could not log you in: ${authError.message}`)
+    } else {
       onSuccess()
     }
   }
@@ -21,6 +41,7 @@ export default function LoginForm({ onForgotPassword, onSuccess }: LoginFormProp
   return (
     <Box component="form" onSubmit={handleSubmit} noValidate>
       <Stack spacing={2.5}>
+        {error && <Alert severity="error">{error}</Alert>}
         <TextField label="Email" type="email" fullWidth value={email} onChange={(event) => setEmail(event.target.value)} />
         <TextField
           label="Password"
@@ -30,8 +51,8 @@ export default function LoginForm({ onForgotPassword, onSuccess }: LoginFormProp
           onChange={(event) => setPassword(event.target.value)}
         />
 
-        <Button type="submit" variant="contained" fullWidth size="large">
-          Continue
+        <Button type="submit" variant="contained" fullWidth size="large" disabled={loading}>
+          {loading ? 'Logging in...' : 'Continue'}
         </Button>
 
         <Link

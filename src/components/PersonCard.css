@@ -1,0 +1,36 @@
+.person-card {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  gap: 10px;
+  padding: 24px;
+  border: var(--border-strong);
+  border-radius: var(--radius-card);
+  background: var(--paper);
+}
+
+.person-avatar {
+  display: grid;
+  width: 56px;
+  height: 56px;
+  margin-top: 6px;
+  place-items: center;
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+  color: var(--paper);
+  font: 800 1.1rem var(--font-text);
+}
+
+.person-name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  line-height: 1.1;
+}
+
+.person-city {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+}

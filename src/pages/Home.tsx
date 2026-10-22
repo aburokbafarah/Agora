@@ -1,58 +1,60 @@
-import { useEffect, useState } from 'react'
+import { motion } from 'framer-motion'
+import { Link } from 'react-router-dom'
+import { useMockAuth } from '../context/useMockAuth'
+
+const pillars = [
+  { title: 'Discover', line: 'See what people are raising in your city and across the country.' },
+  { title: 'Understand', line: 'Back every issue with real public data, in plain language.' },
+  { title: 'Act', line: 'Pledge, volunteer, share, or simply stand behind what matters.' },
+]
+
+const ease = [0.2, 0.8, 0.2, 1] as const
 
 export default function Home() {
-  const [aboutOpen, setAboutOpen] = useState(false)
-
-  useEffect(() => {
-    if (!aboutOpen) return
-
-    const previousOverflow = document.body.style.overflow
-    const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setAboutOpen(false)
-    }
-    document.body.style.overflow = 'hidden'
-    document.addEventListener('keydown', closeOnEscape)
-
-    return () => {
-      document.body.style.overflow = previousOverflow
-      document.removeEventListener('keydown', closeOnEscape)
-    }
-  }, [aboutOpen])
+  const { user } = useMockAuth()
 
   return (
-    <main id="home-page">
-      <section className="hero-section" id="home">
-        <div className="hero-content">
-          <div className="hero-mark" aria-hidden="true">A</div>
-          <h1>Agora</h1>
-          <p className="hero-tagline">By the People, For the People</p>
-          <button className="primary-button" type="button" onClick={() => setAboutOpen(true)}>
-            Explore Agora
-          </button>
-        </div>
+    <main className="landing">
+      <section className="landing-hero">
+        <motion.h1
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.3, ease }}
+        >
+          Be the <span className="landing-accent">change</span> you want to see in the world.
+        </motion.h1>
+        <motion.p
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.3, delay: 0.08, ease }}
+        >
+          Find the issues near you. See the data. Meet the people who care.
+        </motion.p>
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.3, delay: 0.16, ease }}
+        >
+          <Link className="btn btn-primary landing-cta" to={user ? '/near-me' : '/signup'}>
+            Find issues near me
+          </Link>
+        </motion.div>
       </section>
 
-      <section
-        className={`about-overlay${aboutOpen ? ' is-open' : ''}`}
-        aria-hidden={!aboutOpen}
-        inert={!aboutOpen}
-      >
-        <div className="about-panel" role="dialog" aria-modal="true" aria-labelledby="about-title">
-          <div className="about-close-row">
-            <button className="icon-button" type="button" aria-label="Close overlay" onClick={() => setAboutOpen(false)}>
-              ×
-            </button>
-          </div>
-          <div className="about-heading">
-            <p className="about-eyebrow">ABOUT AGORA</p>
-            <h2 id="about-title">A civic platform built for public participation.</h2>
-          </div>
-          <div className="about-copy">
-            <p>Placeholder content: this overlay can introduce the mission, values, and guiding principles behind Agora.</p>
-            <p>The goal is to provide a shared civic space where people can learn, discuss, and act on issues that affect their communities and the wider world.</p>
-            <p>This panel is a front-end placeholder for future storytelling, value propositions, and onboarding content.</p>
-          </div>
-        </div>
+      <section className="landing-pillars" aria-label="How Agora works">
+        {pillars.map((pillar) => (
+          <motion.div
+            key={pillar.title}
+            className="landing-pillar"
+            initial={{ opacity: 0, y: 48 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.4 }}
+            transition={{ duration: 0.3, ease }}
+          >
+            <h2>{pillar.title}</h2>
+            <p>{pillar.line}</p>
+          </motion.div>
+        ))}
       </section>
     </main>
   )
