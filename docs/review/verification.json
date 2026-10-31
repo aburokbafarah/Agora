@@ -1,0 +1,73 @@
+{
+  "accepted_bundle_and_pinned_inputs_unchanged": true,
+  "candidate_JSONL_bytes_actual": 146213629,
+  "candidate_files_byte_identical": 16,
+  "candidate_manifests_identical": true,
+  "database_footprint": "estimated only; not measured",
+  "database_loaded_rows": 0,
+  "external_references_verified": 15,
+  "limitations": [
+    "No SQL/authorization/concurrency/storage/performance/application/network connection testing.",
+    "External local archive is not off-device backup or proof of production disaster recovery.",
+    "Official listing identity/availability/eligibility and actual civic authorship/activity still require real input."
+  ],
+  "passed": true,
+  "portable_audit_members_verified": 38,
+  "portable_audit_repeat_identical": true,
+  "repository_audit": {
+    "branch": "data/phase1-acquisition-profiling",
+    "cached_diff_check": {
+      "exit_code": 0,
+      "passed": true
+    },
+    "credential_file_mode": "0o600",
+    "credential_scan": {
+      "exact_secret_matches": 0,
+      "files_checked": 85,
+      "unredacted_query_tokens": 0,
+      "values_printed": false
+    },
+    "credentials_untracked": true,
+    "diff_check": {
+      "exit_code": 0,
+      "passed": true
+    },
+    "ignored_paths": {
+      ".local/census.json": true,
+      ".venv-data/probe": true,
+      "data/curated/probe": true,
+      "data/raw/probe": true,
+      "data/staging/probe": true
+    },
+    "no_tracked_generated_or_private_files": true,
+    "passed": true,
+    "trackable_required_files": {
+      "data/manifests/curated/phase2-v1.json": true,
+      "data/phase2_rules.json": true,
+      "docs/data/PHASE2_REPORT.md": true,
+      "docs/model/conceptual_model.json": true,
+      "scripts/data/curate.py": true,
+      "scripts/data/test_phase2.py": true
+    }
+  },
+  "substantive_projection": {
+    "basis": {
+      "crash_record": 848,
+      "geography": 1789,
+      "organization": 44650,
+      "primary_boundary": 1696,
+      "source_indicator_definitions": 20,
+      "usable_source_observation": 33738
+    },
+    "excludes": "derived/censored/unavailable measurements; uncertainty; subtype duplicates; reference-boundary duplicate; snapshot duplicates; lineage; synthetic activity; team configuration",
+    "with_IRS": 82741,
+    "without_IRS": 38091
+  },
+  "tests": {
+    "errors": 0,
+    "failures": 0,
+    "passed": 66,
+    "run": 66,
+    "skips": 0
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "administrator_status": "Unassigned; genuine verified profile and separate explicit local Admin designation/publication approval required. Login is not administrator authority.",
+  "approval_required": [
+    "Exact genuine consenting identity and permission for the real demo",
+    "Exact verified local profile for Admin designation, or an existing authorized active Admin",
+    "Proposed issue body/category/tract scope/citation rationales and local publication",
+    "Any remote account creation/hosted Auth change separately; none authorized or performed"
+  ],
+  "citations": [
+    {
+      "asset_sha256": "2c875013d586095d8efbcabeaeae7c1618d4b19f149efdb75ec78e62a024426b",
+      "ci_high": "28.2",
+      "ci_low": "21.6",
+      "code": "HOUSINSECU",
+      "estimate_type": "CrdPrv",
+      "evidence_id": "obs:72550d1d4585a553d10eb6e19b12e158d0293348397502ab954f0d0d39810cd6",
+      "geography_id": "geo:2020:tract:18141000100",
+      "indicator_id": "cdc:2025:HOUSINSECU",
+      "moe": null,
+      "period": {
+        "end_date": "2023-12-31",
+        "label": "2023 BRFSS reference year",
+        "period_id": "survey:2023",
+        "period_kind": "survey_reference_year",
+        "start_date": "2023-01-01"
+      },
+      "proposed_rationale": "Provides a modeled adult housing-insecurity estimate for this explicitly scoped tract, with its 2023 reference and 95% confidence interval; it is not patient or household-level evidence.",
+      "quality_status": "exact",
+      "row_ordinal": 3545,
+      "source_key": "{\"datavaluetypeid\":\"CrdPrv\",\"locationid\":\"18141000100\",\"measureid\":\"HOUSINSECU\",\"year\":\"2023\"}",
+      "source_url": "https://data.cdc.gov/resource/cwsq-ngmh.json?%24where=stateabbr%3D%27IN%27&%24order=locationid%2Cmeasureid%2Cyear%2Cdatavaluetypeid&%24limit=10000&%24offset=50000",
+      "unit": "percent",
+      "universe": "Adults aged ≥18",
+      "value": "24.7",
+      "version_id": "20261030T000046831896Z-cdc"
+    },
+    {
+      "asset_sha256": "5612948bde8c417aa9b9b4e340ba234fe4f68093120dbcdb6382dff6a19ffd36",
+      "ci_high": null,
+      "ci_low": null,
+      "code": "B25064_001",
+      "estimate_type": "acs5_estimate",
+      "evidence_id": "obs:f78de0abc06f625bd983fdbababbb53ad4f6d5e379c44a19e1c28a5ef1959bb8",
+      "geography_id": "geo:2020:tract:18141000100",
+      "indicator_id": "acs:2024:B25064_001",
+      "moe": "611",
+      "period": {
+        "end_date": "2024-12-31",
+        "label": "2020–2024 ACS five-year",
+        "period_id": "acs:2020-2024",
+        "period_kind": "acs_five_year",
+        "start_date": "2020-01-01"
+      },
+      "proposed_rationale": "Provides separate 2020–2024 cash-rent median context for the same reporting tract with its attached 90% MOE; it is not a current asking-rent quote or a denominator for the adult prevalence estimate.",
+      "quality_status": "exact",
+      "row_ordinal": 1345,
+      "source_key": "{\"county\":\"141\",\"state\":\"18\",\"tract\":\"000100\"}",
+      "source_url": "https://api.census.gov/data/2024/acs/acs5?get=NAME%2CB25064_001E%2CB25064_001M%2CB25064_001EA%2CB25064_001MA&for=tract%3A%2A&in=state%3A18+county%3A%2A&key=REDACTED",
+      "unit": "USD_per_month",
+      "universe": "Renter-occupied housing units paying cash rent",
+      "value": "1268",
+      "version_id": "20261029T062040457756Z-acs"
+    }
+  ],
+  "content_origin": "administrator_curated",
+  "description": "This issue asks how to interpret housing insecurity in Census Tract 1.00 (18141000100), St. Joseph County, Indiana. CDC PLACES 2025 reports a modeled 2023 adult housing-insecurity point estimate of 24.7% (95% confidence interval: 21.6%–28.2%), describing inability to pay mortgage, rent or utility bills during the prior 12 months. Separately, ACS 2020–2024 estimates median monthly gross rent for renter-occupied housing units paying cash rent at $1,268 (90% margin of error: ±$611).\n\nThese indicators have different periods and population universes and do not identify the same households. They do not establish current 2026 conditions, individual need, causes, provider eligibility or available housing/services. No county-wide estimate, trend or derived rent-to-income ratio is claimed.",
+  "intended_administrator_auth_subject": null,
+  "intended_administrator_profile_id": null,
+  "not_created": [
+    "profiles",
+    "admins",
+    "categories",
+    "issues",
+    "citations",
+    "comments",
+    "opportunities",
+    "participation"
+  ],
+  "pinned_projection_manifest_sha256": "0cd763cc9e3265196d425a73135b7b9720690f42663c2dfda27a43ac2f10647e",
+  "proposed_category": {
+    "category_id": "housing",
+    "description": "Housing costs, insecurity and related public evidence.",
+    "name": "Housing"
+  },
+  "proposed_issue_id": "housing-context-18141000100",
+  "proposed_local_status": "open",
+  "proposed_scope": [
+    "geo:2020:tract:18141000100"
+  ],
+  "status": "proposed_file_only_not_inserted_not_approved",
+  "title": "Understanding housing insecurity in Census Tract 1.00, St. Joseph County"
+}

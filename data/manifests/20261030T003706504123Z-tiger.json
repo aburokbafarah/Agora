@@ -1,0 +1,29 @@
+{
+  "run_id": "20261030T003706504123Z-tiger",
+  "source": "tiger",
+  "publisher": "US Census Bureau",
+  "release": "TIGER/Line 2024 Indiana census tracts",
+  "started_at": "2026-10-30T00:37:06.504978+00:00",
+  "status": "documentation_only",
+  "assets": [
+    {
+      "name": "tl_2020_18_tract.zip",
+      "request_url_redacted": "https://www2.census.gov/geo/tiger/TIGER2020/TRACT/tl_2020_18_tract.zip",
+      "format": "zip",
+      "role": "geography_reference",
+      "retrieval_started_at": "2026-10-30T00:37:06.506863+00:00",
+      "status": "failed",
+      "error_class": "URLError",
+      "failed_at": "2026-10-30T00:37:06.596438+00:00"
+    }
+  ],
+  "dictionary_url": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2024/TGRSHP2024_TechDoc.pdf",
+  "reuse_url": "https://www2.census.gov/foia/ds_policies/ds027.pdf",
+  "reuse_review": "pending; see source inventory",
+  "python_version": "3.14.2",
+  "acquisition_script_sha256": "a8986d3ac0bf15c58eab31871c76bd0335421020c1cae8fd553704bbca9c73c1",
+  "source_catalog_sha256": "9f3b5de3bfea34e8ac54473bbbc489f7c81fcd7cd71b11dfac9c0b9b6b1ffb9b",
+  "purpose": "Phase 2 reference: compare 2020 Census and 2024 tract polygons; not replacement data",
+  "finished_at": "2026-10-30T00:37:06.597293+00:00",
+  "documentation_complete": false
+}

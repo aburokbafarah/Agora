@@ -1,0 +1,68 @@
+{
+  "run_id": "20261030T000109067950Z-fars",
+  "source": "fars",
+  "publisher": "National Highway Traffic Safety Administration",
+  "release": "FARS 2023 national CSV archive; Indiana accident records",
+  "started_at": "2026-10-30T00:01:09.068078+00:00",
+  "status": "acquired",
+  "assets": [
+    {
+      "name": "source.zip",
+      "request_url_redacted": "https://static.nhtsa.gov/nhtsa/downloads/FARS/2023/National/FARS2023NationalCSV.zip",
+      "format": "zip",
+      "role": "data",
+      "retrieval_started_at": "2026-10-30T00:01:09.068692+00:00",
+      "status": "acquired",
+      "http_status": 200,
+      "content_type": "application/x-zip-compressed",
+      "final_url_redacted": "https://static.nhtsa.gov/nhtsa/downloads/FARS/2023/National/FARS2023NationalCSV.zip",
+      "etag": "\"4f56c9e32548a771c1126f18c8088abb-5\"",
+      "last_modified": "Wed, 01 Apr 2026 19:46:54 GMT",
+      "path": "data/raw/20261030T000109067950Z-fars/source.zip",
+      "bytes": 34174899,
+      "sha256": "edde841eb493e55751961b36bac2d1ce8750f601cb8e6e183a525723bb62bab0",
+      "retrieved_at": "2026-10-30T00:01:10.247488+00:00"
+    },
+    {
+      "name": "landing.html",
+      "request_url_redacted": "https://www.nhtsa.gov/research-data/fatality-analysis-reporting-system-fars",
+      "format": "html",
+      "role": "documentation",
+      "retrieval_started_at": "2026-10-30T00:01:10.664012+00:00",
+      "status": "failed",
+      "error_class": "HTTPError",
+      "failed_at": "2026-10-30T00:01:10.854109+00:00",
+      "http_status": 403
+    },
+    {
+      "name": "dictionary.pdf",
+      "request_url_redacted": "https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/813706",
+      "format": "pdf",
+      "role": "documentation",
+      "retrieval_started_at": "2026-10-30T00:01:10.854962+00:00",
+      "status": "failed",
+      "error_class": "HTTPError",
+      "failed_at": "2026-10-30T00:01:11.735556+00:00",
+      "http_status": 404
+    },
+    {
+      "name": "terms.html",
+      "request_url_redacted": "https://www.nhtsa.gov/about-nhtsa/website-information",
+      "format": "html",
+      "role": "documentation",
+      "retrieval_started_at": "2026-10-30T00:01:11.736591+00:00",
+      "status": "failed",
+      "error_class": "HTTPError",
+      "failed_at": "2026-10-30T00:01:11.846365+00:00",
+      "http_status": 403
+    }
+  ],
+  "dictionary_url": "https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/813706",
+  "reuse_url": "https://www.nhtsa.gov/about-nhtsa/website-information",
+  "reuse_review": "pending; see source inventory",
+  "python_version": "3.14.2",
+  "acquisition_script_sha256": "720c5da9e0c5e211ed603ac3d1c38bc7b1205a9d6c8f84fb8fd954baf2a42530",
+  "source_catalog_sha256": "85516004910236bb348a559d96cff220c81433a1350cd7caa7d288e5bbb01b29",
+  "finished_at": "2026-10-30T00:01:11.847541+00:00",
+  "documentation_complete": false
+}

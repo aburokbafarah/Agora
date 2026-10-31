@@ -1,0 +1,69 @@
+{
+  "boundary": "Actual isolated PostgreSQL; fixtures rollback-only. Coarse concurrent civic transactions explicitly rejected, not supported authenticated write concurrency.",
+  "errors": 0,
+  "failures": 0,
+  "passed": 15,
+  "tests": [
+    {
+      "name": "__main__.CorrectionTests.test_admin_retirement_preserves_unchanged_historical_publisher",
+      "result": "passed"
+    },
+    {
+      "name": "__main__.CorrectionTests.test_civic_truncate_is_blocked_even_for_developer_owner",
+      "result": "passed"
+    },
+    {
+      "name": "__main__.CorrectionTests.test_concurrent_publication_and_child_edit_are_explicitly_rejected",
+      "result": "passed"
+    },
+    {
+      "name": "__main__.CorrectionTests.test_conflicting_manifest_with_civic_content_fails_without_touching_fixtures",
+      "result": "passed"
+    },
+    {
+      "name": "__main__.CorrectionTests.test_corrupt_evidence_with_civic_content_fails_without_touching_fixtures",
+      "result": "passed"
+    },
+    {
+      "name": "__main__.CorrectionTests.test_draft_cannot_skip_review_and_direct_published_insert_rejected",
+      "result": "passed"
+    },
+    {
+      "name": "__main__.CorrectionTests.test_failed_edit_transaction_rolls_back_publication_and_children",
+      "result": "passed"
+    },
+    {
+      "name": "__main__.CorrectionTests.test_identical_evidence_rerun_preserves_all_civic_fixtures",
+      "result": "passed"
+    },
+    {
+      "name": "__main__.CorrectionTests.test_initial_import_still_rejects_nonempty_civic_target",
+      "result": "passed"
+    },
+    {
+      "name": "__main__.CorrectionTests.test_pending_review_allows_atomic_edits_and_republication",
+      "result": "passed"
+    },
+    {
+      "name": "__main__.CorrectionTests.test_publication_requires_category_citation_scope_and_active_admin",
+      "result": "passed"
+    },
+    {
+      "name": "__main__.CorrectionTests.test_published_child_insert_update_delete_and_category_definition_rejected",
+      "result": "passed"
+    },
+    {
+      "name": "__main__.CorrectionTests.test_published_text_timestamp_and_publisher_substitutions_rejected",
+      "result": "passed"
+    },
+    {
+      "name": "__main__.CorrectionTests.test_retirement_during_new_publication_rejected_at_transaction_end",
+      "result": "passed"
+    },
+    {
+      "name": "__main__.CorrectionTests.test_unsupported_release_identity_rejected_with_civic_content",
+      "result": "passed"
+    }
+  ],
+  "tests_run": 15
+}

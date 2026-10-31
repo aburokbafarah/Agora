@@ -1,0 +1,11 @@
+{
+  "source_url": "https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/813695",
+  "raw_path": "data/raw/20261030T001320654750Z-fars/coding-2023.pdf",
+  "raw_sha256": "1089e221787eb1e94a04a3c5d1c5475f004a6ac847c53cbb713f84fdf5d35efb",
+  "raw_bytes": 18407940,
+  "extracted_path": "data/staging/20261030T001320654750Z-fars/coding-2023-extracted.pdf",
+  "extracted_sha256": "18566738019e6203e7b7fcc4243ad3047afed081d3fd8205c7991b4d0f7ef41a",
+  "extracted_bytes": 18407745,
+  "extraction_script_sha256": "efb1df368b4db3b983e00395529c72cda7b3700295b232741850c5d53dde6782",
+  "transformation": "Python email MIME parser; sole filename 813695.pdf part extracted, without altering PDF payload. Original HTTP body and manifest status preserved. Documentation derivative only; zero curated data rows."
+}

@@ -1,0 +1,18 @@
+{
+  "corrections": [
+    "Disabled psycopg automatic preparation with prepare_threshold=None; SQL parameters/grants/transactions unchanged; added actual repeated-checkout regression.",
+    "Provider form tests adjusted for MUI required-field label markers; SDK error/recovery cases tested, no real accounts.",
+    "Added safe ASCII/trusted-origin request handling, explicit cursor resets, retained stale edits/idempotency keys and account-scoped cancellation.",
+    "Applied compatible Vite/source-map-js security patches; final npm audit zero."
+  ],
+  "evidence_limit": "Earlier failures are summarized from observed tool results; full historical terminal logs were not saved.",
+  "final_results": "See frontend_verification.json and runner JSON; sources/SQL migrations unchanged, all civic test fixtures removed.",
+  "initial_browser_run": {
+    "failed": 2,
+    "findings": [
+      "Combobox test used a label-text locator that did not match native select text in Chromium; changed to accessible combobox role.",
+      "Intermittent API 503 from stale psycopg prepared statements after pooled DISCARD ALL."
+    ],
+    "passed": 1
+  }
+}

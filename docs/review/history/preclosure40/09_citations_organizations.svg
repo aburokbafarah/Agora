@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1720" viewBox="0 0 1800 1720">
+<rect width="100%" height="100%" fill="#fbfcfe"/>
+<defs><marker id="one" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#243b5a" stroke-width="1.5"/></marker></defs>
+<text x="65" y="55" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="30" fill="#172338">AGORA · Proposed conceptual E/R · 09 citations organizations</text>
+<text x="65" y="95" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" fill="#172338">Repeated boxes denote the same entity set across modules. Attributes are conceptual; there are no FK columns.</text>
+<text x="65" y="125" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#172338">Underlined key · double box/diamond = weak/support · triangle points to superclass · filled dot = exactly-one target</text>
+<text x="65" y="155" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#172338">Endpoint (min,max) labels are participation counts for one endpoint instance. Cross-relationship constraints: conceptual_model.json.</text>
+<rect x="50" y="190" width="470" height="230" rx="2" fill="#fff7d4" stroke="#52647b" stroke-width="2"/>
+<text x="68" y="221" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" fill="#172338">Issue</text>
+<line x1="50" y1="235" x2="520" y2="235" stroke="#52647b"/>
+<text x="68" y="258" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338" text-decoration="underline">issue_id</text>
+<text x="68" y="279" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">title</text>
+<text x="68" y="300" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">description</text>
+<text x="68" y="321" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">created_at</text>
+<text x="68" y="342" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">content_origin</text>
+<rect x="1280" y="190" width="470" height="230" rx="2" fill="#fff7d4" stroke="#52647b" stroke-width="2"/>
+<text x="1298" y="221" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" fill="#172338">Evidence</text>
+<line x1="1280" y1="235" x2="1750" y2="235" stroke="#52647b"/>
+<text x="1298" y="258" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338" text-decoration="underline">evidence_id</text>
+<polygon points="900,237 1110,282 900,327 690,282" fill="#e9eff9" stroke="#52647b" stroke-width="2"/>
+<text x="900" y="288" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" fill="#172338">Cites</text>
+<line x1="520" y1="282" x2="690" y2="282" stroke="#243b5a" stroke-width="2"/>
+<text x="605.0" y="264" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">(0,N)</text>
+<line x1="1280" y1="282" x2="1110" y2="282" stroke="#243b5a" stroke-width="2"/>
+<text x="1195.0" y="264" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">(0,N)</text>
+<text x="600" y="317" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" fill="#172338">Issue</text>
+<text x="1200" y="317" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" fill="#172338">Evidence</text>
+<rect x="665" y="460" width="470" height="230" rx="2" fill="#fff7d4" stroke="#52647b" stroke-width="2"/>
+<text x="683" y="491" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" fill="#172338">User</text>
+<line x1="665" y1="505" x2="1135" y2="505" stroke="#52647b"/>
+<text x="683" y="528" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338" text-decoration="underline">user_id</text>
+<text x="683" y="545" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">username</text>
+<text x="683" y="562" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">email (private)</text>
+<text x="683" y="579" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">display_name</text>
+<text x="683" y="596" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">bio</text>
+<text x="683" y="613" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">latitude, longitude (private)</text>
+<text x="683" y="630" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">map_visibility</text>
+<text x="683" y="647" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">joined_on</text>
+<line x1="900" y1="327" x2="900" y2="460" stroke="#243b5a" stroke-width="2" marker-end="url(#one)"/>
+<text x="1035" y="400" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">citation author</text>
+<text x="1035" y="428" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#172338">(0,N)</text>
+<text x="900" y="715" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">Joint key: Issue + Evidence</text>
+<path d="M 795,304 H 600 V 480 H 510" fill="none" stroke="#8492a8"/>
+<ellipse cx="360" cy="480" rx="150" ry="22" fill="#eef6f3" stroke="#657f75"/>
+<text x="360" y="485" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" fill="#172338">rationale</text>
+<path d="M 1005,304 H 1200 V 480 H 1290" fill="none" stroke="#8492a8"/>
+<ellipse cx="1440" cy="480" rx="150" ry="22" fill="#eef6f3" stroke="#657f75"/>
+<text x="1440" y="485" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" fill="#172338">linked_at</text>
+<rect x="50" y="720" width="470" height="230" rx="2" fill="#fff7d4" stroke="#52647b" stroke-width="2"/>
+<rect x="56" y="726" width="458" height="218" fill="none" stroke="#52647b"/>
+<text x="68" y="751" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" fill="#172338">OrganizationSnapshot</text>
+<line x1="50" y1="765" x2="520" y2="765" stroke="#52647b"/>
+<text x="68" y="788" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">name</text>
+<text x="68" y="809" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">mailing_city, mailing_state</text>
+<text x="68" y="830" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">NTEE, status, subsection codes</text>
+<text x="68" y="851" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">ruling/tax periods + statuses</text>
+<text x="68" y="872" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">asset, income, revenue amounts (optional)</text>
+<rect x="1280" y="720" width="470" height="230" rx="2" fill="#fff7d4" stroke="#52647b" stroke-width="2"/>
+<rect x="1286" y="726" width="458" height="218" fill="none" stroke="#52647b"/>
+<text x="1298" y="751" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" fill="#172338">SourceRecord</text>
+<line x1="1280" y1="765" x2="1750" y2="765" stroke="#52647b"/>
+<text x="1298" y="788" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338" text-decoration="underline">source_key (partial)</text>
+<text x="1298" y="809" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">row_ordinal (alternate partial)</text>
+<text x="1298" y="830" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">disposition</text>
+<text x="1298" y="851" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">reason (optional)</text>
+<polygon points="900,767 1110,812 900,857 690,812" fill="#e9eff9" stroke="#52647b" stroke-width="2"/>
+<text x="900" y="818" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" fill="#172338">SnapshotSource</text>
+<line x1="690" y1="812" x2="520" y2="812" stroke="#243b5a" stroke-width="2" marker-end="url(#one)"/>
+<text x="605.0" y="794" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">(1,1)</text>
+<line x1="1110" y1="812" x2="1280" y2="812" stroke="#243b5a" stroke-width="2" marker-end="url(#one)"/>
+<circle cx="1280" cy="812" r="5" fill="#243b5a"/>
+<text x="1195.0" y="794" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">(0,1)</text>
+<text x="600" y="847" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" fill="#172338">OrganizationSnapshot</text>
+<text x="1200" y="847" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" fill="#172338">SourceRecord</text>
+<rect x="50" y="1020" width="470" height="230" rx="2" fill="#fff7d4" stroke="#52647b" stroke-width="2"/>
+<text x="68" y="1051" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" fill="#172338">Organization</text>
+<line x1="50" y1="1065" x2="520" y2="1065" stroke="#52647b"/>
+<text x="68" y="1088" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338" text-decoration="underline">organization_id</text>
+<text x="68" y="1109" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">EIN (text)</text>
+<rect x="1280" y="1020" width="470" height="230" rx="2" fill="#fff7d4" stroke="#52647b" stroke-width="2"/>
+<text x="1298" y="1051" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" fill="#172338">DatasetVersion</text>
+<line x1="1280" y1="1065" x2="1750" y2="1065" stroke="#52647b"/>
+<text x="1298" y="1088" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338" text-decoration="underline">version_id</text>
+<text x="1298" y="1109" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">release_label</text>
+<text x="1298" y="1130" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">captured_at</text>
+<text x="1298" y="1151" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">geographic_basis</text>
+<text x="1298" y="1172" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">declared_crs (geometry captures only)</text>
+<polygon points="900,1067 1110,1112 900,1157 690,1112" fill="#e9eff9" stroke="#52647b" stroke-width="2"/>
+<polygon points="900,1074 1092,1112 900,1150 708,1112" fill="none" stroke="#52647b"/>
+<text x="900" y="1118" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" fill="#172338">SnapshotIdentity</text>
+<line x1="520" y1="1112" x2="690" y2="1112" stroke="#243b5a" stroke-width="2"/>
+<text x="605.0" y="1094" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">(0,N)</text>
+<line x1="1280" y1="1112" x2="1110" y2="1112" stroke="#243b5a" stroke-width="2"/>
+<text x="1195.0" y="1094" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">(0,N)</text>
+<text x="600" y="1147" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" fill="#172338">organization owner</text>
+<text x="1200" y="1147" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" fill="#172338">capture owner</text>
+<rect x="665" y="1290" width="470" height="230" rx="2" fill="#fff7d4" stroke="#52647b" stroke-width="2"/>
+<rect x="671" y="1296" width="458" height="218" fill="none" stroke="#52647b"/>
+<text x="683" y="1321" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" fill="#172338">OrganizationSnapshot</text>
+<line x1="665" y1="1335" x2="1135" y2="1335" stroke="#52647b"/>
+<text x="683" y="1358" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">name</text>
+<text x="683" y="1379" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">mailing_city, mailing_state</text>
+<text x="683" y="1400" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">NTEE, status, subsection codes</text>
+<text x="683" y="1421" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">ruling/tax periods + statuses</text>
+<text x="683" y="1442" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">asset, income, revenue amounts (optional)</text>
+<line x1="900" y1="1157" x2="900" y2="1290" stroke="#243b5a" stroke-width="2" marker-end="url(#one)"/>
+<text x="1035" y="1230" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">jointly identified snapshot</text>
+<text x="1035" y="1258" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#172338">(1,1)</text>
+<text x="900" y="1545" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">Joint key: Organization + DatasetVersion</text>
+<text x="65" y="1655" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" fill="#172338">PROPOSAL FOR REVIEW · no schema implementation · authentic source data do not create civic activity</text>
+</svg>

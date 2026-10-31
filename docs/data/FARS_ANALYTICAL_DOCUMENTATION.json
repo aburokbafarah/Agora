@@ -1,0 +1,11 @@
+{
+  "source_url": "https://rosap.ntl.bts.gov/view/dot/89797/dot_89797_DS1.pdf",
+  "raw_path": "data/raw/20261030T002125391848Z-fars/analytical-cited.pdf",
+  "raw_sha256": "4b61ce569978461b48f13e8f05ccdbe95813f2c2834aac65ad387cbf31f93d6a",
+  "raw_bytes": 9477370,
+  "extracted_path": "data/staging/20261030T002125391848Z-fars/analytical-cited-extracted.pdf",
+  "extracted_sha256": "1288a6ad80f51ce954cf53bb3d07bf70bfc4910fb18cb877a5739a163595d1ad",
+  "extracted_bytes": 9477175,
+  "extraction_script_sha256": "efb1df368b4db3b983e00395529c72cda7b3700295b232741850c5d53dde6782",
+  "transformation": "Python email MIME parser; sole filename 813794.pdf part extracted, without altering PDF payload. Original HTTP body and manifest status preserved. Documentation derivative only; zero curated data rows."
+}

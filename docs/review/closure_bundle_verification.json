@@ -1,0 +1,12 @@
+{
+  "model_version": "closure-v1",
+  "archive_sha256": "2a94edab42360fd4396f5f112accf914501f8fbb6cbada74b9a1ba9dd15e4ff0",
+  "archive_members": 46,
+  "all_member_checksums_verified": true,
+  "broken_internal_markdown_links": [],
+  "standalone_stdlib_tests_run": 21,
+  "standalone_exit_code": 0,
+  "resource_warnings": false,
+  "requires_raw_or_private_data": false,
+  "database_or_network_used": false
+}

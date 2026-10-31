@@ -1,0 +1,79 @@
+{
+  "run_at": "2026-10-30T00:26:16.358074+00:00",
+  "tests_run": 17,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "passed": true,
+  "tests": [
+    {
+      "name": "test_pipeline.ContentTests.test_duplicate_and_missing_keys_are_reported",
+      "result": "PASS"
+    },
+    {
+      "name": "test_pipeline.ContentTests.test_exception_url_not_logged",
+      "result": "PASS"
+    },
+    {
+      "name": "test_pipeline.ContentTests.test_html_rejected_as_data",
+      "result": "PASS"
+    },
+    {
+      "name": "test_pipeline.ContentTests.test_irs_date_tokens_distinguish_blanks_zero_and_invalid",
+      "result": "PASS"
+    },
+    {
+      "name": "test_pipeline.ContentTests.test_json_error_not_valid_zip",
+      "result": "PASS"
+    },
+    {
+      "name": "test_pipeline.ContentTests.test_missing_measure_pairs_are_not_filled",
+      "result": "PASS"
+    },
+    {
+      "name": "test_pipeline.ContentTests.test_no_key_in_redacted_url",
+      "result": "PASS"
+    },
+    {
+      "name": "test_pipeline.ContentTests.test_ragged_csv_rejected",
+      "result": "PASS"
+    },
+    {
+      "name": "test_pipeline.ContentTests.test_raw_bytes_and_hash",
+      "result": "PASS"
+    },
+    {
+      "name": "test_pipeline.ContentTests.test_real_zip_structure",
+      "result": "PASS"
+    },
+    {
+      "name": "test_pipeline.ContentTests.test_special_numeric_values_not_cleaned",
+      "result": "PASS"
+    },
+    {
+      "name": "test_pipeline.ContentTests.test_tls_verification_enabled",
+      "result": "PASS"
+    },
+    {
+      "name": "test_pipeline.ContentTests.test_truncated_dbf_rejected",
+      "result": "PASS"
+    },
+    {
+      "name": "test_pipeline.PaginationTests.test_changing_source_rejected",
+      "result": "PASS"
+    },
+    {
+      "name": "test_pipeline.PaginationTests.test_duplicate_page_rejected",
+      "result": "PASS"
+    },
+    {
+      "name": "test_pipeline.PaginationTests.test_incomplete_page_rejected",
+      "result": "PASS"
+    },
+    {
+      "name": "test_pipeline.PaginationTests.test_reconciliation",
+      "result": "PASS"
+    }
+  ],
+  "scope": "Offline synthetic fixtures; live source semantics, geometry and MIME extraction are separately reviewed, not proven by these tests."
+}

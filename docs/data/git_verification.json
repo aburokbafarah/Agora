@@ -1,0 +1,64 @@
+{
+  "checked_at": "2026-10-30T00:26:44.411329+00:00",
+  "checks": {
+    "tracked_diff_whitespace": {
+      "exit_code": 0
+    },
+    "cached_diff_whitespace": {
+      "exit_code": 0
+    },
+    "private_configuration": {
+      "exists": true,
+      "ignored": true,
+      "tracked": false,
+      "file_mode": "0o600",
+      "directory_mode": "0o700"
+    },
+    "protected_tracked_paths": [],
+    "ignored_actual_files": {
+      "data/raw": {
+        "files": 46,
+        "not_ignored": []
+      },
+      "data/staging": {
+        "files": 3,
+        "not_ignored": []
+      },
+      ".venv-data": {
+        "files": 897,
+        "not_ignored": []
+      }
+    },
+    "trackable_artifacts": {
+      "files": 53,
+      "unexpectedly_ignored": [],
+      "absent_from_tracked_or_untracked": []
+    },
+    "untracked_whitespace": {
+      "files": 53,
+      "failed_paths": []
+    },
+    "credential_scan": {
+      "status": "complete",
+      "files_scanned": 140,
+      "leaked_paths": [],
+      "log_paths_scanned": [
+        ".git/logs/HEAD",
+        ".git/logs/refs/heads/main",
+        ".git/logs/refs/heads/data/phase1-acquisition-profiling",
+        ".git/logs/refs/remotes/origin/HEAD"
+      ],
+      "suspicious_long_query_token_paths": [],
+      "scope": "workspace files, raw/staging, Git logs; excludes private configuration, venv, node_modules, caches, Git objects"
+    },
+    "manifest_url_redaction": {
+      "manifests_checked": 29,
+      "unsafe_fields": []
+    },
+    "tracked_and_untracked_counts": {
+      "tracked": 25,
+      "untracked_nonignored": 57
+    }
+  },
+  "passed": true
+}

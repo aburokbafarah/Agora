@@ -1,0 +1,22 @@
+{
+  "administrator_designated": false,
+  "backend_readiness": {
+    "authentication": "unconfigured",
+    "database": "ready"
+  },
+  "facts_verified": [
+    {
+      "code": "HOUSINSECU",
+      "evidence_id": "obs:72550d1d4585a553d10eb6e19b12e158d0293348397502ab954f0d0d39810cd6",
+      "values_and_source_trace_match_pinned_input": true
+    },
+    {
+      "code": "B25064_001",
+      "evidence_id": "obs:f78de0abc06f625bd983fdbababbb53ad4f6d5e379c44a19e1c28a5ef1959bb8",
+      "values_and_source_trace_match_pinned_input": true
+    }
+  ],
+  "mode": "actual local HTTP -> restricted PostgreSQL reads, no content writes",
+  "proposed_issue_inserted": false,
+  "real_supabase_sign_in_verified": false
+}

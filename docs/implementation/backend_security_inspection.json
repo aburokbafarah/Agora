@@ -1,0 +1,591 @@
+{
+  "all_live_migration_hashes_match_files": true,
+  "database": {
+    "can_create": false,
+    "can_temp": false
+  },
+  "default_privileges": [],
+  "functions": [
+    {
+      "owner": "agora_owner",
+      "proconfig": [
+        "search_path=pg_catalog, agora"
+      ],
+      "proname": "active_admin",
+      "public_execute": false,
+      "runtime_execute": false,
+      "security_definer": false
+    },
+    {
+      "owner": "agora_owner",
+      "proconfig": [
+        "search_path=pg_catalog, agora"
+      ],
+      "proname": "backend_change_comment",
+      "public_execute": false,
+      "runtime_execute": true,
+      "security_definer": true
+    },
+    {
+      "owner": "agora_owner",
+      "proconfig": [
+        "search_path=pg_catalog, agora"
+      ],
+      "proname": "backend_comments",
+      "public_execute": false,
+      "runtime_execute": true,
+      "security_definer": true
+    },
+    {
+      "owner": "agora_owner",
+      "proconfig": [
+        "search_path=pg_catalog, agora"
+      ],
+      "proname": "backend_create_comment",
+      "public_execute": false,
+      "runtime_execute": true,
+      "security_definer": true
+    },
+    {
+      "owner": "agora_owner",
+      "proconfig": [
+        "search_path=pg_catalog, agora"
+      ],
+      "proname": "backend_me",
+      "public_execute": false,
+      "runtime_execute": true,
+      "security_definer": true
+    },
+    {
+      "owner": "agora_owner",
+      "proconfig": [
+        "search_path=pg_catalog, agora"
+      ],
+      "proname": "backend_profile",
+      "public_execute": false,
+      "runtime_execute": false,
+      "security_definer": true
+    },
+    {
+      "owner": "agora_owner",
+      "proconfig": [
+        "search_path=pg_catalog, agora"
+      ],
+      "proname": "backend_provision",
+      "public_execute": false,
+      "runtime_execute": true,
+      "security_definer": true
+    },
+    {
+      "owner": "agora_owner",
+      "proconfig": [
+        "search_path=pg_catalog, agora"
+      ],
+      "proname": "county_fars",
+      "public_execute": false,
+      "runtime_execute": true,
+      "security_definer": true
+    },
+    {
+      "owner": "agora_owner",
+      "proconfig": [
+        "search_path=pg_catalog, agora"
+      ],
+      "proname": "geographic_operation",
+      "public_execute": false,
+      "runtime_execute": false,
+      "security_definer": true
+    },
+    {
+      "owner": "agora_owner",
+      "proconfig": [
+        "search_path=pg_catalog, agora"
+      ],
+      "proname": "guard_auth_subject_retirement",
+      "public_execute": false,
+      "runtime_execute": false,
+      "security_definer": false
+    },
+    {
+      "owner": "agora_owner",
+      "proconfig": [
+        "search_path=pg_catalog, agora"
+      ],
+      "proname": "guard_issue_transition",
+      "public_execute": false,
+      "runtime_execute": false,
+      "security_definer": false
+    },
+    {
+      "owner": "agora_owner",
+      "proconfig": [
+        "search_path=pg_catalog, agora"
+      ],
+      "proname": "guard_reviewed_category",
+      "public_execute": false,
+      "runtime_execute": false,
+      "security_definer": false
+    },
+    {
+      "owner": "agora_owner",
+      "proconfig": [
+        "search_path=pg_catalog, agora"
+      ],
+      "proname": "guard_reviewed_child",
+      "public_execute": false,
+      "runtime_execute": false,
+      "security_definer": false
+    },
+    {
+      "owner": "agora_owner",
+      "proconfig": [
+        "search_path=pg_catalog, agora"
+      ],
+      "proname": "read_evidence",
+      "public_execute": false,
+      "runtime_execute": false,
+      "security_definer": true
+    },
+    {
+      "owner": "agora_owner",
+      "proconfig": [
+        "search_path=pg_catalog, agora"
+      ],
+      "proname": "reject_import_mutation",
+      "public_execute": false,
+      "runtime_execute": false,
+      "security_definer": false
+    },
+    {
+      "owner": "agora_owner",
+      "proconfig": [
+        "search_path=pg_catalog, agora"
+      ],
+      "proname": "reject_unreviewed_compatibility",
+      "public_execute": false,
+      "runtime_execute": false,
+      "security_definer": false
+    },
+    {
+      "owner": "agora_owner",
+      "proconfig": [
+        "search_path=pg_catalog, agora"
+      ],
+      "proname": "serialize_backend_write",
+      "public_execute": false,
+      "runtime_execute": false,
+      "security_definer": false
+    },
+    {
+      "owner": "agora_owner",
+      "proconfig": [
+        "search_path=pg_catalog, agora"
+      ],
+      "proname": "serialize_civic_review",
+      "public_execute": false,
+      "runtime_execute": false,
+      "security_definer": false
+    },
+    {
+      "owner": "agora_owner",
+      "proconfig": [
+        "search_path=pg_catalog"
+      ],
+      "proname": "source_key_is_text_object",
+      "public_execute": false,
+      "runtime_execute": false,
+      "security_definer": false
+    },
+    {
+      "owner": "agora_owner",
+      "proconfig": [
+        "search_path=pg_catalog, agora"
+      ],
+      "proname": "stage3_civic_counts",
+      "public_execute": false,
+      "runtime_execute": false,
+      "security_definer": true
+    },
+    {
+      "owner": "agora_owner",
+      "proconfig": [
+        "search_path=pg_catalog, agora"
+      ],
+      "proname": "trace_fact",
+      "public_execute": false,
+      "runtime_execute": true,
+      "security_definer": true
+    },
+    {
+      "owner": "agora_owner",
+      "proconfig": [
+        "search_path=pg_catalog, agora"
+      ],
+      "proname": "verify_admin",
+      "public_execute": false,
+      "runtime_execute": false,
+      "security_definer": false
+    },
+    {
+      "owner": "agora_owner",
+      "proconfig": [
+        "search_path=pg_catalog, agora"
+      ],
+      "proname": "verify_boundary",
+      "public_execute": false,
+      "runtime_execute": false,
+      "security_definer": false
+    },
+    {
+      "owner": "agora_owner",
+      "proconfig": [
+        "search_path=pg_catalog, agora"
+      ],
+      "proname": "verify_crash",
+      "public_execute": false,
+      "runtime_execute": false,
+      "security_definer": false
+    },
+    {
+      "owner": "agora_owner",
+      "proconfig": [
+        "search_path=pg_catalog, agora"
+      ],
+      "proname": "verify_evidence",
+      "public_execute": false,
+      "runtime_execute": false,
+      "security_definer": false
+    },
+    {
+      "owner": "agora_owner",
+      "proconfig": [
+        "search_path=pg_catalog, agora"
+      ],
+      "proname": "verify_geography",
+      "public_execute": false,
+      "runtime_execute": false,
+      "security_definer": false
+    },
+    {
+      "owner": "agora_owner",
+      "proconfig": [
+        "search_path=pg_catalog, agora"
+      ],
+      "proname": "verify_issue_publication",
+      "public_execute": false,
+      "runtime_execute": false,
+      "security_definer": false
+    },
+    {
+      "owner": "agora_owner",
+      "proconfig": [
+        "search_path=pg_catalog, agora"
+      ],
+      "proname": "verify_local_scope",
+      "public_execute": false,
+      "runtime_execute": false,
+      "security_definer": false
+    },
+    {
+      "owner": "agora_owner",
+      "proconfig": [
+        "search_path=pg_catalog, agora"
+      ],
+      "proname": "verify_observation",
+      "public_execute": false,
+      "runtime_execute": false,
+      "security_definer": false
+    },
+    {
+      "owner": "agora_owner",
+      "proconfig": [
+        "search_path=pg_catalog, agora"
+      ],
+      "proname": "verify_profile",
+      "public_execute": false,
+      "runtime_execute": false,
+      "security_definer": false
+    },
+    {
+      "owner": "agora_owner",
+      "proconfig": [
+        "search_path=pg_catalog, agora"
+      ],
+      "proname": "verify_scope",
+      "public_execute": false,
+      "runtime_execute": false,
+      "security_definer": false
+    },
+    {
+      "owner": "agora_owner",
+      "proconfig": [
+        "search_path=pg_catalog, agora"
+      ],
+      "proname": "verify_series",
+      "public_execute": false,
+      "runtime_execute": false,
+      "security_definer": false
+    }
+  ],
+  "memberships": [],
+  "old_applied_migrations_unchanged_from_backend_v1": {
+    "0001_foundation.sql": true,
+    "0002_integrity.sql": true,
+    "0003_read_tools_and_roles.sql": true,
+    "0004_reviewed_deletion_actions.sql": true,
+    "0005_preserve_geometry_status.sql": true,
+    "0006_semantic_source_keys.sql": true,
+    "0007_nonempty_anchor_keys.sql": true,
+    "0008_stage3_fars_year.sql": true,
+    "0009_publication_protocol.sql": true,
+    "0010_backend_runtime.sql": true,
+    "0011_auth_subject_retirement.sql": true
+  },
+  "role": {
+    "rolbypassrls": false,
+    "rolcanlogin": true,
+    "rolconnlimit": 6,
+    "rolcreatedb": false,
+    "rolcreaterole": false,
+    "rolinherit": false,
+    "rolname": "agora_backend",
+    "rolreplication": false,
+    "rolsuper": false
+  },
+  "schemas": [
+    {
+      "can_create": false,
+      "can_use": true,
+      "nspname": "agora"
+    },
+    {
+      "can_create": false,
+      "can_use": false,
+      "nspname": "agora_meta"
+    },
+    {
+      "can_create": false,
+      "can_use": true,
+      "nspname": "public"
+    }
+  ],
+  "scope": "Read-only actual local catalogs; no passwords/secret values selected; hosted Supabase not inspected",
+  "table_permissions": [
+    {
+      "can_mutate": false,
+      "can_select": false,
+      "owner": "agora_owner",
+      "relname": "admin"
+    },
+    {
+      "can_mutate": false,
+      "can_select": true,
+      "owner": "agora_owner",
+      "relname": "api_citation"
+    },
+    {
+      "can_mutate": false,
+      "can_select": true,
+      "owner": "agora_owner",
+      "relname": "api_comment"
+    },
+    {
+      "can_mutate": false,
+      "can_select": true,
+      "owner": "agora_owner",
+      "relname": "api_geography"
+    },
+    {
+      "can_mutate": false,
+      "can_select": true,
+      "owner": "agora_owner",
+      "relname": "api_indicator"
+    },
+    {
+      "can_mutate": false,
+      "can_select": true,
+      "owner": "agora_owner",
+      "relname": "api_issue"
+    },
+    {
+      "can_mutate": false,
+      "can_select": true,
+      "owner": "agora_owner",
+      "relname": "api_issue_category"
+    },
+    {
+      "can_mutate": false,
+      "can_select": true,
+      "owner": "agora_owner",
+      "relname": "api_issue_scope"
+    },
+    {
+      "can_mutate": false,
+      "can_select": true,
+      "owner": "agora_owner",
+      "relname": "api_observation"
+    },
+    {
+      "can_mutate": false,
+      "can_select": false,
+      "owner": "agora_owner",
+      "relname": "app_user"
+    },
+    {
+      "can_mutate": false,
+      "can_select": false,
+      "owner": "agora_owner",
+      "relname": "belongs_to"
+    },
+    {
+      "can_mutate": false,
+      "can_select": false,
+      "owner": "agora_owner",
+      "relname": "category"
+    },
+    {
+      "can_mutate": false,
+      "can_select": false,
+      "owner": "agora_owner",
+      "relname": "comment"
+    },
+    {
+      "can_mutate": false,
+      "can_select": false,
+      "owner": "agora_owner",
+      "relname": "comment_submission"
+    },
+    {
+      "can_mutate": false,
+      "can_select": false,
+      "owner": "agora_owner",
+      "relname": "crash_record"
+    },
+    {
+      "can_mutate": false,
+      "can_select": false,
+      "owner": "agora_owner",
+      "relname": "dataset"
+    },
+    {
+      "can_mutate": false,
+      "can_select": false,
+      "owner": "agora_owner",
+      "relname": "dataset_version"
+    },
+    {
+      "can_mutate": false,
+      "can_select": false,
+      "owner": "agora_owner",
+      "relname": "evidence"
+    },
+    {
+      "can_mutate": false,
+      "can_select": false,
+      "owner": "agora_owner",
+      "relname": "geography"
+    },
+    {
+      "can_mutate": false,
+      "can_select": false,
+      "owner": "agora_owner",
+      "relname": "geography_boundary"
+    },
+    {
+      "can_mutate": false,
+      "can_select": false,
+      "owner": "agora_owner",
+      "relname": "geography_compatibility"
+    },
+    {
+      "can_mutate": false,
+      "can_select": false,
+      "owner": "agora_owner",
+      "relname": "import_release"
+    },
+    {
+      "can_mutate": false,
+      "can_select": false,
+      "owner": "agora_owner",
+      "relname": "indicator"
+    },
+    {
+      "can_mutate": false,
+      "can_select": false,
+      "owner": "agora_owner",
+      "relname": "issue"
+    },
+    {
+      "can_mutate": false,
+      "can_select": false,
+      "owner": "agora_owner",
+      "relname": "issue_evidence"
+    },
+    {
+      "can_mutate": false,
+      "can_select": false,
+      "owner": "agora_owner",
+      "relname": "local_issue"
+    },
+    {
+      "can_mutate": false,
+      "can_select": false,
+      "owner": "agora_owner",
+      "relname": "local_issue_geography"
+    },
+    {
+      "can_mutate": false,
+      "can_select": false,
+      "owner": "agora_owner",
+      "relname": "location"
+    },
+    {
+      "can_mutate": false,
+      "can_select": false,
+      "owner": "agora_owner",
+      "relname": "observation"
+    },
+    {
+      "can_mutate": false,
+      "can_select": false,
+      "owner": "agora_owner",
+      "relname": "observation_series"
+    },
+    {
+      "can_mutate": false,
+      "can_select": false,
+      "owner": "agora_owner",
+      "relname": "period"
+    },
+    {
+      "can_mutate": false,
+      "can_select": false,
+      "owner": "agora_owner",
+      "relname": "retired_auth_subject"
+    },
+    {
+      "can_mutate": false,
+      "can_select": false,
+      "owner": "agora_owner",
+      "relname": "schema_migration"
+    },
+    {
+      "can_mutate": false,
+      "can_select": false,
+      "owner": "agora_owner",
+      "relname": "source_asset"
+    },
+    {
+      "can_mutate": false,
+      "can_select": false,
+      "owner": "agora_owner",
+      "relname": "source_record"
+    },
+    {
+      "can_mutate": false,
+      "can_select": false,
+      "owner": "agora_owner",
+      "relname": "uncertainty_method"
+    }
+  ]
+}

@@ -1,0 +1,218 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="2700" viewBox="0 0 1800 2700">
+<rect width="100%" height="100%" fill="#fbfcfe"/>
+<defs><marker id="one" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#243b5a" stroke-width="1.5"/></marker></defs>
+<text x="65" y="55" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="30" fill="#172338">AGORA · Proposed conceptual E/R · 01 social</text>
+<text x="65" y="95" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" fill="#172338">Repeated boxes denote the same entity set across modules. Attributes are conceptual; there are no FK columns.</text>
+<text x="65" y="125" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#172338">Underlined key · double box/diamond = weak/support · triangle points to superclass · filled dot = exactly-one target</text>
+<text x="65" y="155" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#172338">Endpoint (min,max) labels are participation counts for one endpoint instance. Cross-relationship constraints: conceptual_model.json.</text>
+<rect x="50" y="190" width="470" height="230" rx="2" fill="#fff7d4" stroke="#52647b" stroke-width="2"/>
+<text x="68" y="221" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" fill="#172338">Message</text>
+<line x1="50" y1="235" x2="520" y2="235" stroke="#52647b"/>
+<text x="68" y="258" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338" text-decoration="underline">message_id</text>
+<text x="68" y="279" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">body</text>
+<text x="68" y="300" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">sent_at</text>
+<text x="68" y="321" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">read_at (optional)</text>
+<rect x="1280" y="190" width="470" height="230" rx="2" fill="#fff7d4" stroke="#52647b" stroke-width="2"/>
+<text x="1298" y="221" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" fill="#172338">User</text>
+<line x1="1280" y1="235" x2="1750" y2="235" stroke="#52647b"/>
+<text x="1298" y="258" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338" text-decoration="underline">user_id</text>
+<text x="1298" y="275" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">username</text>
+<text x="1298" y="292" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">email (private)</text>
+<text x="1298" y="309" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">display_name</text>
+<text x="1298" y="326" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">bio</text>
+<text x="1298" y="343" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">latitude, longitude (private)</text>
+<text x="1298" y="360" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">map_visibility</text>
+<text x="1298" y="377" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">joined_on</text>
+<polygon points="900,237 1110,282 900,327 690,282" fill="#e9eff9" stroke="#52647b" stroke-width="2"/>
+<text x="900" y="288" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" fill="#172338">Sends</text>
+<line x1="520" y1="282" x2="690" y2="282" stroke="#243b5a" stroke-width="2"/>
+<text x="605.0" y="264" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">(1,1)</text>
+<line x1="1110" y1="282" x2="1280" y2="282" stroke="#243b5a" stroke-width="2" marker-end="url(#one)"/>
+<circle cx="1280" cy="282" r="5" fill="#243b5a"/>
+<text x="1195.0" y="264" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">(0,N)</text>
+<text x="600" y="317" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" fill="#172338">message</text>
+<text x="1200" y="317" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" fill="#172338">sender</text>
+<rect x="50" y="490" width="470" height="230" rx="2" fill="#fff7d4" stroke="#52647b" stroke-width="2"/>
+<text x="68" y="521" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" fill="#172338">Message</text>
+<line x1="50" y1="535" x2="520" y2="535" stroke="#52647b"/>
+<text x="68" y="558" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338" text-decoration="underline">message_id</text>
+<text x="68" y="579" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">body</text>
+<text x="68" y="600" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">sent_at</text>
+<text x="68" y="621" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">read_at (optional)</text>
+<rect x="1280" y="490" width="470" height="230" rx="2" fill="#fff7d4" stroke="#52647b" stroke-width="2"/>
+<text x="1298" y="521" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" fill="#172338">User</text>
+<line x1="1280" y1="535" x2="1750" y2="535" stroke="#52647b"/>
+<text x="1298" y="558" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338" text-decoration="underline">user_id</text>
+<text x="1298" y="575" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">username</text>
+<text x="1298" y="592" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">email (private)</text>
+<text x="1298" y="609" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">display_name</text>
+<text x="1298" y="626" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">bio</text>
+<text x="1298" y="643" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">latitude, longitude (private)</text>
+<text x="1298" y="660" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">map_visibility</text>
+<text x="1298" y="677" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">joined_on</text>
+<polygon points="900,537 1110,582 900,627 690,582" fill="#e9eff9" stroke="#52647b" stroke-width="2"/>
+<text x="900" y="588" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" fill="#172338">Receives</text>
+<line x1="520" y1="582" x2="690" y2="582" stroke="#243b5a" stroke-width="2"/>
+<text x="605.0" y="564" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">(1,1)</text>
+<line x1="1110" y1="582" x2="1280" y2="582" stroke="#243b5a" stroke-width="2" marker-end="url(#one)"/>
+<circle cx="1280" cy="582" r="5" fill="#243b5a"/>
+<text x="1195.0" y="564" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">(0,N)</text>
+<text x="600" y="617" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" fill="#172338">message</text>
+<text x="1200" y="617" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" fill="#172338">recipient</text>
+<rect x="50" y="790" width="470" height="230" rx="2" fill="#fff7d4" stroke="#52647b" stroke-width="2"/>
+<text x="68" y="821" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" fill="#172338">User</text>
+<line x1="50" y1="835" x2="520" y2="835" stroke="#52647b"/>
+<text x="68" y="858" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338" text-decoration="underline">user_id</text>
+<text x="68" y="875" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">username</text>
+<text x="68" y="892" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">email (private)</text>
+<text x="68" y="909" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">display_name</text>
+<text x="68" y="926" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">bio</text>
+<text x="68" y="943" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">latitude, longitude (private)</text>
+<text x="68" y="960" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">map_visibility</text>
+<text x="68" y="977" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">joined_on</text>
+<rect x="1280" y="790" width="470" height="230" rx="2" fill="#fff7d4" stroke="#52647b" stroke-width="2"/>
+<text x="1298" y="821" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" fill="#172338">User</text>
+<line x1="1280" y1="835" x2="1750" y2="835" stroke="#52647b"/>
+<text x="1298" y="858" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338" text-decoration="underline">user_id</text>
+<text x="1298" y="875" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">username</text>
+<text x="1298" y="892" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">email (private)</text>
+<text x="1298" y="909" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">display_name</text>
+<text x="1298" y="926" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">bio</text>
+<text x="1298" y="943" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">latitude, longitude (private)</text>
+<text x="1298" y="960" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">map_visibility</text>
+<text x="1298" y="977" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">joined_on</text>
+<polygon points="900,837 1110,882 900,927 690,882" fill="#e9eff9" stroke="#52647b" stroke-width="2"/>
+<text x="900" y="888" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" fill="#172338">Connects</text>
+<line x1="520" y1="882" x2="690" y2="882" stroke="#243b5a" stroke-width="2"/>
+<text x="605.0" y="864" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">(0,N)</text>
+<line x1="1280" y1="882" x2="1110" y2="882" stroke="#243b5a" stroke-width="2"/>
+<text x="1195.0" y="864" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">(0,N)</text>
+<text x="600" y="917" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" fill="#172338">requester</text>
+<text x="1200" y="917" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" fill="#172338">addressee</text>
+<line x1="900" y1="927" x2="720.0" y2="980" stroke="#8492a8"/>
+<ellipse cx="720.0" cy="995" rx="120" ry="22" fill="#eef6f3" stroke="#657f75"/>
+<text x="720.0" y="1000" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="12" fill="#172338">status</text>
+<line x1="900" y1="927" x2="1080.0" y2="980" stroke="#8492a8"/>
+<ellipse cx="1080.0" cy="995" rx="120" ry="22" fill="#eef6f3" stroke="#657f75"/>
+<text x="1080.0" y="1000" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="12" fill="#172338">since</text>
+<rect x="50" y="1090" width="470" height="230" rx="2" fill="#fff7d4" stroke="#52647b" stroke-width="2"/>
+<text x="68" y="1121" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" fill="#172338">User</text>
+<line x1="50" y1="1135" x2="520" y2="1135" stroke="#52647b"/>
+<text x="68" y="1158" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338" text-decoration="underline">user_id</text>
+<text x="68" y="1175" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">username</text>
+<text x="68" y="1192" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">email (private)</text>
+<text x="68" y="1209" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">display_name</text>
+<text x="68" y="1226" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">bio</text>
+<text x="68" y="1243" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">latitude, longitude (private)</text>
+<text x="68" y="1260" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">map_visibility</text>
+<text x="68" y="1277" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">joined_on</text>
+<rect x="1280" y="1090" width="470" height="230" rx="2" fill="#fff7d4" stroke="#52647b" stroke-width="2"/>
+<text x="1298" y="1121" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" fill="#172338">User</text>
+<line x1="1280" y1="1135" x2="1750" y2="1135" stroke="#52647b"/>
+<text x="1298" y="1158" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338" text-decoration="underline">user_id</text>
+<text x="1298" y="1175" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">username</text>
+<text x="1298" y="1192" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">email (private)</text>
+<text x="1298" y="1209" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">display_name</text>
+<text x="1298" y="1226" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">bio</text>
+<text x="1298" y="1243" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">latitude, longitude (private)</text>
+<text x="1298" y="1260" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">map_visibility</text>
+<text x="1298" y="1277" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">joined_on</text>
+<polygon points="900,1137 1110,1182 900,1227 690,1182" fill="#e9eff9" stroke="#52647b" stroke-width="2"/>
+<text x="900" y="1188" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" fill="#172338">RecommendsUser</text>
+<line x1="520" y1="1182" x2="690" y2="1182" stroke="#243b5a" stroke-width="2"/>
+<text x="605.0" y="1164" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">(0,N)</text>
+<line x1="1280" y1="1182" x2="1110" y2="1182" stroke="#243b5a" stroke-width="2"/>
+<text x="1195.0" y="1164" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">(0,N)</text>
+<text x="600" y="1217" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" fill="#172338">viewer</text>
+<text x="1200" y="1217" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" fill="#172338">suggested</text>
+<rect x="665" y="1360" width="470" height="230" rx="2" fill="#fff7d4" stroke="#52647b" stroke-width="2"/>
+<text x="683" y="1391" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" fill="#172338">RecommendationPolicy</text>
+<line x1="665" y1="1405" x2="1135" y2="1405" stroke="#52647b"/>
+<text x="683" y="1428" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338" text-decoration="underline">policy_id</text>
+<text x="683" y="1449" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">algorithm_name</text>
+<text x="683" y="1470" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">version</text>
+<text x="683" y="1491" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">interest_weight</text>
+<text x="683" y="1512" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">distance_weight</text>
+<text x="683" y="1533" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">activity_weight</text>
+<line x1="900" y1="1227" x2="900" y2="1360" stroke="#243b5a" stroke-width="2" marker-end="url(#one)"/>
+<text x="1035" y="1300" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">scoring policy</text>
+<text x="1035" y="1328" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#172338">(0,N)</text>
+<text x="900" y="1615" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">Joint key: viewer + suggested</text>
+<path d="M 690,1182 H 600 V 1380 H 510" fill="none" stroke="#8492a8"/>
+<ellipse cx="360" cy="1380" rx="150" ry="22" fill="#eef6f3" stroke="#657f75" stroke-dasharray="5,4"/>
+<text x="360" y="1385" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" fill="#172338">score (derived)</text>
+<path d="M 1110,1182 H 1200 V 1380 H 1290" fill="none" stroke="#8492a8"/>
+<ellipse cx="1440" cy="1380" rx="150" ry="22" fill="#eef6f3" stroke="#657f75"/>
+<text x="1440" y="1385" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" fill="#172338">interest_score</text>
+<path d="M 690,1182 H 600 V 1445 H 510" fill="none" stroke="#8492a8"/>
+<ellipse cx="360" cy="1445" rx="150" ry="22" fill="#eef6f3" stroke="#657f75"/>
+<text x="360" y="1450" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" fill="#172338">distance_score</text>
+<path d="M 1110,1182 H 1200 V 1445 H 1290" fill="none" stroke="#8492a8"/>
+<ellipse cx="1440" cy="1445" rx="150" ry="22" fill="#eef6f3" stroke="#657f75"/>
+<text x="1440" y="1450" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" fill="#172338">activity_score</text>
+<rect x="50" y="1620" width="470" height="230" rx="2" fill="#fff7d4" stroke="#52647b" stroke-width="2"/>
+<text x="68" y="1651" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" fill="#172338">User</text>
+<line x1="50" y1="1665" x2="520" y2="1665" stroke="#52647b"/>
+<text x="68" y="1688" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338" text-decoration="underline">user_id</text>
+<text x="68" y="1705" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">username</text>
+<text x="68" y="1722" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">email (private)</text>
+<text x="68" y="1739" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">display_name</text>
+<text x="68" y="1756" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">bio</text>
+<text x="68" y="1773" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">latitude, longitude (private)</text>
+<text x="68" y="1790" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">map_visibility</text>
+<text x="68" y="1807" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">joined_on</text>
+<rect x="1280" y="1620" width="470" height="230" rx="2" fill="#fff7d4" stroke="#52647b" stroke-width="2"/>
+<text x="1298" y="1651" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" fill="#172338">Category</text>
+<line x1="1280" y1="1665" x2="1750" y2="1665" stroke="#52647b"/>
+<text x="1298" y="1688" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338" text-decoration="underline">category_id</text>
+<text x="1298" y="1709" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">name</text>
+<text x="1298" y="1730" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">description</text>
+<polygon points="900,1667 1110,1712 900,1757 690,1712" fill="#e9eff9" stroke="#52647b" stroke-width="2"/>
+<text x="900" y="1718" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" fill="#172338">InterestedIn</text>
+<line x1="520" y1="1712" x2="690" y2="1712" stroke="#243b5a" stroke-width="2"/>
+<text x="605.0" y="1694" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">(0,N)</text>
+<line x1="1280" y1="1712" x2="1110" y2="1712" stroke="#243b5a" stroke-width="2"/>
+<text x="1195.0" y="1694" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">(0,N)</text>
+<text x="600" y="1747" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" fill="#172338">User</text>
+<text x="1200" y="1747" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" fill="#172338">Category</text>
+<line x1="900" y1="1757" x2="900.0" y2="1810" stroke="#8492a8"/>
+<ellipse cx="900.0" cy="1825" rx="120" ry="22" fill="#eef6f3" stroke="#657f75"/>
+<text x="900.0" y="1830" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="12" fill="#172338">weight</text>
+<rect x="50" y="1920" width="470" height="230" rx="2" fill="#fff7d4" stroke="#52647b" stroke-width="2"/>
+<text x="68" y="1951" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" fill="#172338">User</text>
+<line x1="50" y1="1965" x2="520" y2="1965" stroke="#52647b"/>
+<text x="68" y="1988" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338" text-decoration="underline">user_id</text>
+<text x="68" y="2005" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">username</text>
+<text x="68" y="2022" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">email (private)</text>
+<text x="68" y="2039" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">display_name</text>
+<text x="68" y="2056" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">bio</text>
+<text x="68" y="2073" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">latitude, longitude (private)</text>
+<text x="68" y="2090" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">map_visibility</text>
+<text x="68" y="2107" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">joined_on</text>
+<rect x="1280" y="1920" width="470" height="230" rx="2" fill="#fff7d4" stroke="#52647b" stroke-width="2"/>
+<text x="1298" y="1951" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" fill="#172338">Location</text>
+<line x1="1280" y1="1965" x2="1750" y2="1965" stroke="#52647b"/>
+<text x="1298" y="1988" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338" text-decoration="underline">location_id</text>
+<text x="1298" y="2009" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">city</text>
+<text x="1298" y="2030" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">state</text>
+<text x="1298" y="2051" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">country</text>
+<text x="1298" y="2072" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">latitude, longitude (optional)</text>
+<polygon points="900,1967 1110,2012 900,2057 690,2012" fill="#e9eff9" stroke="#52647b" stroke-width="2"/>
+<text x="900" y="2018" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" fill="#172338">LivesIn</text>
+<line x1="520" y1="2012" x2="690" y2="2012" stroke="#243b5a" stroke-width="2"/>
+<text x="605.0" y="1994" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">(0,1)</text>
+<line x1="1110" y1="2012" x2="1280" y2="2012" stroke="#243b5a" stroke-width="2" marker-end="url(#one)"/>
+<text x="1195.0" y="1994" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">(0,N)</text>
+<text x="600" y="2047" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" fill="#172338">User</text>
+<text x="1200" y="2047" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" fill="#172338">Location</text>
+<text x="900" y="2245" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#172338">User ISA hierarchy · partial · single subclass</text>
+<rect x="710" y="2265" width="380" height="50" fill="#fff7d4" stroke="#52647b"/>
+<text x="900" y="2297" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" fill="#172338">User</text>
+<polygon points="900,2332 860,2392 940,2392" fill="#eef0f7" stroke="#52647b"/>
+<text x="900" y="2375" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">isa</text>
+<line x1="900" y1="2332" x2="900" y2="2315" stroke="#52647b"/>
+<line x1="900" y1="2392" x2="900.0" y2="2445" stroke="#52647b"/>
+<rect x="685.0" y="2445" width="430" height="55" fill="#fff7d4" stroke="#52647b"/>
+<text x="900.0" y="2480" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" fill="#172338">Admin</text>
+<text x="65" y="2635" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" fill="#172338">PROPOSAL FOR REVIEW · no schema implementation · authentic source data do not create civic activity</text>
+</svg>

@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="2930" viewBox="0 0 1800 2930">
+<rect width="100%" height="100%" fill="#fbfcfe"/>
+<defs><marker id="one" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#243b5a" stroke-width="1.5"/></marker></defs>
+<text x="65" y="55" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="30" fill="#172338">AGORA · Proposed conceptual E/R · 06 geography</text>
+<text x="65" y="95" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" fill="#172338">Repeated boxes denote the same entity set across modules. Attributes are conceptual; there are no FK columns.</text>
+<text x="65" y="125" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#172338">Underlined key · double box/diamond = weak/support · triangle points to superclass · filled dot = exactly-one target</text>
+<text x="65" y="155" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#172338">Endpoint (min,max) labels are participation counts for one endpoint instance. Cross-relationship constraints: conceptual_model.json.</text>
+<rect x="50" y="190" width="470" height="230" rx="2" fill="#fff7d4" stroke="#52647b" stroke-width="2"/>
+<text x="68" y="221" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" fill="#172338">Geography</text>
+<line x1="50" y1="235" x2="520" y2="235" stroke="#52647b"/>
+<text x="68" y="258" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338" text-decoration="underline">geography_id</text>
+<text x="68" y="279" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">geoid</text>
+<rect x="1280" y="190" width="470" height="230" rx="2" fill="#fff7d4" stroke="#52647b" stroke-width="2"/>
+<text x="1298" y="221" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" fill="#172338">GeographyScheme</text>
+<line x1="1280" y1="235" x2="1750" y2="235" stroke="#52647b"/>
+<text x="1298" y="258" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338" text-decoration="underline">scheme_id</text>
+<text x="1298" y="279" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">namespace</text>
+<text x="1298" y="300" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">geo_type</text>
+<text x="1298" y="321" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">definition_vintage</text>
+<polygon points="900,237 1110,282 900,327 690,282" fill="#e9eff9" stroke="#52647b" stroke-width="2"/>
+<text x="900" y="288" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" fill="#172338">UsesDefinition</text>
+<line x1="520" y1="282" x2="690" y2="282" stroke="#243b5a" stroke-width="2"/>
+<text x="605.0" y="264" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">(1,1)</text>
+<line x1="1110" y1="282" x2="1280" y2="282" stroke="#243b5a" stroke-width="2" marker-end="url(#one)"/>
+<circle cx="1280" cy="282" r="5" fill="#243b5a"/>
+<text x="1195.0" y="264" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">(0,N)</text>
+<text x="600" y="317" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" fill="#172338">Geography</text>
+<text x="1200" y="317" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" fill="#172338">GeographyScheme</text>
+<rect x="50" y="490" width="470" height="230" rx="2" fill="#fff7d4" stroke="#52647b" stroke-width="2"/>
+<text x="68" y="521" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" fill="#172338">Geography</text>
+<line x1="50" y1="535" x2="520" y2="535" stroke="#52647b"/>
+<text x="68" y="558" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338" text-decoration="underline">geography_id</text>
+<text x="68" y="579" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">geoid</text>
+<rect x="1280" y="490" width="470" height="230" rx="2" fill="#fff7d4" stroke="#52647b" stroke-width="2"/>
+<text x="1298" y="521" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" fill="#172338">Geography</text>
+<line x1="1280" y1="535" x2="1750" y2="535" stroke="#52647b"/>
+<text x="1298" y="558" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338" text-decoration="underline">geography_id</text>
+<text x="1298" y="579" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">geoid</text>
+<polygon points="900,537 1110,582 900,627 690,582" fill="#e9eff9" stroke="#52647b" stroke-width="2"/>
+<text x="900" y="588" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" fill="#172338">PartOf</text>
+<line x1="520" y1="582" x2="690" y2="582" stroke="#243b5a" stroke-width="2"/>
+<text x="605.0" y="564" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">(0,1)</text>
+<line x1="1110" y1="582" x2="1280" y2="582" stroke="#243b5a" stroke-width="2" marker-end="url(#one)"/>
+<text x="1195.0" y="564" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">(0,N)</text>
+<text x="600" y="617" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" fill="#172338">child</text>
+<text x="1200" y="617" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" fill="#172338">parent</text>
+<rect x="50" y="790" width="470" height="230" rx="2" fill="#fff7d4" stroke="#52647b" stroke-width="2"/>
+<text x="68" y="821" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" fill="#172338">Geography</text>
+<line x1="50" y1="835" x2="520" y2="835" stroke="#52647b"/>
+<text x="68" y="858" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338" text-decoration="underline">geography_id</text>
+<text x="68" y="879" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">geoid</text>
+<rect x="1280" y="790" width="470" height="230" rx="2" fill="#fff7d4" stroke="#52647b" stroke-width="2"/>
+<text x="1298" y="821" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" fill="#172338">Scope</text>
+<line x1="1280" y1="835" x2="1750" y2="835" stroke="#52647b"/>
+<text x="1298" y="858" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338" text-decoration="underline">scope_code</text>
+<text x="1298" y="879" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">label</text>
+<polygon points="900,837 1110,882 900,927 690,882" fill="#e9eff9" stroke="#52647b" stroke-width="2"/>
+<text x="900" y="888" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" fill="#172338">InScope</text>
+<line x1="520" y1="882" x2="690" y2="882" stroke="#243b5a" stroke-width="2"/>
+<text x="605.0" y="864" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">(0,N)</text>
+<line x1="1280" y1="882" x2="1110" y2="882" stroke="#243b5a" stroke-width="2"/>
+<text x="1195.0" y="864" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">(0,N)</text>
+<text x="600" y="917" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" fill="#172338">Geography</text>
+<text x="1200" y="917" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" fill="#172338">Scope</text>
+<rect x="50" y="1090" width="470" height="230" rx="2" fill="#fff7d4" stroke="#52647b" stroke-width="2"/>
+<text x="68" y="1121" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" fill="#172338">GeometryLayer</text>
+<line x1="50" y1="1135" x2="520" y2="1135" stroke="#52647b"/>
+<text x="68" y="1158" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">geometry_storage</text>
+<rect x="1280" y="1090" width="470" height="230" rx="2" fill="#fff7d4" stroke="#52647b" stroke-width="2"/>
+<text x="1298" y="1121" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" fill="#172338">CRS</text>
+<line x1="1280" y1="1135" x2="1750" y2="1135" stroke="#52647b"/>
+<text x="1298" y="1158" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338" text-decoration="underline">crs_id</text>
+<text x="1298" y="1179" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">definition_wkt</text>
+<polygon points="900,1137 1110,1182 900,1227 690,1182" fill="#e9eff9" stroke="#52647b" stroke-width="2"/>
+<text x="900" y="1188" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" fill="#172338">DeclaredCRS</text>
+<line x1="520" y1="1182" x2="690" y2="1182" stroke="#243b5a" stroke-width="2"/>
+<text x="605.0" y="1164" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">(1,1)</text>
+<line x1="1110" y1="1182" x2="1280" y2="1182" stroke="#243b5a" stroke-width="2" marker-end="url(#one)"/>
+<circle cx="1280" cy="1182" r="5" fill="#243b5a"/>
+<text x="1195.0" y="1164" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">(0,N)</text>
+<text x="600" y="1217" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" fill="#172338">GeometryLayer</text>
+<text x="1200" y="1217" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" fill="#172338">CRS</text>
+<rect x="50" y="1390" width="470" height="230" rx="2" fill="#fff7d4" stroke="#52647b" stroke-width="2"/>
+<text x="68" y="1421" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" fill="#172338">Geography</text>
+<line x1="50" y1="1435" x2="520" y2="1435" stroke="#52647b"/>
+<text x="68" y="1458" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338" text-decoration="underline">geography_id</text>
+<text x="68" y="1479" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">geoid</text>
+<rect x="1280" y="1390" width="470" height="230" rx="2" fill="#fff7d4" stroke="#52647b" stroke-width="2"/>
+<text x="1298" y="1421" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" fill="#172338">GeometryLayer</text>
+<line x1="1280" y1="1435" x2="1750" y2="1435" stroke="#52647b"/>
+<text x="1298" y="1458" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">geometry_storage</text>
+<polygon points="900,1437 1110,1482 900,1527 690,1482" fill="#e9eff9" stroke="#52647b" stroke-width="2"/>
+<text x="900" y="1488" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" fill="#172338">Boundary</text>
+<line x1="520" y1="1482" x2="690" y2="1482" stroke="#243b5a" stroke-width="2"/>
+<text x="605.0" y="1464" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">(0,N)</text>
+<line x1="1280" y1="1482" x2="1110" y2="1482" stroke="#243b5a" stroke-width="2"/>
+<text x="1195.0" y="1464" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">(0,N)</text>
+<text x="600" y="1517" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" fill="#172338">Geography</text>
+<text x="1200" y="1517" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" fill="#172338">GeometryLayer</text>
+<rect x="665" y="1660" width="470" height="230" rx="2" fill="#fff7d4" stroke="#52647b" stroke-width="2"/>
+<rect x="671" y="1666" width="458" height="218" fill="none" stroke="#52647b"/>
+<text x="683" y="1691" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" fill="#172338">SourceRecord</text>
+<line x1="665" y1="1705" x2="1135" y2="1705" stroke="#52647b"/>
+<text x="683" y="1728" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338" text-decoration="underline">source_key (partial)</text>
+<text x="683" y="1749" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338" text-decoration="underline">row_ordinal (alternate partial)</text>
+<text x="683" y="1770" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">disposition</text>
+<text x="683" y="1791" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">reason (optional)</text>
+<line x1="900" y1="1527" x2="900" y2="1660" stroke="#243b5a" stroke-width="2" marker-end="url(#one)"/>
+<text x="1035" y="1600" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">boundary source record</text>
+<text x="1035" y="1628" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#172338">(0,1)</text>
+<text x="900" y="1915" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">Joint key: Geography + GeometryLayer</text>
+<path d="M 690,1482 H 600 V 1680 H 510" fill="none" stroke="#8492a8"/>
+<ellipse cx="360" cy="1680" rx="150" ry="22" fill="#eef6f3" stroke="#657f75"/>
+<text x="360" y="1685" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" fill="#172338">label</text>
+<path d="M 1110,1482 H 1200 V 1680 H 1290" fill="none" stroke="#8492a8"/>
+<ellipse cx="1440" cy="1680" rx="150" ry="22" fill="#eef6f3" stroke="#657f75"/>
+<text x="1440" y="1685" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" fill="#172338">land_area_m2, water_area_m2</text>
+<path d="M 690,1482 H 600 V 1745 H 510" fill="none" stroke="#8492a8"/>
+<ellipse cx="360" cy="1745" rx="150" ry="22" fill="#eef6f3" stroke="#657f75"/>
+<text x="360" y="1750" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" fill="#172338">internal_point</text>
+<path d="M 1110,1482 H 1200 V 1745 H 1290" fill="none" stroke="#8492a8"/>
+<ellipse cx="1440" cy="1745" rx="150" ry="22" fill="#eef6f3" stroke="#657f75"/>
+<text x="1440" y="1750" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" fill="#172338">polygon WKB</text>
+<path d="M 690,1482 H 600 V 1810 H 510" fill="none" stroke="#8492a8"/>
+<ellipse cx="360" cy="1810" rx="150" ry="22" fill="#eef6f3" stroke="#657f75"/>
+<text x="360" y="1815" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" fill="#172338">geometry_status</text>
+<rect x="50" y="1920" width="470" height="230" rx="2" fill="#fff7d4" stroke="#52647b" stroke-width="2"/>
+<text x="68" y="1951" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" fill="#172338">DatasetVersion</text>
+<line x1="50" y1="1965" x2="520" y2="1965" stroke="#52647b"/>
+<text x="68" y="1988" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338" text-decoration="underline">version_id</text>
+<text x="68" y="2009" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">release_label</text>
+<text x="68" y="2030" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">captured_at</text>
+<text x="68" y="2051" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">geographic_basis</text>
+<rect x="1280" y="1920" width="470" height="230" rx="2" fill="#fff7d4" stroke="#52647b" stroke-width="2"/>
+<text x="1298" y="1951" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" fill="#172338">Geography</text>
+<line x1="1280" y1="1965" x2="1750" y2="1965" stroke="#52647b"/>
+<text x="1298" y="1988" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338" text-decoration="underline">geography_id</text>
+<text x="1298" y="2009" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">geoid</text>
+<polygon points="900,1967 1110,2012 900,2057 690,2012" fill="#e9eff9" stroke="#52647b" stroke-width="2"/>
+<text x="900" y="2018" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" fill="#172338">GeographyAlignment</text>
+<line x1="520" y1="2012" x2="690" y2="2012" stroke="#243b5a" stroke-width="2"/>
+<text x="605.0" y="1994" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">(0,N)</text>
+<line x1="1280" y1="2012" x2="1110" y2="2012" stroke="#243b5a" stroke-width="2"/>
+<text x="1195.0" y="1994" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">(0,N)</text>
+<text x="600" y="2047" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" fill="#172338">statistical source version</text>
+<text x="1200" y="2047" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" fill="#172338">reporting unit</text>
+<rect x="665" y="2190" width="470" height="230" rx="2" fill="#fff7d4" stroke="#52647b" stroke-width="2"/>
+<text x="683" y="2221" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" fill="#172338">GeometryLayer</text>
+<line x1="665" y1="2235" x2="1135" y2="2235" stroke="#52647b"/>
+<text x="683" y="2258" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">geometry_storage</text>
+<line x1="900" y1="2057" x2="900" y2="2190" stroke="#243b5a" stroke-width="2"/>
+<text x="1035" y="2130" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">candidate map layer</text>
+<text x="1035" y="2158" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#172338">(0,N)</text>
+<text x="900" y="2445" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">Joint key: DatasetVersion + Geography + GeometryLayer</text>
+<path d="M 690,2012 H 600 V 2210 H 510" fill="none" stroke="#8492a8"/>
+<ellipse cx="360" cy="2210" rx="150" ry="22" fill="#eef6f3" stroke="#657f75"/>
+<text x="360" y="2215" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" fill="#172338">alignment_status</text>
+<text x="900" y="2475" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#172338">DatasetVersion ISA hierarchy · partial geometry-bearing subset · single subclass</text>
+<rect x="710" y="2495" width="380" height="50" fill="#fff7d4" stroke="#52647b"/>
+<text x="900" y="2527" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" fill="#172338">DatasetVersion</text>
+<polygon points="900,2562 860,2622 940,2622" fill="#eef0f7" stroke="#52647b"/>
+<text x="900" y="2605" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">isa</text>
+<line x1="900" y1="2562" x2="900" y2="2545" stroke="#52647b"/>
+<line x1="900" y1="2622" x2="900.0" y2="2675" stroke="#52647b"/>
+<rect x="685.0" y="2675" width="430" height="55" fill="#fff7d4" stroke="#52647b"/>
+<text x="900.0" y="2710" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" fill="#172338">GeometryLayer</text>
+<text x="65" y="2865" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" fill="#172338">PROPOSAL FOR REVIEW · no schema implementation · authentic source data do not create civic activity</text>
+</svg>

@@ -1,0 +1,2 @@
+# Mozilla CA roots for HTTPS on Python installations without a usable trust store.
+certifi==2025.10.5

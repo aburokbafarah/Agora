@@ -1,0 +1,5344 @@
+{
+  "status": "PROPOSED REVIEW SPECIFICATION; no SQL, database, backend or auth implementation",
+  "conceptual_source": "conceptual_model.json",
+  "relation_specs": [
+    {
+      "relation": "dataset",
+      "conceptual_meaning": "A publisher product, independent of releases, files or uploaders.",
+      "attributes": [
+        {
+          "name": "dataset_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        },
+        {
+          "name": "name",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": false
+        },
+        {
+          "name": "namespace",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": false
+        },
+        {
+          "name": "publisher",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": false
+        }
+      ],
+      "candidate_keys": [
+        [
+          "dataset_id"
+        ],
+        [
+          "namespace"
+        ]
+      ],
+      "primary_key": [
+        "dataset_id"
+      ],
+      "foreign_keys": [],
+      "functional_dependencies": [
+        {
+          "determinant": [
+            "dataset_id"
+          ],
+          "dependent": [
+            "name",
+            "namespace",
+            "publisher"
+          ]
+        },
+        {
+          "determinant": [
+            "namespace"
+          ],
+          "dependent": [
+            "dataset_id",
+            "name",
+            "publisher"
+          ]
+        }
+      ],
+      "normal_form": "BCNF relative to explicitly stated FDs",
+      "fd_completeness_limit": "Semantic FD list requires reviewer agreement; closure checks do not prove that no additional real-world FDs exist.",
+      "assumptions": "Only the listed semantic keys determine all attributes; no extra FD is inferred from coincidentally unique values.",
+      "integrity_rules": [],
+      "curated_rows": 5,
+      "generated_in_phase2": true
+    },
+    {
+      "relation": "dataset_version",
+      "conceptual_meaning": "One immutable acquisition snapshot of a product; release labels alone are not unique.",
+      "attributes": [
+        {
+          "name": "captured_at",
+          "domain": "timezone-aware datetime / explicit source UTC; future application timestamps require policy",
+          "nullable": false
+        },
+        {
+          "name": "dataset_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        },
+        {
+          "name": "geographic_basis",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": false
+        },
+        {
+          "name": "release_label",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": false
+        },
+        {
+          "name": "version_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        }
+      ],
+      "candidate_keys": [
+        [
+          "version_id"
+        ]
+      ],
+      "primary_key": [
+        "version_id"
+      ],
+      "foreign_keys": [
+        {
+          "attributes": [
+            "dataset_id"
+          ],
+          "target_relation": "dataset",
+          "target_attributes": [
+            "dataset_id"
+          ],
+          "on_delete": "RESTRICT",
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows."
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "determinant": [
+            "version_id"
+          ],
+          "dependent": [
+            "captured_at",
+            "dataset_id",
+            "geographic_basis",
+            "release_label"
+          ]
+        }
+      ],
+      "normal_form": "BCNF relative to explicitly stated FDs",
+      "fd_completeness_limit": "Semantic FD list requires reviewer agreement; closure checks do not prove that no additional real-world FDs exist.",
+      "assumptions": "Only the listed semantic keys determine all attributes; no extra FD is inferred from coincidentally unique values.",
+      "integrity_rules": [],
+      "curated_rows": 6,
+      "generated_in_phase2": true
+    },
+    {
+      "relation": "source_asset",
+      "conceptual_meaning": "One exact received asset within a capture; identical hashes do not collapse distinct receipts.",
+      "attributes": [
+        {
+          "name": "asset_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        },
+        {
+          "name": "asset_name",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": false
+        },
+        {
+          "name": "byte_count",
+          "domain": "integer (source range and semantic constraints apply)",
+          "nullable": false
+        },
+        {
+          "name": "format",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": false
+        },
+        {
+          "name": "raw_path",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": false
+        },
+        {
+          "name": "role",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": false
+        },
+        {
+          "name": "sha256",
+          "domain": "64 lowercase hexadecimal characters",
+          "nullable": false
+        },
+        {
+          "name": "url",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": false
+        },
+        {
+          "name": "version_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        }
+      ],
+      "candidate_keys": [
+        [
+          "asset_id"
+        ],
+        [
+          "version_id",
+          "asset_name"
+        ],
+        [
+          "raw_path"
+        ]
+      ],
+      "primary_key": [
+        "asset_id"
+      ],
+      "foreign_keys": [
+        {
+          "attributes": [
+            "version_id"
+          ],
+          "target_relation": "dataset_version",
+          "target_attributes": [
+            "version_id"
+          ],
+          "on_delete": "RESTRICT",
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows."
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "determinant": [
+            "asset_id"
+          ],
+          "dependent": [
+            "asset_name",
+            "byte_count",
+            "format",
+            "raw_path",
+            "role",
+            "sha256",
+            "url",
+            "version_id"
+          ]
+        },
+        {
+          "determinant": [
+            "version_id",
+            "asset_name"
+          ],
+          "dependent": [
+            "asset_id",
+            "byte_count",
+            "format",
+            "raw_path",
+            "role",
+            "sha256",
+            "url"
+          ]
+        },
+        {
+          "determinant": [
+            "raw_path"
+          ],
+          "dependent": [
+            "asset_id",
+            "asset_name",
+            "byte_count",
+            "format",
+            "role",
+            "sha256",
+            "url",
+            "version_id"
+          ]
+        }
+      ],
+      "normal_form": "BCNF relative to explicitly stated FDs",
+      "fd_completeness_limit": "Semantic FD list requires reviewer agreement; closure checks do not prove that no additional real-world FDs exist.",
+      "assumptions": "A raw_path names one immutable received asset; URL and SHA256 are deliberately not assumed candidate keys.",
+      "integrity_rules": [],
+      "curated_rows": 32,
+      "generated_in_phase2": true
+    },
+    {
+      "relation": "source_record",
+      "conceptual_meaning": "One physical source row within an asset, including excluded rows and their disposition.",
+      "attributes": [
+        {
+          "name": "asset_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        },
+        {
+          "name": "disposition",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": false
+        },
+        {
+          "name": "reason",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": true
+        },
+        {
+          "name": "record_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        },
+        {
+          "name": "row_ordinal",
+          "domain": "integer (source range and semantic constraints apply)",
+          "nullable": false
+        },
+        {
+          "name": "source_key",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": false
+        }
+      ],
+      "candidate_keys": [
+        [
+          "record_id"
+        ],
+        [
+          "asset_id",
+          "source_key"
+        ],
+        [
+          "asset_id",
+          "row_ordinal"
+        ]
+      ],
+      "primary_key": [
+        "record_id"
+      ],
+      "foreign_keys": [
+        {
+          "attributes": [
+            "asset_id"
+          ],
+          "target_relation": "source_asset",
+          "target_attributes": [
+            "asset_id"
+          ],
+          "on_delete": "RESTRICT",
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows."
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "determinant": [
+            "record_id"
+          ],
+          "dependent": [
+            "asset_id",
+            "disposition",
+            "reason",
+            "row_ordinal",
+            "source_key"
+          ]
+        },
+        {
+          "determinant": [
+            "asset_id",
+            "source_key"
+          ],
+          "dependent": [
+            "disposition",
+            "reason",
+            "record_id",
+            "row_ordinal"
+          ]
+        },
+        {
+          "determinant": [
+            "asset_id",
+            "row_ordinal"
+          ],
+          "dependent": [
+            "disposition",
+            "reason",
+            "record_id",
+            "source_key"
+          ]
+        }
+      ],
+      "normal_form": "BCNF relative to explicitly stated FDs",
+      "fd_completeness_limit": "Semantic FD list requires reviewer agreement; closure checks do not prove that no additional real-world FDs exist.",
+      "assumptions": "Source_key and row_ordinal each uniquely locate a record within its particular physical asset; neither is global.",
+      "integrity_rules": [
+        "Disposition is accepted, accepted_reference_geometry, excluded_measure, excluded_scope or rejected; reason is null only where no explanation is needed.",
+        "Data-row source count = accepted + excluded + rejected; do not count unpivoting as new source rows."
+      ],
+      "curated_rows": 159993,
+      "generated_in_phase2": true
+    },
+    {
+      "relation": "source_value",
+      "conceptual_meaning": "One restricted raw reader-value scalar for a retained source field; JSON is a typed scalar encoding.",
+      "attributes": [
+        {
+          "name": "field_name",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": false
+        },
+        {
+          "name": "raw_json",
+          "domain": "text containing one typed JSON scalar; distinguish null from empty string",
+          "nullable": false
+        },
+        {
+          "name": "record_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        }
+      ],
+      "candidate_keys": [
+        [
+          "record_id",
+          "field_name"
+        ]
+      ],
+      "primary_key": [
+        "record_id",
+        "field_name"
+      ],
+      "foreign_keys": [
+        {
+          "attributes": [
+            "record_id"
+          ],
+          "target_relation": "source_record",
+          "target_attributes": [
+            "record_id"
+          ],
+          "on_delete": "RESTRICT",
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows."
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "determinant": [
+            "record_id",
+            "field_name"
+          ],
+          "dependent": [
+            "raw_json"
+          ]
+        }
+      ],
+      "normal_form": "BCNF relative to explicitly stated FDs",
+      "fd_completeness_limit": "Semantic FD list requires reviewer agreement; closure checks do not prove that no additional real-world FDs exist.",
+      "assumptions": "Only the listed semantic keys determine all attributes; no extra FD is inferred from coincidentally unique values.",
+      "integrity_rules": [
+        "raw_json decodes one original reader scalar including null versus empty string; no street/contact fields from IRS are copied here.",
+        "Physical bytes remain in immutable SourceAsset, so DBF reader numeric conversion is not a claim of byte-preserved cell padding."
+      ],
+      "curated_rows": 798934,
+      "generated_in_phase2": true
+    },
+    {
+      "relation": "quality_warning",
+      "conceptual_meaning": "One distinct source-row / field / warning-code diagnostic; not an extra substantive observation.",
+      "attributes": [
+        {
+          "name": "code",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": false
+        },
+        {
+          "name": "field_name",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": false
+        },
+        {
+          "name": "record_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        }
+      ],
+      "candidate_keys": [
+        [
+          "record_id",
+          "field_name",
+          "code"
+        ]
+      ],
+      "primary_key": [
+        "record_id",
+        "field_name",
+        "code"
+      ],
+      "foreign_keys": [
+        {
+          "attributes": [
+            "record_id"
+          ],
+          "target_relation": "source_record",
+          "target_attributes": [
+            "record_id"
+          ],
+          "on_delete": "RESTRICT",
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows."
+        }
+      ],
+      "functional_dependencies": [],
+      "normal_form": "BCNF relative to explicitly stated FDs",
+      "fd_completeness_limit": "Semantic FD list requires reviewer agreement; closure checks do not prove that no additional real-world FDs exist.",
+      "assumptions": "Only the listed semantic keys determine all attributes; no extra FD is inferred from coincidentally unique values.",
+      "integrity_rules": [],
+      "curated_rows": 62017,
+      "generated_in_phase2": true
+    },
+    {
+      "relation": "transformation",
+      "conceptual_meaning": "One exact processing specification identified by pinned code/rules/review/environment hash mapping.",
+      "attributes": [
+        {
+          "name": "implementation_sha256",
+          "domain": "64 lowercase hexadecimal characters",
+          "nullable": false
+        },
+        {
+          "name": "policy_version",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": false
+        },
+        {
+          "name": "rules_sha256",
+          "domain": "64 lowercase hexadecimal characters",
+          "nullable": false
+        },
+        {
+          "name": "transformation_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        }
+      ],
+      "candidate_keys": [
+        [
+          "transformation_id"
+        ]
+      ],
+      "primary_key": [
+        "transformation_id"
+      ],
+      "foreign_keys": [],
+      "functional_dependencies": [
+        {
+          "determinant": [
+            "transformation_id"
+          ],
+          "dependent": [
+            "implementation_sha256",
+            "policy_version",
+            "rules_sha256"
+          ]
+        }
+      ],
+      "normal_form": "BCNF relative to explicitly stated FDs",
+      "fd_completeness_limit": "Semantic FD list requires reviewer agreement; closure checks do not prove that no additional real-world FDs exist.",
+      "assumptions": "Only the listed semantic keys determine all attributes; no extra FD is inferred from coincidentally unique values.",
+      "integrity_rules": [],
+      "curated_rows": 1,
+      "generated_in_phase2": true
+    },
+    {
+      "relation": "curation_release",
+      "conceptual_meaning": "One reproducible bundle definition. Actor_kind documents automation; no human uploader is fabricated.",
+      "attributes": [
+        {
+          "name": "actor_kind",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": false
+        },
+        {
+          "name": "actor_user_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": true
+        },
+        {
+          "name": "curation_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        },
+        {
+          "name": "input_fingerprint",
+          "domain": "64 lowercase hexadecimal characters",
+          "nullable": false
+        },
+        {
+          "name": "transformation_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        }
+      ],
+      "candidate_keys": [
+        [
+          "curation_id"
+        ],
+        [
+          "transformation_id",
+          "input_fingerprint"
+        ]
+      ],
+      "primary_key": [
+        "curation_id"
+      ],
+      "foreign_keys": [
+        {
+          "attributes": [
+            "transformation_id"
+          ],
+          "target_relation": "transformation",
+          "target_attributes": [
+            "transformation_id"
+          ],
+          "on_delete": "RESTRICT",
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows."
+        },
+        {
+          "attributes": [
+            "actor_user_id"
+          ],
+          "target_relation": "user",
+          "target_attributes": [
+            "user_id"
+          ],
+          "on_delete": "RESTRICT",
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows."
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "determinant": [
+            "curation_id"
+          ],
+          "dependent": [
+            "actor_kind",
+            "actor_user_id",
+            "input_fingerprint",
+            "transformation_id"
+          ]
+        },
+        {
+          "determinant": [
+            "transformation_id",
+            "input_fingerprint"
+          ],
+          "dependent": [
+            "actor_kind",
+            "actor_user_id",
+            "curation_id"
+          ]
+        }
+      ],
+      "normal_form": "BCNF relative to explicitly stated FDs",
+      "fd_completeness_limit": "Semantic FD list requires reviewer agreement; closure checks do not prove that no additional real-world FDs exist.",
+      "assumptions": "Only the listed semantic keys determine all attributes; no extra FD is inferred from coincidentally unique values.",
+      "integrity_rules": [
+        "Automated actor implies actor_user_id IS NULL; a future human actor requires a real User. No uploader default."
+      ],
+      "curated_rows": 1,
+      "generated_in_phase2": true
+    },
+    {
+      "relation": "scope",
+      "conceptual_meaning": "One declared comparison or pilot scope.",
+      "attributes": [
+        {
+          "name": "label",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": false
+        },
+        {
+          "name": "scope_code",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": false
+        }
+      ],
+      "candidate_keys": [
+        [
+          "scope_code"
+        ]
+      ],
+      "primary_key": [
+        "scope_code"
+      ],
+      "foreign_keys": [],
+      "functional_dependencies": [
+        {
+          "determinant": [
+            "scope_code"
+          ],
+          "dependent": [
+            "label"
+          ]
+        }
+      ],
+      "normal_form": "BCNF relative to explicitly stated FDs",
+      "fd_completeness_limit": "Semantic FD list requires reviewer agreement; closure checks do not prove that no additional real-world FDs exist.",
+      "assumptions": "Only the listed semantic keys determine all attributes; no extra FD is inferred from coincidentally unique values.",
+      "integrity_rules": [],
+      "curated_rows": 2,
+      "generated_in_phase2": true
+    },
+    {
+      "relation": "geography_scheme",
+      "conceptual_meaning": "A geographic identifier namespace/type/definition-vintage, separating type metadata from each geography.",
+      "attributes": [
+        {
+          "name": "definition_vintage",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": false
+        },
+        {
+          "name": "geo_type",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": false
+        },
+        {
+          "name": "namespace",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": false
+        },
+        {
+          "name": "scheme_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        }
+      ],
+      "candidate_keys": [
+        [
+          "scheme_id"
+        ],
+        [
+          "namespace",
+          "geo_type",
+          "definition_vintage"
+        ]
+      ],
+      "primary_key": [
+        "scheme_id"
+      ],
+      "foreign_keys": [],
+      "functional_dependencies": [
+        {
+          "determinant": [
+            "scheme_id"
+          ],
+          "dependent": [
+            "definition_vintage",
+            "geo_type",
+            "namespace"
+          ]
+        },
+        {
+          "determinant": [
+            "namespace",
+            "geo_type",
+            "definition_vintage"
+          ],
+          "dependent": [
+            "scheme_id"
+          ]
+        }
+      ],
+      "normal_form": "BCNF relative to explicitly stated FDs",
+      "fd_completeness_limit": "Semantic FD list requires reviewer agreement; closure checks do not prove that no additional real-world FDs exist.",
+      "assumptions": "Only the listed semantic keys determine all attributes; no extra FD is inferred from coincidentally unique values.",
+      "integrity_rules": [
+        "For accepted US_CENSUS schemes: state width 2, county width 5, tract width 11; definition_vintage denotes code identity cohort, not a claim that legal boundaries are frozen."
+      ],
+      "curated_rows": 3,
+      "generated_in_phase2": true
+    },
+    {
+      "relation": "geography",
+      "conceptual_meaning": "One reporting-unit identity within a scheme, not its polygon representation.",
+      "attributes": [
+        {
+          "name": "geography_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        },
+        {
+          "name": "geoid",
+          "domain": "text; width specified by GeographyScheme",
+          "nullable": false
+        },
+        {
+          "name": "parent_geography_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": true
+        },
+        {
+          "name": "scheme_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        }
+      ],
+      "candidate_keys": [
+        [
+          "geography_id"
+        ],
+        [
+          "scheme_id",
+          "geoid"
+        ]
+      ],
+      "primary_key": [
+        "geography_id"
+      ],
+      "foreign_keys": [
+        {
+          "attributes": [
+            "parent_geography_id"
+          ],
+          "target_relation": "geography",
+          "target_attributes": [
+            "geography_id"
+          ],
+          "on_delete": "RESTRICT",
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows."
+        },
+        {
+          "attributes": [
+            "scheme_id"
+          ],
+          "target_relation": "geography_scheme",
+          "target_attributes": [
+            "scheme_id"
+          ],
+          "on_delete": "RESTRICT",
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows."
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "determinant": [
+            "geography_id"
+          ],
+          "dependent": [
+            "geoid",
+            "parent_geography_id",
+            "scheme_id"
+          ]
+        },
+        {
+          "determinant": [
+            "scheme_id",
+            "geoid"
+          ],
+          "dependent": [
+            "geography_id",
+            "parent_geography_id"
+          ]
+        }
+      ],
+      "normal_form": "BCNF relative to explicitly stated FDs",
+      "fd_completeness_limit": "Semantic FD list requires reviewer agreement; closure checks do not prove that no additional real-world FDs exist.",
+      "assumptions": "Scheme metadata is factored out; scheme/type/vintage are not repeatedly stored or inferred as extra candidate keys from this snapshot.",
+      "integrity_rules": [
+        "Parent must be an existing less-granular unit in the compatible definition scheme; no self-parent/cycles.",
+        "geoid remains width-validated text; never float-convert or pad a malformed source identifier."
+      ],
+      "curated_rows": 1789,
+      "generated_in_phase2": true
+    },
+    {
+      "relation": "geography_scope",
+      "conceptual_meaning": "Membership of an existing reporting geography in a scope; not evidence of service coverage.",
+      "attributes": [
+        {
+          "name": "geography_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        },
+        {
+          "name": "scope_code",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": false
+        }
+      ],
+      "candidate_keys": [
+        [
+          "geography_id",
+          "scope_code"
+        ]
+      ],
+      "primary_key": [
+        "geography_id",
+        "scope_code"
+      ],
+      "foreign_keys": [
+        {
+          "attributes": [
+            "geography_id"
+          ],
+          "target_relation": "geography",
+          "target_attributes": [
+            "geography_id"
+          ],
+          "on_delete": "RESTRICT",
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows."
+        },
+        {
+          "attributes": [
+            "scope_code"
+          ],
+          "target_relation": "scope",
+          "target_attributes": [
+            "scope_code"
+          ],
+          "on_delete": "RESTRICT",
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows."
+        }
+      ],
+      "functional_dependencies": [],
+      "normal_form": "BCNF relative to explicitly stated FDs",
+      "fd_completeness_limit": "Semantic FD list requires reviewer agreement; closure checks do not prove that no additional real-world FDs exist.",
+      "assumptions": "Only the listed semantic keys determine all attributes; no extra FD is inferred from coincidentally unique values.",
+      "integrity_rules": [],
+      "curated_rows": 1872,
+      "generated_in_phase2": true
+    },
+    {
+      "relation": "crs",
+      "conceptual_meaning": "One registered CRS definition, here the fixed EPSG:4269 definition.",
+      "attributes": [
+        {
+          "name": "crs_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        },
+        {
+          "name": "definition_wkt",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": false
+        }
+      ],
+      "candidate_keys": [
+        [
+          "crs_id"
+        ]
+      ],
+      "primary_key": [
+        "crs_id"
+      ],
+      "foreign_keys": [],
+      "functional_dependencies": [
+        {
+          "determinant": [
+            "crs_id"
+          ],
+          "dependent": [
+            "definition_wkt"
+          ]
+        }
+      ],
+      "normal_form": "BCNF relative to explicitly stated FDs",
+      "fd_completeness_limit": "Semantic FD list requires reviewer agreement; closure checks do not prove that no additional real-world FDs exist.",
+      "assumptions": "Only the listed semantic keys determine all attributes; no extra FD is inferred from coincidentally unique values.",
+      "integrity_rules": [],
+      "curated_rows": 1,
+      "generated_in_phase2": true
+    },
+    {
+      "relation": "geometry_layer",
+      "conceptual_meaning": "Geometry-bearing DatasetVersion ISA subset; one polygon layer per selected capture, with declared CRS/storage.",
+      "attributes": [
+        {
+          "name": "crs_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        },
+        {
+          "name": "geometry_storage",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": false
+        },
+        {
+          "name": "version_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        }
+      ],
+      "candidate_keys": [
+        [
+          "version_id"
+        ]
+      ],
+      "primary_key": [
+        "version_id"
+      ],
+      "foreign_keys": [
+        {
+          "attributes": [
+            "version_id"
+          ],
+          "target_relation": "dataset_version",
+          "target_attributes": [
+            "version_id"
+          ],
+          "on_delete": "RESTRICT",
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows."
+        },
+        {
+          "attributes": [
+            "crs_id"
+          ],
+          "target_relation": "crs",
+          "target_attributes": [
+            "crs_id"
+          ],
+          "on_delete": "RESTRICT",
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows."
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "determinant": [
+            "version_id"
+          ],
+          "dependent": [
+            "crs_id",
+            "geometry_storage"
+          ]
+        }
+      ],
+      "normal_form": "BCNF relative to explicitly stated FDs",
+      "fd_completeness_limit": "Semantic FD list requires reviewer agreement; closure checks do not prove that no additional real-world FDs exist.",
+      "assumptions": "Only the listed semantic keys determine all attributes; no extra FD is inferred from coincidentally unique values.",
+      "integrity_rules": [],
+      "curated_rows": 2,
+      "generated_in_phase2": true
+    },
+    {
+      "relation": "geography_boundary",
+      "conceptual_meaning": "One reporting geography in one polygon layer, sourced by exactly one raw shapefile record.",
+      "attributes": [
+        {
+          "name": "geography_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        },
+        {
+          "name": "geometry_status",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": false
+        },
+        {
+          "name": "geometry_wkb_hex",
+          "domain": "hex-encoded valid Polygon/MultiPolygon WKB in GeometryLayer CRS",
+          "nullable": false
+        },
+        {
+          "name": "internal_latitude",
+          "domain": "finite decimal; JSONL encodes decimal strings to preserve precision",
+          "nullable": false
+        },
+        {
+          "name": "internal_longitude",
+          "domain": "finite decimal; JSONL encodes decimal strings to preserve precision",
+          "nullable": false
+        },
+        {
+          "name": "label",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": false
+        },
+        {
+          "name": "land_area_m2",
+          "domain": "integer (source range and semantic constraints apply)",
+          "nullable": false
+        },
+        {
+          "name": "source_record_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        },
+        {
+          "name": "version_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        },
+        {
+          "name": "water_area_m2",
+          "domain": "integer (source range and semantic constraints apply)",
+          "nullable": false
+        }
+      ],
+      "candidate_keys": [
+        [
+          "geography_id",
+          "version_id"
+        ],
+        [
+          "source_record_id"
+        ]
+      ],
+      "primary_key": [
+        "geography_id",
+        "version_id"
+      ],
+      "foreign_keys": [
+        {
+          "attributes": [
+            "geography_id"
+          ],
+          "target_relation": "geography",
+          "target_attributes": [
+            "geography_id"
+          ],
+          "on_delete": "RESTRICT",
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows."
+        },
+        {
+          "attributes": [
+            "version_id"
+          ],
+          "target_relation": "geometry_layer",
+          "target_attributes": [
+            "version_id"
+          ],
+          "on_delete": "RESTRICT",
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows."
+        },
+        {
+          "attributes": [
+            "source_record_id"
+          ],
+          "target_relation": "source_record",
+          "target_attributes": [
+            "record_id"
+          ],
+          "on_delete": "RESTRICT",
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows."
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "determinant": [
+            "geography_id",
+            "version_id"
+          ],
+          "dependent": [
+            "geometry_status",
+            "geometry_wkb_hex",
+            "internal_latitude",
+            "internal_longitude",
+            "label",
+            "land_area_m2",
+            "source_record_id",
+            "water_area_m2"
+          ]
+        },
+        {
+          "determinant": [
+            "source_record_id"
+          ],
+          "dependent": [
+            "geography_id",
+            "geometry_status",
+            "geometry_wkb_hex",
+            "internal_latitude",
+            "internal_longitude",
+            "label",
+            "land_area_m2",
+            "version_id",
+            "water_area_m2"
+          ]
+        }
+      ],
+      "normal_form": "BCNF relative to explicitly stated FDs",
+      "fd_completeness_limit": "Semantic FD list requires reviewer agreement; closure checks do not prove that no additional real-world FDs exist.",
+      "assumptions": "Only the listed semantic keys determine all attributes; no extra FD is inferred from coincidentally unique values.",
+      "integrity_rules": [
+        "Polygon/MultiPolygon must be valid and nonempty; repairs explicit, raw untouched.",
+        "SourceRecord identifies the same GEOID and source version; WKB uses layer CRS.",
+        "Internal point is not necessarily a centroid; area units m²; zero not missing."
+      ],
+      "curated_rows": 3392,
+      "generated_in_phase2": true
+    },
+    {
+      "relation": "geography_alignment",
+      "conceptual_meaning": "One source version/reporting geography/candidate boundary layer correspondence with an explicit status.",
+      "attributes": [
+        {
+          "name": "alignment_status",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": false
+        },
+        {
+          "name": "boundary_version_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        },
+        {
+          "name": "geography_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        },
+        {
+          "name": "source_version_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        }
+      ],
+      "candidate_keys": [
+        [
+          "source_version_id",
+          "geography_id",
+          "boundary_version_id"
+        ]
+      ],
+      "primary_key": [
+        "source_version_id",
+        "geography_id",
+        "boundary_version_id"
+      ],
+      "foreign_keys": [
+        {
+          "attributes": [
+            "source_version_id"
+          ],
+          "target_relation": "dataset_version",
+          "target_attributes": [
+            "version_id"
+          ],
+          "on_delete": "RESTRICT",
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows."
+        },
+        {
+          "attributes": [
+            "geography_id"
+          ],
+          "target_relation": "geography",
+          "target_attributes": [
+            "geography_id"
+          ],
+          "on_delete": "RESTRICT",
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows."
+        },
+        {
+          "attributes": [
+            "boundary_version_id"
+          ],
+          "target_relation": "geometry_layer",
+          "target_attributes": [
+            "version_id"
+          ],
+          "on_delete": "RESTRICT",
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows."
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "determinant": [
+            "source_version_id",
+            "geography_id",
+            "boundary_version_id"
+          ],
+          "dependent": [
+            "alignment_status"
+          ]
+        }
+      ],
+      "normal_form": "BCNF relative to explicitly stated FDs",
+      "fd_completeness_limit": "Semantic FD list requires reviewer agreement; closure checks do not prove that no additional real-world FDs exist.",
+      "assumptions": "Only the listed semantic keys determine all attributes; no extra FD is inferred from coincidentally unique values.",
+      "integrity_rules": [
+        "A correspondence must not be interpreted as geometric equality; nonidentical 2020/2024 shapes remain distinct."
+      ],
+      "curated_rows": 5066,
+      "generated_in_phase2": true
+    },
+    {
+      "relation": "indicator",
+      "conceptual_meaning": "One namespace/code/definition-version measure; definitions/universes/units are not repeated in observations.",
+      "attributes": [
+        {
+          "name": "case_definition_period",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": false
+        },
+        {
+          "name": "code",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": false
+        },
+        {
+          "name": "definition",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": false
+        },
+        {
+          "name": "definition_url",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": false
+        },
+        {
+          "name": "definition_version",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": false
+        },
+        {
+          "name": "indicator_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        },
+        {
+          "name": "interpretation_limit",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": false
+        },
+        {
+          "name": "label",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": false
+        },
+        {
+          "name": "namespace",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": false
+        },
+        {
+          "name": "unit",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": false
+        },
+        {
+          "name": "universe",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": false
+        },
+        {
+          "name": "value_kind",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": false
+        }
+      ],
+      "candidate_keys": [
+        [
+          "indicator_id"
+        ],
+        [
+          "namespace",
+          "code",
+          "definition_version"
+        ]
+      ],
+      "primary_key": [
+        "indicator_id"
+      ],
+      "foreign_keys": [],
+      "functional_dependencies": [
+        {
+          "determinant": [
+            "indicator_id"
+          ],
+          "dependent": [
+            "case_definition_period",
+            "code",
+            "definition",
+            "definition_url",
+            "definition_version",
+            "interpretation_limit",
+            "label",
+            "namespace",
+            "unit",
+            "universe",
+            "value_kind"
+          ]
+        },
+        {
+          "determinant": [
+            "namespace",
+            "code",
+            "definition_version"
+          ],
+          "dependent": [
+            "case_definition_period",
+            "definition",
+            "definition_url",
+            "indicator_id",
+            "interpretation_limit",
+            "label",
+            "unit",
+            "universe",
+            "value_kind"
+          ]
+        }
+      ],
+      "normal_form": "BCNF relative to explicitly stated FDs",
+      "fd_completeness_limit": "Semantic FD list requires reviewer agreement; closure checks do not prove that no additional real-world FDs exist.",
+      "assumptions": "Only the listed semantic keys determine all attributes; no extra FD is inferred from coincidentally unique values.",
+      "integrity_rules": [
+        "Only the six accepted CDC codes are initial; other 34 remain excluded. ACS has 14 source variables plus two declared Agora rate definitions."
+      ],
+      "curated_rows": 22,
+      "generated_in_phase2": true
+    },
+    {
+      "relation": "indicator_source",
+      "conceptual_meaning": "A measure-definition reference to an acquired dictionary asset; local reviewed rules are also bundle inputs.",
+      "attributes": [
+        {
+          "name": "asset_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        },
+        {
+          "name": "indicator_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        }
+      ],
+      "candidate_keys": [
+        [
+          "indicator_id",
+          "asset_id"
+        ]
+      ],
+      "primary_key": [
+        "indicator_id",
+        "asset_id"
+      ],
+      "foreign_keys": [
+        {
+          "attributes": [
+            "indicator_id"
+          ],
+          "target_relation": "indicator",
+          "target_attributes": [
+            "indicator_id"
+          ],
+          "on_delete": "RESTRICT",
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows."
+        },
+        {
+          "attributes": [
+            "asset_id"
+          ],
+          "target_relation": "source_asset",
+          "target_attributes": [
+            "asset_id"
+          ],
+          "on_delete": "RESTRICT",
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows."
+        }
+      ],
+      "functional_dependencies": [],
+      "normal_form": "BCNF relative to explicitly stated FDs",
+      "fd_completeness_limit": "Semantic FD list requires reviewer agreement; closure checks do not prove that no additional real-world FDs exist.",
+      "assumptions": "Only the listed semantic keys determine all attributes; no extra FD is inferred from coincidentally unique values.",
+      "integrity_rules": [],
+      "curated_rows": 22,
+      "generated_in_phase2": true
+    },
+    {
+      "relation": "period",
+      "conceptual_meaning": "One kind/start-defined reference window; kind fixes duration in this bounded design.",
+      "attributes": [
+        {
+          "name": "end_date",
+          "domain": "calendar date ISO YYYY-MM-DD; no implicit timezone",
+          "nullable": false
+        },
+        {
+          "name": "label",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": false
+        },
+        {
+          "name": "period_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        },
+        {
+          "name": "period_kind",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": false
+        },
+        {
+          "name": "start_date",
+          "domain": "calendar date ISO YYYY-MM-DD; no implicit timezone",
+          "nullable": false
+        }
+      ],
+      "candidate_keys": [
+        [
+          "period_id"
+        ],
+        [
+          "period_kind",
+          "start_date"
+        ]
+      ],
+      "primary_key": [
+        "period_id"
+      ],
+      "foreign_keys": [],
+      "functional_dependencies": [
+        {
+          "determinant": [
+            "period_id"
+          ],
+          "dependent": [
+            "end_date",
+            "label",
+            "period_kind",
+            "start_date"
+          ]
+        },
+        {
+          "determinant": [
+            "period_kind",
+            "start_date"
+          ],
+          "dependent": [
+            "end_date",
+            "label",
+            "period_id"
+          ]
+        }
+      ],
+      "normal_form": "BCNF relative to explicitly stated FDs",
+      "fd_completeness_limit": "Semantic FD list requires reviewer agreement; closure checks do not prove that no additional real-world FDs exist.",
+      "assumptions": "Only the listed semantic keys determine all attributes; no extra FD is inferred from coincidentally unique values.",
+      "integrity_rules": [
+        "survey_reference_year is Jan 1–Dec 31; acs_five_year is a calendar five-year interval. Under these definitions (kind,start) determines end.",
+        "A future irregular period kind needs its own key/window rules, never silently reuse an existing kind."
+      ],
+      "curated_rows": 2,
+      "generated_in_phase2": true
+    },
+    {
+      "relation": "evidence",
+      "conceptual_meaning": "A citable source/derived fact identity; total disjoint Observation, CrashRecord or manual Statistic subtype.",
+      "attributes": [
+        {
+          "name": "evidence_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        },
+        {
+          "name": "evidence_kind",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": false
+        }
+      ],
+      "candidate_keys": [
+        [
+          "evidence_id"
+        ]
+      ],
+      "primary_key": [
+        "evidence_id"
+      ],
+      "foreign_keys": [],
+      "functional_dependencies": [
+        {
+          "determinant": [
+            "evidence_id"
+          ],
+          "dependent": [
+            "evidence_kind"
+          ]
+        }
+      ],
+      "normal_form": "BCNF relative to explicitly stated FDs",
+      "fd_completeness_limit": "Semantic FD list requires reviewer agreement; closure checks do not prove that no additional real-world FDs exist.",
+      "assumptions": "Only the listed semantic keys determine all attributes; no extra FD is inferred from coincidentally unique values.",
+      "integrity_rules": [
+        "Exactly one Observation, CrashRecord or Statistic subtype; no generated Issue/actor is required."
+      ],
+      "curated_rows": 38094,
+      "generated_in_phase2": true
+    },
+    {
+      "relation": "observation_series",
+      "conceptual_meaning": "One released indicator and estimate type, with one declared reference period for the accepted sources.",
+      "attributes": [
+        {
+          "name": "estimate_type",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": false
+        },
+        {
+          "name": "indicator_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        },
+        {
+          "name": "period_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        },
+        {
+          "name": "series_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        },
+        {
+          "name": "version_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        }
+      ],
+      "candidate_keys": [
+        [
+          "series_id"
+        ],
+        [
+          "version_id",
+          "indicator_id",
+          "estimate_type"
+        ]
+      ],
+      "primary_key": [
+        "series_id"
+      ],
+      "foreign_keys": [
+        {
+          "attributes": [
+            "version_id"
+          ],
+          "target_relation": "dataset_version",
+          "target_attributes": [
+            "version_id"
+          ],
+          "on_delete": "RESTRICT",
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows."
+        },
+        {
+          "attributes": [
+            "indicator_id"
+          ],
+          "target_relation": "indicator",
+          "target_attributes": [
+            "indicator_id"
+          ],
+          "on_delete": "RESTRICT",
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows."
+        },
+        {
+          "attributes": [
+            "period_id"
+          ],
+          "target_relation": "period",
+          "target_attributes": [
+            "period_id"
+          ],
+          "on_delete": "RESTRICT",
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows."
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "determinant": [
+            "series_id"
+          ],
+          "dependent": [
+            "estimate_type",
+            "indicator_id",
+            "period_id",
+            "version_id"
+          ]
+        },
+        {
+          "determinant": [
+            "version_id",
+            "indicator_id",
+            "estimate_type"
+          ],
+          "dependent": [
+            "period_id",
+            "series_id"
+          ]
+        }
+      ],
+      "normal_form": "BCNF relative to explicitly stated FDs",
+      "fd_completeness_limit": "Semantic FD list requires reviewer agreement; closure checks do not prove that no additional real-world FDs exist.",
+      "assumptions": "One reference period per released indicator/type is an explicit accepted-source constraint, not an accidental inferred FD.",
+      "integrity_rules": [
+        "Accepted publisher contract: (version,indicator,estimate_type) identifies one reference period; pipeline rejects a conflicting period.",
+        "No functional dependency from release year to all source reference years is assumed."
+      ],
+      "curated_rows": 22,
+      "generated_in_phase2": true
+    },
+    {
+      "relation": "observation",
+      "conceptual_meaning": "One series/reporting-geography fact. Numeric point estimate optional; censoring and missingness explicit.",
+      "attributes": [
+        {
+          "name": "censor_threshold",
+          "domain": "finite decimal; JSONL encodes decimal strings to preserve precision",
+          "nullable": true
+        },
+        {
+          "name": "evidence_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        },
+        {
+          "name": "geography_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        },
+        {
+          "name": "quality_status",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": false
+        },
+        {
+          "name": "series_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        },
+        {
+          "name": "value",
+          "domain": "finite decimal; JSONL encodes decimal strings to preserve precision",
+          "nullable": true
+        }
+      ],
+      "candidate_keys": [
+        [
+          "evidence_id"
+        ],
+        [
+          "series_id",
+          "geography_id"
+        ]
+      ],
+      "primary_key": [
+        "evidence_id"
+      ],
+      "foreign_keys": [
+        {
+          "attributes": [
+            "evidence_id"
+          ],
+          "target_relation": "evidence",
+          "target_attributes": [
+            "evidence_id"
+          ],
+          "on_delete": "RESTRICT",
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows."
+        },
+        {
+          "attributes": [
+            "series_id"
+          ],
+          "target_relation": "observation_series",
+          "target_attributes": [
+            "series_id"
+          ],
+          "on_delete": "RESTRICT",
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows."
+        },
+        {
+          "attributes": [
+            "geography_id"
+          ],
+          "target_relation": "geography",
+          "target_attributes": [
+            "geography_id"
+          ],
+          "on_delete": "RESTRICT",
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows."
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "determinant": [
+            "evidence_id"
+          ],
+          "dependent": [
+            "censor_threshold",
+            "geography_id",
+            "quality_status",
+            "series_id",
+            "value"
+          ]
+        },
+        {
+          "determinant": [
+            "series_id",
+            "geography_id"
+          ],
+          "dependent": [
+            "censor_threshold",
+            "evidence_id",
+            "quality_status",
+            "value"
+          ]
+        }
+      ],
+      "normal_form": "BCNF relative to explicitly stated FDs",
+      "fd_completeness_limit": "Semantic FD list requires reviewer agreement; closure checks do not prove that no additional real-world FDs exist.",
+      "assumptions": "Only (series,geography) identifies the estimate; geography alone, indicator alone and an observed unique numeric value are not keys.",
+      "integrity_rules": [
+        "Quality exact means a usable numeric token, not absence of sampling/model uncertainty.",
+        "Top/bottom-coded or unavailable/suppressed values have value NULL; censor thresholds are annotation display bounds, not ordinary measurements.",
+        "Exactly one SourceObservation or DerivedObservation subtype; no duplicate series/geography facts."
+      ],
+      "curated_rows": 37246,
+      "generated_in_phase2": true
+    },
+    {
+      "relation": "source_observation",
+      "conceptual_meaning": "Source Observation subtype: each observation links to exactly one original source row; one ACS row supports many variables.",
+      "attributes": [
+        {
+          "name": "evidence_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        },
+        {
+          "name": "source_record_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        }
+      ],
+      "candidate_keys": [
+        [
+          "evidence_id"
+        ]
+      ],
+      "primary_key": [
+        "evidence_id"
+      ],
+      "foreign_keys": [
+        {
+          "attributes": [
+            "evidence_id"
+          ],
+          "target_relation": "observation",
+          "target_attributes": [
+            "evidence_id"
+          ],
+          "on_delete": "RESTRICT",
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows."
+        },
+        {
+          "attributes": [
+            "source_record_id"
+          ],
+          "target_relation": "source_record",
+          "target_attributes": [
+            "record_id"
+          ],
+          "on_delete": "RESTRICT",
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows."
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "determinant": [
+            "evidence_id"
+          ],
+          "dependent": [
+            "source_record_id"
+          ]
+        }
+      ],
+      "normal_form": "BCNF relative to explicitly stated FDs",
+      "fd_completeness_limit": "Semantic FD list requires reviewer agreement; closure checks do not prove that no additional real-world FDs exist.",
+      "assumptions": "Only the listed semantic keys determine all attributes; no extra FD is inferred from coincidentally unique values.",
+      "integrity_rules": [
+        "SourceRecord must have accepted disposition; indicator/source fields follow PHASE2_MAPPING.md."
+      ],
+      "curated_rows": 33854,
+      "generated_in_phase2": true
+    },
+    {
+      "relation": "observation_uncertainty",
+      "conceptual_meaning": "At most one attached uncertainty tuple per observation; never counted as another estimate.",
+      "attributes": [
+        {
+          "name": "ci_high",
+          "domain": "finite decimal; JSONL encodes decimal strings to preserve precision",
+          "nullable": true
+        },
+        {
+          "name": "ci_low",
+          "domain": "finite decimal; JSONL encodes decimal strings to preserve precision",
+          "nullable": true
+        },
+        {
+          "name": "evidence_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        },
+        {
+          "name": "method_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        },
+        {
+          "name": "moe",
+          "domain": "finite decimal; JSONL encodes decimal strings to preserve precision",
+          "nullable": true
+        },
+        {
+          "name": "moe_status",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": false
+        }
+      ],
+      "candidate_keys": [
+        [
+          "evidence_id"
+        ]
+      ],
+      "primary_key": [
+        "evidence_id"
+      ],
+      "foreign_keys": [
+        {
+          "attributes": [
+            "evidence_id"
+          ],
+          "target_relation": "observation",
+          "target_attributes": [
+            "evidence_id"
+          ],
+          "on_delete": "RESTRICT",
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows."
+        },
+        {
+          "attributes": [
+            "method_id"
+          ],
+          "target_relation": "uncertainty_method",
+          "target_attributes": [
+            "method_id"
+          ],
+          "on_delete": "RESTRICT",
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows."
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "determinant": [
+            "evidence_id"
+          ],
+          "dependent": [
+            "ci_high",
+            "ci_low",
+            "method_id",
+            "moe",
+            "moe_status"
+          ]
+        }
+      ],
+      "normal_form": "BCNF relative to explicitly stated FDs",
+      "fd_completeness_limit": "Semantic FD list requires reviewer agreement; closure checks do not prove that no additional real-world FDs exist.",
+      "assumptions": "Only the listed semantic keys determine all attributes; no extra FD is inferred from coincidentally unique values.",
+      "integrity_rules": [
+        "Nonnegative valid MOE; CI low ≤ point ≤ high where supplied; method gives confidence level.",
+        "No derived MOE is manufactured; unavailable MOE remains NULL with status."
+      ],
+      "curated_rows": 37246,
+      "generated_in_phase2": true
+    },
+    {
+      "relation": "uncertainty_method",
+      "conceptual_meaning": "An uncertainty method with its confidence level; no invented derived confidence.",
+      "attributes": [
+        {
+          "name": "confidence_level",
+          "domain": "finite decimal; JSONL encodes decimal strings to preserve precision",
+          "nullable": true
+        },
+        {
+          "name": "description",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": false
+        },
+        {
+          "name": "method_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        }
+      ],
+      "candidate_keys": [
+        [
+          "method_id"
+        ]
+      ],
+      "primary_key": [
+        "method_id"
+      ],
+      "foreign_keys": [],
+      "functional_dependencies": [
+        {
+          "determinant": [
+            "method_id"
+          ],
+          "dependent": [
+            "confidence_level",
+            "description"
+          ]
+        }
+      ],
+      "normal_form": "BCNF relative to explicitly stated FDs",
+      "fd_completeness_limit": "Semantic FD list requires reviewer agreement; closure checks do not prove that no additional real-world FDs exist.",
+      "assumptions": "Only the listed semantic keys determine all attributes; no extra FD is inferred from coincidentally unique values.",
+      "integrity_rules": [],
+      "curated_rows": 3,
+      "generated_in_phase2": true
+    },
+    {
+      "relation": "derived_observation",
+      "conceptual_meaning": "Derived Observation subtype, with retained numerator/denominator and exact transformation.",
+      "attributes": [
+        {
+          "name": "denominator",
+          "domain": "finite decimal; JSONL encodes decimal strings to preserve precision",
+          "nullable": true
+        },
+        {
+          "name": "evidence_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        },
+        {
+          "name": "numerator",
+          "domain": "finite decimal; JSONL encodes decimal strings to preserve precision",
+          "nullable": true
+        },
+        {
+          "name": "transformation_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        }
+      ],
+      "candidate_keys": [
+        [
+          "evidence_id"
+        ]
+      ],
+      "primary_key": [
+        "evidence_id"
+      ],
+      "foreign_keys": [
+        {
+          "attributes": [
+            "evidence_id"
+          ],
+          "target_relation": "observation",
+          "target_attributes": [
+            "evidence_id"
+          ],
+          "on_delete": "RESTRICT",
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows."
+        },
+        {
+          "attributes": [
+            "transformation_id"
+          ],
+          "target_relation": "transformation",
+          "target_attributes": [
+            "transformation_id"
+          ],
+          "on_delete": "RESTRICT",
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows."
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "determinant": [
+            "evidence_id"
+          ],
+          "dependent": [
+            "denominator",
+            "numerator",
+            "transformation_id"
+          ]
+        }
+      ],
+      "normal_form": "BCNF relative to explicitly stated FDs",
+      "fd_completeness_limit": "Semantic FD list requires reviewer agreement; closure checks do not prove that no additional real-world FDs exist.",
+      "assumptions": "Only the listed semantic keys determine all attributes; no extra FD is inferred from coincidentally unique values.",
+      "integrity_rules": [
+        "Numerator/denominator reflect retained components; percent rounded half-even to six decimals only for valid inputs.",
+        "Rate is stored on Observation; it is not redundantly copied alongside numerator/denominator here."
+      ],
+      "curated_rows": 3392,
+      "generated_in_phase2": true
+    },
+    {
+      "relation": "derivation_input",
+      "conceptual_meaning": "One named original component role within a derived observation.",
+      "attributes": [
+        {
+          "name": "component_evidence_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        },
+        {
+          "name": "derived_evidence_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        },
+        {
+          "name": "input_role",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": false
+        }
+      ],
+      "candidate_keys": [
+        [
+          "derived_evidence_id",
+          "input_role"
+        ]
+      ],
+      "primary_key": [
+        "derived_evidence_id",
+        "input_role"
+      ],
+      "foreign_keys": [
+        {
+          "attributes": [
+            "derived_evidence_id"
+          ],
+          "target_relation": "derived_observation",
+          "target_attributes": [
+            "evidence_id"
+          ],
+          "on_delete": "RESTRICT",
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows."
+        },
+        {
+          "attributes": [
+            "component_evidence_id"
+          ],
+          "target_relation": "source_observation",
+          "target_attributes": [
+            "evidence_id"
+          ],
+          "on_delete": "RESTRICT",
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows."
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "determinant": [
+            "derived_evidence_id",
+            "input_role"
+          ],
+          "dependent": [
+            "component_evidence_id"
+          ]
+        }
+      ],
+      "normal_form": "BCNF relative to explicitly stated FDs",
+      "fd_completeness_limit": "Semantic FD list requires reviewer agreement; closure checks do not prove that no additional real-world FDs exist.",
+      "assumptions": "Only the listed semantic keys determine all attributes; no extra FD is inferred from coincidentally unique values.",
+      "integrity_rules": [
+        "Input must be a source observation in the same geography, period and source version as the derived observation.",
+        "Roles are unique per derivation; formula requires all components exact and denominator > 0; no missing pair filling."
+      ],
+      "curated_rows": 15264,
+      "generated_in_phase2": true
+    },
+    {
+      "relation": "crash",
+      "conceptual_meaning": "A FARS crash identity across captures, year plus source case number.",
+      "attributes": [
+        {
+          "name": "crash_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        },
+        {
+          "name": "st_case",
+          "domain": "text, exactly six digits",
+          "nullable": false
+        },
+        {
+          "name": "year",
+          "domain": "integer (source range and semantic constraints apply)",
+          "nullable": false
+        }
+      ],
+      "candidate_keys": [
+        [
+          "crash_id"
+        ],
+        [
+          "year",
+          "st_case"
+        ]
+      ],
+      "primary_key": [
+        "crash_id"
+      ],
+      "foreign_keys": [],
+      "functional_dependencies": [
+        {
+          "determinant": [
+            "crash_id"
+          ],
+          "dependent": [
+            "st_case",
+            "year"
+          ]
+        },
+        {
+          "determinant": [
+            "year",
+            "st_case"
+          ],
+          "dependent": [
+            "crash_id"
+          ]
+        }
+      ],
+      "normal_form": "BCNF relative to explicitly stated FDs",
+      "fd_completeness_limit": "Semantic FD list requires reviewer agreement; closure checks do not prove that no additional real-world FDs exist.",
+      "assumptions": "FARS year + six-character ST_CASE identifies the event; release is captured on CrashRecord, not a second crash event.",
+      "integrity_rules": [
+        "year is actual crash year; ST_CASE is six-character text combining state and case; (year,st_case) is stable across releases."
+      ],
+      "curated_rows": 848,
+      "generated_in_phase2": true
+    },
+    {
+      "relation": "crash_record",
+      "conceptual_meaning": "One versioned description of a crash, including known date, optional time components and fatalities.",
+      "attributes": [
+        {
+          "name": "county_geography_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": true
+        },
+        {
+          "name": "crash_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        },
+        {
+          "name": "evidence_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        },
+        {
+          "name": "fatalities",
+          "domain": "integer (source range and semantic constraints apply)",
+          "nullable": false
+        },
+        {
+          "name": "hour",
+          "domain": "integer (source range and semantic constraints apply)",
+          "nullable": true
+        },
+        {
+          "name": "minute",
+          "domain": "integer (source range and semantic constraints apply)",
+          "nullable": true
+        },
+        {
+          "name": "occurred_on",
+          "domain": "calendar date ISO YYYY-MM-DD; no implicit timezone",
+          "nullable": false
+        },
+        {
+          "name": "source_record_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        },
+        {
+          "name": "version_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        }
+      ],
+      "candidate_keys": [
+        [
+          "evidence_id"
+        ],
+        [
+          "crash_id",
+          "version_id"
+        ],
+        [
+          "source_record_id"
+        ]
+      ],
+      "primary_key": [
+        "evidence_id"
+      ],
+      "foreign_keys": [
+        {
+          "attributes": [
+            "evidence_id"
+          ],
+          "target_relation": "evidence",
+          "target_attributes": [
+            "evidence_id"
+          ],
+          "on_delete": "RESTRICT",
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows."
+        },
+        {
+          "attributes": [
+            "crash_id"
+          ],
+          "target_relation": "crash",
+          "target_attributes": [
+            "crash_id"
+          ],
+          "on_delete": "RESTRICT",
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows."
+        },
+        {
+          "attributes": [
+            "version_id"
+          ],
+          "target_relation": "dataset_version",
+          "target_attributes": [
+            "version_id"
+          ],
+          "on_delete": "RESTRICT",
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows."
+        },
+        {
+          "attributes": [
+            "county_geography_id"
+          ],
+          "target_relation": "geography",
+          "target_attributes": [
+            "geography_id"
+          ],
+          "on_delete": "RESTRICT",
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows."
+        },
+        {
+          "attributes": [
+            "source_record_id"
+          ],
+          "target_relation": "source_record",
+          "target_attributes": [
+            "record_id"
+          ],
+          "on_delete": "RESTRICT",
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows."
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "determinant": [
+            "evidence_id"
+          ],
+          "dependent": [
+            "county_geography_id",
+            "crash_id",
+            "fatalities",
+            "hour",
+            "minute",
+            "occurred_on",
+            "source_record_id",
+            "version_id"
+          ]
+        },
+        {
+          "determinant": [
+            "crash_id",
+            "version_id"
+          ],
+          "dependent": [
+            "county_geography_id",
+            "evidence_id",
+            "fatalities",
+            "hour",
+            "minute",
+            "occurred_on",
+            "source_record_id"
+          ]
+        },
+        {
+          "determinant": [
+            "source_record_id"
+          ],
+          "dependent": [
+            "county_geography_id",
+            "crash_id",
+            "evidence_id",
+            "fatalities",
+            "hour",
+            "minute",
+            "occurred_on",
+            "version_id"
+          ]
+        }
+      ],
+      "normal_form": "BCNF relative to explicitly stated FDs",
+      "fd_completeness_limit": "Semantic FD list requires reviewer agreement; closure checks do not prove that no additional real-world FDs exist.",
+      "assumptions": "Only the listed semantic keys determine all attributes; no extra FD is inferred from coincidentally unique values.",
+      "integrity_rules": [
+        "year(occurred_on) must equal referenced Crash.year; raw year/month/day retained in SourceValue.",
+        "hour 0–23 or NULL; minute 0–59 or NULL; raw 99 is unknown, never a timestamp.",
+        "Fatalities > 0; county relationship only, no point-to-tract enrichment attempted.",
+        "Do not persist redundant county/time status or a second copy of crash year; derive status views from NULLs and raw warning codes."
+      ],
+      "curated_rows": 848,
+      "generated_in_phase2": true
+    },
+    {
+      "relation": "organization",
+      "conceptual_meaning": "An institution identifier; EIN is text. Names and mailing attributes belong to captures, not immutable identity.",
+      "attributes": [
+        {
+          "name": "ein",
+          "domain": "text, exactly nine digits; leading zeros retained",
+          "nullable": false
+        },
+        {
+          "name": "organization_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        }
+      ],
+      "candidate_keys": [
+        [
+          "organization_id"
+        ],
+        [
+          "ein"
+        ]
+      ],
+      "primary_key": [
+        "organization_id"
+      ],
+      "foreign_keys": [],
+      "functional_dependencies": [
+        {
+          "determinant": [
+            "organization_id"
+          ],
+          "dependent": [
+            "ein"
+          ]
+        },
+        {
+          "determinant": [
+            "ein"
+          ],
+          "dependent": [
+            "organization_id"
+          ]
+        }
+      ],
+      "normal_form": "BCNF relative to explicitly stated FDs",
+      "fd_completeness_limit": "Semantic FD list requires reviewer agreement; closure checks do not prove that no additional real-world FDs exist.",
+      "assumptions": "EIN is a valid identity in this IRS namespace; other publishers need a separate namespace policy.",
+      "integrity_rules": [],
+      "curated_rows": 44650,
+      "generated_in_phase2": true
+    },
+    {
+      "relation": "organization_snapshot",
+      "conceptual_meaning": "One organization/source-version snapshot of IRS facts, not verified civic relevance or service eligibility.",
+      "attributes": [
+        {
+          "name": "asset_amount",
+          "domain": "finite decimal; JSONL encodes decimal strings to preserve precision",
+          "nullable": true
+        },
+        {
+          "name": "income_amount",
+          "domain": "finite decimal; JSONL encodes decimal strings to preserve precision",
+          "nullable": true
+        },
+        {
+          "name": "mailing_city",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": true
+        },
+        {
+          "name": "mailing_state",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": true
+        },
+        {
+          "name": "name",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": false
+        },
+        {
+          "name": "ntee_code",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": true
+        },
+        {
+          "name": "organization_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        },
+        {
+          "name": "revenue_amount",
+          "domain": "finite decimal; JSONL encodes decimal strings to preserve precision",
+          "nullable": true
+        },
+        {
+          "name": "ruling_period",
+          "domain": "calendar year-month YYYY-MM",
+          "nullable": true
+        },
+        {
+          "name": "ruling_status",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": false
+        },
+        {
+          "name": "source_record_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        },
+        {
+          "name": "status_code",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": true
+        },
+        {
+          "name": "subsection_code",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": true
+        },
+        {
+          "name": "tax_period",
+          "domain": "calendar year-month YYYY-MM",
+          "nullable": true
+        },
+        {
+          "name": "tax_period_status",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": false
+        },
+        {
+          "name": "version_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        }
+      ],
+      "candidate_keys": [
+        [
+          "organization_id",
+          "version_id"
+        ],
+        [
+          "source_record_id"
+        ]
+      ],
+      "primary_key": [
+        "organization_id",
+        "version_id"
+      ],
+      "foreign_keys": [
+        {
+          "attributes": [
+            "organization_id"
+          ],
+          "target_relation": "organization",
+          "target_attributes": [
+            "organization_id"
+          ],
+          "on_delete": "RESTRICT",
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows."
+        },
+        {
+          "attributes": [
+            "version_id"
+          ],
+          "target_relation": "dataset_version",
+          "target_attributes": [
+            "version_id"
+          ],
+          "on_delete": "RESTRICT",
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows."
+        },
+        {
+          "attributes": [
+            "source_record_id"
+          ],
+          "target_relation": "source_record",
+          "target_attributes": [
+            "record_id"
+          ],
+          "on_delete": "RESTRICT",
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows."
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "determinant": [
+            "organization_id",
+            "version_id"
+          ],
+          "dependent": [
+            "asset_amount",
+            "income_amount",
+            "mailing_city",
+            "mailing_state",
+            "name",
+            "ntee_code",
+            "revenue_amount",
+            "ruling_period",
+            "ruling_status",
+            "source_record_id",
+            "status_code",
+            "subsection_code",
+            "tax_period",
+            "tax_period_status"
+          ]
+        },
+        {
+          "determinant": [
+            "source_record_id"
+          ],
+          "dependent": [
+            "asset_amount",
+            "income_amount",
+            "mailing_city",
+            "mailing_state",
+            "name",
+            "ntee_code",
+            "organization_id",
+            "revenue_amount",
+            "ruling_period",
+            "ruling_status",
+            "status_code",
+            "subsection_code",
+            "tax_period",
+            "tax_period_status",
+            "version_id"
+          ]
+        }
+      ],
+      "normal_form": "BCNF relative to explicitly stated FDs",
+      "fd_completeness_limit": "Semantic FD list requires reviewer agreement; closure checks do not prove that no additional real-world FDs exist.",
+      "assumptions": "Only the listed semantic keys determine all attributes; no extra FD is inferred from coincidentally unique values.",
+      "integrity_rules": [
+        "EIN/identity is not a service area. Mailing state/city are coarse source facts.",
+        "Missing codes, missing dates, zero tokens and invalid date states are distinct; legitimate signed income/revenue retained.",
+        "No STREET, ICO, SORT_NAME, ZIP, contact details, geocoded residence, eligibility or fabricated civic relevance."
+      ],
+      "curated_rows": 44650,
+      "generated_in_phase2": true
+    },
+    {
+      "relation": "location",
+      "conceptual_meaning": "Baseline named city-context label, separate from census reporting geography.",
+      "attributes": [
+        {
+          "name": "location_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        },
+        {
+          "name": "city",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": false
+        },
+        {
+          "name": "state",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": false
+        },
+        {
+          "name": "country",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": false
+        },
+        {
+          "name": "latitude",
+          "domain": "finite decimal; JSONL encodes decimal strings to preserve precision",
+          "nullable": true
+        },
+        {
+          "name": "longitude",
+          "domain": "finite decimal; JSONL encodes decimal strings to preserve precision",
+          "nullable": true
+        }
+      ],
+      "candidate_keys": [
+        [
+          "location_id"
+        ],
+        [
+          "city",
+          "state",
+          "country"
+        ]
+      ],
+      "primary_key": [
+        "location_id"
+      ],
+      "foreign_keys": [],
+      "functional_dependencies": [
+        {
+          "determinant": [
+            "location_id"
+          ],
+          "dependent": [
+            "city",
+            "state",
+            "country",
+            "latitude",
+            "longitude"
+          ]
+        },
+        {
+          "determinant": [
+            "city",
+            "state",
+            "country"
+          ],
+          "dependent": [
+            "location_id",
+            "latitude",
+            "longitude"
+          ]
+        }
+      ],
+      "normal_form": "BCNF relative to explicitly stated FDs",
+      "fd_completeness_limit": "Semantic FD list requires reviewer agreement; closure checks do not prove that no additional real-world FDs exist.",
+      "assumptions": "Only the listed semantic key dependencies are asserted; snapshot uniqueness of other values is not a proof.",
+      "integrity_rules": [
+        "City/state/country key is an application label-deduplication contract, not proof of unique real-world municipality identity.",
+        "Representative coordinates optional; do not infer census membership from city names."
+      ],
+      "curated_rows": 0,
+      "generated_in_phase2": false
+    },
+    {
+      "relation": "user",
+      "conceptual_meaning": "Baseline application profile, with auth ownership deferred.",
+      "attributes": [
+        {
+          "name": "user_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        },
+        {
+          "name": "username",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": false
+        },
+        {
+          "name": "email",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": false
+        },
+        {
+          "name": "display_name",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": false
+        },
+        {
+          "name": "bio",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": true
+        },
+        {
+          "name": "latitude",
+          "domain": "finite decimal; JSONL encodes decimal strings to preserve precision",
+          "nullable": true
+        },
+        {
+          "name": "longitude",
+          "domain": "finite decimal; JSONL encodes decimal strings to preserve precision",
+          "nullable": true
+        },
+        {
+          "name": "map_visibility",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": false
+        },
+        {
+          "name": "joined_on",
+          "domain": "timezone-aware datetime / explicit source UTC; future application timestamps require policy",
+          "nullable": false
+        },
+        {
+          "name": "location_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": true
+        }
+      ],
+      "candidate_keys": [
+        [
+          "user_id"
+        ],
+        [
+          "username"
+        ],
+        [
+          "email"
+        ]
+      ],
+      "primary_key": [
+        "user_id"
+      ],
+      "foreign_keys": [
+        {
+          "attributes": [
+            "location_id"
+          ],
+          "target_relation": "location",
+          "target_attributes": [
+            "location_id"
+          ],
+          "on_delete": "RESTRICT",
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows."
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "determinant": [
+            "user_id"
+          ],
+          "dependent": [
+            "username",
+            "email",
+            "display_name",
+            "bio",
+            "latitude",
+            "longitude",
+            "map_visibility",
+            "joined_on",
+            "location_id"
+          ]
+        },
+        {
+          "determinant": [
+            "username"
+          ],
+          "dependent": [
+            "user_id",
+            "email",
+            "display_name",
+            "bio",
+            "latitude",
+            "longitude",
+            "map_visibility",
+            "joined_on",
+            "location_id"
+          ]
+        },
+        {
+          "determinant": [
+            "email"
+          ],
+          "dependent": [
+            "user_id",
+            "username",
+            "display_name",
+            "bio",
+            "latitude",
+            "longitude",
+            "map_visibility",
+            "joined_on",
+            "location_id"
+          ]
+        }
+      ],
+      "normal_form": "BCNF relative to explicitly stated FDs",
+      "fd_completeness_limit": "Semantic FD list requires reviewer agreement; closure checks do not prove that no additional real-world FDs exist.",
+      "assumptions": "Only the listed semantic key dependencies are asserted; snapshot uniqueness of other values is not a proof.",
+      "integrity_rules": [
+        "Username/email uniqueness requires a reviewed canonicalization/collation policy; both are semantic alternate keys under that contract.",
+        "No password_hash, local password table, seeded user or chosen external auth ownership. Auth binding requires later team decision.",
+        "map_visibility ∈ hidden/city_only/approximate; private email/coordinates are not public import fields."
+      ],
+      "curated_rows": 0,
+      "generated_in_phase2": false
+    },
+    {
+      "relation": "admin",
+      "conceptual_meaning": "Baseline optional User ISA moderator role; inactive roles preserve review identity.",
+      "attributes": [
+        {
+          "name": "user_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        },
+        {
+          "name": "role_active",
+          "domain": "boolean",
+          "nullable": false
+        }
+      ],
+      "candidate_keys": [
+        [
+          "user_id"
+        ]
+      ],
+      "primary_key": [
+        "user_id"
+      ],
+      "foreign_keys": [
+        {
+          "attributes": [
+            "user_id"
+          ],
+          "target_relation": "user",
+          "target_attributes": [
+            "user_id"
+          ],
+          "on_delete": "RESTRICT",
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows."
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "determinant": [
+            "user_id"
+          ],
+          "dependent": [
+            "role_active"
+          ]
+        }
+      ],
+      "normal_form": "BCNF relative to explicitly stated FDs",
+      "fd_completeness_limit": "Semantic FD list requires reviewer agreement; closure checks do not prove that no additional real-world FDs exist.",
+      "assumptions": "Only the listed semantic key dependencies are asserted; snapshot uniqueness of other values is not a proof.",
+      "integrity_rules": [
+        "Admin is a User; role_active controls new assignments; historical reviewers are retained."
+      ],
+      "curated_rows": 0,
+      "generated_in_phase2": false
+    },
+    {
+      "relation": "message",
+      "conceptual_meaning": "One private message.",
+      "attributes": [
+        {
+          "name": "message_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        },
+        {
+          "name": "body",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": false
+        },
+        {
+          "name": "sent_at",
+          "domain": "timezone-aware datetime / explicit source UTC; future application timestamps require policy",
+          "nullable": false
+        },
+        {
+          "name": "read_at",
+          "domain": "timezone-aware datetime / explicit source UTC; future application timestamps require policy",
+          "nullable": true
+        },
+        {
+          "name": "sender_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        },
+        {
+          "name": "recipient_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        }
+      ],
+      "candidate_keys": [
+        [
+          "message_id"
+        ]
+      ],
+      "primary_key": [
+        "message_id"
+      ],
+      "foreign_keys": [
+        {
+          "attributes": [
+            "sender_id"
+          ],
+          "target_relation": "user",
+          "target_attributes": [
+            "user_id"
+          ],
+          "on_delete": "RESTRICT",
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows."
+        },
+        {
+          "attributes": [
+            "recipient_id"
+          ],
+          "target_relation": "user",
+          "target_attributes": [
+            "user_id"
+          ],
+          "on_delete": "RESTRICT",
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows."
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "determinant": [
+            "message_id"
+          ],
+          "dependent": [
+            "body",
+            "sent_at",
+            "read_at",
+            "sender_id",
+            "recipient_id"
+          ]
+        }
+      ],
+      "normal_form": "BCNF relative to explicitly stated FDs",
+      "fd_completeness_limit": "Semantic FD list requires reviewer agreement; closure checks do not prove that no additional real-world FDs exist.",
+      "assumptions": "Only the listed semantic key dependencies are asserted; snapshot uniqueness of other values is not a proof.",
+      "integrity_rules": [
+        "read_at optional and not earlier than sent_at."
+      ],
+      "curated_rows": 0,
+      "generated_in_phase2": false
+    },
+    {
+      "relation": "connects",
+      "conceptual_meaning": "One directed social-request pair as in baseline.",
+      "attributes": [
+        {
+          "name": "requester_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        },
+        {
+          "name": "addressee_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        },
+        {
+          "name": "status",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": false
+        },
+        {
+          "name": "since",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": false
+        }
+      ],
+      "candidate_keys": [
+        [
+          "requester_id",
+          "addressee_id"
+        ]
+      ],
+      "primary_key": [
+        "requester_id",
+        "addressee_id"
+      ],
+      "foreign_keys": [
+        {
+          "attributes": [
+            "requester_id"
+          ],
+          "target_relation": "user",
+          "target_attributes": [
+            "user_id"
+          ],
+          "on_delete": "RESTRICT",
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows."
+        },
+        {
+          "attributes": [
+            "addressee_id"
+          ],
+          "target_relation": "user",
+          "target_attributes": [
+            "user_id"
+          ],
+          "on_delete": "RESTRICT",
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows."
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "determinant": [
+            "requester_id",
+            "addressee_id"
+          ],
+          "dependent": [
+            "status",
+            "since"
+          ]
+        }
+      ],
+      "normal_form": "BCNF relative to explicitly stated FDs",
+      "fd_completeness_limit": "Semantic FD list requires reviewer agreement; closure checks do not prove that no additional real-world FDs exist.",
+      "assumptions": "Only the listed semantic key dependencies are asserted; snapshot uniqueness of other values is not a proof.",
+      "integrity_rules": [
+        "No self-request; status domain must be reconciled with existing UI. Undirected/history redesign is optional, not silently adopted."
+      ],
+      "curated_rows": 0,
+      "generated_in_phase2": false
+    },
+    {
+      "relation": "recommendation_policy",
+      "conceptual_meaning": "One declared recommendation formula/version; no policy or weights are fabricated.",
+      "attributes": [
+        {
+          "name": "policy_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        },
+        {
+          "name": "algorithm_name",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": false
+        },
+        {
+          "name": "version",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": false
+        },
+        {
+          "name": "interest_weight",
+          "domain": "finite decimal; JSONL encodes decimal strings to preserve precision",
+          "nullable": false
+        },
+        {
+          "name": "distance_weight",
+          "domain": "finite decimal; JSONL encodes decimal strings to preserve precision",
+          "nullable": false
+        },
+        {
+          "name": "activity_weight",
+          "domain": "finite decimal; JSONL encodes decimal strings to preserve precision",
+          "nullable": false
+        }
+      ],
+      "candidate_keys": [
+        [
+          "policy_id"
+        ],
+        [
+          "algorithm_name",
+          "version"
+        ]
+      ],
+      "primary_key": [
+        "policy_id"
+      ],
+      "foreign_keys": [],
+      "functional_dependencies": [
+        {
+          "determinant": [
+            "policy_id"
+          ],
+          "dependent": [
+            "algorithm_name",
+            "version",
+            "interest_weight",
+            "distance_weight",
+            "activity_weight"
+          ]
+        },
+        {
+          "determinant": [
+            "algorithm_name",
+            "version"
+          ],
+          "dependent": [
+            "policy_id",
+            "interest_weight",
+            "distance_weight",
+            "activity_weight"
+          ]
+        }
+      ],
+      "normal_form": "BCNF relative to explicitly stated FDs",
+      "fd_completeness_limit": "Semantic FD list requires reviewer agreement; closure checks do not prove that no additional real-world FDs exist.",
+      "assumptions": "Only the listed semantic key dependencies are asserted; snapshot uniqueness of other values is not a proof.",
+      "integrity_rules": [
+        "Nonnegative weights sum to one for the weighted-component policy; final weights/algorithm remain product-review decisions."
+      ],
+      "curated_rows": 0,
+      "generated_in_phase2": false
+    },
+    {
+      "relation": "recommends_user",
+      "conceptual_meaning": "Current recommendation component cache for a baseline user/issue recommendation feature.",
+      "attributes": [
+        {
+          "name": "viewer_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        },
+        {
+          "name": "suggested_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        },
+        {
+          "name": "policy_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        },
+        {
+          "name": "interest_score",
+          "domain": "finite decimal; JSONL encodes decimal strings to preserve precision",
+          "nullable": false
+        },
+        {
+          "name": "distance_score",
+          "domain": "finite decimal; JSONL encodes decimal strings to preserve precision",
+          "nullable": false
+        },
+        {
+          "name": "activity_score",
+          "domain": "finite decimal; JSONL encodes decimal strings to preserve precision",
+          "nullable": false
+        }
+      ],
+      "candidate_keys": [
+        [
+          "viewer_id",
+          "suggested_id"
+        ]
+      ],
+      "primary_key": [
+        "viewer_id",
+        "suggested_id"
+      ],
+      "foreign_keys": [
+        {
+          "attributes": [
+            "viewer_id"
+          ],
+          "target_relation": "user",
+          "target_attributes": [
+            "user_id"
+          ],
+          "on_delete": "CASCADE",
+          "note": "Owned/cache association only; never cascade from public data into user activity."
+        },
+        {
+          "attributes": [
+            "suggested_id"
+          ],
+          "target_relation": "user",
+          "target_attributes": [
+            "user_id"
+          ],
+          "on_delete": "CASCADE",
+          "note": "Owned/cache association only; never cascade from public data into user activity."
+        },
+        {
+          "attributes": [
+            "policy_id"
+          ],
+          "target_relation": "recommendation_policy",
+          "target_attributes": [
+            "policy_id"
+          ],
+          "on_delete": "CASCADE",
+          "note": "Owned/cache association only; never cascade from public data into user activity."
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "determinant": [
+            "viewer_id",
+            "suggested_id"
+          ],
+          "dependent": [
+            "policy_id",
+            "interest_score",
+            "distance_score",
+            "activity_score"
+          ]
+        }
+      ],
+      "normal_form": "BCNF relative to explicitly stated FDs",
+      "fd_completeness_limit": "Semantic FD list requires reviewer agreement; closure checks do not prove that no additional real-world FDs exist.",
+      "assumptions": "Only the listed semantic key dependencies are asserted; snapshot uniqueness of other values is not a proof.",
+      "integrity_rules": [
+        "Total score is a derived query/view value, not stored redundantly with its inputs.",
+        "Pair identifies current cache entry; optional history extension is deferred. No cache rows are generated in Phase 2."
+      ],
+      "curated_rows": 0,
+      "generated_in_phase2": false
+    },
+    {
+      "relation": "recommends_issue",
+      "conceptual_meaning": "Current recommendation component cache for a baseline user/issue recommendation feature.",
+      "attributes": [
+        {
+          "name": "user_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        },
+        {
+          "name": "issue_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        },
+        {
+          "name": "policy_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        },
+        {
+          "name": "interest_score",
+          "domain": "finite decimal; JSONL encodes decimal strings to preserve precision",
+          "nullable": false
+        },
+        {
+          "name": "distance_score",
+          "domain": "finite decimal; JSONL encodes decimal strings to preserve precision",
+          "nullable": false
+        },
+        {
+          "name": "activity_score",
+          "domain": "finite decimal; JSONL encodes decimal strings to preserve precision",
+          "nullable": false
+        }
+      ],
+      "candidate_keys": [
+        [
+          "user_id",
+          "issue_id"
+        ]
+      ],
+      "primary_key": [
+        "user_id",
+        "issue_id"
+      ],
+      "foreign_keys": [
+        {
+          "attributes": [
+            "user_id"
+          ],
+          "target_relation": "user",
+          "target_attributes": [
+            "user_id"
+          ],
+          "on_delete": "CASCADE",
+          "note": "Owned/cache association only; never cascade from public data into user activity."
+        },
+        {
+          "attributes": [
+            "issue_id"
+          ],
+          "target_relation": "issue",
+          "target_attributes": [
+            "issue_id"
+          ],
+          "on_delete": "CASCADE",
+          "note": "Owned/cache association only; never cascade from public data into user activity."
+        },
+        {
+          "attributes": [
+            "policy_id"
+          ],
+          "target_relation": "recommendation_policy",
+          "target_attributes": [
+            "policy_id"
+          ],
+          "on_delete": "CASCADE",
+          "note": "Owned/cache association only; never cascade from public data into user activity."
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "determinant": [
+            "user_id",
+            "issue_id"
+          ],
+          "dependent": [
+            "policy_id",
+            "interest_score",
+            "distance_score",
+            "activity_score"
+          ]
+        }
+      ],
+      "normal_form": "BCNF relative to explicitly stated FDs",
+      "fd_completeness_limit": "Semantic FD list requires reviewer agreement; closure checks do not prove that no additional real-world FDs exist.",
+      "assumptions": "Only the listed semantic key dependencies are asserted; snapshot uniqueness of other values is not a proof.",
+      "integrity_rules": [
+        "Total score is a derived query/view value, not stored redundantly with its inputs.",
+        "Pair identifies current cache entry; optional history extension is deferred. No cache rows are generated in Phase 2."
+      ],
+      "curated_rows": 0,
+      "generated_in_phase2": false
+    },
+    {
+      "relation": "issue",
+      "conceptual_meaning": "Baseline civic issue created by a real User.",
+      "attributes": [
+        {
+          "name": "issue_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        },
+        {
+          "name": "title",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": false
+        },
+        {
+          "name": "description",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": false
+        },
+        {
+          "name": "created_at",
+          "domain": "timezone-aware datetime / explicit source UTC; future application timestamps require policy",
+          "nullable": false
+        },
+        {
+          "name": "poster_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        }
+      ],
+      "candidate_keys": [
+        [
+          "issue_id"
+        ]
+      ],
+      "primary_key": [
+        "issue_id"
+      ],
+      "foreign_keys": [
+        {
+          "attributes": [
+            "poster_id"
+          ],
+          "target_relation": "user",
+          "target_attributes": [
+            "user_id"
+          ],
+          "on_delete": "RESTRICT",
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows."
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "determinant": [
+            "issue_id"
+          ],
+          "dependent": [
+            "title",
+            "description",
+            "created_at",
+            "poster_id"
+          ]
+        }
+      ],
+      "normal_form": "BCNF relative to explicitly stated FDs",
+      "fd_completeness_limit": "Semantic FD list requires reviewer agreement; closure checks do not prove that no additional real-world FDs exist.",
+      "assumptions": "Only the listed semantic key dependencies are asserted; snapshot uniqueness of other values is not a proof.",
+      "integrity_rules": [
+        "Imported public facts never manufacture issues or posters."
+      ],
+      "curated_rows": 0,
+      "generated_in_phase2": false
+    },
+    {
+      "relation": "local_issue",
+      "conceptual_meaning": "Baseline Issue ISA local subclass.",
+      "attributes": [
+        {
+          "name": "issue_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        },
+        {
+          "name": "status",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": false
+        },
+        {
+          "name": "photo_url",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": true
+        },
+        {
+          "name": "location_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        }
+      ],
+      "candidate_keys": [
+        [
+          "issue_id"
+        ]
+      ],
+      "primary_key": [
+        "issue_id"
+      ],
+      "foreign_keys": [
+        {
+          "attributes": [
+            "issue_id"
+          ],
+          "target_relation": "issue",
+          "target_attributes": [
+            "issue_id"
+          ],
+          "on_delete": "RESTRICT",
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows."
+        },
+        {
+          "attributes": [
+            "location_id"
+          ],
+          "target_relation": "location",
+          "target_attributes": [
+            "location_id"
+          ],
+          "on_delete": "RESTRICT",
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows."
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "determinant": [
+            "issue_id"
+          ],
+          "dependent": [
+            "status",
+            "photo_url",
+            "location_id"
+          ]
+        }
+      ],
+      "normal_form": "BCNF relative to explicitly stated FDs",
+      "fd_completeness_limit": "Semantic FD list requires reviewer agreement; closure checks do not prove that no additional real-world FDs exist.",
+      "assumptions": "Only the listed semantic key dependencies are asserted; snapshot uniqueness of other values is not a proof.",
+      "integrity_rules": [
+        "status ∈ open/in_progress/resolved; LocalIssue/WorldIssue cover/exclusivity remain unspecified as in baseline; strengthening is optional and requires review."
+      ],
+      "curated_rows": 0,
+      "generated_in_phase2": false
+    },
+    {
+      "relation": "world_issue",
+      "conceptual_meaning": "Baseline Issue ISA wider-scope subclass.",
+      "attributes": [
+        {
+          "name": "issue_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        },
+        {
+          "name": "scope",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": false
+        }
+      ],
+      "candidate_keys": [
+        [
+          "issue_id"
+        ]
+      ],
+      "primary_key": [
+        "issue_id"
+      ],
+      "foreign_keys": [
+        {
+          "attributes": [
+            "issue_id"
+          ],
+          "target_relation": "issue",
+          "target_attributes": [
+            "issue_id"
+          ],
+          "on_delete": "RESTRICT",
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows."
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "determinant": [
+            "issue_id"
+          ],
+          "dependent": [
+            "scope"
+          ]
+        }
+      ],
+      "normal_form": "BCNF relative to explicitly stated FDs",
+      "fd_completeness_limit": "Semantic FD list requires reviewer agreement; closure checks do not prove that no additional real-world FDs exist.",
+      "assumptions": "Only the listed semantic key dependencies are asserted; snapshot uniqueness of other values is not a proof.",
+      "integrity_rules": [
+        "scope ∈ global/national; no fake local geography required."
+      ],
+      "curated_rows": 0,
+      "generated_in_phase2": false
+    },
+    {
+      "relation": "category",
+      "conceptual_meaning": "Baseline civic classification, not a statistical indicator.",
+      "attributes": [
+        {
+          "name": "category_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        },
+        {
+          "name": "name",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": false
+        },
+        {
+          "name": "description",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": false
+        }
+      ],
+      "candidate_keys": [
+        [
+          "category_id"
+        ],
+        [
+          "name"
+        ]
+      ],
+      "primary_key": [
+        "category_id"
+      ],
+      "foreign_keys": [],
+      "functional_dependencies": [
+        {
+          "determinant": [
+            "category_id"
+          ],
+          "dependent": [
+            "name",
+            "description"
+          ]
+        },
+        {
+          "determinant": [
+            "name"
+          ],
+          "dependent": [
+            "category_id",
+            "description"
+          ]
+        }
+      ],
+      "normal_form": "BCNF relative to explicitly stated FDs",
+      "fd_completeness_limit": "Semantic FD list requires reviewer agreement; closure checks do not prove that no additional real-world FDs exist.",
+      "assumptions": "Only the listed semantic key dependencies are asserted; snapshot uniqueness of other values is not a proof.",
+      "integrity_rules": [],
+      "curated_rows": 0,
+      "generated_in_phase2": false
+    },
+    {
+      "relation": "belongs_to",
+      "conceptual_meaning": "Issue–Category membership.",
+      "attributes": [
+        {
+          "name": "issue_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        },
+        {
+          "name": "category_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        }
+      ],
+      "candidate_keys": [
+        [
+          "issue_id",
+          "category_id"
+        ]
+      ],
+      "primary_key": [
+        "issue_id",
+        "category_id"
+      ],
+      "foreign_keys": [
+        {
+          "attributes": [
+            "issue_id"
+          ],
+          "target_relation": "issue",
+          "target_attributes": [
+            "issue_id"
+          ],
+          "on_delete": "CASCADE",
+          "note": "Owned/cache association only; never cascade from public data into user activity."
+        },
+        {
+          "attributes": [
+            "category_id"
+          ],
+          "target_relation": "category",
+          "target_attributes": [
+            "category_id"
+          ],
+          "on_delete": "CASCADE",
+          "note": "Owned/cache association only; never cascade from public data into user activity."
+        }
+      ],
+      "functional_dependencies": [],
+      "normal_form": "BCNF relative to explicitly stated FDs",
+      "fd_completeness_limit": "Semantic FD list requires reviewer agreement; closure checks do not prove that no additional real-world FDs exist.",
+      "assumptions": "Only the listed semantic key dependencies are asserted; snapshot uniqueness of other values is not a proof.",
+      "integrity_rules": [],
+      "curated_rows": 0,
+      "generated_in_phase2": false
+    },
+    {
+      "relation": "interested_in",
+      "conceptual_meaning": "User–Category interest with relationship weight.",
+      "attributes": [
+        {
+          "name": "user_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        },
+        {
+          "name": "category_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        },
+        {
+          "name": "weight",
+          "domain": "finite decimal; JSONL encodes decimal strings to preserve precision",
+          "nullable": false
+        }
+      ],
+      "candidate_keys": [
+        [
+          "user_id",
+          "category_id"
+        ]
+      ],
+      "primary_key": [
+        "user_id",
+        "category_id"
+      ],
+      "foreign_keys": [
+        {
+          "attributes": [
+            "user_id"
+          ],
+          "target_relation": "user",
+          "target_attributes": [
+            "user_id"
+          ],
+          "on_delete": "CASCADE",
+          "note": "Owned/cache association only; never cascade from public data into user activity."
+        },
+        {
+          "attributes": [
+            "category_id"
+          ],
+          "target_relation": "category",
+          "target_attributes": [
+            "category_id"
+          ],
+          "on_delete": "CASCADE",
+          "note": "Owned/cache association only; never cascade from public data into user activity."
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "determinant": [
+            "user_id",
+            "category_id"
+          ],
+          "dependent": [
+            "weight"
+          ]
+        }
+      ],
+      "normal_form": "BCNF relative to explicitly stated FDs",
+      "fd_completeness_limit": "Semantic FD list requires reviewer agreement; closure checks do not prove that no additional real-world FDs exist.",
+      "assumptions": "Only the listed semantic key dependencies are asserted; snapshot uniqueness of other values is not a proof.",
+      "integrity_rules": [
+        "weight domain declared by recommendation policy."
+      ],
+      "curated_rows": 0,
+      "generated_in_phase2": false
+    },
+    {
+      "relation": "follows",
+      "conceptual_meaning": "Baseline User–Issue follow relationship.",
+      "attributes": [
+        {
+          "name": "user_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        },
+        {
+          "name": "issue_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        },
+        {
+          "name": "followed_at",
+          "domain": "timezone-aware datetime / explicit source UTC; future application timestamps require policy",
+          "nullable": false
+        }
+      ],
+      "candidate_keys": [
+        [
+          "user_id",
+          "issue_id"
+        ]
+      ],
+      "primary_key": [
+        "user_id",
+        "issue_id"
+      ],
+      "foreign_keys": [
+        {
+          "attributes": [
+            "user_id"
+          ],
+          "target_relation": "user",
+          "target_attributes": [
+            "user_id"
+          ],
+          "on_delete": "CASCADE",
+          "note": "Owned/cache association only; never cascade from public data into user activity."
+        },
+        {
+          "attributes": [
+            "issue_id"
+          ],
+          "target_relation": "issue",
+          "target_attributes": [
+            "issue_id"
+          ],
+          "on_delete": "CASCADE",
+          "note": "Owned/cache association only; never cascade from public data into user activity."
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "determinant": [
+            "user_id",
+            "issue_id"
+          ],
+          "dependent": [
+            "followed_at"
+          ]
+        }
+      ],
+      "normal_form": "BCNF relative to explicitly stated FDs",
+      "fd_completeness_limit": "Semantic FD list requires reviewer agreement; closure checks do not prove that no additional real-world FDs exist.",
+      "assumptions": "Only the listed semantic key dependencies are asserted; snapshot uniqueness of other values is not a proof.",
+      "integrity_rules": [],
+      "curated_rows": 0,
+      "generated_in_phase2": false
+    },
+    {
+      "relation": "comment",
+      "conceptual_meaning": "One baseline comment on exactly one issue.",
+      "attributes": [
+        {
+          "name": "comment_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        },
+        {
+          "name": "body",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": false
+        },
+        {
+          "name": "created_at",
+          "domain": "timezone-aware datetime / explicit source UTC; future application timestamps require policy",
+          "nullable": false
+        },
+        {
+          "name": "author_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        },
+        {
+          "name": "issue_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        }
+      ],
+      "candidate_keys": [
+        [
+          "comment_id"
+        ]
+      ],
+      "primary_key": [
+        "comment_id"
+      ],
+      "foreign_keys": [
+        {
+          "attributes": [
+            "author_id"
+          ],
+          "target_relation": "user",
+          "target_attributes": [
+            "user_id"
+          ],
+          "on_delete": "RESTRICT",
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows."
+        },
+        {
+          "attributes": [
+            "issue_id"
+          ],
+          "target_relation": "issue",
+          "target_attributes": [
+            "issue_id"
+          ],
+          "on_delete": "RESTRICT",
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows."
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "determinant": [
+            "comment_id"
+          ],
+          "dependent": [
+            "body",
+            "created_at",
+            "author_id",
+            "issue_id"
+          ]
+        }
+      ],
+      "normal_form": "BCNF relative to explicitly stated FDs",
+      "fd_completeness_limit": "Semantic FD list requires reviewer agreement; closure checks do not prove that no additional real-world FDs exist.",
+      "assumptions": "Only the listed semantic key dependencies are asserted; snapshot uniqueness of other values is not a proof.",
+      "integrity_rules": [
+        "Parent relationship stored separately; body may be tombstoned instead of orphaning replies."
+      ],
+      "curated_rows": 0,
+      "generated_in_phase2": false
+    },
+    {
+      "relation": "comment_reply",
+      "conceptual_meaning": "Optional child→parent relationship, at most one parent per child.",
+      "attributes": [
+        {
+          "name": "child_comment_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        },
+        {
+          "name": "parent_comment_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        }
+      ],
+      "candidate_keys": [
+        [
+          "child_comment_id"
+        ]
+      ],
+      "primary_key": [
+        "child_comment_id"
+      ],
+      "foreign_keys": [
+        {
+          "attributes": [
+            "child_comment_id"
+          ],
+          "target_relation": "comment",
+          "target_attributes": [
+            "comment_id"
+          ],
+          "on_delete": "RESTRICT",
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows."
+        },
+        {
+          "attributes": [
+            "parent_comment_id"
+          ],
+          "target_relation": "comment",
+          "target_attributes": [
+            "comment_id"
+          ],
+          "on_delete": "RESTRICT",
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows."
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "determinant": [
+            "child_comment_id"
+          ],
+          "dependent": [
+            "parent_comment_id"
+          ]
+        }
+      ],
+      "normal_form": "BCNF relative to explicitly stated FDs",
+      "fd_completeness_limit": "Semantic FD list requires reviewer agreement; closure checks do not prove that no additional real-world FDs exist.",
+      "assumptions": "Only the listed semantic key dependencies are asserted; snapshot uniqueness of other values is not a proof.",
+      "integrity_rules": [
+        "Child and parent Comment.issue_id must agree; no self-parent or cycles.",
+        "Same-issue/cycle checks need deferred cross-row validation or a later reviewed trigger; key/FKs alone do not prove them."
+      ],
+      "curated_rows": 0,
+      "generated_in_phase2": false
+    },
+    {
+      "relation": "report",
+      "conceptual_meaning": "Baseline moderation report with exclusive optional target roles.",
+      "attributes": [
+        {
+          "name": "report_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        },
+        {
+          "name": "reason",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": false
+        },
+        {
+          "name": "details",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": true
+        },
+        {
+          "name": "status",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": false
+        },
+        {
+          "name": "filer_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        },
+        {
+          "name": "reviewer_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": true
+        },
+        {
+          "name": "comment_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": true
+        },
+        {
+          "name": "issue_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": true
+        }
+      ],
+      "candidate_keys": [
+        [
+          "report_id"
+        ]
+      ],
+      "primary_key": [
+        "report_id"
+      ],
+      "foreign_keys": [
+        {
+          "attributes": [
+            "filer_id"
+          ],
+          "target_relation": "user",
+          "target_attributes": [
+            "user_id"
+          ],
+          "on_delete": "RESTRICT",
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows."
+        },
+        {
+          "attributes": [
+            "reviewer_id"
+          ],
+          "target_relation": "admin",
+          "target_attributes": [
+            "user_id"
+          ],
+          "on_delete": "RESTRICT",
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows."
+        },
+        {
+          "attributes": [
+            "comment_id"
+          ],
+          "target_relation": "comment",
+          "target_attributes": [
+            "comment_id"
+          ],
+          "on_delete": "RESTRICT",
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows."
+        },
+        {
+          "attributes": [
+            "issue_id"
+          ],
+          "target_relation": "issue",
+          "target_attributes": [
+            "issue_id"
+          ],
+          "on_delete": "RESTRICT",
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows."
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "determinant": [
+            "report_id"
+          ],
+          "dependent": [
+            "reason",
+            "details",
+            "status",
+            "filer_id",
+            "reviewer_id",
+            "comment_id",
+            "issue_id"
+          ]
+        }
+      ],
+      "normal_form": "BCNF relative to explicitly stated FDs",
+      "fd_completeness_limit": "Semantic FD list requires reviewer agreement; closure checks do not prove that no additional real-world FDs exist.",
+      "assumptions": "Only the listed semantic key dependencies are asserted; snapshot uniqueness of other values is not a proof.",
+      "integrity_rules": [
+        "Exactly one of comment_id/issue_id is present; do not also copy a comment target’s owning issue into the other target field.",
+        "reviewer optional for pending; resolved review requires a real Admin reviewer. No fabricated reviewer.",
+        "reason ∈ spam/harassment/misinformation/off_topic/other; status ∈ pending/action_taken/dismissed."
+      ],
+      "curated_rows": 0,
+      "generated_in_phase2": false
+    },
+    {
+      "relation": "opportunity",
+      "conceptual_meaning": "Baseline opportunity belonging to one Issue; organization caption remains distinct from institutional identity.",
+      "attributes": [
+        {
+          "name": "opportunity_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        },
+        {
+          "name": "title",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": false
+        },
+        {
+          "name": "description",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": false
+        },
+        {
+          "name": "url",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": true
+        },
+        {
+          "name": "organization_display_text",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": false
+        },
+        {
+          "name": "approval_status",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": false
+        },
+        {
+          "name": "issue_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        },
+        {
+          "name": "location_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": true
+        }
+      ],
+      "candidate_keys": [
+        [
+          "opportunity_id"
+        ]
+      ],
+      "primary_key": [
+        "opportunity_id"
+      ],
+      "foreign_keys": [
+        {
+          "attributes": [
+            "issue_id"
+          ],
+          "target_relation": "issue",
+          "target_attributes": [
+            "issue_id"
+          ],
+          "on_delete": "RESTRICT",
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows."
+        },
+        {
+          "attributes": [
+            "location_id"
+          ],
+          "target_relation": "location",
+          "target_attributes": [
+            "location_id"
+          ],
+          "on_delete": "RESTRICT",
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows."
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "determinant": [
+            "opportunity_id"
+          ],
+          "dependent": [
+            "title",
+            "description",
+            "url",
+            "organization_display_text",
+            "approval_status",
+            "issue_id",
+            "location_id"
+          ]
+        }
+      ],
+      "normal_form": "BCNF relative to explicitly stated FDs",
+      "fd_completeness_limit": "Semantic FD list requires reviewer agreement; closure checks do not prove that no additional real-world FDs exist.",
+      "assumptions": "Only the listed semantic key dependencies are asserted; snapshot uniqueness of other values is not a proof.",
+      "integrity_rules": [
+        "approval_status ∈ pending/approved/rejected; organization_display_text is an independent presentation caption, not a key or canonical Organization.name.",
+        "Verified institutional link is optional and separate. Mailing addresses cannot populate it automatically."
+      ],
+      "curated_rows": 0,
+      "generated_in_phase2": false
+    },
+    {
+      "relation": "opportunity_organization",
+      "conceptual_meaning": "Optional verified provider relationship, one organization per opportunity in this bounded proposal.",
+      "attributes": [
+        {
+          "name": "opportunity_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        },
+        {
+          "name": "organization_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        },
+        {
+          "name": "verification_url",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": false
+        },
+        {
+          "name": "verified_at",
+          "domain": "timezone-aware datetime / explicit source UTC; future application timestamps require policy",
+          "nullable": false
+        },
+        {
+          "name": "verification_note",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": false
+        }
+      ],
+      "candidate_keys": [
+        [
+          "opportunity_id"
+        ]
+      ],
+      "primary_key": [
+        "opportunity_id"
+      ],
+      "foreign_keys": [
+        {
+          "attributes": [
+            "opportunity_id"
+          ],
+          "target_relation": "opportunity",
+          "target_attributes": [
+            "opportunity_id"
+          ],
+          "on_delete": "RESTRICT",
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows."
+        },
+        {
+          "attributes": [
+            "organization_id"
+          ],
+          "target_relation": "organization",
+          "target_attributes": [
+            "organization_id"
+          ],
+          "on_delete": "RESTRICT",
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows."
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "determinant": [
+            "opportunity_id"
+          ],
+          "dependent": [
+            "organization_id",
+            "verification_url",
+            "verified_at",
+            "verification_note"
+          ]
+        }
+      ],
+      "normal_form": "BCNF relative to explicitly stated FDs",
+      "fd_completeness_limit": "Semantic FD list requires reviewer agreement; closure checks do not prove that no additional real-world FDs exist.",
+      "assumptions": "Only the listed semantic key dependencies are asserted; snapshot uniqueness of other values is not a proof.",
+      "integrity_rules": [
+        "Require real verification evidence; no rows created from IRS city/name matching. Multiple-provider extension remains optional."
+      ],
+      "curated_rows": 0,
+      "generated_in_phase2": false
+    },
+    {
+      "relation": "volunteer_shift",
+      "conceptual_meaning": "Baseline Opportunity ISA volunteer subtype.",
+      "attributes": [
+        {
+          "name": "opportunity_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        },
+        {
+          "name": "shift_date",
+          "domain": "calendar date ISO YYYY-MM-DD; no implicit timezone",
+          "nullable": false
+        },
+        {
+          "name": "hours_needed",
+          "domain": "finite decimal; JSONL encodes decimal strings to preserve precision",
+          "nullable": false
+        }
+      ],
+      "candidate_keys": [
+        [
+          "opportunity_id"
+        ]
+      ],
+      "primary_key": [
+        "opportunity_id"
+      ],
+      "foreign_keys": [
+        {
+          "attributes": [
+            "opportunity_id"
+          ],
+          "target_relation": "opportunity",
+          "target_attributes": [
+            "opportunity_id"
+          ],
+          "on_delete": "RESTRICT",
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows."
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "determinant": [
+            "opportunity_id"
+          ],
+          "dependent": [
+            "shift_date",
+            "hours_needed"
+          ]
+        }
+      ],
+      "normal_form": "BCNF relative to explicitly stated FDs",
+      "fd_completeness_limit": "Semantic FD list requires reviewer agreement; closure checks do not prove that no additional real-world FDs exist.",
+      "assumptions": "Only the listed semantic key dependencies are asserted; snapshot uniqueness of other values is not a proof.",
+      "integrity_rules": [
+        "hours_needed > 0."
+      ],
+      "curated_rows": 0,
+      "generated_in_phase2": false
+    },
+    {
+      "relation": "petition",
+      "conceptual_meaning": "Baseline Opportunity ISA petition subtype.",
+      "attributes": [
+        {
+          "name": "opportunity_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        },
+        {
+          "name": "signature_goal",
+          "domain": "integer (source range and semantic constraints apply)",
+          "nullable": false
+        },
+        {
+          "name": "deadline",
+          "domain": "calendar date ISO YYYY-MM-DD; no implicit timezone",
+          "nullable": false
+        }
+      ],
+      "candidate_keys": [
+        [
+          "opportunity_id"
+        ]
+      ],
+      "primary_key": [
+        "opportunity_id"
+      ],
+      "foreign_keys": [
+        {
+          "attributes": [
+            "opportunity_id"
+          ],
+          "target_relation": "opportunity",
+          "target_attributes": [
+            "opportunity_id"
+          ],
+          "on_delete": "RESTRICT",
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows."
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "determinant": [
+            "opportunity_id"
+          ],
+          "dependent": [
+            "signature_goal",
+            "deadline"
+          ]
+        }
+      ],
+      "normal_form": "BCNF relative to explicitly stated FDs",
+      "fd_completeness_limit": "Semantic FD list requires reviewer agreement; closure checks do not prove that no additional real-world FDs exist.",
+      "assumptions": "Only the listed semantic key dependencies are asserted; snapshot uniqueness of other values is not a proof.",
+      "integrity_rules": [
+        "signature_goal > 0."
+      ],
+      "curated_rows": 0,
+      "generated_in_phase2": false
+    },
+    {
+      "relation": "event",
+      "conceptual_meaning": "Baseline Opportunity ISA event subtype, never a fatal crash.",
+      "attributes": [
+        {
+          "name": "opportunity_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        },
+        {
+          "name": "start_time",
+          "domain": "timezone-aware datetime / explicit source UTC; future application timestamps require policy",
+          "nullable": false
+        },
+        {
+          "name": "end_time",
+          "domain": "timezone-aware datetime / explicit source UTC; future application timestamps require policy",
+          "nullable": false
+        },
+        {
+          "name": "venue",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": false
+        }
+      ],
+      "candidate_keys": [
+        [
+          "opportunity_id"
+        ]
+      ],
+      "primary_key": [
+        "opportunity_id"
+      ],
+      "foreign_keys": [
+        {
+          "attributes": [
+            "opportunity_id"
+          ],
+          "target_relation": "opportunity",
+          "target_attributes": [
+            "opportunity_id"
+          ],
+          "on_delete": "RESTRICT",
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows."
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "determinant": [
+            "opportunity_id"
+          ],
+          "dependent": [
+            "start_time",
+            "end_time",
+            "venue"
+          ]
+        }
+      ],
+      "normal_form": "BCNF relative to explicitly stated FDs",
+      "fd_completeness_limit": "Semantic FD list requires reviewer agreement; closure checks do not prove that no additional real-world FDs exist.",
+      "assumptions": "Only the listed semantic key dependencies are asserted; snapshot uniqueness of other values is not a proof.",
+      "integrity_rules": [
+        "end_time ≥ start_time; opportunity subclasses may overlap as baseline did not assert exclusivity."
+      ],
+      "curated_rows": 0,
+      "generated_in_phase2": false
+    },
+    {
+      "relation": "contribution",
+      "conceptual_meaning": "Baseline real contribution, with nonredundant support path.",
+      "attributes": [
+        {
+          "name": "contribution_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        },
+        {
+          "name": "type",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": false
+        },
+        {
+          "name": "hours",
+          "domain": "finite decimal; JSONL encodes decimal strings to preserve precision",
+          "nullable": true
+        },
+        {
+          "name": "notes",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": true
+        },
+        {
+          "name": "occurred_on",
+          "domain": "calendar date ISO YYYY-MM-DD; no implicit timezone",
+          "nullable": false
+        },
+        {
+          "name": "user_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        }
+      ],
+      "candidate_keys": [
+        [
+          "contribution_id"
+        ]
+      ],
+      "primary_key": [
+        "contribution_id"
+      ],
+      "foreign_keys": [
+        {
+          "attributes": [
+            "user_id"
+          ],
+          "target_relation": "user",
+          "target_attributes": [
+            "user_id"
+          ],
+          "on_delete": "RESTRICT",
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows."
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "determinant": [
+            "contribution_id"
+          ],
+          "dependent": [
+            "type",
+            "hours",
+            "notes",
+            "occurred_on",
+            "user_id"
+          ]
+        }
+      ],
+      "normal_form": "BCNF relative to explicitly stated FDs",
+      "fd_completeness_limit": "Semantic FD list requires reviewer agreement; closure checks do not prove that no additional real-world FDs exist.",
+      "assumptions": "Only the listed semantic key dependencies are asserted; snapshot uniqueness of other values is not a proof.",
+      "integrity_rules": [
+        "type ∈ volunteered/signed/donated/attended/other; hours > 0 only for volunteered.",
+        "Exactly one ContributionIssue or ContributionOpportunity row; Through derives the supported issue from Opportunity.",
+        "Source files do not generate contribution/participation rows."
+      ],
+      "curated_rows": 0,
+      "generated_in_phase2": false
+    },
+    {
+      "relation": "contribution_issue",
+      "conceptual_meaning": "Direct issue support, exclusive of contribution-through-opportunity.",
+      "attributes": [
+        {
+          "name": "contribution_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        },
+        {
+          "name": "issue_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        }
+      ],
+      "candidate_keys": [
+        [
+          "contribution_id"
+        ]
+      ],
+      "primary_key": [
+        "contribution_id"
+      ],
+      "foreign_keys": [
+        {
+          "attributes": [
+            "contribution_id"
+          ],
+          "target_relation": "contribution",
+          "target_attributes": [
+            "contribution_id"
+          ],
+          "on_delete": "RESTRICT",
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows."
+        },
+        {
+          "attributes": [
+            "issue_id"
+          ],
+          "target_relation": "issue",
+          "target_attributes": [
+            "issue_id"
+          ],
+          "on_delete": "RESTRICT",
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows."
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "determinant": [
+            "contribution_id"
+          ],
+          "dependent": [
+            "issue_id"
+          ]
+        }
+      ],
+      "normal_form": "BCNF relative to explicitly stated FDs",
+      "fd_completeness_limit": "Semantic FD list requires reviewer agreement; closure checks do not prove that no additional real-world FDs exist.",
+      "assumptions": "Only the listed semantic key dependencies are asserted; snapshot uniqueness of other values is not a proof.",
+      "integrity_rules": [
+        "Cross-table XOR with contribution_opportunity, deferred validation required."
+      ],
+      "curated_rows": 0,
+      "generated_in_phase2": false
+    },
+    {
+      "relation": "contribution_opportunity",
+      "conceptual_meaning": "Support through an opportunity; issue is derived rather than duplicated.",
+      "attributes": [
+        {
+          "name": "contribution_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        },
+        {
+          "name": "opportunity_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        }
+      ],
+      "candidate_keys": [
+        [
+          "contribution_id"
+        ]
+      ],
+      "primary_key": [
+        "contribution_id"
+      ],
+      "foreign_keys": [
+        {
+          "attributes": [
+            "contribution_id"
+          ],
+          "target_relation": "contribution",
+          "target_attributes": [
+            "contribution_id"
+          ],
+          "on_delete": "RESTRICT",
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows."
+        },
+        {
+          "attributes": [
+            "opportunity_id"
+          ],
+          "target_relation": "opportunity",
+          "target_attributes": [
+            "opportunity_id"
+          ],
+          "on_delete": "RESTRICT",
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows."
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "determinant": [
+            "contribution_id"
+          ],
+          "dependent": [
+            "opportunity_id"
+          ]
+        }
+      ],
+      "normal_form": "BCNF relative to explicitly stated FDs",
+      "fd_completeness_limit": "Semantic FD list requires reviewer agreement; closure checks do not prove that no additional real-world FDs exist.",
+      "assumptions": "Only the listed semantic key dependencies are asserted; snapshot uniqueness of other values is not a proof.",
+      "integrity_rules": [
+        "Do not store a second issue_id here. Cross-table XOR with contribution_issue."
+      ],
+      "curated_rows": 0,
+      "generated_in_phase2": false
+    },
+    {
+      "relation": "issue_evidence",
+      "conceptual_meaning": "Ternary conceptual citation: Issue + Evidence identifies one User-authored citation and its attributes.",
+      "attributes": [
+        {
+          "name": "issue_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        },
+        {
+          "name": "evidence_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        },
+        {
+          "name": "author_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        },
+        {
+          "name": "rationale",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": false
+        },
+        {
+          "name": "linked_at",
+          "domain": "timezone-aware datetime / explicit source UTC; future application timestamps require policy",
+          "nullable": false
+        }
+      ],
+      "candidate_keys": [
+        [
+          "issue_id",
+          "evidence_id"
+        ]
+      ],
+      "primary_key": [
+        "issue_id",
+        "evidence_id"
+      ],
+      "foreign_keys": [
+        {
+          "attributes": [
+            "issue_id"
+          ],
+          "target_relation": "issue",
+          "target_attributes": [
+            "issue_id"
+          ],
+          "on_delete": "RESTRICT",
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows."
+        },
+        {
+          "attributes": [
+            "evidence_id"
+          ],
+          "target_relation": "evidence",
+          "target_attributes": [
+            "evidence_id"
+          ],
+          "on_delete": "RESTRICT",
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows."
+        },
+        {
+          "attributes": [
+            "author_id"
+          ],
+          "target_relation": "user",
+          "target_attributes": [
+            "user_id"
+          ],
+          "on_delete": "RESTRICT",
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows."
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "determinant": [
+            "issue_id",
+            "evidence_id"
+          ],
+          "dependent": [
+            "author_id",
+            "rationale",
+            "linked_at"
+          ]
+        }
+      ],
+      "normal_form": "BCNF relative to explicitly stated FDs",
+      "fd_completeness_limit": "Semantic FD list requires reviewer agreement; closure checks do not prove that no additional real-world FDs exist.",
+      "assumptions": "Only the listed semantic key dependencies are asserted; snapshot uniqueness of other values is not a proof.",
+      "integrity_rules": [
+        "Evidence may support many real issues and each issue many facts. No mandatory issue back-link on bulk observations.",
+        "Crash citations target a particular CrashRecord/version; no ambiguity across revised captures."
+      ],
+      "curated_rows": 0,
+      "generated_in_phase2": false
+    },
+    {
+      "relation": "asset_upload",
+      "conceptual_meaning": "Optional human-upload provenance only when an actual human upload occurred.",
+      "attributes": [
+        {
+          "name": "asset_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        },
+        {
+          "name": "user_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        },
+        {
+          "name": "uploaded_at",
+          "domain": "timezone-aware datetime / explicit source UTC; future application timestamps require policy",
+          "nullable": false
+        }
+      ],
+      "candidate_keys": [
+        [
+          "asset_id"
+        ]
+      ],
+      "primary_key": [
+        "asset_id"
+      ],
+      "foreign_keys": [
+        {
+          "attributes": [
+            "asset_id"
+          ],
+          "target_relation": "source_asset",
+          "target_attributes": [
+            "asset_id"
+          ],
+          "on_delete": "RESTRICT",
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows."
+        },
+        {
+          "attributes": [
+            "user_id"
+          ],
+          "target_relation": "user",
+          "target_attributes": [
+            "user_id"
+          ],
+          "on_delete": "RESTRICT",
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows."
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "determinant": [
+            "asset_id"
+          ],
+          "dependent": [
+            "user_id",
+            "uploaded_at"
+          ]
+        }
+      ],
+      "normal_form": "BCNF relative to explicitly stated FDs",
+      "fd_completeness_limit": "Semantic FD list requires reviewer agreement; closure checks do not prove that no additional real-world FDs exist.",
+      "assumptions": "Only the listed semantic key dependencies are asserted; snapshot uniqueness of other values is not a proof.",
+      "integrity_rules": [
+        "Automated publisher captures have no row, not a dummy uploader."
+      ],
+      "curated_rows": 0,
+      "generated_in_phase2": false
+    },
+    {
+      "relation": "column",
+      "conceptual_meaning": "Baseline Column weak entity, corrected to belong to a physical source asset.",
+      "attributes": [
+        {
+          "name": "asset_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        },
+        {
+          "name": "position",
+          "domain": "integer (source range and semantic constraints apply)",
+          "nullable": false
+        },
+        {
+          "name": "name",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": false
+        },
+        {
+          "name": "data_type",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": false
+        },
+        {
+          "name": "numeric_min",
+          "domain": "finite decimal; JSONL encodes decimal strings to preserve precision",
+          "nullable": true
+        },
+        {
+          "name": "numeric_max",
+          "domain": "finite decimal; JSONL encodes decimal strings to preserve precision",
+          "nullable": true
+        },
+        {
+          "name": "distinct_count",
+          "domain": "integer (source range and semantic constraints apply)",
+          "nullable": true
+        },
+        {
+          "name": "null_count",
+          "domain": "integer (source range and semantic constraints apply)",
+          "nullable": true
+        }
+      ],
+      "candidate_keys": [
+        [
+          "asset_id",
+          "position"
+        ],
+        [
+          "asset_id",
+          "name"
+        ]
+      ],
+      "primary_key": [
+        "asset_id",
+        "position"
+      ],
+      "foreign_keys": [
+        {
+          "attributes": [
+            "asset_id"
+          ],
+          "target_relation": "source_asset",
+          "target_attributes": [
+            "asset_id"
+          ],
+          "on_delete": "RESTRICT",
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows."
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "determinant": [
+            "asset_id",
+            "position"
+          ],
+          "dependent": [
+            "name",
+            "data_type",
+            "numeric_min",
+            "numeric_max",
+            "distinct_count",
+            "null_count"
+          ]
+        },
+        {
+          "determinant": [
+            "asset_id",
+            "name"
+          ],
+          "dependent": [
+            "position",
+            "data_type",
+            "numeric_min",
+            "numeric_max",
+            "distinct_count",
+            "null_count"
+          ]
+        }
+      ],
+      "normal_form": "BCNF relative to explicitly stated FDs",
+      "fd_completeness_limit": "Semantic FD list requires reviewer agreement; closure checks do not prove that no additional real-world FDs exist.",
+      "assumptions": "Only the listed semantic key dependencies are asserted; snapshot uniqueness of other values is not a proof.",
+      "integrity_rules": [
+        "Position is a partial key; name unique within physical asset.",
+        "Optional numeric/profile statistics must come from actual asset profiling; not synthesized by copying a global profile. No rows generated yet."
+      ],
+      "curated_rows": 0,
+      "generated_in_phase2": false
+    },
+    {
+      "relation": "statistic",
+      "conceptual_meaning": "Baseline generic/manual Statistic retained as Evidence subtype.",
+      "attributes": [
+        {
+          "name": "evidence_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        },
+        {
+          "name": "label",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": false
+        },
+        {
+          "name": "value",
+          "domain": "finite decimal; JSONL encodes decimal strings to preserve precision",
+          "nullable": false
+        },
+        {
+          "name": "unit",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": false
+        },
+        {
+          "name": "year",
+          "domain": "integer (source range and semantic constraints apply)",
+          "nullable": false
+        },
+        {
+          "name": "version_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        }
+      ],
+      "candidate_keys": [
+        [
+          "evidence_id"
+        ]
+      ],
+      "primary_key": [
+        "evidence_id"
+      ],
+      "foreign_keys": [
+        {
+          "attributes": [
+            "evidence_id"
+          ],
+          "target_relation": "evidence",
+          "target_attributes": [
+            "evidence_id"
+          ],
+          "on_delete": "RESTRICT",
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows."
+        },
+        {
+          "attributes": [
+            "version_id"
+          ],
+          "target_relation": "dataset_version",
+          "target_attributes": [
+            "version_id"
+          ],
+          "on_delete": "RESTRICT",
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows."
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "determinant": [
+            "evidence_id"
+          ],
+          "dependent": [
+            "label",
+            "value",
+            "unit",
+            "year",
+            "version_id"
+          ]
+        }
+      ],
+      "normal_form": "BCNF relative to explicitly stated FDs",
+      "fd_completeness_limit": "Semantic FD list requires reviewer agreement; closure checks do not prove that no additional real-world FDs exist.",
+      "assumptions": "Only the listed semantic key dependencies are asserted; snapshot uniqueness of other values is not a proof.",
+      "integrity_rules": [
+        "Manual/general statistics need actual provenance and issue citation links; no imported fake statistics."
+      ],
+      "curated_rows": 0,
+      "generated_in_phase2": false
+    },
+    {
+      "relation": "analysis_query",
+      "conceptual_meaning": "Baseline analytical request with primary product context.",
+      "attributes": [
+        {
+          "name": "query_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        },
+        {
+          "name": "question",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": false
+        },
+        {
+          "name": "status",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": false
+        },
+        {
+          "name": "asked_at",
+          "domain": "timezone-aware datetime / explicit source UTC; future application timestamps require policy",
+          "nullable": false
+        },
+        {
+          "name": "asker_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        },
+        {
+          "name": "dataset_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        }
+      ],
+      "candidate_keys": [
+        [
+          "query_id"
+        ]
+      ],
+      "primary_key": [
+        "query_id"
+      ],
+      "foreign_keys": [
+        {
+          "attributes": [
+            "asker_id"
+          ],
+          "target_relation": "user",
+          "target_attributes": [
+            "user_id"
+          ],
+          "on_delete": "RESTRICT",
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows."
+        },
+        {
+          "attributes": [
+            "dataset_id"
+          ],
+          "target_relation": "dataset",
+          "target_attributes": [
+            "dataset_id"
+          ],
+          "on_delete": "RESTRICT",
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows."
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "determinant": [
+            "query_id"
+          ],
+          "dependent": [
+            "question",
+            "status",
+            "asked_at",
+            "asker_id",
+            "dataset_id"
+          ]
+        }
+      ],
+      "normal_form": "BCNF relative to explicitly stated FDs",
+      "fd_completeness_limit": "Semantic FD list requires reviewer agreement; closure checks do not prove that no additional real-world FDs exist.",
+      "assumptions": "Only the listed semantic key dependencies are asserted; snapshot uniqueness of other values is not a proof.",
+      "integrity_rules": [
+        "status ∈ pending/complete/failed; capture-level inputs documented separately."
+      ],
+      "curated_rows": 0,
+      "generated_in_phase2": false
+    },
+    {
+      "relation": "analysis_input",
+      "conceptual_meaning": "Exact dataset-version inputs for reproducible analysis; no existing feature is removed.",
+      "attributes": [
+        {
+          "name": "query_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        },
+        {
+          "name": "input_role",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": false
+        },
+        {
+          "name": "version_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        }
+      ],
+      "candidate_keys": [
+        [
+          "query_id",
+          "input_role"
+        ]
+      ],
+      "primary_key": [
+        "query_id",
+        "input_role"
+      ],
+      "foreign_keys": [
+        {
+          "attributes": [
+            "query_id"
+          ],
+          "target_relation": "analysis_query",
+          "target_attributes": [
+            "query_id"
+          ],
+          "on_delete": "RESTRICT",
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows."
+        },
+        {
+          "attributes": [
+            "version_id"
+          ],
+          "target_relation": "dataset_version",
+          "target_attributes": [
+            "version_id"
+          ],
+          "on_delete": "RESTRICT",
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows."
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "determinant": [
+            "query_id",
+            "input_role"
+          ],
+          "dependent": [
+            "version_id"
+          ]
+        }
+      ],
+      "normal_form": "BCNF relative to explicitly stated FDs",
+      "fd_completeness_limit": "Semantic FD list requires reviewer agreement; closure checks do not prove that no additional real-world FDs exist.",
+      "assumptions": "Only the listed semantic key dependencies are asserted; snapshot uniqueness of other values is not a proof.",
+      "integrity_rules": [
+        "One version per named input role; source periods and modeled-estimate limits constrain analysis."
+      ],
+      "curated_rows": 0,
+      "generated_in_phase2": false
+    },
+    {
+      "relation": "analysis_result",
+      "conceptual_meaning": "Baseline AnalysisResult weak entity owned by the query.",
+      "attributes": [
+        {
+          "name": "query_id",
+          "domain": "opaque stable text identity; profile/auth key ownership deferred for User IDs",
+          "nullable": false
+        },
+        {
+          "name": "result_no",
+          "domain": "integer (source range and semantic constraints apply)",
+          "nullable": false
+        },
+        {
+          "name": "sub_question",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": false
+        },
+        {
+          "name": "method",
+          "domain": "text; controlled vocabulary where an integrity rule supplies one",
+          "nullable": false
+        },
+        {
+          "name": "value",
+          "domain": "finite decimal; JSONL encodes decimal strings to preserve precision",
+          "nullable": true
+        },
+        {
+          "name": "p_value",
+          "domain": "finite decimal; JSONL encodes decimal strings to preserve precision",
+          "nullable": true
+        }
+      ],
+      "candidate_keys": [
+        [
+          "query_id",
+          "result_no"
+        ]
+      ],
+      "primary_key": [
+        "query_id",
+        "result_no"
+      ],
+      "foreign_keys": [
+        {
+          "attributes": [
+            "query_id"
+          ],
+          "target_relation": "analysis_query",
+          "target_attributes": [
+            "query_id"
+          ],
+          "on_delete": "CASCADE",
+          "note": "Owned/cache association only; never cascade from public data into user activity."
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "determinant": [
+            "query_id",
+            "result_no"
+          ],
+          "dependent": [
+            "sub_question",
+            "method",
+            "value",
+            "p_value"
+          ]
+        }
+      ],
+      "normal_form": "BCNF relative to explicitly stated FDs",
+      "fd_completeness_limit": "Semantic FD list requires reviewer agreement; closure checks do not prove that no additional real-world FDs exist.",
+      "assumptions": "Only the listed semantic key dependencies are asserted; snapshot uniqueness of other values is not a proof.",
+      "integrity_rules": [
+        "result_no is partial key; method ∈ correlation/group_comparison/trend/summary; p_value optional in [0,1].",
+        "Permitted method for a data source must be reviewed; PLACES does not authorize local trend/intervention-effect claims."
+      ],
+      "curated_rows": 0,
+      "generated_in_phase2": false
+    }
+  ],
+  "normalization_scope": "FD-based relation analysis assumes typed non-null logical values; optional-role NULLs and cross-relation assertions need separate integrity enforcement.",
+  "decomposition_analysis": "NORMALIZATION.md; local FDs and nonlocal constraints are distinguished explicitly."
+}

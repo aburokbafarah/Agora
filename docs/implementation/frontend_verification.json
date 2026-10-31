@@ -1,0 +1,247 @@
+{
+  "built_assets": [
+    {
+      "bytes": 748983,
+      "gzip_bytes": 218901,
+      "path": "dist/assets/index-D9tJn61E.js"
+    },
+    {
+      "bytes": 11799,
+      "gzip_bytes": 3337,
+      "path": "dist/assets/index-DMl7aJcm.css"
+    }
+  ],
+  "checks": {
+    "backend_regression": {
+      "command": ".venv-data/bin/python tests/backend/run_tests.py",
+      "failed": 0,
+      "passed": 44,
+      "scope": "Actual restricted TCP login with signed test-only Auth and cleaned civic fixtures"
+    },
+    "browser": {
+      "command": "npm run test:browser",
+      "failed": 0,
+      "passed": 3,
+      "scope": "Actual local public API/PostgreSQL through Vite proxy; no Auth/content writes"
+    },
+    "dependency_audit": {
+      "critical": 0,
+      "high": 0,
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "total": 0
+    },
+    "lint": {
+      "command": "npm run lint",
+      "exit_code": 0,
+      "scope": "React effect-state / Fast Refresh warnings retained; no lint errors",
+      "warnings": 8
+    },
+    "production_build": {
+      "command": "npm run build",
+      "exit_code": 0,
+      "warning": "Main JS chunk exceeds 500 kB; no deployed performance claim"
+    },
+    "typecheck": {
+      "command": "npm run typecheck",
+      "exit_code": 0,
+      "latest_build_includes_tsc_b": true
+    },
+    "unit_component": {
+      "command": "npm test",
+      "failed": 0,
+      "passed": 30,
+      "scope": "Isolated API/provider mocks; no live Supabase verification"
+    }
+  },
+  "environment": {
+    "chromium_cached_binary_version": "148.0.7778.96",
+    "desktop": [
+      1365,
+      900
+    ],
+    "mobile": [
+      390,
+      844
+    ],
+    "node": "v22.23.2",
+    "npm": "10.9.8",
+    "playwright": "1.64.1",
+    "vite": "8.3.5"
+  },
+  "recorded_at": "2026-10-30T22:13:51.066172-04:00",
+  "scope": "Summary of actual completed tool executions and saved runners; no complete terminal transcript claimed.",
+  "screenshots": [
+    "docs/implementation/screenshots/desktop-evidence-overview.png",
+    "docs/implementation/screenshots/desktop-evidence.png",
+    "docs/implementation/screenshots/desktop-issues-empty.png",
+    "docs/implementation/screenshots/mobile-auth-unavailable.png",
+    "docs/implementation/screenshots/mobile-evidence-record.png",
+    "docs/implementation/screenshots/mobile-evidence.png"
+  ],
+  "shared_database_mutations": false,
+  "source_hashes_observed_after_checks": [
+    {
+      "path": "backend/db.py",
+      "sha256": "a8c9ad2e16cc543eba6c18f2a4f413a012973e54dd4d8433637de3c3c53f2d48"
+    },
+    {
+      "path": "frontend.config.example.json",
+      "sha256": "96d7937610e427831e3a108057ff53a3464c96e6d75a647498c746ddbbc9b30d"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "8989fe16343193fc7b1f7376eddbfbc2b577180c79a23fa746e287b496b003ae"
+    },
+    {
+      "path": "package.json",
+      "sha256": "8c651551b655b4ac3e2e613ae640a9a188eb2065973ab52a498ba97f502b1f89"
+    },
+    {
+      "path": "playwright.config.ts",
+      "sha256": "8f86ce7a15d3e82e4614c2182eeff511dafa9e2da8cb7c3ba4e2e4cba5eae6ec"
+    },
+    {
+      "path": "src/App.tsx",
+      "sha256": "45e5459c6bed090e6b2ef16cbe2bdcdd48cfa63182ee404bf3c782e351bcedfa"
+    },
+    {
+      "path": "src/Navbar.tsx",
+      "sha256": "ebfe28fafdee8782903b4b4ddcce05dbcf3105b85f39892853c9cb0cc2434eaf"
+    },
+    {
+      "path": "src/api/client.ts",
+      "sha256": "6ae1555cafd8079cf828d98eeccf81b416ee1c2f1bc6fc5c8070152bb84ea64e"
+    },
+    {
+      "path": "src/api/types.ts",
+      "sha256": "a514b07705a33268ec3b0ab653237c356f09083b6ee66f229ae5d7a062e7f65c"
+    },
+    {
+      "path": "src/auth/AuthContext.tsx",
+      "sha256": "7627a464e4b23bb075aaf3695a08e4464d8a7b5bac35807f15cc9481c3842443"
+    },
+    {
+      "path": "src/auth/provider.ts",
+      "sha256": "36f839731f64d16cc596a1a60b54641e5e9161dc75f64a25c3d7dca58c58d96f"
+    },
+    {
+      "path": "src/components/auth/ForgotPasswordForm.tsx",
+      "sha256": "0aef0714bbcb2f3ec434afebffca61b00cec56bb5b6cd87cfe9bc00ccd6a8617"
+    },
+    {
+      "path": "src/components/auth/LoginForm.tsx",
+      "sha256": "b5f4c8f941103ecce5e96d502fdea15cd908d04c044344ea8412041be0e15dc9"
+    },
+    {
+      "path": "src/components/auth/LoginSignupDrawer.tsx",
+      "sha256": "74737304c3365ecafc66646cf566969be0c9ae6f861a3e89fbd25bbb8e5c4e78"
+    },
+    {
+      "path": "src/components/auth/SignupForm.tsx",
+      "sha256": "c0b1a8ffb5db25354fea85545ae9fa13e0f0bc5055d37d83bb0c3a9eb1f1d803"
+    },
+    {
+      "path": "src/features/Comments.tsx",
+      "sha256": "1b67099d6a8e9b7d4df7cceaee0ca09a5c7c8f5892d226184320eeedfa1a1760"
+    },
+    {
+      "path": "src/features/CountyCrashes.tsx",
+      "sha256": "ea184d4a5c9d3bfb05507e7faf87f777e4eb52a97876eece48ab34a957ab432d"
+    },
+    {
+      "path": "src/features/common.tsx",
+      "sha256": "66f4d72a924c7af824b9fbb758d939bde41998e152d3beb33a0ab56b03843969"
+    },
+    {
+      "path": "src/features/labels.ts",
+      "sha256": "03ef63611c076e94df6899d0c0197df129abae8a26bbc1429874cc0da37f797d"
+    },
+    {
+      "path": "src/hooks/usePaged.ts",
+      "sha256": "3a7dbe2aebf18543bb2bb7b5f3d0decb2e5929e2c4f41dde4b35232d607c35e8"
+    },
+    {
+      "path": "src/index.css",
+      "sha256": "e2a2bde681574d91df3e5cf84aca42e3fbc96cf79001db68994d07541ef5f4d4"
+    },
+    {
+      "path": "src/main.tsx",
+      "sha256": "6e9e5807fcbd48b75a96db5cbef36c996262196be42e6d4760dc86babbe61ad2"
+    },
+    {
+      "path": "src/pages/Account.tsx",
+      "sha256": "dd35de938d085c83cbf9f93e78c4173ffba093e2e25e0ac4194214a9172638c7"
+    },
+    {
+      "path": "src/pages/DevPlan.tsx",
+      "sha256": "a046e8cfbc4a4399ddc0365420b8578e691085805565b5f50783faa346d8cf69"
+    },
+    {
+      "path": "src/pages/Evidence.tsx",
+      "sha256": "a930bd4772f5ae21ef256937c28ce74f3df5d5d0c3f074a1910fe61c6bde2fee"
+    },
+    {
+      "path": "src/pages/Home.tsx",
+      "sha256": "bf4d0362d9cd7679acce70013402d373ba8d7a5e3c4d02a5550d5cbbf29e7030"
+    },
+    {
+      "path": "src/pages/IssueDetail.tsx",
+      "sha256": "5002a866888184c22dddcd2bcb1ddc9b8283504432b62523d0c5f097655bc6c8"
+    },
+    {
+      "path": "src/pages/Issues.tsx",
+      "sha256": "947dbe369b37412d167713a9d7b0602a262b1c592176f9e0bbf8e18bec92d767"
+    },
+    {
+      "path": "src/theme.ts",
+      "sha256": "99abd773800e2c56f5f07feda80443f940b8eff68fdd7cf942a598446fff487e"
+    },
+    {
+      "path": "src/workspace.css",
+      "sha256": "83dbf8c8664f92ac64c6475ba46108f48b49668a84654956642bc533b1d1507d"
+    },
+    {
+      "path": "tests/browser/public.spec.ts",
+      "sha256": "16557268e9662db5b8d07691b18c059ecc409bec4185cb586c6daf2a511c2f56"
+    },
+    {
+      "path": "tests/frontend/authForms.test.tsx",
+      "sha256": "c87690fa12290d42545cce0171e7b494e80b08eba1f8a130d471682f587c4b6f"
+    },
+    {
+      "path": "tests/frontend/client.test.ts",
+      "sha256": "29ed9b48542df0ac1200591d6c5ca1fd04410e86939491cc5d141d71879d12ac"
+    },
+    {
+      "path": "tests/frontend/comments.test.tsx",
+      "sha256": "4913674e7d219541e076f4a11039e2583b36fdd604c896b4044215f49de5ef68"
+    },
+    {
+      "path": "tests/frontend/fixtures.ts",
+      "sha256": "ee817806216ddac7f13f7cad71f53971968b7e34a40a228b2dd5956ede660a4c"
+    },
+    {
+      "path": "tests/frontend/public.test.tsx",
+      "sha256": "b3ba891c746fc406a70905396f20c85e537e6aaee57757017580a4507c972a25"
+    },
+    {
+      "path": "tests/frontend/session.test.tsx",
+      "sha256": "59b54c6b4744394b5a80ba4cd2d5aa29ac5e8efad56218b7a74f3673270bc332"
+    },
+    {
+      "path": "tests/frontend/setup.ts",
+      "sha256": "b190330fa9a5affb79c787ed7cb7e1c328e5c472778e3956fdd8ca20b3fce20c"
+    },
+    {
+      "path": "vite.config.ts",
+      "sha256": "94e46b8366b446821f6179a51bf814746752e4cd4324da3d939f94b0d8b540ad"
+    },
+    {
+      "path": "vitest.config.ts",
+      "sha256": "e378716ef243bfbbef10b6abb0162095d622e23bf1f874cf79e39593b8df1588"
+    }
+  ],
+  "supabase_provider_e2e_verified": false
+}

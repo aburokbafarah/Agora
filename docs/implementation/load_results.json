@@ -1,0 +1,20 @@
+{
+  "counts": {
+    "crash_record": 848,
+    "dataset": 4,
+    "dataset_version": 5,
+    "evidence": 34702,
+    "geography": 1789,
+    "geography_boundary": 1696,
+    "indicator": 20,
+    "observation": 33854,
+    "observation_series": 20,
+    "period": 2,
+    "source_asset": 28,
+    "source_record": 19438,
+    "uncertainty_method": 2
+  },
+  "elapsed_seconds": 3.561,
+  "manifest_sha256": "0cd763cc9e3265196d425a73135b7b9720690f42663c2dfda27a43ac2f10647e",
+  "result": "identical_rerun_verified"
+}

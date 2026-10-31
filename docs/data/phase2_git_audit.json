@@ -1,0 +1,36 @@
+{
+  "branch": "data/phase1-acquisition-profiling",
+  "cached_diff_check": {
+    "exit_code": 0,
+    "passed": true
+  },
+  "credential_file_mode": "0o600",
+  "credential_scan": {
+    "exact_secret_matches": 0,
+    "files_checked": 61,
+    "unredacted_query_tokens": 0,
+    "values_printed": false
+  },
+  "credentials_untracked": true,
+  "diff_check": {
+    "exit_code": 0,
+    "passed": true
+  },
+  "ignored_paths": {
+    ".local/census.json": true,
+    ".venv-data/probe": true,
+    "data/curated/probe": true,
+    "data/raw/probe": true,
+    "data/staging/probe": true
+  },
+  "no_tracked_generated_or_private_files": true,
+  "passed": true,
+  "trackable_required_files": {
+    "data/manifests/curated/phase2-v1.json": true,
+    "data/phase2_rules.json": true,
+    "docs/data/PHASE2_REPORT.md": true,
+    "docs/model/conceptual_model.json": true,
+    "scripts/data/curate.py": true,
+    "scripts/data/test_phase2.py": true
+  }
+}

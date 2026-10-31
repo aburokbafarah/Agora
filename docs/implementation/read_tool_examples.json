@@ -1,0 +1,71 @@
+[
+  {
+    "arguments": [
+      "evidence",
+      "--geography",
+      "18141000100",
+      "--indicator",
+      "DIABETES",
+      "--limit",
+      "1"
+    ],
+    "rows": [
+      {
+        "censor_threshold": null,
+        "ci_high": "22.1",
+        "ci_low": "17.6",
+        "code": "DIABETES",
+        "confidence_level": "0.95",
+        "end_date": "2023-12-31",
+        "estimate_type": "CrdPrv",
+        "evidence_id": "obs:40e137a9fd04e00d150aa98ec03cf90a2e61afe8e5e159f86fc34a3111123abe",
+        "geoid": "18141000100",
+        "indicator_id": "cdc:2025:DIABETES",
+        "label": "Diagnosed diabetes among adults",
+        "moe": null,
+        "moe_status": "not_provided",
+        "period_id": "survey:2023",
+        "quality_status": "exact",
+        "start_date": "2023-01-01",
+        "unit": "percent",
+        "universe": "Adults aged \u226518",
+        "value": "19.7",
+        "version_id": "20261030T000046831896Z-cdc"
+      }
+    ]
+  },
+  {
+    "arguments": [
+      "fars",
+      "--county",
+      "18141"
+    ],
+    "rows": [
+      {
+        "county_geoid": "18141",
+        "crash_year": 2023,
+        "crashes": 28,
+        "fatalities": 31,
+        "version_id": "20261030T000109067950Z-fars"
+      }
+    ]
+  },
+  {
+    "arguments": [
+      "trace",
+      "obs:40e137a9fd04e00d150aa98ec03cf90a2e61afe8e5e159f86fc34a3111123abe"
+    ],
+    "rows": [
+      {
+        "asset_sha256": "2c875013d586095d8efbcabeaeae7c1618d4b19f149efdb75ec78e62a024426b",
+        "evidence_id": "obs:40e137a9fd04e00d150aa98ec03cf90a2e61afe8e5e159f86fc34a3111123abe",
+        "fact_kind": "observation",
+        "release_label": "PLACES 2025 census tract release, cwsq-ngmh",
+        "row_ordinal": 3537,
+        "source_key": "{\"datavaluetypeid\":\"CrdPrv\",\"locationid\":\"18141000100\",\"measureid\":\"DIABETES\",\"year\":\"2023\"}",
+        "source_url": "https://data.cdc.gov/resource/cwsq-ngmh.json?%24where=stateabbr%3D%27IN%27&%24order=locationid%2Cmeasureid%2Cyear%2Cdatavaluetypeid&%24limit=10000&%24offset=50000",
+        "version_id": "20261030T000046831896Z-cdc"
+      }
+    ]
+  }
+]

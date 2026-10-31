@@ -1,0 +1,59 @@
+{
+  "run_id": "20261029T061001072457Z-fars",
+  "source": "fars",
+  "publisher": "National Highway Traffic Safety Administration",
+  "release": "FARS 2023 national CSV archive; Indiana accident records",
+  "started_at": "2026-10-29T06:10:01.072579+00:00",
+  "status": "failed",
+  "assets": [
+    {
+      "name": "source.zip",
+      "request_url_redacted": "https://static.nhtsa.gov/nhtsa/downloads/FARS/2023/National/FARS2023NationalCSV.zip",
+      "format": "zip",
+      "role": "data",
+      "retrieval_started_at": "2026-10-29T06:10:01.073119+00:00",
+      "status": "failed",
+      "error_class": "URLError",
+      "failed_at": "2026-10-29T06:10:01.255542+00:00"
+    },
+    {
+      "name": "landing.html",
+      "request_url_redacted": "https://www.nhtsa.gov/research-data/fatality-analysis-reporting-system-fars",
+      "format": "html",
+      "role": "documentation",
+      "retrieval_started_at": "2026-10-29T06:10:01.256553+00:00",
+      "status": "failed",
+      "error_class": "URLError",
+      "failed_at": "2026-10-29T06:10:01.444838+00:00"
+    },
+    {
+      "name": "dictionary.pdf",
+      "request_url_redacted": "https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/813706",
+      "format": "pdf",
+      "role": "documentation",
+      "retrieval_started_at": "2026-10-29T06:10:01.446423+00:00",
+      "status": "failed",
+      "error_class": "URLError",
+      "failed_at": "2026-10-29T06:10:01.758612+00:00"
+    },
+    {
+      "name": "terms.html",
+      "request_url_redacted": "https://www.nhtsa.gov/about-nhtsa/website-information",
+      "format": "html",
+      "role": "documentation",
+      "retrieval_started_at": "2026-10-29T06:10:01.759573+00:00",
+      "status": "failed",
+      "error_class": "URLError",
+      "failed_at": "2026-10-29T06:10:01.795249+00:00"
+    }
+  ],
+  "dictionary_url": "https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/813706",
+  "reuse_url": "https://www.nhtsa.gov/about-nhtsa/website-information",
+  "reuse_review": "pending; see source inventory",
+  "python_version": "3.14.2",
+  "acquisition_script_sha256": "79bff1afe4a41ee7f09e4ab06fc41752734399b16465e409213cf6984d6516f4",
+  "source_catalog_sha256": "85516004910236bb348a559d96cff220c81433a1350cd7caa7d288e5bbb01b29",
+  "error_class": "URLError",
+  "finished_at": "2026-10-29T06:10:01.796102+00:00",
+  "documentation_complete": false
+}

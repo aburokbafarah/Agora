@@ -1,0 +1,168 @@
+{
+  "base_manifest_sha256": "6bdad7f609206f9fd55b282dbe7386bdd137c4219564f4e5f1b053f4f78515c7",
+  "external_artifacts": {
+    "crash": {
+      "path": "data/curated/phase2-v1-final/crash.jsonl",
+      "rows": 848,
+      "sha256": "3ddc461cc3a17b5851a2662079877bd0699926a7f5781c32a34f4ae417efd99c"
+    },
+    "crs": {
+      "path": "data/curated/phase2-v1-final/crs.jsonl",
+      "rows": 1,
+      "sha256": "b44fc068f2b706739356e2c3d84d80a1dda960cf0f205b104613888ad8040a3d"
+    },
+    "curation_release": {
+      "path": "data/curated/phase2-v1-final/curation_release.jsonl",
+      "rows": 1,
+      "sha256": "7414ed1b94b4f5d88f9af116174608ab65f1f3d4016c756e44939790017418aa"
+    },
+    "derived_observation": {
+      "path": "data/curated/phase2-v1-final/derived_observation.jsonl",
+      "rows": 3392,
+      "sha256": "8917c1f0ac9676281b5d62dd80ad5f98ad7c8abb6337c430118f0e3774de3189"
+    },
+    "geography_alignment": {
+      "path": "data/curated/phase2-v1-final/geography_alignment.jsonl",
+      "rows": 5066,
+      "sha256": "dcfdd71562221a2989aae70c12445035645eab1bac26d248a3c89e4344d66b36"
+    },
+    "geography_scheme": {
+      "path": "data/curated/phase2-v1-final/geography_scheme.jsonl",
+      "rows": 3,
+      "sha256": "f2941e86a17dbfb5b46caabffb83f995115be31eec5310b6bdfddd67f987f1aa"
+    },
+    "geography_scope": {
+      "path": "data/curated/phase2-v1-final/geography_scope.jsonl",
+      "rows": 1872,
+      "sha256": "a5060367c1784fa41fc1313e0806efbd3873edf07ad4eddd80d92a1d3265d27d"
+    },
+    "geometry_layer": {
+      "path": "data/curated/phase2-v1-final/geometry_layer.jsonl",
+      "rows": 2,
+      "sha256": "b2eb3dbed7c6dee894a03742caebb4ac8b50a09a01404f5a576c2b9ce569742d"
+    },
+    "indicator_source": {
+      "path": "data/curated/phase2-v1-final/indicator_source.jsonl",
+      "rows": 22,
+      "sha256": "32fc984ed4e4eaa069beabfac66b140652c613cfbc1fe5e439d9bbb456ccc7e7"
+    },
+    "observation_uncertainty": {
+      "path": "data/curated/phase2-v1-final/observation_uncertainty.jsonl",
+      "rows": 37246,
+      "sha256": "2dccaf350138c97e80488e5d32edd1f2a57c927a63334f845d6bb802a674f2c4"
+    },
+    "quality_warning": {
+      "path": "data/curated/phase2-v1-final/quality_warning.jsonl",
+      "rows": 62017,
+      "sha256": "bb0ea3871907f9d30723529962b1d5c30c49621ce0e59c2d128db24638a85996"
+    },
+    "scope": {
+      "path": "data/curated/phase2-v1-final/scope.jsonl",
+      "rows": 2,
+      "sha256": "8d6437f26577faf756a24163db96bb48abef6f7ef77a1b512f33272c442f7f39"
+    },
+    "source_observation": {
+      "path": "data/curated/phase2-v1-final/source_observation.jsonl",
+      "rows": 33854,
+      "sha256": "7e7e96c2dd7cc813f35cfcd899a46a4eebafe9f73a625275e5fab035858587ad"
+    },
+    "source_value": {
+      "path": "data/curated/phase2-v1-final/source_value.jsonl",
+      "rows": 798934,
+      "sha256": "b7c9a0588a90129810f20e5ac444acfc37fb5cae0f7c0f7848052449a51f8783"
+    },
+    "transformation": {
+      "path": "data/curated/phase2-v1-final/transformation.jsonl",
+      "rows": 1,
+      "sha256": "d1b7f6aec08cd628efd8df02a84821186b3b4f1550d721d762f7c7effc39b6e6"
+    }
+  },
+  "files": {
+    "crash_record.jsonl": {
+      "bytes": 303162,
+      "sha256": "131ee4981d3c37c972e45af8ae744a95ddebfdc32efbf0175ccba4ef6997d753"
+    },
+    "dataset.jsonl": {
+      "bytes": 488,
+      "sha256": "dcdca02a25e734a006a29825183f3fae30d4f682c6dc5f53d618e3737137b4df"
+    },
+    "dataset_version.jsonl": {
+      "bytes": 1632,
+      "sha256": "6cb89a96b8afab39c6be6008e752ac31e9863646ca25877a3b2de350a460b1a8"
+    },
+    "derivation_input.jsonl": {
+      "bytes": 3297024,
+      "sha256": "6bf07eaed81c6a58bc99a19b66b63371184433229b55d5517cef27a7ef72192c"
+    },
+    "evidence.jsonl": {
+      "bytes": 4465478,
+      "sha256": "02c312c334dc57dd843514f2125f1bcdf79485f6d12b9f1737b2dca5f331b63d"
+    },
+    "geography.jsonl": {
+      "bytes": 329640,
+      "sha256": "4b86a9beb00a37dfb299344c5b8de784b08079ac322bba7e9db0037b5f553b91"
+    },
+    "geography_boundary.jsonl": {
+      "bytes": 44651623,
+      "sha256": "2480a44dba510a688ad7bf7271504529d454bfa4ef110ecbd91d682df59fee33"
+    },
+    "indicator.jsonl": {
+      "bytes": 15346,
+      "sha256": "ac9fb7d973ecfb5bd16fc31b436a0fb916de608ba33185aab081181798d8419b"
+    },
+    "observation.jsonl": {
+      "bytes": 15982021,
+      "sha256": "4b5b7116791663d8cc5ad3142475ceb54cb130cf29dbd2cb6006663208e4c5e2"
+    },
+    "observation_series.jsonl": {
+      "bytes": 5555,
+      "sha256": "3684528195a656367067130b649fac6e0207340ac220c00faffe4c5b3a9ddb38"
+    },
+    "organization.jsonl": {
+      "bytes": 2411100,
+      "sha256": "590623b46b3cca927078749d44a089598a56592bc0e4e54be96d550dc0691f39"
+    },
+    "organization_snapshot.jsonl": {
+      "bytes": 21554436,
+      "sha256": "8fb247b97f2cbcb60ef3c55812ccc2de657ab9d5212ea7b10f156267e4c0c097"
+    },
+    "period.jsonl": {
+      "bytes": 301,
+      "sha256": "64f37ce61b05504028f8febadf947916fb4da251b157a6c3e1fd4e5279220c78"
+    },
+    "source_asset.jsonl": {
+      "bytes": 15381,
+      "sha256": "a6d4d7c79359fe1fc8c23c81fb0f3d7baa8701c110b854ff6d56b37c8fc51e83"
+    },
+    "source_record.jsonl": {
+      "bytes": 53180099,
+      "sha256": "06e3c2645fc7b2614f3ae311e38677774cb0a9749af723ce640edba0ad1b564a"
+    },
+    "uncertainty_method.jsonl": {
+      "bytes": 343,
+      "sha256": "d6d017b9210a37e8223ff620823d3d0cced270b5628940de37807fb3aa91d056"
+    }
+  },
+  "format": "agora-review-candidate-v2",
+  "generator_sha256": "32cd59aeb17da76dfd98e10cee9862b20735dbe60d3bc0ff5822377fe87d59eb",
+  "policy_sha256": "d173a8e45af70ea7c419c1fdf52e375f017ef3a5bf36123d5b7799c1a2b2b472",
+  "relation_counts": {
+    "crash_record": 848,
+    "dataset": 5,
+    "dataset_version": 6,
+    "derivation_input": 15264,
+    "evidence": 38094,
+    "geography": 1789,
+    "geography_boundary": 3392,
+    "indicator": 22,
+    "observation": 37246,
+    "observation_series": 22,
+    "organization": 44650,
+    "organization_snapshot": 44650,
+    "period": 2,
+    "source_asset": 32,
+    "source_record": 159993,
+    "uncertainty_method": 3
+  },
+  "status": "proposed file contract; zero database-loaded rows"
+}

@@ -1,0 +1,59 @@
+{
+  "run_id": "20261029T061000785024Z-irs",
+  "source": "irs",
+  "publisher": "Internal Revenue Service",
+  "release": "Indiana EO BMF; live snapshot pinned by retrieval time and SHA256",
+  "started_at": "2026-10-29T06:10:00.785146+00:00",
+  "status": "failed",
+  "assets": [
+    {
+      "name": "source.csv",
+      "request_url_redacted": "https://www.irs.gov/pub/irs-soi/eo_in.csv",
+      "format": "csv",
+      "role": "data",
+      "retrieval_started_at": "2026-10-29T06:10:00.785706+00:00",
+      "status": "failed",
+      "error_class": "URLError",
+      "failed_at": "2026-10-29T06:10:00.962881+00:00"
+    },
+    {
+      "name": "landing.html",
+      "request_url_redacted": "https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf",
+      "format": "html",
+      "role": "documentation",
+      "retrieval_started_at": "2026-10-29T06:10:00.963971+00:00",
+      "status": "failed",
+      "error_class": "URLError",
+      "failed_at": "2026-10-29T06:10:00.998749+00:00"
+    },
+    {
+      "name": "dictionary.pdf",
+      "request_url_redacted": "https://www.irs.gov/pub/irs-soi/eo-info.pdf",
+      "format": "pdf",
+      "role": "documentation",
+      "retrieval_started_at": "2026-10-29T06:10:00.999552+00:00",
+      "status": "failed",
+      "error_class": "URLError",
+      "failed_at": "2026-10-29T06:10:01.035111+00:00"
+    },
+    {
+      "name": "terms.html",
+      "request_url_redacted": "https://www.irs.gov/about-irs/use-of-content-from-irsgov",
+      "format": "html",
+      "role": "documentation",
+      "retrieval_started_at": "2026-10-29T06:10:01.035919+00:00",
+      "status": "failed",
+      "error_class": "URLError",
+      "failed_at": "2026-10-29T06:10:01.070915+00:00"
+    }
+  ],
+  "dictionary_url": "https://www.irs.gov/pub/irs-soi/eo-info.pdf",
+  "reuse_url": "https://www.irs.gov/about-irs/use-of-content-from-irsgov",
+  "reuse_review": "pending; see source inventory",
+  "python_version": "3.14.2",
+  "acquisition_script_sha256": "79bff1afe4a41ee7f09e4ab06fc41752734399b16465e409213cf6984d6516f4",
+  "source_catalog_sha256": "85516004910236bb348a559d96cff220c81433a1350cd7caa7d288e5bbb01b29",
+  "error_class": "URLError",
+  "finished_at": "2026-10-29T06:10:01.071742+00:00",
+  "documentation_complete": false
+}

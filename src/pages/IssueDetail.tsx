@@ -1,0 +1,22 @@
+import { useEffect, useState } from 'react'
+import { Link, useParams } from 'react-router-dom'
+import type { IssueDetail as IssueData } from '../api/types'
+import { api, errorMessage } from '../api/client'
+import { Feedback, SourceTrace } from '../features/common'
+import { geographyLabel } from '../features/labels'
+import { Comments } from '../features/Comments'
+export default function IssueDetailPage() {
+  const { issueId = '' } = useParams(); const [record, setRecord] = useState<{ id: string; data?: IssueData; error?: string }>({ id: '' }); const [retry, setRetry] = useState(0); const [morePending, setMorePending] = useState(false)
+  useEffect(() => {
+    const c = new AbortController(); setRecord({ id: issueId })
+    void api.issue(issueId, c.signal).then(data => { if (!c.signal.aborted) setRecord({ id: issueId, data }) }).catch(e => { if (!c.signal.aborted) setRecord({ id: issueId, error: errorMessage(e) }) })
+    return () => c.abort()
+  }, [issueId, retry])
+  const current = record.id === issueId ? record : { id: issueId }; const data = current.data
+  const more = async () => { if (!data?.citations_next || morePending) return; setMorePending(true); try { const page = await api.citations(issueId, data.citations_next); setRecord(old => old.id === issueId && old.data ? { ...old, data: { ...old.data, citations: [...old.data.citations, ...page.items], citations_next: page.next } } : old) } catch (e) { setRecord(old => ({ ...old, error: errorMessage(e) })) } finally { setMorePending(false) } }
+  return <main className="workspace" id="main-content"><Link to="/issues">← Community issues</Link><Feedback error={current.error} loading={!data && !current.error} retry={() => setRetry(v => v + 1)} />
+    {data && <><header className="page-heading"><p className="eyebrow">PUBLISHED · ADMINISTRATOR REVIEWED</p><h1>{data.title}</h1><p className="preserve-text">{data.description}</p></header><section className="definition-panel"><h2>Where this issue applies</h2><p>{data.categories.map(c => c.name).join(' · ') || 'No category available'}</p><p>Area covered: {data.scope.map(g => geographyLabel(g.geography_id.replace(/^geo:2020:(?:tract|county):/, ''))).join(', ') || 'No local reporting scope attached; do not infer scope from citations.'}</p></section>
+      <section aria-labelledby="citations-title"><h2 id="citations-title">Facts behind this issue</h2>{data.citations.length === 0 && <p>No citations available.</p>}{data.citations.map(c => <article className="record-card" key={c.evidence_id}><p>{c.rationale}</p><SourceTrace source={c} /></article>)}{data.citations_next && <button type="button" disabled={morePending} onClick={() => void more()}>Load more citations</button>}</section>
+      <Comments issueId={issueId} /></>}
+  </main>
+}
