@@ -1,0 +1,340 @@
+{
+  "boundary": "file/synthetic contract checks only; no database/application/network connection tests",
+  "errors": 0,
+  "failures": 0,
+  "passed": 66,
+  "run": 66,
+  "skips": 0,
+  "tests": [
+    {
+      "name": "test_pipeline.ContentTests.test_duplicate_and_missing_keys_are_reported",
+      "result": "passed",
+      "what_it_verifies": "duplicate and missing keys are reported"
+    },
+    {
+      "name": "test_pipeline.ContentTests.test_exception_url_not_logged",
+      "result": "passed",
+      "what_it_verifies": "exception url not logged"
+    },
+    {
+      "name": "test_pipeline.ContentTests.test_html_rejected_as_data",
+      "result": "passed",
+      "what_it_verifies": "html rejected as data"
+    },
+    {
+      "name": "test_pipeline.ContentTests.test_irs_date_tokens_distinguish_blanks_zero_and_invalid",
+      "result": "passed",
+      "what_it_verifies": "irs date tokens distinguish blanks zero and invalid"
+    },
+    {
+      "name": "test_pipeline.ContentTests.test_json_error_not_valid_zip",
+      "result": "passed",
+      "what_it_verifies": "json error not valid zip"
+    },
+    {
+      "name": "test_pipeline.ContentTests.test_missing_measure_pairs_are_not_filled",
+      "result": "passed",
+      "what_it_verifies": "missing measure pairs are not filled"
+    },
+    {
+      "name": "test_pipeline.ContentTests.test_no_key_in_redacted_url",
+      "result": "passed",
+      "what_it_verifies": "no key in redacted url"
+    },
+    {
+      "name": "test_pipeline.ContentTests.test_ragged_csv_rejected",
+      "result": "passed",
+      "what_it_verifies": "ragged csv rejected"
+    },
+    {
+      "name": "test_pipeline.ContentTests.test_raw_bytes_and_hash",
+      "result": "passed",
+      "what_it_verifies": "raw bytes and hash"
+    },
+    {
+      "name": "test_pipeline.ContentTests.test_real_zip_structure",
+      "result": "passed",
+      "what_it_verifies": "real zip structure"
+    },
+    {
+      "name": "test_pipeline.ContentTests.test_special_numeric_values_not_cleaned",
+      "result": "passed",
+      "what_it_verifies": "special numeric values not cleaned"
+    },
+    {
+      "name": "test_pipeline.ContentTests.test_tls_verification_enabled",
+      "result": "passed",
+      "what_it_verifies": "tls verification enabled"
+    },
+    {
+      "name": "test_pipeline.ContentTests.test_truncated_dbf_rejected",
+      "result": "passed",
+      "what_it_verifies": "truncated dbf rejected"
+    },
+    {
+      "name": "test_pipeline.PaginationTests.test_changing_source_rejected",
+      "result": "passed",
+      "what_it_verifies": "changing source rejected"
+    },
+    {
+      "name": "test_pipeline.PaginationTests.test_duplicate_page_rejected",
+      "result": "passed",
+      "what_it_verifies": "duplicate page rejected"
+    },
+    {
+      "name": "test_pipeline.PaginationTests.test_incomplete_page_rejected",
+      "result": "passed",
+      "what_it_verifies": "incomplete page rejected"
+    },
+    {
+      "name": "test_pipeline.PaginationTests.test_reconciliation",
+      "result": "passed",
+      "what_it_verifies": "reconciliation"
+    },
+    {
+      "name": "test_phase2.ApplicationDesignTests.test_contribution_issue_is_derived_from_opportunity",
+      "result": "passed",
+      "what_it_verifies": "contribution issue is derived from opportunity"
+    },
+    {
+      "name": "test_phase2.ApplicationDesignTests.test_optional_reviewer_and_exactly_one_report_target",
+      "result": "passed",
+      "what_it_verifies": "optional reviewer and exactly one report target"
+    },
+    {
+      "name": "test_phase2.ApplicationDesignTests.test_reply_cycles_are_rejected",
+      "result": "passed",
+      "what_it_verifies": "reply cycles are rejected"
+    },
+    {
+      "name": "test_phase2.ApplicationDesignTests.test_same_issue_replies_and_cross_issue_rejection",
+      "result": "passed",
+      "what_it_verifies": "same issue replies and cross issue rejection"
+    },
+    {
+      "name": "test_phase2.CleaningTests.test_acs_unavailable_suppressed_not_applicable_are_distinct",
+      "result": "passed",
+      "what_it_verifies": "acs unavailable suppressed not applicable are distinct"
+    },
+    {
+      "name": "test_phase2.CleaningTests.test_burden_formula_and_retained_inputs",
+      "result": "passed",
+      "what_it_verifies": "burden formula and retained inputs"
+    },
+    {
+      "name": "test_phase2.CleaningTests.test_censoring_preserves_bounds_without_exact_values",
+      "result": "passed",
+      "what_it_verifies": "censoring preserves bounds without exact values"
+    },
+    {
+      "name": "test_phase2.CleaningTests.test_conflicting_or_unknown_annotations_are_not_used",
+      "result": "passed",
+      "what_it_verifies": "conflicting or unknown annotations are not used"
+    },
+    {
+      "name": "test_phase2.CleaningTests.test_identifier_leading_zeros_and_malformed_values",
+      "result": "passed",
+      "what_it_verifies": "identifier leading zeros and malformed values"
+    },
+    {
+      "name": "test_phase2.CleaningTests.test_invalid_component_and_overlarge_numerator",
+      "result": "passed",
+      "what_it_verifies": "invalid component and overlarge numerator"
+    },
+    {
+      "name": "test_phase2.CleaningTests.test_irs_missing_zero_and_invalid_dates",
+      "result": "passed",
+      "what_it_verifies": "irs missing zero and invalid dates"
+    },
+    {
+      "name": "test_phase2.CleaningTests.test_missing_is_distinct_from_numeric_zero",
+      "result": "passed",
+      "what_it_verifies": "missing is distinct from numeric zero"
+    },
+    {
+      "name": "test_phase2.CleaningTests.test_moe_specials_are_not_negative_uncertainty",
+      "result": "passed",
+      "what_it_verifies": "moe specials are not negative uncertainty"
+    },
+    {
+      "name": "test_phase2.CleaningTests.test_signed_financial_values_and_invalid_numbers",
+      "result": "passed",
+      "what_it_verifies": "signed financial values and invalid numbers"
+    },
+    {
+      "name": "test_phase2.CleaningTests.test_stable_identifiers_and_canonical_order",
+      "result": "passed",
+      "what_it_verifies": "stable identifiers and canonical order"
+    },
+    {
+      "name": "test_phase2.CleaningTests.test_zero_and_negative_denominators_produce_no_rate",
+      "result": "passed",
+      "what_it_verifies": "zero and negative denominators produce no rate"
+    },
+    {
+      "name": "test_phase2.IntegrationTests.test_both_unmatched_sets_are_retained",
+      "result": "passed",
+      "what_it_verifies": "both unmatched sets are retained"
+    },
+    {
+      "name": "test_phase2.IntegrationTests.test_declared_crs_is_checked_not_guessed_from_coordinates",
+      "result": "passed",
+      "what_it_verifies": "declared crs is checked not guessed from coordinates"
+    },
+    {
+      "name": "test_phase2.IntegrationTests.test_duplicate_and_missing_candidate_keys_fail",
+      "result": "passed",
+      "what_it_verifies": "duplicate and missing candidate keys fail"
+    },
+    {
+      "name": "test_phase2.IntegrationTests.test_duplicate_join_parent_and_orphans_fail",
+      "result": "passed",
+      "what_it_verifies": "duplicate join parent and orphans fail"
+    },
+    {
+      "name": "test_phase2.IntegrationTests.test_invalid_polygon_repair_is_explicit_and_raw_is_unchanged",
+      "result": "passed",
+      "what_it_verifies": "invalid polygon repair is explicit and raw is unchanged"
+    },
+    {
+      "name": "test_phase2.IntegrationTests.test_join_preserves_grain_instead_of_fanout",
+      "result": "passed",
+      "what_it_verifies": "join preserves grain instead of fanout"
+    },
+    {
+      "name": "test_phase2.IntegrationTests.test_lineage_checksum_detects_changed_raw_bytes",
+      "result": "passed",
+      "what_it_verifies": "lineage checksum detects changed raw bytes"
+    },
+    {
+      "name": "test_phase2.LineageAndDesignTests.test_conceptual_keys_isa_and_ternary_citation_are_explicit",
+      "result": "passed",
+      "what_it_verifies": "conceptual keys isa and ternary citation are explicit"
+    },
+    {
+      "name": "test_phase2.LineageAndDesignTests.test_fd_worksheet_uses_semantic_alternate_keys",
+      "result": "passed",
+      "what_it_verifies": "fd worksheet uses semantic alternate keys"
+    },
+    {
+      "name": "test_phase2.LineageAndDesignTests.test_wrong_capture_or_excluded_lineage_is_rejected",
+      "result": "passed",
+      "what_it_verifies": "wrong capture or excluded lineage is rejected"
+    },
+    {
+      "name": "test_phase2.ProductionAcceptanceTests.test_absent_cdc_footnotes_are_not_invented",
+      "result": "passed",
+      "what_it_verifies": "absent cdc footnotes are not invented"
+    },
+    {
+      "name": "test_phase2.ProductionAcceptanceTests.test_actual_keys_lineage_integrity_and_source_reconciliation",
+      "result": "passed",
+      "what_it_verifies": "actual keys lineage integrity and source reconciliation"
+    },
+    {
+      "name": "test_phase2.ProductionAcceptanceTests.test_all_geographies_kept_and_missing_cdc_not_filled",
+      "result": "passed",
+      "what_it_verifies": "all geographies kept and missing cdc not filled"
+    },
+    {
+      "name": "test_phase2.ProductionAcceptanceTests.test_all_pinned_outputs_and_manifests_repeat_byte_for_byte",
+      "result": "passed",
+      "what_it_verifies": "all pinned outputs and manifests repeat byte for byte"
+    },
+    {
+      "name": "test_phase2.ProductionAcceptanceTests.test_both_polygon_layers_valid_and_vintage_difference_visible",
+      "result": "passed",
+      "what_it_verifies": "both polygon layers valid and vintage difference visible"
+    },
+    {
+      "name": "test_phase2.ProductionAcceptanceTests.test_censored_and_unavailable_estimates_never_become_exact_numbers",
+      "result": "passed",
+      "what_it_verifies": "censored and unavailable estimates never become exact numbers"
+    },
+    {
+      "name": "test_phase2.ProductionAcceptanceTests.test_county_crash_counts_do_not_fanout",
+      "result": "passed",
+      "what_it_verifies": "county crash counts do not fanout"
+    },
+    {
+      "name": "test_phase2.ProductionAcceptanceTests.test_exact_scope_counts_and_five_substantive_relations",
+      "result": "passed",
+      "what_it_verifies": "exact scope counts and five substantive relations"
+    },
+    {
+      "name": "test_phase2.ProductionAcceptanceTests.test_no_address_or_fake_civic_activity",
+      "result": "passed",
+      "what_it_verifies": "no address or fake civic activity"
+    },
+    {
+      "name": "test_contract.ContractTests.test_actual_candidate_keys_and_referential_integrity",
+      "result": "passed",
+      "what_it_verifies": "actual candidate keys and referential integrity"
+    },
+    {
+      "name": "test_contract.ContractTests.test_all_original_relations_have_reasoned_placement",
+      "result": "passed",
+      "what_it_verifies": "all original relations have reasoned placement"
+    },
+    {
+      "name": "test_contract.ContractTests.test_comment_conditional_dependency_is_not_mislabeled_bcnf",
+      "result": "passed",
+      "what_it_verifies": "comment conditional dependency is not mislabeled bcnf"
+    },
+    {
+      "name": "test_contract.ContractTests.test_crash_projection_retains_identity_county_unknown_time",
+      "result": "passed",
+      "what_it_verifies": "crash projection retains identity county unknown time"
+    },
+    {
+      "name": "test_contract.ContractTests.test_derived_roles_denom_and_same_grain",
+      "result": "passed",
+      "what_it_verifies": "derived roles denom and same grain"
+    },
+    {
+      "name": "test_contract.ContractTests.test_directed_connections_and_no_fake_provider_or_activity",
+      "result": "passed",
+      "what_it_verifies": "directed connections and no fake provider or activity"
+    },
+    {
+      "name": "test_contract.ContractTests.test_geographic_vintage_gate_and_unmatched_sets_preserved",
+      "result": "passed",
+      "what_it_verifies": "geographic vintage gate and unmatched sets preserved"
+    },
+    {
+      "name": "test_contract.ContractTests.test_observation_projection_preserves_values_uncertainty_and_lineage",
+      "result": "passed",
+      "what_it_verifies": "observation projection preserves values uncertainty and lineage"
+    },
+    {
+      "name": "test_contract.ContractTests.test_proposed_contribution_ownership_xor_and_edit_delete_boundary",
+      "result": "passed",
+      "what_it_verifies": "proposed contribution ownership xor and edit delete boundary"
+    },
+    {
+      "name": "test_contract.ContractTests.test_repeat_and_accepted_bundle_unchanged",
+      "result": "passed",
+      "what_it_verifies": "repeat and accepted bundle unchanged"
+    },
+    {
+      "name": "test_contract.ContractTests.test_role_key_allows_same_component_in_two_roles",
+      "result": "passed",
+      "what_it_verifies": "role key allows same component in two roles"
+    },
+    {
+      "name": "test_contract.ContractTests.test_schema_keys_and_no_generic_domain_placeholders",
+      "result": "passed",
+      "what_it_verifies": "schema keys and no generic domain placeholders"
+    },
+    {
+      "name": "test_contract.ContractTests.test_scope_is_explicit_and_city_or_citations_are_not_scope",
+      "result": "passed",
+      "what_it_verifies": "scope is explicit and city or citations are not scope"
+    },
+    {
+      "name": "test_contract.ContractTests.test_units_periods_universes_and_censoring_survive_exactly",
+      "result": "passed",
+      "what_it_verifies": "units periods universes and censoring survive exactly"
+    }
+  ]
+}

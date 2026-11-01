@@ -1,0 +1,32 @@
+{
+  "checked_at_utc": "2026-10-31T19:05:09.923455+00:00",
+  "mode": "actual isolated PostgreSQL read-only transaction; no content changes",
+  "counts": {
+    "observation": 33854,
+    "geography": 1789,
+    "geography_boundary": 1696,
+    "indicator": 20,
+    "crash_record": 848,
+    "app_user": 0,
+    "admin": 0,
+    "issue": 0,
+    "comment": 0,
+    "category": 0
+  },
+  "ordinary_numeric_observations": 33738,
+  "conservative_substantive_total": 38091,
+  "migration_hashes": {
+    "0001_foundation.sql": "5775a8c440b050233041d168fb82eb29137451b81ec7da85721880336e0f850c",
+    "0002_integrity.sql": "5f5c3b57a4c46bf943af500fe9d1ef3928c8cbcf069fcd8912ba5f36b3e4c561",
+    "0003_read_tools_and_roles.sql": "af6106139b12a061df019d0ad85d11ba46dc95d1788cf1868c08021d1608d91e",
+    "0004_reviewed_deletion_actions.sql": "22e426c3262c4eabb3212f52437595b945b1760e10c6e429d7d28803e5776248",
+    "0005_preserve_geometry_status.sql": "d2f3b022d7f3210df801602d039a269d9f978321b9909f7f391bed132a35ecf3",
+    "0006_semantic_source_keys.sql": "11087e15e387b6f237de04b450f5d41abe4780509a4c162e1db7fb323dd30686",
+    "0007_nonempty_anchor_keys.sql": "bf12e6d90f33e537b4b3a8ed53d017baaf31571d670823949ffe925472832294",
+    "0008_stage3_fars_year.sql": "1f45469e5e2faff74f41c856f5931b446da681bdaaeff8bb28184d9959041c77",
+    "0009_publication_protocol.sql": "096acee2fe9b0d519bfbfe6773accb7c36beed7b946c34b45a030bf9816c9bde",
+    "0010_backend_runtime.sql": "1548a50dd60247697dfd718265551c54b68a20623dccf070d7848c3d8e21f22f",
+    "0011_auth_subject_retirement.sql": "137b9a32f201ae3d5160983c8c4e8a4dc01d90a7a3559fc793758a7cf144569f",
+    "0012_comment_ownership.sql": "73d4747453e9b73976d34d7d586508e4de351e19af021865f388ac64406eef48"
+  }
+}

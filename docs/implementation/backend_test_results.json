@@ -1,0 +1,210 @@
+{
+  "elapsed_seconds": 9.034,
+  "environment": "Actual restricted local PostgreSQL login + ASGI HTTP integration; signed test-only tokens/mocked fixed-origin JWKS; controllable monotonic clock, no sleep-based retry tests.",
+  "errors": 0,
+  "failures": 0,
+  "hosted_supabase_verified": false,
+  "passed": 44,
+  "skips": 0,
+  "test_sources": [
+    {
+      "bytes": 1427,
+      "path": "tests/backend/run_tests.py",
+      "sha256": "337172c78b1ce6487768e623a2c8d1c8451e8f4aeba5ced00a5672b396d247c9"
+    },
+    {
+      "bytes": 395,
+      "path": "tests/backend/support.py",
+      "sha256": "9fdd86366224f8a36484d1aa44f1ddecf5857736b0ca6348237c6b827afda00d"
+    },
+    {
+      "bytes": 29013,
+      "path": "tests/backend/test_api.py",
+      "sha256": "eb1bf1af0befa18c60e8fb3d92ec48e97b16ccdf0ce6a399bcc9bf023f75adc6"
+    },
+    {
+      "bytes": 5115,
+      "path": "tests/backend/test_auth.py",
+      "sha256": "37199b326b02267348e3229da9eb3af9192a5e46e431f0366f843a813ace4bf3"
+    }
+  ],
+  "tests": [
+    {
+      "name": "test_api.BackendTests.test_actual_tcp_login_and_role_flags",
+      "result": "passed"
+    },
+    {
+      "name": "test_api.BackendTests.test_auth_unconfigured_fails_closed_but_health_is_public",
+      "result": "passed"
+    },
+    {
+      "name": "test_api.BackendTests.test_cors_and_input_limits",
+      "result": "passed"
+    },
+    {
+      "name": "test_api.BackendTests.test_county_evidence_pagination_and_citation_cursor",
+      "result": "passed"
+    },
+    {
+      "name": "test_api.BackendTests.test_duplicate_username_different_subject_is_conflict",
+      "result": "passed"
+    },
+    {
+      "name": "test_api.BackendTests.test_evidence_values_uncertainty_provenance_and_no_float_rounding",
+      "result": "passed"
+    },
+    {
+      "name": "test_api.BackendTests.test_failed_transaction_rolls_back_comment_and_request_reservation",
+      "result": "passed"
+    },
+    {
+      "name": "test_api.BackendTests.test_fars_count_without_fanout",
+      "result": "passed"
+    },
+    {
+      "name": "test_api.BackendTests.test_forged_owner_admin_publication_and_moderation_fields_rejected",
+      "result": "passed"
+    },
+    {
+      "name": "test_api.BackendTests.test_health_readiness_do_not_disclose_target",
+      "result": "passed"
+    },
+    {
+      "name": "test_api.BackendTests.test_hidden_comments_and_private_profile_fields_not_public",
+      "result": "passed"
+    },
+    {
+      "name": "test_api.BackendTests.test_idempotency_replay_mismatch_and_deleted_reservation",
+      "result": "passed"
+    },
+    {
+      "name": "test_api.BackendTests.test_identity_responses_and_sensitive_errors_are_no_store",
+      "result": "passed"
+    },
+    {
+      "name": "test_api.BackendTests.test_identity_unlink_requires_retirement_reservation_and_stable_subject",
+      "result": "passed"
+    },
+    {
+      "name": "test_api.BackendTests.test_inactive_missing_and_retired_subjects_fail_writes",
+      "result": "passed"
+    },
+    {
+      "name": "test_api.BackendTests.test_indicators_and_geography_pagination",
+      "result": "passed"
+    },
+    {
+      "name": "test_api.BackendTests.test_jwks_rotation_refresh_expiry_failure_and_unknown_kid",
+      "result": "passed"
+    },
+    {
+      "name": "test_api.BackendTests.test_live_suspension_and_deleted_identity_block_writes_and_reprovision",
+      "result": "passed"
+    },
+    {
+      "name": "test_api.BackendTests.test_missing_invalid_expired_wrong_issuer_audience_and_role_tokens",
+      "result": "passed"
+    },
+    {
+      "name": "test_api.BackendTests.test_other_owner_cannot_edit_or_delete",
+      "result": "passed"
+    },
+    {
+      "name": "test_api.BackendTests.test_parameterization_blocks_injection_and_public_drafts",
+      "result": "passed"
+    },
+    {
+      "name": "test_api.BackendTests.test_personalized_comment_listing_rejects_inactive_and_bad_auth_without_downgrade",
+      "result": "passed"
+    },
+    {
+      "name": "test_api.BackendTests.test_personalized_comments_use_subject_not_same_display_name",
+      "result": "passed"
+    },
+    {
+      "name": "test_api.BackendTests.test_pooled_identity_cleared_after_success_and_failure",
+      "result": "passed"
+    },
+    {
+      "name": "test_api.BackendTests.test_profile_provisioning_idempotent_canonical_and_no_admin_signup",
+      "result": "passed"
+    },
+    {
+      "name": "test_api.BackendTests.test_public_issue_visibility_and_citation_search",
+      "result": "passed"
+    },
+    {
+      "name": "test_api.BackendTests.test_real_overlapping_comment_write_conflict_is_bounded",
+      "result": "passed"
+    },
+    {
+      "name": "test_api.BackendTests.test_repeated_pool_checkouts_survive_discard_without_stale_prepared_statements",
+      "result": "passed"
+    },
+    {
+      "name": "test_api.BackendTests.test_role_reset_and_escalation_cannot_gain_owner",
+      "result": "passed"
+    },
+    {
+      "name": "test_api.BackendTests.test_root_comment_create_edit_delete_ownership_and_preconditions",
+      "result": "passed"
+    },
+    {
+      "name": "test_api.BackendTests.test_rs256_permitted_algorithm_with_real_signature",
+      "result": "passed"
+    },
+    {
+      "name": "test_api.BackendTests.test_runtime_cannot_mutate_evidence_admin_issue_or_read_private_tables",
+      "result": "passed"
+    },
+    {
+      "name": "test_api.BackendTests.test_runtime_credential_is_trusted_to_set_subject_not_independent_identity",
+      "result": "passed"
+    },
+    {
+      "name": "test_api.BackendTests.test_signature_algorithm_and_token_controlled_key_urls_rejected",
+      "result": "passed"
+    },
+    {
+      "name": "test_api.BackendTests.test_stale_write_and_missing_precondition_rejected",
+      "result": "passed"
+    },
+    {
+      "name": "test_api.BackendTests.test_unknown_kid_and_duplicate_key_set_fail_closed",
+      "result": "passed"
+    },
+    {
+      "name": "test_api.BackendTests.test_username_ascii_canonicalization_and_query_bounds",
+      "result": "passed"
+    },
+    {
+      "name": "test_api.BackendTests.test_wrong_runtime_password_has_no_bootstrap_fallback",
+      "result": "passed"
+    },
+    {
+      "name": "test_auth.JwksRetryTests.test_concurrent_expired_failure_is_single_flight",
+      "result": "passed"
+    },
+    {
+      "name": "test_auth.JwksRetryTests.test_concurrent_expired_success_is_single_flight",
+      "result": "passed"
+    },
+    {
+      "name": "test_auth.JwksRetryTests.test_expired_keys_never_served_during_failure_or_recovery_before_backoff",
+      "result": "passed"
+    },
+    {
+      "name": "test_auth.JwksRetryTests.test_failed_unknown_kid_refresh_cannot_storm_upstream",
+      "result": "passed"
+    },
+    {
+      "name": "test_auth.JwksRetryTests.test_initial_failures_are_globally_throttled_and_backoff_is_capped",
+      "result": "passed"
+    },
+    {
+      "name": "test_auth.JwksRetryTests.test_unknown_kid_refresh_and_successful_rotation_are_rate_limited",
+      "result": "passed"
+    }
+  ],
+  "tests_run": 44
+}

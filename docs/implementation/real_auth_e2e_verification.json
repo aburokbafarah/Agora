@@ -1,0 +1,79 @@
+{
+  "recorded_at_utc": "2026-10-31T02:29:55.416279+00:00",
+  "frontend_tests": 33,
+  "backend_tests": 44,
+  "actual_public_browser_tests": 3,
+  "typecheck": "passed",
+  "build": "passed; existing main chunk warning ~749 kB",
+  "live_supabase_verified": false,
+  "genuine_authenticated_browser_crud_verified": false,
+  "issue_published": false,
+  "administrator_designated": false,
+  "migration_checksums": [
+    {
+      "path": "db/migrations/0001_foundation.sql",
+      "sha256": "5775a8c440b050233041d168fb82eb29137451b81ec7da85721880336e0f850c",
+      "matches_prior_review": true
+    },
+    {
+      "path": "db/migrations/0002_integrity.sql",
+      "sha256": "5f5c3b57a4c46bf943af500fe9d1ef3928c8cbcf069fcd8912ba5f36b3e4c561",
+      "matches_prior_review": true
+    },
+    {
+      "path": "db/migrations/0003_read_tools_and_roles.sql",
+      "sha256": "af6106139b12a061df019d0ad85d11ba46dc95d1788cf1868c08021d1608d91e",
+      "matches_prior_review": true
+    },
+    {
+      "path": "db/migrations/0004_reviewed_deletion_actions.sql",
+      "sha256": "22e426c3262c4eabb3212f52437595b945b1760e10c6e429d7d28803e5776248",
+      "matches_prior_review": true
+    },
+    {
+      "path": "db/migrations/0005_preserve_geometry_status.sql",
+      "sha256": "d2f3b022d7f3210df801602d039a269d9f978321b9909f7f391bed132a35ecf3",
+      "matches_prior_review": true
+    },
+    {
+      "path": "db/migrations/0006_semantic_source_keys.sql",
+      "sha256": "11087e15e387b6f237de04b450f5d41abe4780509a4c162e1db7fb323dd30686",
+      "matches_prior_review": true
+    },
+    {
+      "path": "db/migrations/0007_nonempty_anchor_keys.sql",
+      "sha256": "bf12e6d90f33e537b4b3a8ed53d017baaf31571d670823949ffe925472832294",
+      "matches_prior_review": true
+    },
+    {
+      "path": "db/migrations/0008_stage3_fars_year.sql",
+      "sha256": "1f45469e5e2faff74f41c856f5931b446da681bdaaeff8bb28184d9959041c77",
+      "matches_prior_review": true
+    },
+    {
+      "path": "db/migrations/0009_publication_protocol.sql",
+      "sha256": "096acee2fe9b0d519bfbfe6773accb7c36beed7b946c34b45a030bf9816c9bde",
+      "matches_prior_review": true
+    },
+    {
+      "path": "db/migrations/0010_backend_runtime.sql",
+      "sha256": "1548a50dd60247697dfd718265551c54b68a20623dccf070d7848c3d8e21f22f",
+      "matches_prior_review": true
+    },
+    {
+      "path": "db/migrations/0011_auth_subject_retirement.sql",
+      "sha256": "137b9a32f201ae3d5160983c8c4e8a4dc01d90a7a3559fc793758a7cf144569f",
+      "matches_prior_review": true
+    },
+    {
+      "path": "db/migrations/0012_comment_ownership.sql",
+      "sha256": "73d4747453e9b73976d34d7d586508e4de351e19af021865f388ac64406eef48",
+      "matches_prior_review": true
+    }
+  ],
+  "stage3_manifest_sha256": "0cd763cc9e3265196d425a73135b7b9720690f42663c2dfda27a43ac2f10647e",
+  "source_count_evidence": "backend_reconciliation.json; backend test teardown verifies imported content and removes fixtures",
+  "conservative_substantive_count": 38091,
+  "screenshots": "real_auth_public_screenshots; public only, desktop/mobile inspected",
+  "prior_31_15_87_sql_regression_groups": "historical saved results; not rerun this phase"
+}

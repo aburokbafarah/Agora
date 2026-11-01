@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1260" viewBox="0 0 1800 1260">
+<rect width="100%" height="100%" fill="#fbfcfe"/>
+<metadata>model_version=closure-v1; conceptual_sha256=c9ac97e9959c23f2eac1fac349b2b27640c057c1f60179b1570bed8eb8968889; relational_sha256=8cef809c6831eb9c2885daa1f97bac9eab72f081ff1d3b518918762c32d588ec</metadata>
+<defs><marker id="one" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#243b5a" stroke-width="1.5"/></marker></defs>
+<text x="65" y="55" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="30" fill="#172338">AGORA · closure-v1 · E/R · 05 provenance</text>
+<text x="65" y="95" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" fill="#172338">Repeated boxes denote the same entity set across modules. Attributes are conceptual; there are no FK columns.</text>
+<text x="65" y="125" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#172338">Underlined key · double box/diamond = weak/support · triangle points to superclass · filled dot = exactly-one target</text>
+<text x="65" y="155" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#172338">Endpoint (min,max) labels are participation counts for one endpoint instance. Cross-relationship constraints: conceptual_model.json.</text>
+<rect x="50" y="190" width="470" height="230" rx="2" fill="#fff7d4" stroke="#52647b" stroke-width="2"/>
+<text x="68" y="221" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" fill="#172338">DatasetVersion</text>
+<line x1="50" y1="235" x2="520" y2="235" stroke="#52647b"/>
+<text x="68" y="258" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338" text-decoration="underline">version_id</text>
+<text x="68" y="279" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">release_label</text>
+<text x="68" y="300" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">captured_at</text>
+<text x="68" y="321" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">geographic_basis</text>
+<text x="68" y="342" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">declared_crs (geometry captures only)</text>
+<rect x="1280" y="190" width="470" height="230" rx="2" fill="#fff7d4" stroke="#52647b" stroke-width="2"/>
+<text x="1298" y="221" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" fill="#172338">Dataset</text>
+<line x1="1280" y1="235" x2="1750" y2="235" stroke="#52647b"/>
+<text x="1298" y="258" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338" text-decoration="underline">dataset_id</text>
+<text x="1298" y="279" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">namespace</text>
+<text x="1298" y="300" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">name</text>
+<text x="1298" y="321" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">publisher</text>
+<polygon points="900,237 1110,282 900,327 690,282" fill="#e9eff9" stroke="#52647b" stroke-width="2"/>
+<text x="900" y="288" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" fill="#172338">HasVersion</text>
+<line x1="520" y1="282" x2="690" y2="282" stroke="#243b5a" stroke-width="2"/>
+<text x="605.0" y="264" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">(1,1)</text>
+<line x1="1110" y1="282" x2="1280" y2="282" stroke="#243b5a" stroke-width="2" marker-end="url(#one)"/>
+<circle cx="1280" cy="282" r="5" fill="#243b5a"/>
+<text x="1195.0" y="264" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">(0,N)</text>
+<text x="600" y="317" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" fill="#172338">DatasetVersion</text>
+<text x="1200" y="317" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" fill="#172338">Dataset</text>
+<rect x="50" y="490" width="470" height="230" rx="2" fill="#fff7d4" stroke="#52647b" stroke-width="2"/>
+<text x="68" y="521" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" fill="#172338">SourceAsset</text>
+<line x1="50" y1="535" x2="520" y2="535" stroke="#52647b"/>
+<text x="68" y="558" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338" text-decoration="underline">asset_id</text>
+<text x="68" y="575" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">asset_name</text>
+<text x="68" y="592" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">url (redacted)</text>
+<text x="68" y="609" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">sha256</text>
+<text x="68" y="626" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">byte_count</text>
+<text x="68" y="643" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">format</text>
+<text x="68" y="660" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">role</text>
+<text x="68" y="677" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">raw_path</text>
+<rect x="1280" y="490" width="470" height="230" rx="2" fill="#fff7d4" stroke="#52647b" stroke-width="2"/>
+<text x="1298" y="521" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" fill="#172338">DatasetVersion</text>
+<line x1="1280" y1="535" x2="1750" y2="535" stroke="#52647b"/>
+<text x="1298" y="558" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338" text-decoration="underline">version_id</text>
+<text x="1298" y="579" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">release_label</text>
+<text x="1298" y="600" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">captured_at</text>
+<text x="1298" y="621" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">geographic_basis</text>
+<text x="1298" y="642" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">declared_crs (geometry captures only)</text>
+<polygon points="900,537 1110,582 900,627 690,582" fill="#e9eff9" stroke="#52647b" stroke-width="2"/>
+<text x="900" y="588" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" fill="#172338">HasAsset</text>
+<line x1="520" y1="582" x2="690" y2="582" stroke="#243b5a" stroke-width="2"/>
+<text x="605.0" y="564" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">(1,1)</text>
+<line x1="1110" y1="582" x2="1280" y2="582" stroke="#243b5a" stroke-width="2" marker-end="url(#one)"/>
+<circle cx="1280" cy="582" r="5" fill="#243b5a"/>
+<text x="1195.0" y="564" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">(0,N)</text>
+<text x="600" y="617" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" fill="#172338">SourceAsset</text>
+<text x="1200" y="617" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" fill="#172338">DatasetVersion</text>
+<rect x="50" y="790" width="470" height="230" rx="2" fill="#fff7d4" stroke="#52647b" stroke-width="2"/>
+<rect x="56" y="796" width="458" height="218" fill="none" stroke="#52647b"/>
+<text x="68" y="821" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" fill="#172338">SourceRecord</text>
+<line x1="50" y1="835" x2="520" y2="835" stroke="#52647b"/>
+<text x="68" y="858" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338" text-decoration="underline">source_key (partial)</text>
+<text x="68" y="879" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">row_ordinal (alternate partial)</text>
+<text x="68" y="900" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">disposition</text>
+<text x="68" y="921" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">reason (optional)</text>
+<rect x="1280" y="790" width="470" height="230" rx="2" fill="#fff7d4" stroke="#52647b" stroke-width="2"/>
+<text x="1298" y="821" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" fill="#172338">SourceAsset</text>
+<line x1="1280" y1="835" x2="1750" y2="835" stroke="#52647b"/>
+<text x="1298" y="858" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338" text-decoration="underline">asset_id</text>
+<text x="1298" y="875" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">asset_name</text>
+<text x="1298" y="892" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">url (redacted)</text>
+<text x="1298" y="909" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">sha256</text>
+<text x="1298" y="926" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">byte_count</text>
+<text x="1298" y="943" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">format</text>
+<text x="1298" y="960" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">role</text>
+<text x="1298" y="977" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">raw_path</text>
+<polygon points="900,837 1110,882 900,927 690,882" fill="#e9eff9" stroke="#52647b" stroke-width="2"/>
+<polygon points="900,844 1092,882 900,920 708,882" fill="none" stroke="#52647b"/>
+<text x="900" y="888" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" fill="#172338">ContainsRecord</text>
+<line x1="520" y1="882" x2="690" y2="882" stroke="#243b5a" stroke-width="2"/>
+<text x="605.0" y="864" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">(1,1)</text>
+<line x1="1110" y1="882" x2="1280" y2="882" stroke="#243b5a" stroke-width="2" marker-end="url(#one)"/>
+<circle cx="1280" cy="882" r="5" fill="#243b5a"/>
+<text x="1195.0" y="864" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">(0,N)</text>
+<text x="600" y="917" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" fill="#172338">SourceRecord</text>
+<text x="1200" y="917" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" fill="#172338">SourceAsset</text>
+<text x="65" y="1195" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" fill="#172338">PROPOSAL FOR REVIEW · no schema implementation · authentic source data do not create civic activity</text>
+</svg>

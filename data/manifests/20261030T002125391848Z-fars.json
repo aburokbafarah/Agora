@@ -1,0 +1,34 @@
+{
+  "run_id": "20261030T002125391848Z-fars",
+  "source": "fars",
+  "publisher": "National Highway Traffic Safety Administration",
+  "release": "FARS 2023 Final (2026-04-01); national CSV archive; Indiana accident records",
+  "started_at": "2026-10-30T00:21:25.393561+00:00",
+  "status": "documentation_only",
+  "assets": [
+    {
+      "name": "analytical-cited.pdf",
+      "request_url_redacted": "https://rosap.ntl.bts.gov/view/dot/89797/dot_89797_DS1.pdf",
+      "format": "multipart_body",
+      "role": "documentation",
+      "status": "acquired",
+      "path": "data/raw/20261030T002125391848Z-fars/analytical-cited.pdf",
+      "bytes": 9477370,
+      "sha256": "4b61ce569978461b48f13e8f05ccdbe95813f2c2834aac65ad387cbf31f93d6a",
+      "retrieval_method": "curl --connect-timeout 10 --max-time 30 --fail --silent --show-error; exit 0; response headers were not captured; MIME-wrapped PDF payload",
+      "download_file_mtime": "2026-10-30T00:16:07.124555+00:00",
+      "captured_at": "2026-10-30T00:21:25.403230+00:00",
+      "http_status": null,
+      "content_type": null
+    }
+  ],
+  "dictionary_url": "https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/813695",
+  "reuse_url": "https://www.nhtsa.gov/about-nhtsa/terms-use",
+  "reuse_review": "pending; see source inventory",
+  "python_version": "3.14.2",
+  "acquisition_script_sha256": "6fa98c55f64f7fb0779495b4d56f8e64667e854d2807904698ff68e0e0538805",
+  "source_catalog_sha256": "9f3b5de3bfea34e8ac54473bbbc489f7c81fcd7cd71b11dfac9c0b9b6b1ffb9b",
+  "documentation_complete": true,
+  "finished_at": "2026-10-30T00:21:25.403238+00:00",
+  "purpose": "Preserve analytical manual cited by 2023 release notes; historical 2023 code tables reviewed"
+}

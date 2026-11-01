@@ -1,0 +1,160 @@
+{
+  "archive_bytes": 14756116,
+  "archive_path": "data/curated/review-v3-audit.tar.gz",
+  "archive_sha256": "5a600943e2042e368a25a4755a2f6922790cc02f49effc29b359ddbeef3cc529",
+  "members": {
+    "data/curated/phase2-v1-final/crash.jsonl": {
+      "bytes": 99216,
+      "sha256": "3ddc461cc3a17b5851a2662079877bd0699926a7f5781c32a34f4ae417efd99c"
+    },
+    "data/curated/phase2-v1-final/crs.jsonl": {
+      "bytes": 419,
+      "sha256": "b44fc068f2b706739356e2c3d84d80a1dda960cf0f205b104613888ad8040a3d"
+    },
+    "data/curated/phase2-v1-final/curation_release.jsonl": {
+      "bytes": 346,
+      "sha256": "7414ed1b94b4f5d88f9af116174608ab65f1f3d4016c756e44939790017418aa"
+    },
+    "data/curated/phase2-v1-final/derived_observation.jsonl": {
+      "bytes": 750653,
+      "sha256": "8917c1f0ac9676281b5d62dd80ad5f98ad7c8abb6337c430118f0e3774de3189"
+    },
+    "data/curated/phase2-v1-final/geographic_identifier_sets.json": {
+      "bytes": 73241,
+      "sha256": "d33489d88f35260c2dd0878f78665d4660ea0fb5ceaae32fb072ec6a04266b4a"
+    },
+    "data/curated/phase2-v1-final/geography_alignment.jsonl": {
+      "bytes": 1089168,
+      "sha256": "dcfdd71562221a2989aae70c12445035645eab1bac26d248a3c89e4344d66b36"
+    },
+    "data/curated/phase2-v1-final/geography_scheme.jsonl": {
+      "bytes": 326,
+      "sha256": "f2941e86a17dbfb5b46caabffb83f995115be31eec5310b6bdfddd67f987f1aa"
+    },
+    "data/curated/phase2-v1-final/geography_scope.jsonl": {
+      "bytes": 149037,
+      "sha256": "a5060367c1784fa41fc1313e0806efbd3873edf07ad4eddd80d92a1d3265d27d"
+    },
+    "data/curated/phase2-v1-final/geography_validation.json": {
+      "bytes": 260367,
+      "sha256": "656941981d09806c926bb4c35551805df76d7b90a62dc763300fa6ab48274908"
+    },
+    "data/curated/phase2-v1-final/geometry_layer.jsonl": {
+      "bytes": 248,
+      "sha256": "b2eb3dbed7c6dee894a03742caebb4ac8b50a09a01404f5a576c2b9ce569742d"
+    },
+    "data/curated/phase2-v1-final/indicator_source.jsonl": {
+      "bytes": 2701,
+      "sha256": "32fc984ed4e4eaa069beabfac66b140652c613cfbc1fe5e439d9bbb456ccc7e7"
+    },
+    "data/curated/phase2-v1-final/manifest.json": {
+      "bytes": 13931,
+      "sha256": "6bdad7f609206f9fd55b282dbe7386bdd137c4219564f4e5f1b053f4f78515c7"
+    },
+    "data/curated/phase2-v1-final/observation_uncertainty.jsonl": {
+      "bytes": 6700902,
+      "sha256": "2dccaf350138c97e80488e5d32edd1f2a57c927a63334f845d6bb802a674f2c4"
+    },
+    "data/curated/phase2-v1-final/quality_summary.json": {
+      "bytes": 472,
+      "sha256": "1ef956272030d73561c4b1bb810b3414abd4f93c1a1399a930d8c8bf4137aabd"
+    },
+    "data/curated/phase2-v1-final/quality_warning.jsonl": {
+      "bytes": 7893236,
+      "sha256": "bb0ea3871907f9d30723529962b1d5c30c49621ce0e59c2d128db24638a85996"
+    },
+    "data/curated/phase2-v1-final/reconciliation.json": {
+      "bytes": 770,
+      "sha256": "4fd29731f72817ef72fc408af7ea052dc634ae63cd3384afb4d311d02e9880f4"
+    },
+    "data/curated/phase2-v1-final/scope.jsonl": {
+      "bytes": 146,
+      "sha256": "8d6437f26577faf756a24163db96bb48abef6f7ef77a1b512f33272c442f7f39"
+    },
+    "data/curated/phase2-v1-final/source_columns.json": {
+      "bytes": 4058,
+      "sha256": "71cf61dc230c7200aa87c7884d1b56da15fcf7bd903ba00d7fea0389e05a7213"
+    },
+    "data/curated/phase2-v1-final/source_observation.jsonl": {
+      "bytes": 5992158,
+      "sha256": "7e7e96c2dd7cc813f35cfcd899a46a4eebafe9f73a625275e5fab035858587ad"
+    },
+    "data/curated/phase2-v1-final/source_value.jsonl": {
+      "bytes": 106155994,
+      "sha256": "b7c9a0588a90129810f20e5ac444acfc37fb5cae0f7c0f7848052449a51f8783"
+    },
+    "data/curated/phase2-v1-final/transformation.jsonl": {
+      "bytes": 312,
+      "sha256": "d1b7f6aec08cd628efd8df02a84821186b3b4f1550d721d762f7c7effc39b6e6"
+    },
+    "data/phase2_rules.json": {
+      "bytes": 1983,
+      "sha256": "a6967ec26d26c66b190b9643c292009046c89b55c07a3e1b706e675f6049a7fa"
+    },
+    "docs/data/PHASE2_MAPPING.json": {
+      "bytes": 61574,
+      "sha256": "e5b1137e3bcee9acdb5275649b5e156ea9571b4ceb72bf442130c9b9425c9060"
+    },
+    "docs/data/cdc_measure_acceptance.json": {
+      "bytes": 19632,
+      "sha256": "53205ebb65cf62c5450767464c0821e25c496fb77d3b98e7da9980eb2b87bf58"
+    },
+    "docs/review/model/baseline_conceptual.json": {
+      "bytes": 42008,
+      "sha256": "d5648d33a500d7850589fde6b3e811a872d2d9830dbaadeb09e1858ebd8bcf66"
+    },
+    "docs/review/model/baseline_relational.json": {
+      "bytes": 172982,
+      "sha256": "92336a71ada1fffc1cafd7ac0d60b7b72ca7caeef0a43f67a72f0d85d67edc38"
+    },
+    "docs/review/official_candidates.json": {
+      "bytes": 8704,
+      "sha256": "1772cea535fe2b3b01f5295bbd003fa0ab3bbbf686f006669c278eb0878cf336"
+    },
+    "scripts/review/archive_audit.py": {
+      "bytes": 2166,
+      "sha256": "56890717cfa2138fcb112260e7a723adff242fe93fe442ed1e868d28eeec15a1"
+    },
+    "scripts/review/consolidate.py": {
+      "bytes": 27071,
+      "sha256": "32cd59aeb17da76dfd98e10cee9862b20735dbe60d3bc0ff5822377fe87d59eb"
+    },
+    "scripts/review/decisions.py": {
+      "bytes": 4324,
+      "sha256": "d173a8e45af70ea7c419c1fdf52e375f017ef3a5bf36123d5b7799c1a2b2b472"
+    },
+    "scripts/review/overview.py": {
+      "bytes": 4041,
+      "sha256": "ca24ca6d9a6353df9ac7f772cb09818ad12ef95e9ffd2bf4922efd310c3a1db6"
+    },
+    "scripts/review/rationalize.py": {
+      "bytes": 9209,
+      "sha256": "1bfa3d23cdc0aab917194bccd74d77423f9d84ab05a56e4dc63858e6519c6df6"
+    },
+    "scripts/review/refine_design.py": {
+      "bytes": 3196,
+      "sha256": "8d3dfd4f09d31389da8780245f582cf07357fc19444b689c714bccadfcb412a6"
+    },
+    "scripts/review/render_model.py": {
+      "bytes": 27709,
+      "sha256": "4dac66055b4c9137f3398766f212a48ab21961bd9fb0d6293790172011a472ea"
+    },
+    "scripts/review/run_tests.py": {
+      "bytes": 908,
+      "sha256": "f49178ffe2a4913e0dbeb336ae81faec364b95ddc5395fe9e70b985b132fef12"
+    },
+    "scripts/review/test_contract.py": {
+      "bytes": 10236,
+      "sha256": "d37e8dd3da237dac9fbe6f827f5d1c650ac21a974cf901391dd77b7a46550d6d"
+    },
+    "scripts/review/verify.py": {
+      "bytes": 3667,
+      "sha256": "7afc2c646b23eb2fc60954282682624bde8f29dbfdec8c7ed7ff662d472d3b7e"
+    },
+    "scripts/review/workflows.py": {
+      "bytes": 14220,
+      "sha256": "01925b53e46a00ed5a61761d5023793818af2068bcd0e9decc4a02a7c4f540bc"
+    }
+  },
+  "status": "restricted portable local audit archive; off-device backup not performed"
+}

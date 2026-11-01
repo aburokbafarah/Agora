@@ -1,0 +1,1669 @@
+{
+  "constraints": [
+    "Every Report has exactly one FlagsComment or FlagsIssue target; reviewer is optional and must be an Admin when assigned.",
+    "A reply and its parent discuss the same Issue; no self-reply and no reply cycles.",
+    "Each Contribution uses exactly one DirectSupport or Through path. Through implies support of the Opportunity owning Issue; do not store that Issue twice.",
+    "Boundary is identified by Geography + GeometryLayer and has exactly one source record; the ternary Boundary diamond includes that source record.",
+    "Cites is a citation association identified by Issue + Evidence; each citation has exactly one real User author. the ternary Cites diamond includes that author; Issue + Evidence determines it.",
+    "OrganizationSnapshot is jointly identified by Organization + DatasetVersion; neither parent alone is sufficient.",
+    "Auth ownership is deferred. User is an application profile; password_hash is removed from the proposal. No local credentials table is introduced.",
+    "Uploads is optional: system acquisitions have no uploader; CurationRelease actor_kind=automation does not imply a human User.",
+    "LocalIssue/WorldIssue cover/exclusivity are left unspecified as in the baseline; a stronger rule is an optional product decision.",
+    "Statistic remains a manual/general Evidence subtype. Event remains an Opportunity subtype; a Crash is not an Event.",
+    "SourceValue is restricted audit context. Raw JSON is a scalar encoding; source files remain the authority.",
+    "GeographyAlignment is a ternary source-version / reporting-geography / boundary-layer association, with alignment_status. It does not assert geometric equality.",
+    "GeometryLayer is a geometry-bearing DatasetVersion ISA subset, not an entity lacking an identity; one layer per selected capture is the bounded source contract.",
+    "Recommendation policy and components determine derived score; no score, policy weights or recommendation rows are fabricated in Phase 2.",
+    "LocalIssue scope is explicit administrator declaration, never derived from Cites, Location or IRS mailing city.",
+    "Approved discoverable Opportunity needs verified coverage and provider facts; coverage must intersect its declared issue scope by identity/ancestry in a compatible scheme.",
+    "DerivationInput is weak under DerivedObservation+role. Two roles may reference the same SourceObservation; a binary relationship pair alone would not represent that.",
+    "Connects remains directed requester/addressee. No canonical unordered pair policy.",
+    "Conceptual Source/Derived ISA maps to one tagged Observation relation; no subtype tables are required. Deferred features remain in baseline files, not recommended panels.",
+    "RepliesTo is a separate relationship keyed by child Comment. Roots have no relationship row; same-issue and cycles remain cross-row assertions.",
+    "GeographyCompatibility binds a capture/geography/target/operation/revision to actual reviewer and time validity. Pending proposal rows confer no permission.",
+    "Organization internal identity is independent of nullable unique EIN. Provider identity, action coverage, route publication and slot availability are distinct.",
+    "User is a stable application profile with optional unique auth subject owned by Supabase Auth; no application password/email store. Deleted profiles retain only tombstone identity.",
+    "Publication and lifecycle decisions are recommendations pending team approval; see LIFECYCLE_CONTRACT.md."
+  ],
+  "entities": {
+    "Admin": {
+      "attributes": [
+        "user_id (inherited key)",
+        "role_active"
+      ],
+      "name": "Admin",
+      "semantic_keys": [
+        "inherited User identity"
+      ],
+      "weak": false
+    },
+    "AnalysisQuery": {
+      "attributes": [
+        "query_id",
+        "question",
+        "status",
+        "asked_at"
+      ],
+      "name": "AnalysisQuery",
+      "semantic_keys": [
+        "query_id"
+      ],
+      "weak": false
+    },
+    "AnalysisResult": {
+      "attributes": [
+        "result_no (partial)",
+        "sub_question",
+        "method",
+        "value (optional)",
+        "p_value (optional)"
+      ],
+      "name": "AnalysisResult",
+      "semantic_keys": [
+        "query + result_no"
+      ],
+      "weak": true
+    },
+    "Category": {
+      "attributes": [
+        "category_id",
+        "name",
+        "description"
+      ],
+      "name": "Category",
+      "semantic_keys": [
+        "category_id",
+        "name"
+      ],
+      "weak": false
+    },
+    "Comment": {
+      "attributes": [
+        "comment_id",
+        "body (optional only if tombstoned)",
+        "created_at",
+        "visibility_state"
+      ],
+      "name": "Comment",
+      "semantic_keys": [
+        "comment_id"
+      ],
+      "weak": false
+    },
+    "Contribution": {
+      "attributes": [
+        "contribution_id",
+        "type",
+        "hours (conditional)",
+        "notes (optional)",
+        "occurred_on"
+      ],
+      "name": "Contribution",
+      "semantic_keys": [
+        "contribution_id"
+      ],
+      "weak": false
+    },
+    "CrashRecord": {
+      "attributes": [
+        "evidence_id (inherited key)",
+        "st_case (text)",
+        "occurred_on",
+        "hour, minute (optional)",
+        "fatalities"
+      ],
+      "name": "CrashRecord",
+      "semantic_keys": [
+        "inherited Evidence identity",
+        "(crash, source version)",
+        "source record"
+      ],
+      "weak": false
+    },
+    "Dataset": {
+      "attributes": [
+        "dataset_id",
+        "namespace",
+        "name",
+        "publisher"
+      ],
+      "name": "Dataset",
+      "semantic_keys": [
+        "dataset_id",
+        "namespace"
+      ],
+      "weak": false
+    },
+    "DatasetVersion": {
+      "attributes": [
+        "version_id",
+        "release_label",
+        "captured_at",
+        "geographic_basis",
+        "declared_crs (geometry captures only)"
+      ],
+      "name": "DatasetVersion",
+      "semantic_keys": [
+        "capture/version identity"
+      ],
+      "weak": false
+    },
+    "DerivationInput": {
+      "attributes": [
+        "input_role (partial key)"
+      ],
+      "name": "DerivationInput",
+      "semantic_keys": [
+        "derived observation + input_role"
+      ],
+      "weak": true
+    },
+    "DerivedObservation": {
+      "attributes": [
+        "evidence_id (inherited key)"
+      ],
+      "name": "DerivedObservation",
+      "semantic_keys": [
+        "inherited Observation identity"
+      ],
+      "weak": false
+    },
+    "Event": {
+      "attributes": [
+        "opportunity_id (inherited key)",
+        "start_time",
+        "end_time",
+        "venue"
+      ],
+      "name": "Event",
+      "semantic_keys": [
+        "inherited Opportunity identity"
+      ],
+      "weak": false
+    },
+    "Evidence": {
+      "attributes": [
+        "evidence_id"
+      ],
+      "name": "Evidence",
+      "semantic_keys": [
+        "evidence_id"
+      ],
+      "weak": false
+    },
+    "Geography": {
+      "attributes": [
+        "geography_id",
+        "namespace, type, definition_vintage",
+        "geoid"
+      ],
+      "name": "Geography",
+      "semantic_keys": [
+        "geography_id",
+        "(namespace,type,vintage,geoid)"
+      ],
+      "weak": false
+    },
+    "GeographyCompatibility": {
+      "attributes": [
+        "compatibility_id",
+        "operation",
+        "policy_revision (batch SHA-256)",
+        "decision",
+        "valid_from, valid_until",
+        "rationale"
+      ],
+      "name": "GeographyCompatibility",
+      "semantic_keys": [
+        "compatibility_id",
+        "(source capture, geography, target capture, operation, policy_revision)"
+      ],
+      "weak": false
+    },
+    "Indicator": {
+      "attributes": [
+        "indicator_id",
+        "namespace",
+        "code",
+        "definition_version",
+        "label, definition",
+        "universe, unit",
+        "case_definition_period",
+        "definition_url",
+        "interpretation_limit",
+        "value_kind"
+      ],
+      "name": "Indicator",
+      "semantic_keys": [
+        "indicator_id",
+        "(namespace, code, definition_version)"
+      ],
+      "weak": false
+    },
+    "Issue": {
+      "attributes": [
+        "issue_id",
+        "title",
+        "description",
+        "created_at",
+        "content_origin",
+        "publication_state",
+        "published_at (optional)"
+      ],
+      "name": "Issue",
+      "semantic_keys": [
+        "issue_id"
+      ],
+      "weak": false
+    },
+    "LocalIssue": {
+      "attributes": [
+        "issue_id (inherited key)",
+        "status",
+        "photo_url (optional)"
+      ],
+      "name": "LocalIssue",
+      "semantic_keys": [
+        "inherited Issue identity"
+      ],
+      "weak": false
+    },
+    "Location": {
+      "attributes": [
+        "location_id",
+        "city",
+        "state",
+        "country",
+        "latitude, longitude (optional)"
+      ],
+      "name": "Location",
+      "semantic_keys": [
+        "location_id",
+        "(city, state, country)"
+      ],
+      "weak": false
+    },
+    "Observation": {
+      "attributes": [
+        "evidence_id (inherited key)",
+        "value (optional)",
+        "quality_status",
+        "censor_threshold (optional)",
+        "MOE, MOE_status, CI bounds (optional)"
+      ],
+      "name": "Observation",
+      "semantic_keys": [
+        "inherited Evidence identity",
+        "(series, reporting geography)"
+      ],
+      "weak": false
+    },
+    "ObservationSeries": {
+      "attributes": [
+        "series_id",
+        "estimate_type"
+      ],
+      "name": "ObservationSeries",
+      "semantic_keys": [
+        "series_id",
+        "(source version, indicator, estimate type)"
+      ],
+      "weak": false
+    },
+    "Opportunity": {
+      "attributes": [
+        "opportunity_id",
+        "title",
+        "description",
+        "url (optional)",
+        "organization_display_text",
+        "approval_status",
+        "publication_state",
+        "route_state",
+        "route_checked_at (optional)",
+        "published_at (optional)"
+      ],
+      "name": "Opportunity",
+      "semantic_keys": [
+        "opportunity_id"
+      ],
+      "weak": false
+    },
+    "Organization": {
+      "attributes": [
+        "organization_id (internal stable key)",
+        "display_name",
+        "EIN (optional, unique when present)",
+        "official_url (optional)",
+        "verification_state",
+        "identity_checked_at (optional)",
+        "verification_note (optional)"
+      ],
+      "conditional_unique": [
+        "EIN when non-NULL; not a key for non-IRS providers"
+      ],
+      "name": "Organization",
+      "semantic_keys": [
+        "organization_id"
+      ],
+      "weak": false
+    },
+    "OrganizationSnapshot": {
+      "attributes": [
+        "name",
+        "mailing_city, mailing_state",
+        "NTEE, status, subsection codes",
+        "ruling/tax periods + statuses",
+        "asset, income, revenue amounts (optional)"
+      ],
+      "name": "OrganizationSnapshot",
+      "semantic_keys": [
+        "organization + source version",
+        "source record"
+      ],
+      "weak": true
+    },
+    "Period": {
+      "attributes": [
+        "period_id",
+        "period_kind",
+        "start_date",
+        "end_date",
+        "label"
+      ],
+      "name": "Period",
+      "semantic_keys": [
+        "period_id",
+        "(period_kind, start_date)"
+      ],
+      "weak": false
+    },
+    "Petition": {
+      "attributes": [
+        "opportunity_id (inherited key)",
+        "signature_goal",
+        "deadline"
+      ],
+      "name": "Petition",
+      "semantic_keys": [
+        "inherited Opportunity identity"
+      ],
+      "weak": false
+    },
+    "Report": {
+      "attributes": [
+        "report_id",
+        "reason",
+        "details (optional)",
+        "status"
+      ],
+      "name": "Report",
+      "semantic_keys": [
+        "report_id"
+      ],
+      "weak": false
+    },
+    "SourceAsset": {
+      "attributes": [
+        "asset_id",
+        "asset_name",
+        "url (redacted)",
+        "sha256",
+        "byte_count",
+        "format",
+        "role",
+        "raw_path"
+      ],
+      "name": "SourceAsset",
+      "semantic_keys": [
+        "asset_id",
+        "(capture, asset_name)",
+        "raw_path"
+      ],
+      "weak": false
+    },
+    "SourceObservation": {
+      "attributes": [
+        "evidence_id (inherited key)"
+      ],
+      "name": "SourceObservation",
+      "semantic_keys": [
+        "inherited Observation identity"
+      ],
+      "weak": false
+    },
+    "SourceRecord": {
+      "attributes": [
+        "source_key (partial)",
+        "row_ordinal (alternate partial)",
+        "disposition",
+        "reason (optional)"
+      ],
+      "name": "SourceRecord",
+      "semantic_keys": [
+        "asset + source_key",
+        "asset + row_ordinal"
+      ],
+      "weak": true
+    },
+    "UncertaintyMethod": {
+      "attributes": [
+        "method_id",
+        "confidence_level (optional)",
+        "description"
+      ],
+      "name": "UncertaintyMethod",
+      "semantic_keys": [
+        "method_id"
+      ],
+      "weak": false
+    },
+    "User": {
+      "attributes": [
+        "user_id (stable application UUID)",
+        "auth_subject (optional, unique when present)",
+        "username (canonical, optional after deletion)",
+        "display_name",
+        "account_state",
+        "bio (optional)",
+        "latitude, longitude (private, optional)",
+        "map_visibility",
+        "joined_on"
+      ],
+      "conditional_unique": [
+        "auth_subject when non-NULL",
+        "username when non-NULL"
+      ],
+      "name": "User",
+      "semantic_keys": [
+        "user_id"
+      ],
+      "weak": false
+    },
+    "VolunteerShift": {
+      "attributes": [
+        "opportunity_id (inherited key)",
+        "shift_date",
+        "hours_needed"
+      ],
+      "name": "VolunteerShift",
+      "semantic_keys": [
+        "inherited Opportunity identity"
+      ],
+      "weak": false
+    },
+    "WorldIssue": {
+      "attributes": [
+        "issue_id (inherited key)",
+        "scope"
+      ],
+      "name": "WorldIssue",
+      "semantic_keys": [
+        "inherited Issue identity"
+      ],
+      "weak": false
+    }
+  },
+  "isa": [
+    {
+      "children": [
+        "Admin"
+      ],
+      "completeness": "partial",
+      "disjointness": "single subclass",
+      "module": "01_social",
+      "parent": "User"
+    },
+    {
+      "children": [
+        "LocalIssue",
+        "WorldIssue"
+      ],
+      "completeness": "partial; baseline cover unspecified",
+      "disjointness": "not imposed; review if needed",
+      "module": "03_moderation",
+      "parent": "Issue"
+    },
+    {
+      "children": [
+        "VolunteerShift",
+        "Petition",
+        "Event"
+      ],
+      "completeness": "partial preserved; generic opportunities allowed",
+      "disjointness": "overlap allowed; baseline did not assert exclusivity",
+      "module": "04_opportunities",
+      "parent": "Opportunity"
+    },
+    {
+      "children": [
+        "SourceObservation",
+        "DerivedObservation"
+      ],
+      "completeness": "total",
+      "disjointness": "disjoint",
+      "module": "08_lineage",
+      "parent": "Observation"
+    },
+    {
+      "children": [
+        "Observation",
+        "CrashRecord"
+      ],
+      "completeness": "total in recommended scope",
+      "disjointness": "disjoint",
+      "module": "07_observations",
+      "parent": "Evidence"
+    }
+  ],
+  "model_version": "closure-v1",
+  "notation": "Team baseline: entity boxes with attributes inside; underlined keys; relationship diamonds; relationship-attribute ovals; double boxes/diamonds for justified weak entities; ISA triangles pointing to superclass. No relational FK attributes.",
+  "range_convention": "Endpoint min,max denotes how many relationship instances one instance of that endpoint participates in. An arrow toward the opposite entity denotes its being the at-most-one target; filled dot at that target means exactly one.",
+  "relationships": [
+    {
+      "attributes": [
+        "status",
+        "since"
+      ],
+      "identifying": false,
+      "module": "01_social",
+      "name": "Connects",
+      "participants": [
+        {
+          "entity": "User",
+          "min_max": "0,N",
+          "role": "requester"
+        },
+        {
+          "entity": "User",
+          "min_max": "0,N",
+          "role": "addressee"
+        }
+      ]
+    },
+    {
+      "attributes": [
+        "weight"
+      ],
+      "identifying": false,
+      "module": "01_social",
+      "name": "InterestedIn",
+      "participants": [
+        {
+          "entity": "User",
+          "min_max": "0,N",
+          "role": "User"
+        },
+        {
+          "entity": "Category",
+          "min_max": "0,N",
+          "role": "Category"
+        }
+      ]
+    },
+    {
+      "attributes": [],
+      "identifying": false,
+      "module": "01_social",
+      "name": "LivesIn",
+      "participants": [
+        {
+          "entity": "User",
+          "min_max": "0,1",
+          "role": "User"
+        },
+        {
+          "entity": "Location",
+          "min_max": "0,N",
+          "role": "Location"
+        }
+      ]
+    },
+    {
+      "attributes": [],
+      "identifying": false,
+      "module": "02_discussion",
+      "name": "Posts",
+      "participants": [
+        {
+          "entity": "Issue",
+          "min_max": "1,1",
+          "role": "Issue"
+        },
+        {
+          "entity": "User",
+          "min_max": "0,N",
+          "role": "User"
+        }
+      ]
+    },
+    {
+      "attributes": [],
+      "identifying": false,
+      "module": "02_discussion",
+      "name": "BelongsTo",
+      "participants": [
+        {
+          "entity": "Issue",
+          "min_max": "0,N",
+          "role": "Issue"
+        },
+        {
+          "entity": "Category",
+          "min_max": "0,N",
+          "role": "Category"
+        }
+      ]
+    },
+    {
+      "attributes": [
+        "followed_at"
+      ],
+      "identifying": false,
+      "module": "02_discussion",
+      "name": "Follows",
+      "participants": [
+        {
+          "entity": "User",
+          "min_max": "0,N",
+          "role": "User"
+        },
+        {
+          "entity": "Issue",
+          "min_max": "0,N",
+          "role": "Issue"
+        }
+      ]
+    },
+    {
+      "attributes": [],
+      "identifying": false,
+      "module": "02_discussion",
+      "name": "Writes",
+      "participants": [
+        {
+          "entity": "Comment",
+          "min_max": "1,1",
+          "role": "Comment"
+        },
+        {
+          "entity": "User",
+          "min_max": "0,N",
+          "role": "User"
+        }
+      ]
+    },
+    {
+      "attributes": [],
+      "identifying": false,
+      "module": "02_discussion",
+      "name": "Discusses",
+      "participants": [
+        {
+          "entity": "Comment",
+          "min_max": "1,1",
+          "role": "Comment"
+        },
+        {
+          "entity": "Issue",
+          "min_max": "0,N",
+          "role": "Issue"
+        }
+      ]
+    },
+    {
+      "attributes": [],
+      "identifying": false,
+      "module": "02_discussion",
+      "name": "RepliesTo",
+      "participants": [
+        {
+          "entity": "Comment",
+          "min_max": "0,1",
+          "role": "child"
+        },
+        {
+          "entity": "Comment",
+          "min_max": "0,N",
+          "role": "parent"
+        }
+      ]
+    },
+    {
+      "attributes": [],
+      "identifying": false,
+      "module": "03_moderation",
+      "name": "Files",
+      "participants": [
+        {
+          "entity": "Report",
+          "min_max": "1,1",
+          "role": "Report"
+        },
+        {
+          "entity": "User",
+          "min_max": "0,N",
+          "role": "User"
+        }
+      ]
+    },
+    {
+      "attributes": [],
+      "identifying": false,
+      "module": "03_moderation",
+      "name": "Reviews",
+      "participants": [
+        {
+          "entity": "Report",
+          "min_max": "0,1",
+          "role": "Report"
+        },
+        {
+          "entity": "Admin",
+          "min_max": "0,N",
+          "role": "Admin"
+        }
+      ]
+    },
+    {
+      "attributes": [],
+      "identifying": false,
+      "module": "03_moderation",
+      "name": "FlagsComment",
+      "participants": [
+        {
+          "entity": "Report",
+          "min_max": "0,1",
+          "role": "Report"
+        },
+        {
+          "entity": "Comment",
+          "min_max": "0,N",
+          "role": "Comment"
+        }
+      ]
+    },
+    {
+      "attributes": [],
+      "identifying": false,
+      "module": "03_moderation",
+      "name": "FlagsIssue",
+      "participants": [
+        {
+          "entity": "Report",
+          "min_max": "0,1",
+          "role": "Report"
+        },
+        {
+          "entity": "Issue",
+          "min_max": "0,N",
+          "role": "Issue"
+        }
+      ]
+    },
+    {
+      "attributes": [],
+      "identifying": false,
+      "module": "03_moderation",
+      "name": "LocatedIn",
+      "participants": [
+        {
+          "entity": "LocalIssue",
+          "min_max": "0,1",
+          "role": "LocalIssue"
+        },
+        {
+          "entity": "Location",
+          "min_max": "0,N",
+          "role": "Location"
+        }
+      ]
+    },
+    {
+      "attributes": [],
+      "identifying": false,
+      "module": "04_opportunities",
+      "name": "Offers",
+      "participants": [
+        {
+          "entity": "Opportunity",
+          "min_max": "1,1",
+          "role": "Opportunity"
+        },
+        {
+          "entity": "Issue",
+          "min_max": "0,N",
+          "role": "Issue"
+        }
+      ]
+    },
+    {
+      "attributes": [],
+      "identifying": false,
+      "module": "04_opportunities",
+      "name": "HeldAt",
+      "participants": [
+        {
+          "entity": "Opportunity",
+          "min_max": "0,1",
+          "role": "Opportunity"
+        },
+        {
+          "entity": "Location",
+          "min_max": "0,N",
+          "role": "Location"
+        }
+      ]
+    },
+    {
+      "attributes": [],
+      "identifying": false,
+      "module": "04_opportunities",
+      "name": "Logs",
+      "participants": [
+        {
+          "entity": "Contribution",
+          "min_max": "1,1",
+          "role": "Contribution"
+        },
+        {
+          "entity": "User",
+          "min_max": "0,N",
+          "role": "User"
+        }
+      ]
+    },
+    {
+      "attributes": [],
+      "identifying": false,
+      "module": "04_opportunities",
+      "name": "DirectSupport",
+      "participants": [
+        {
+          "entity": "Contribution",
+          "min_max": "0,1",
+          "role": "Contribution"
+        },
+        {
+          "entity": "Issue",
+          "min_max": "0,N",
+          "role": "Issue"
+        }
+      ]
+    },
+    {
+      "attributes": [],
+      "identifying": false,
+      "module": "04_opportunities",
+      "name": "Through",
+      "participants": [
+        {
+          "entity": "Contribution",
+          "min_max": "0,1",
+          "role": "Contribution"
+        },
+        {
+          "entity": "Opportunity",
+          "min_max": "0,N",
+          "role": "Opportunity"
+        }
+      ]
+    },
+    {
+      "attributes": [],
+      "identifying": false,
+      "module": "05_provenance",
+      "name": "HasVersion",
+      "participants": [
+        {
+          "entity": "DatasetVersion",
+          "min_max": "1,1",
+          "role": "DatasetVersion"
+        },
+        {
+          "entity": "Dataset",
+          "min_max": "0,N",
+          "role": "Dataset"
+        }
+      ]
+    },
+    {
+      "attributes": [],
+      "identifying": false,
+      "module": "05_provenance",
+      "name": "HasAsset",
+      "participants": [
+        {
+          "entity": "SourceAsset",
+          "min_max": "1,1",
+          "role": "SourceAsset"
+        },
+        {
+          "entity": "DatasetVersion",
+          "min_max": "0,N",
+          "role": "DatasetVersion"
+        }
+      ]
+    },
+    {
+      "attributes": [],
+      "identifying": true,
+      "module": "05_provenance",
+      "name": "ContainsRecord",
+      "participants": [
+        {
+          "entity": "SourceRecord",
+          "min_max": "1,1",
+          "role": "SourceRecord"
+        },
+        {
+          "entity": "SourceAsset",
+          "min_max": "0,N",
+          "role": "SourceAsset"
+        }
+      ]
+    },
+    {
+      "attributes": [],
+      "identifying": false,
+      "module": "06_geography",
+      "name": "PartOf",
+      "participants": [
+        {
+          "entity": "Geography",
+          "min_max": "0,1",
+          "role": "child"
+        },
+        {
+          "entity": "Geography",
+          "min_max": "0,N",
+          "role": "parent"
+        }
+      ]
+    },
+    {
+      "attributes": [],
+      "identifying": false,
+      "module": "07_observations",
+      "name": "SeriesRelease",
+      "participants": [
+        {
+          "entity": "ObservationSeries",
+          "min_max": "1,1",
+          "role": "ObservationSeries"
+        },
+        {
+          "entity": "DatasetVersion",
+          "min_max": "0,N",
+          "role": "DatasetVersion"
+        }
+      ]
+    },
+    {
+      "attributes": [],
+      "identifying": false,
+      "module": "07_observations",
+      "name": "Measures",
+      "participants": [
+        {
+          "entity": "ObservationSeries",
+          "min_max": "1,1",
+          "role": "ObservationSeries"
+        },
+        {
+          "entity": "Indicator",
+          "min_max": "0,N",
+          "role": "Indicator"
+        }
+      ]
+    },
+    {
+      "attributes": [],
+      "identifying": false,
+      "module": "07_observations",
+      "name": "ReferencesPeriod",
+      "participants": [
+        {
+          "entity": "ObservationSeries",
+          "min_max": "1,1",
+          "role": "ObservationSeries"
+        },
+        {
+          "entity": "Period",
+          "min_max": "0,N",
+          "role": "Period"
+        }
+      ]
+    },
+    {
+      "attributes": [],
+      "identifying": false,
+      "module": "07_observations",
+      "name": "InSeries",
+      "participants": [
+        {
+          "entity": "Observation",
+          "min_max": "1,1",
+          "role": "Observation"
+        },
+        {
+          "entity": "ObservationSeries",
+          "min_max": "0,N",
+          "role": "ObservationSeries"
+        }
+      ]
+    },
+    {
+      "attributes": [],
+      "identifying": false,
+      "module": "07_observations",
+      "name": "ForGeography",
+      "participants": [
+        {
+          "entity": "Observation",
+          "min_max": "1,1",
+          "role": "Observation"
+        },
+        {
+          "entity": "Geography",
+          "min_max": "0,N",
+          "role": "Geography"
+        }
+      ]
+    },
+    {
+      "attributes": [],
+      "identifying": false,
+      "module": "07_observations",
+      "name": "UsesUncertaintyMethod",
+      "participants": [
+        {
+          "entity": "ObservationSeries",
+          "min_max": "1,1",
+          "role": "series"
+        },
+        {
+          "entity": "UncertaintyMethod",
+          "min_max": "0,N",
+          "role": "UncertaintyMethod"
+        }
+      ]
+    },
+    {
+      "attributes": [],
+      "identifying": false,
+      "module": "08_lineage",
+      "name": "ObservedFrom",
+      "participants": [
+        {
+          "entity": "SourceObservation",
+          "min_max": "1,1",
+          "role": "SourceObservation"
+        },
+        {
+          "entity": "SourceRecord",
+          "min_max": "0,N",
+          "role": "SourceRecord"
+        }
+      ]
+    },
+    {
+      "attributes": [],
+      "identifying": false,
+      "module": "08_lineage",
+      "name": "CrashVersion",
+      "participants": [
+        {
+          "entity": "CrashRecord",
+          "min_max": "1,1",
+          "role": "CrashRecord"
+        },
+        {
+          "entity": "DatasetVersion",
+          "min_max": "0,N",
+          "role": "DatasetVersion"
+        }
+      ]
+    },
+    {
+      "attributes": [],
+      "identifying": false,
+      "module": "08_lineage",
+      "name": "CrashSource",
+      "participants": [
+        {
+          "entity": "CrashRecord",
+          "min_max": "1,1",
+          "role": "CrashRecord"
+        },
+        {
+          "entity": "SourceRecord",
+          "min_max": "0,1",
+          "role": "SourceRecord"
+        }
+      ]
+    },
+    {
+      "attributes": [],
+      "identifying": false,
+      "module": "08_lineage",
+      "name": "OccurredInCounty",
+      "participants": [
+        {
+          "entity": "CrashRecord",
+          "min_max": "0,1",
+          "role": "CrashRecord"
+        },
+        {
+          "entity": "Geography",
+          "min_max": "0,N",
+          "role": "Geography"
+        }
+      ]
+    },
+    {
+      "at_most_one_target": "User",
+      "attribute_attachment": "directly to relationship diamond; author is a participant, not owner of rationale",
+      "attributes": [
+        "rationale",
+        "linked_at"
+      ],
+      "identifying": false,
+      "joint_key": [
+        "Issue",
+        "Evidence"
+      ],
+      "module": "09_citations_organizations",
+      "name": "Cites",
+      "participants": [
+        {
+          "entity": "Issue",
+          "min_max": "0,N",
+          "role": "Issue"
+        },
+        {
+          "entity": "Evidence",
+          "min_max": "0,N",
+          "role": "Evidence"
+        },
+        {
+          "entity": "User",
+          "min_max": "0,N",
+          "role": "citation author"
+        }
+      ]
+    },
+    {
+      "attributes": [],
+      "identifying": false,
+      "module": "09_citations_organizations",
+      "name": "SnapshotSource",
+      "participants": [
+        {
+          "entity": "OrganizationSnapshot",
+          "min_max": "1,1",
+          "role": "OrganizationSnapshot"
+        },
+        {
+          "entity": "SourceRecord",
+          "min_max": "0,1",
+          "role": "SourceRecord"
+        }
+      ]
+    },
+    {
+      "attributes": [],
+      "identifying": false,
+      "module": "10_analysis",
+      "name": "Asks",
+      "participants": [
+        {
+          "entity": "AnalysisQuery",
+          "min_max": "1,1",
+          "role": "AnalysisQuery"
+        },
+        {
+          "entity": "User",
+          "min_max": "0,N",
+          "role": "User"
+        }
+      ]
+    },
+    {
+      "attributes": [],
+      "identifying": false,
+      "module": "10_analysis",
+      "name": "Analyzes",
+      "participants": [
+        {
+          "entity": "AnalysisQuery",
+          "min_max": "1,1",
+          "role": "AnalysisQuery"
+        },
+        {
+          "entity": "Dataset",
+          "min_max": "0,N",
+          "role": "Dataset"
+        }
+      ]
+    },
+    {
+      "attributes": [],
+      "identifying": true,
+      "module": "10_analysis",
+      "name": "Answers",
+      "participants": [
+        {
+          "entity": "AnalysisResult",
+          "min_max": "1,1",
+          "role": "AnalysisResult"
+        },
+        {
+          "entity": "AnalysisQuery",
+          "min_max": "0,N",
+          "role": "AnalysisQuery"
+        }
+      ]
+    },
+    {
+      "attributes": [
+        "input_role"
+      ],
+      "identifying": false,
+      "joint_key": [
+        "AnalysisQuery",
+        "input_role"
+      ],
+      "module": "10_analysis",
+      "name": "UsesVersion",
+      "participants": [
+        {
+          "entity": "AnalysisQuery",
+          "min_max": "0,N",
+          "role": "query"
+        },
+        {
+          "entity": "DatasetVersion",
+          "min_max": "0,N",
+          "role": "captured input"
+        }
+      ]
+    },
+    {
+      "attributes": [
+        "scope_note",
+        "source_url (optional)",
+        "declared_at"
+      ],
+      "identifying": false,
+      "joint_key": [
+        "LocalIssue",
+        "Geography"
+      ],
+      "module": "11_workflow_scope",
+      "name": "DeclaresScope",
+      "participants": [
+        {
+          "entity": "LocalIssue",
+          "min_max": "1,N",
+          "role": "local issue"
+        },
+        {
+          "entity": "Geography",
+          "min_max": "0,N",
+          "role": "reporting scope"
+        },
+        {
+          "entity": "User",
+          "min_max": "0,N",
+          "role": "declaring administrator"
+        }
+      ]
+    },
+    {
+      "attributes": [
+        "coverage_note",
+        "source_url",
+        "verified_at"
+      ],
+      "identifying": false,
+      "joint_key": [
+        "Opportunity",
+        "Geography"
+      ],
+      "module": "11_workflow_scope",
+      "name": "Covers",
+      "participants": [
+        {
+          "entity": "Opportunity",
+          "min_max": "0,N",
+          "role": "action"
+        },
+        {
+          "entity": "Geography",
+          "min_max": "0,N",
+          "role": "verified coverage"
+        },
+        {
+          "entity": "User",
+          "min_max": "0,N",
+          "role": "reviewing administrator"
+        }
+      ]
+    },
+    {
+      "attributes": [],
+      "identifying": false,
+      "joint_key": [],
+      "module": "11_workflow_scope",
+      "name": "Curates",
+      "participants": [
+        {
+          "entity": "Opportunity",
+          "min_max": "1,1",
+          "role": "listing"
+        },
+        {
+          "entity": "User",
+          "min_max": "0,N",
+          "role": "curator"
+        }
+      ]
+    },
+    {
+      "attributes": [
+        "polygon WKB",
+        "label, areas, internal point",
+        "geometry_status"
+      ],
+      "identifying": false,
+      "joint_key": [
+        "Geography",
+        "DatasetVersion"
+      ],
+      "module": "06_geography",
+      "name": "Boundary",
+      "participants": [
+        {
+          "entity": "Geography",
+          "min_max": "0,N",
+          "role": "reporting unit"
+        },
+        {
+          "entity": "DatasetVersion",
+          "min_max": "0,N",
+          "role": "geometry capture"
+        },
+        {
+          "entity": "SourceRecord",
+          "min_max": "0,1",
+          "role": "boundary witness"
+        }
+      ]
+    },
+    {
+      "attributes": [],
+      "identifying": true,
+      "joint_key": [
+        "DerivedObservation",
+        "input_role"
+      ],
+      "module": "08_lineage",
+      "name": "HasInput",
+      "participants": [
+        {
+          "entity": "DerivedObservation",
+          "min_max": "1,N",
+          "role": "owner"
+        },
+        {
+          "entity": "DerivationInput",
+          "min_max": "1,1",
+          "role": "role"
+        }
+      ]
+    },
+    {
+      "attributes": [],
+      "identifying": false,
+      "joint_key": [],
+      "module": "08_lineage",
+      "name": "UsesSource",
+      "participants": [
+        {
+          "entity": "DerivationInput",
+          "min_max": "1,1",
+          "role": "input role"
+        },
+        {
+          "entity": "SourceObservation",
+          "min_max": "0,N",
+          "role": "component"
+        }
+      ]
+    },
+    {
+      "attributes": [],
+      "identifying": true,
+      "joint_key": [
+        "Organization",
+        "DatasetVersion"
+      ],
+      "module": "09_citations_organizations",
+      "name": "SnapshotIdentity",
+      "participants": [
+        {
+          "entity": "Organization",
+          "min_max": "0,N",
+          "role": "organization owner"
+        },
+        {
+          "entity": "DatasetVersion",
+          "min_max": "0,N",
+          "role": "capture owner"
+        },
+        {
+          "entity": "OrganizationSnapshot",
+          "min_max": "1,1",
+          "role": "jointly identified snapshot"
+        }
+      ]
+    },
+    {
+      "attributes": [
+        "verification_url",
+        "verified_at",
+        "verification_note"
+      ],
+      "identifying": false,
+      "joint_key": [],
+      "module": "04_opportunities",
+      "name": "VerifiedProvider",
+      "participants": [
+        {
+          "entity": "Opportunity",
+          "min_max": "0,1",
+          "role": "listing"
+        },
+        {
+          "entity": "Organization",
+          "min_max": "0,N",
+          "role": "verified IRS identity"
+        }
+      ]
+    },
+    {
+      "attributes": [
+        "score (derived)",
+        "component explanation (derived)",
+        "policy hash (derived)"
+      ],
+      "identifying": false,
+      "joint_key": [],
+      "module": "01_social",
+      "name": "RecommendsUser",
+      "participants": [
+        {
+          "entity": "User",
+          "min_max": "0,N",
+          "role": "viewer"
+        },
+        {
+          "entity": "User",
+          "min_max": "0,N",
+          "role": "suggested"
+        }
+      ]
+    },
+    {
+      "attributes": [
+        "score (derived)",
+        "component explanation (derived)",
+        "policy hash (derived)"
+      ],
+      "identifying": false,
+      "joint_key": [],
+      "module": "02_discussion",
+      "name": "RecommendsIssue",
+      "participants": [
+        {
+          "entity": "User",
+          "min_max": "0,N",
+          "role": "viewer"
+        },
+        {
+          "entity": "Issue",
+          "min_max": "0,N",
+          "role": "suggested issue"
+        }
+      ]
+    },
+    {
+      "attributes": [],
+      "identifying": false,
+      "module": "12_compatibility",
+      "name": "SourceCapture",
+      "participants": [
+        {
+          "entity": "GeographyCompatibility",
+          "min_max": "1,1",
+          "role": "GeographyCompatibility"
+        },
+        {
+          "entity": "DatasetVersion",
+          "min_max": "0,N",
+          "role": "DatasetVersion"
+        }
+      ]
+    },
+    {
+      "attributes": [],
+      "identifying": false,
+      "module": "12_compatibility",
+      "name": "ReportingArea",
+      "participants": [
+        {
+          "entity": "GeographyCompatibility",
+          "min_max": "1,1",
+          "role": "GeographyCompatibility"
+        },
+        {
+          "entity": "Geography",
+          "min_max": "0,N",
+          "role": "Geography"
+        }
+      ]
+    },
+    {
+      "attributes": [],
+      "identifying": false,
+      "module": "12_compatibility",
+      "name": "TargetCapture",
+      "participants": [
+        {
+          "entity": "GeographyCompatibility",
+          "min_max": "1,1",
+          "role": "GeographyCompatibility"
+        },
+        {
+          "entity": "DatasetVersion",
+          "min_max": "0,N",
+          "role": "DatasetVersion"
+        }
+      ]
+    },
+    {
+      "attributes": [],
+      "identifying": false,
+      "module": "12_compatibility",
+      "name": "ApprovesCompatibility",
+      "participants": [
+        {
+          "entity": "GeographyCompatibility",
+          "min_max": "0,1",
+          "role": "GeographyCompatibility"
+        },
+        {
+          "entity": "Admin",
+          "min_max": "0,N",
+          "role": "Admin"
+        }
+      ]
+    },
+    {
+      "attributes": [],
+      "identifying": false,
+      "module": "09_citations_organizations",
+      "name": "VerifiesIdentity",
+      "participants": [
+        {
+          "entity": "Organization",
+          "min_max": "0,1",
+          "role": "Organization"
+        },
+        {
+          "entity": "Admin",
+          "min_max": "0,N",
+          "role": "Admin"
+        }
+      ]
+    },
+    {
+      "attributes": [],
+      "identifying": false,
+      "module": "03_moderation",
+      "name": "PublishesIssue",
+      "participants": [
+        {
+          "entity": "Issue",
+          "min_max": "0,1",
+          "role": "Issue"
+        },
+        {
+          "entity": "Admin",
+          "min_max": "0,N",
+          "role": "Admin"
+        }
+      ]
+    },
+    {
+      "attributes": [],
+      "identifying": false,
+      "module": "04_opportunities",
+      "name": "PublishesOpportunity",
+      "participants": [
+        {
+          "entity": "Opportunity",
+          "min_max": "0,1",
+          "role": "Opportunity"
+        },
+        {
+          "entity": "Admin",
+          "min_max": "0,N",
+          "role": "Admin"
+        }
+      ]
+    }
+  ],
+  "status": "RECOMMENDED FOR TEAM REVIEW; not approved or implemented"
+}

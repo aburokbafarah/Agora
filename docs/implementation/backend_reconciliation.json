@@ -1,0 +1,33 @@
+{
+  "actual_counts": {
+    "admin": 0,
+    "belongs_to": 0,
+    "category": 0,
+    "comment": 0,
+    "crash_record": 848,
+    "dataset": 4,
+    "dataset_version": 5,
+    "evidence": 34702,
+    "geography": 1789,
+    "geography_boundary": 1696,
+    "geography_compatibility": 0,
+    "indicator": 20,
+    "issue": 0,
+    "issue_evidence": 0,
+    "local_issue": 0,
+    "local_issue_geography": 0,
+    "location": 0,
+    "observation": 33854,
+    "observation_series": 20,
+    "period": 2,
+    "source_asset": 28,
+    "source_record": 19438,
+    "uncertainty_method": 2,
+    "user": 0
+  },
+  "runtime_connection": "actual separate TCP login agora_backend; no SET ROLE/bootstrap runtime",
+  "source_counts_unchanged": true,
+  "source_fields_match_pinned_projection": true,
+  "synthetic_civic_rows_remaining": 0,
+  "synthetic_operational_rows_remaining": 0
+}

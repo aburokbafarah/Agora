@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1720" viewBox="0 0 1800 1720">
+<rect width="100%" height="100%" fill="#fbfcfe"/>
+<defs><marker id="one" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#243b5a" stroke-width="1.5"/></marker></defs>
+<text x="65" y="55" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="30" fill="#172338">AGORA · Proposed conceptual E/R · 11 workflow scope</text>
+<text x="65" y="95" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" fill="#172338">Repeated boxes denote the same entity set across modules. Attributes are conceptual; there are no FK columns.</text>
+<text x="65" y="125" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#172338">Underlined key · double box/diamond = weak/support · triangle points to superclass · filled dot = exactly-one target</text>
+<text x="65" y="155" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#172338">Endpoint (min,max) labels are participation counts for one endpoint instance. Cross-relationship constraints: conceptual_model.json.</text>
+<rect x="50" y="190" width="470" height="230" rx="2" fill="#fff7d4" stroke="#52647b" stroke-width="2"/>
+<text x="68" y="221" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" fill="#172338">LocalIssue</text>
+<line x1="50" y1="235" x2="520" y2="235" stroke="#52647b"/>
+<text x="68" y="258" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338" text-decoration="underline">issue_id (inherited key)</text>
+<text x="68" y="279" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">status</text>
+<text x="68" y="300" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">photo_url (optional)</text>
+<rect x="1280" y="190" width="470" height="230" rx="2" fill="#fff7d4" stroke="#52647b" stroke-width="2"/>
+<text x="1298" y="221" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" fill="#172338">Geography</text>
+<line x1="1280" y1="235" x2="1750" y2="235" stroke="#52647b"/>
+<text x="1298" y="258" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338" text-decoration="underline">geography_id</text>
+<text x="1298" y="279" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">namespace, type, definition_vintage</text>
+<text x="1298" y="300" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">geoid</text>
+<polygon points="900,237 1110,282 900,327 690,282" fill="#e9eff9" stroke="#52647b" stroke-width="2"/>
+<text x="900" y="288" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" fill="#172338">DeclaresScope</text>
+<line x1="520" y1="282" x2="690" y2="282" stroke="#243b5a" stroke-width="2"/>
+<text x="605.0" y="264" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">(1,N)</text>
+<line x1="1280" y1="282" x2="1110" y2="282" stroke="#243b5a" stroke-width="2"/>
+<text x="1195.0" y="264" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">(0,N)</text>
+<text x="600" y="317" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" fill="#172338">local issue</text>
+<text x="1200" y="317" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" fill="#172338">reporting scope</text>
+<rect x="665" y="460" width="470" height="230" rx="2" fill="#fff7d4" stroke="#52647b" stroke-width="2"/>
+<text x="683" y="491" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" fill="#172338">User</text>
+<line x1="665" y1="505" x2="1135" y2="505" stroke="#52647b"/>
+<text x="683" y="528" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338" text-decoration="underline">user_id</text>
+<text x="683" y="545" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">username</text>
+<text x="683" y="562" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">email (private)</text>
+<text x="683" y="579" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">display_name</text>
+<text x="683" y="596" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">bio</text>
+<text x="683" y="613" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">latitude, longitude (private)</text>
+<text x="683" y="630" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">map_visibility</text>
+<text x="683" y="647" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">joined_on</text>
+<line x1="900" y1="327" x2="900" y2="460" stroke="#243b5a" stroke-width="2"/>
+<text x="1035" y="400" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">declaring administrator</text>
+<text x="1035" y="428" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#172338">(0,N)</text>
+<text x="900" y="715" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">Joint key: LocalIssue + Geography</text>
+<path d="M 795,304 H 600 V 480 H 510" fill="none" stroke="#8492a8"/>
+<ellipse cx="360" cy="480" rx="150" ry="22" fill="#eef6f3" stroke="#657f75"/>
+<text x="360" y="485" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" fill="#172338">scope_note</text>
+<path d="M 1005,304 H 1200 V 480 H 1290" fill="none" stroke="#8492a8"/>
+<ellipse cx="1440" cy="480" rx="150" ry="22" fill="#eef6f3" stroke="#657f75"/>
+<text x="1440" y="485" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" fill="#172338">source_url (optional)</text>
+<path d="M 795,304 H 600 V 545 H 510" fill="none" stroke="#8492a8"/>
+<ellipse cx="360" cy="545" rx="150" ry="22" fill="#eef6f3" stroke="#657f75"/>
+<text x="360" y="550" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" fill="#172338">declared_at</text>
+<rect x="50" y="720" width="470" height="230" rx="2" fill="#fff7d4" stroke="#52647b" stroke-width="2"/>
+<text x="68" y="751" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" fill="#172338">Opportunity</text>
+<line x1="50" y1="765" x2="520" y2="765" stroke="#52647b"/>
+<text x="68" y="788" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338" text-decoration="underline">opportunity_id</text>
+<text x="68" y="809" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">title</text>
+<text x="68" y="830" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">description</text>
+<text x="68" y="851" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">url (optional)</text>
+<text x="68" y="872" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">organization_display_text</text>
+<text x="68" y="893" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">approval_status</text>
+<rect x="1280" y="720" width="470" height="230" rx="2" fill="#fff7d4" stroke="#52647b" stroke-width="2"/>
+<text x="1298" y="751" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" fill="#172338">Geography</text>
+<line x1="1280" y1="765" x2="1750" y2="765" stroke="#52647b"/>
+<text x="1298" y="788" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338" text-decoration="underline">geography_id</text>
+<text x="1298" y="809" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">namespace, type, definition_vintage</text>
+<text x="1298" y="830" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">geoid</text>
+<polygon points="900,767 1110,812 900,857 690,812" fill="#e9eff9" stroke="#52647b" stroke-width="2"/>
+<text x="900" y="818" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" fill="#172338">Covers</text>
+<line x1="520" y1="812" x2="690" y2="812" stroke="#243b5a" stroke-width="2"/>
+<text x="605.0" y="794" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">(0,N)</text>
+<line x1="1280" y1="812" x2="1110" y2="812" stroke="#243b5a" stroke-width="2"/>
+<text x="1195.0" y="794" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">(0,N)</text>
+<text x="600" y="847" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" fill="#172338">action</text>
+<text x="1200" y="847" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" fill="#172338">verified coverage</text>
+<rect x="665" y="990" width="470" height="230" rx="2" fill="#fff7d4" stroke="#52647b" stroke-width="2"/>
+<text x="683" y="1021" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" fill="#172338">User</text>
+<line x1="665" y1="1035" x2="1135" y2="1035" stroke="#52647b"/>
+<text x="683" y="1058" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338" text-decoration="underline">user_id</text>
+<text x="683" y="1075" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">username</text>
+<text x="683" y="1092" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">email (private)</text>
+<text x="683" y="1109" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">display_name</text>
+<text x="683" y="1126" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">bio</text>
+<text x="683" y="1143" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">latitude, longitude (private)</text>
+<text x="683" y="1160" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">map_visibility</text>
+<text x="683" y="1177" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">joined_on</text>
+<line x1="900" y1="857" x2="900" y2="990" stroke="#243b5a" stroke-width="2"/>
+<text x="1035" y="930" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">reviewing administrator</text>
+<text x="1035" y="958" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#172338">(0,N)</text>
+<text x="900" y="1245" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">Joint key: Opportunity + Geography</text>
+<path d="M 795,834 H 600 V 1010 H 510" fill="none" stroke="#8492a8"/>
+<ellipse cx="360" cy="1010" rx="150" ry="22" fill="#eef6f3" stroke="#657f75"/>
+<text x="360" y="1015" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" fill="#172338">coverage_note</text>
+<path d="M 1005,834 H 1200 V 1010 H 1290" fill="none" stroke="#8492a8"/>
+<ellipse cx="1440" cy="1010" rx="150" ry="22" fill="#eef6f3" stroke="#657f75"/>
+<text x="1440" y="1015" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" fill="#172338">source_url</text>
+<path d="M 795,834 H 600 V 1075 H 510" fill="none" stroke="#8492a8"/>
+<ellipse cx="360" cy="1075" rx="150" ry="22" fill="#eef6f3" stroke="#657f75"/>
+<text x="360" y="1080" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" fill="#172338">verified_at</text>
+<rect x="50" y="1250" width="470" height="230" rx="2" fill="#fff7d4" stroke="#52647b" stroke-width="2"/>
+<text x="68" y="1281" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" fill="#172338">Opportunity</text>
+<line x1="50" y1="1295" x2="520" y2="1295" stroke="#52647b"/>
+<text x="68" y="1318" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338" text-decoration="underline">opportunity_id</text>
+<text x="68" y="1339" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">title</text>
+<text x="68" y="1360" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">description</text>
+<text x="68" y="1381" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">url (optional)</text>
+<text x="68" y="1402" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">organization_display_text</text>
+<text x="68" y="1423" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">approval_status</text>
+<rect x="1280" y="1250" width="470" height="230" rx="2" fill="#fff7d4" stroke="#52647b" stroke-width="2"/>
+<text x="1298" y="1281" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" fill="#172338">User</text>
+<line x1="1280" y1="1295" x2="1750" y2="1295" stroke="#52647b"/>
+<text x="1298" y="1318" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338" text-decoration="underline">user_id</text>
+<text x="1298" y="1335" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">username</text>
+<text x="1298" y="1352" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">email (private)</text>
+<text x="1298" y="1369" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">display_name</text>
+<text x="1298" y="1386" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">bio</text>
+<text x="1298" y="1403" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">latitude, longitude (private)</text>
+<text x="1298" y="1420" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">map_visibility</text>
+<text x="1298" y="1437" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">joined_on</text>
+<polygon points="900,1297 1110,1342 900,1387 690,1342" fill="#e9eff9" stroke="#52647b" stroke-width="2"/>
+<text x="900" y="1348" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" fill="#172338">Curates</text>
+<line x1="520" y1="1342" x2="690" y2="1342" stroke="#243b5a" stroke-width="2"/>
+<text x="605.0" y="1324" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">(1,1)</text>
+<line x1="1110" y1="1342" x2="1280" y2="1342" stroke="#243b5a" stroke-width="2" marker-end="url(#one)"/>
+<circle cx="1280" cy="1342" r="5" fill="#243b5a"/>
+<text x="1195.0" y="1324" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">(0,N)</text>
+<text x="600" y="1377" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" fill="#172338">listing</text>
+<text x="1200" y="1377" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" fill="#172338">curator</text>
+<text x="65" y="1655" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" fill="#172338">PROPOSAL FOR REVIEW · no schema implementation · authentic source data do not create civic activity</text>
+</svg>

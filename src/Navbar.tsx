@@ -1,3 +1,4 @@
+import { useAuth } from './auth/AuthContext'
 import { Drawer } from '@mui/material'
 import { useState } from 'react'
 import { Link as RouterLink, useLocation } from 'react-router-dom'
@@ -8,6 +9,8 @@ type NavbarProps = {
 
 const navItems = [
   { label: 'Home', path: '/' },
+  { label: 'Community issues', path: '/issues' },
+  { label: 'Community facts', path: '/evidence' },
   { label: 'Development Plan', path: '/devplan' },
 ]
 
@@ -28,6 +31,7 @@ function PageLink({
 }
 
 export default function Navbar({ onOpenAuth }: NavbarProps) {
+  const auth = useAuth()
   const [mobileOpen, setMobileOpen] = useState(false)
   const { pathname } = useLocation()
 
@@ -49,12 +53,7 @@ export default function Navbar({ onOpenAuth }: NavbarProps) {
           </div>
 
           <div className="nav-actions">
-            <button className="auth-button auth-login" type="button" onClick={() => onOpenAuth('login')}>
-              Log In
-            </button>
-            <button className="auth-button auth-signup" type="button" onClick={() => onOpenAuth('signup')}>
-              Sign Up
-            </button>
+            {auth.session ? <><RouterLink className="auth-button auth-login" to="/account">My account</RouterLink><button className="auth-button auth-signup" type="button" onClick={() => void auth.logout()}>Log out</button></> : <><button className="auth-button auth-login" type="button" onClick={() => onOpenAuth('login')}>Log In</button><button className="auth-button auth-signup" type="button" onClick={() => onOpenAuth('signup')}>Sign Up</button></>}
           </div>
 
           <button
@@ -89,12 +88,7 @@ export default function Navbar({ onOpenAuth }: NavbarProps) {
             ))}
           </div>
           <div className="mobile-actions">
-            <button className="auth-button auth-login" type="button" onClick={() => { closeMobile(); onOpenAuth('login') }}>
-              Log In
-            </button>
-            <button className="auth-button auth-signup" type="button" onClick={() => { closeMobile(); onOpenAuth('signup') }}>
-              Sign Up
-            </button>
+            {auth.session ? <><RouterLink to="/account" onClick={closeMobile}>My account</RouterLink><button className="auth-button auth-signup" type="button" onClick={() => { closeMobile(); void auth.logout() }}>Log out</button></> : <><button className="auth-button auth-login" type="button" onClick={() => { closeMobile(); onOpenAuth('login') }}>Log In</button><button className="auth-button auth-signup" type="button" onClick={() => { closeMobile(); onOpenAuth('signup') }}>Sign Up</button></>}
           </div>
         </div>
       </Drawer>

@@ -1,0 +1,13 @@
+# Living handoff update protocol
+
+This folder supports development; it is not a new review gate. After every completed stage, review, correction or material decision, the person/tool making the change must:
+
+1. Update CURRENT_STATE, CHANGELOG and requirements coverage: what actually changed, latest completed boundary, remaining course/product work and date/branch/HEAD. Never infer deployed or team-approved from tests passing.
+2. Add decision entries when semantics, scope or policy changes: ID/date/alternatives/rationale/artifacts/status/approval authority/supersedes. Preserve historical reports; distinguish proposals, technical review, local implementation/verification, team consent and actual deployment.
+3. Link exact implementation and saved evidence. Record environment/commands, actual pass/fail/error/skip, counts, measurement conditions and untested claims. Do not rerun tests just to fill documentation, fabricate logs or add historical test populations together.
+4. Refresh source catalogue/mapping, implemented subset/full-model distinction, SQL/FD discussion and integration steps only where actual behavior/data/model changed. Preserve accepted bundles and applied migration checksums. Use new migrations/output versions for authorized changes.
+5. Update unresolved questions/next dependencies, record real policy decisions and remove stale resolved blockers from current guidance. Existing PostgreSQL selection is not a recurring blocker absent contrary evidence. Do not require a documentation upload/external review merely to proceed with the next separately authorized development prompt.
+6. Verify newly written local links and scan changed documentation for accidental credential/private-data exposure without printing secrets. Update the offline HTML guide after Markdown changes with `python3 team-handoff/07_REPRODUCTION_AND_TEAM_INTEGRATION/refresh_guide.py`. This command only refreshes docs; it does not run tests or touch a database. Use the milestone template for new entries.
+7. **Only when sharing is explicitly requested**, create a new non-overwriting snapshot/index, excluding snapshots themselves, datasets/environments/private records/secrets. A new data export needs exact-content safety and reuse review. No ZIP, export or snapshot is required for routine development updates, and none is created by this task.
+
+The repository AGENTS.md points here. This instruction does not guarantee maintenance by tools or people that do not read it. Markdown is authoritative; generated HTML is a convenience. Do not copy every report/code file into this folder: prefer stable repository-relative links and concise current summaries.

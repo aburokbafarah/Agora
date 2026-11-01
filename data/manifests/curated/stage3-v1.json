@@ -1,0 +1,220 @@
+{
+  "conservative_substantive_total": 38091,
+  "exclusions": {
+    "IRS_identity_and_snapshot": "not in Stage 3 slice",
+    "TIGER_2024_boundaries": "retained outside selected projection",
+    "compatibility_approvals": 0,
+    "derived_observations": 3392,
+    "genuine_profiles_and_content": "empty; setup not authorized"
+  },
+  "files": {
+    "admin.jsonl": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "belongs_to.jsonl": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "category.jsonl": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "comment.jsonl": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "crash_record.jsonl": {
+      "bytes": 303162,
+      "sha256": "131ee4981d3c37c972e45af8ae744a95ddebfdc32efbf0175ccba4ef6997d753"
+    },
+    "dataset.jsonl": {
+      "bytes": 397,
+      "sha256": "a5edfcc0146adce8719bde531a0cda211a9ab9ef58a1f6b50d03346a2aa493ae"
+    },
+    "dataset_version.jsonl": {
+      "bytes": 1368,
+      "sha256": "9c6d8d9de2a06a50e92780b092f1b146e3d65b16ea501edea71c9781ed40b071"
+    },
+    "evidence.jsonl": {
+      "bytes": 4068614,
+      "sha256": "01a5ae9ac22e4d6586e3931e7c99c3e66d992150047ba5ecb7483142e37c84e4"
+    },
+    "geography.jsonl": {
+      "bytes": 329640,
+      "sha256": "4b86a9beb00a37dfb299344c5b8de784b08079ac322bba7e9db0037b5f553b91"
+    },
+    "geography_boundary.jsonl": {
+      "bytes": 22279369,
+      "sha256": "9844312b30f735105f1bff5d4ebb20d27d7b6927e02dd30f236130a8999e12fa"
+    },
+    "geography_compatibility.jsonl": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "indicator.jsonl": {
+      "bytes": 13838,
+      "sha256": "c2ada8f5c7ce8870ee75d0948a4aac10906d69f20463664f4c5452039f7cb3f9"
+    },
+    "issue.jsonl": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "issue_evidence.jsonl": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "local_issue.jsonl": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "local_issue_geography.jsonl": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "location.jsonl": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "observation.jsonl": {
+      "bytes": 14699859,
+      "sha256": "e087fba28094135e4746acc039df7b0aa25b0690aee119e7fda6cad31eec1ec7"
+    },
+    "observation_series.jsonl": {
+      "bytes": 5013,
+      "sha256": "df7f65de08013a1754ec0267419387b9b93703cb260220a9f8e7d97ce9a19a60"
+    },
+    "period.jsonl": {
+      "bytes": 298,
+      "sha256": "6c19b39021b89874bdd861908c6f7e4c9c5550539d40381e3acecfa7a8111b87"
+    },
+    "source_asset.jsonl": {
+      "bytes": 13710,
+      "sha256": "4958e14b32b49277f9c76ef43d2990d6b23ad200be5fa14c38be999bd9ac8aa3"
+    },
+    "source_record.jsonl": {
+      "bytes": 6352224,
+      "sha256": "6f352158e4028c8637e2bbd8bc43efff183832afd55e42363eca08d8a367c0bb"
+    },
+    "uncertainty_method.jsonl": {
+      "bytes": 216,
+      "sha256": "cbf54faac390e9dc4b6d74a21cf5401676186ea5a2d5f71a33b81113815fb3b5"
+    },
+    "user.jsonl": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "format": "agora-stage3-projection-v1",
+  "generator_sha256": "ab82b2a14aa09c8dfbd294d86f6cfe2b0455c71182282a0ed1d921026508df0d",
+  "input_checksums": {
+    "data/curated/phase2-v1-final/manifest.json": "6bdad7f609206f9fd55b282dbe7386bdd137c4219564f4e5f1b053f4f78515c7",
+    "data/curated/review-v3-candidate/manifest.json": "c2cc33faf9d0714c460582d3e154eac0e0ab9aba7e1e5fc360033e23b5d1f330",
+    "data/manifests/20261029T062040457756Z-acs.json": "d732f32f06655f323cbbb2e8848d79283fd2ca0d0fae44fba77babc492e439ef",
+    "data/manifests/20261030T000046831896Z-cdc.json": "f47dc9c2c419c98f8318e6feefd078edcd1163492f3e98b8613a2c207405c9e7",
+    "data/manifests/20261030T000103862201Z-tiger.json": "2565761656927457e5f7ba7a1e25beb1af3256fbe3d5078247317d8399100cd0",
+    "data/manifests/20261030T000106642583Z-irs.json": "08e5a883d7da5a58328c4f12c70443ae67095f9eb483a45f21d0a29b8ae3baed",
+    "data/manifests/20261030T000109067950Z-fars.json": "abe6242b2e0f6d79cc8a62e2933a9820772afce93ef7f7973c8fdff85d05f563",
+    "data/manifests/20261030T003714587632Z-tiger.json": "e31a9c389371003c1384414cd2085f0062a458fef7bdb46388ba6cd7ee0dab79",
+    "data/phase2_rules.json": "a6967ec26d26c66b190b9643c292009046c89b55c07a3e1b706e675f6049a7fa",
+    "data/raw/20261029T062040457756Z-acs/B01003-dictionary.json": "f692fa121bf007948893c312945d86abc83c6bae6420540ccf4c66891467b904",
+    "data/raw/20261029T062040457756Z-acs/B01003.json": "642f7d318e0e2007a75b25a76b7fb9d5c2c7f7a1c14937c7d69e97911f0ad612",
+    "data/raw/20261029T062040457756Z-acs/B19013-dictionary.json": "304b5d72b144edcddf9d76bdb3d3928d2240d2a1c3071770666a313df32bfae9",
+    "data/raw/20261029T062040457756Z-acs/B19013.json": "ba470b45b71c65741be279f171b110ae2b6de783e2af08cdfd922982299f2a8c",
+    "data/raw/20261029T062040457756Z-acs/B25064-dictionary.json": "6e7536d071748c25add9844650d785a5dc59d8047f2923f4fd2889731fc8b670",
+    "data/raw/20261029T062040457756Z-acs/B25064.json": "5612948bde8c417aa9b9b4e340ba234fe4f68093120dbcdb6382dff6a19ffd36",
+    "data/raw/20261029T062040457756Z-acs/B25070-dictionary.json": "81516d5733ff2931eab994443db33bcf9057fdb39263336cf3768bcb2d848638",
+    "data/raw/20261029T062040457756Z-acs/B25070.json": "a8c35ad875c8ee40df8e892fff849bb2e30ddd0a8a235f53f7c7e7796f12ea66",
+    "data/raw/20261029T062040457756Z-acs/dictionary.json": "f689926f9a34944a7d5e66f78e5eb47ae801dc06e7b09cd2b724950a7546e4a8",
+    "data/raw/20261029T062040457756Z-acs/landing.html": "1a16d3aaf523305e2daab5882644e56de30607a77bfbc39f41c1f5baed004420",
+    "data/raw/20261030T000046831896Z-cdc/count-after.json": "1be8d0cc240af6b3566bdb33245cb8e314dedf73d95e0c23d5c4fb80a194d29c",
+    "data/raw/20261030T000046831896Z-cdc/count-before.json": "1be8d0cc240af6b3566bdb33245cb8e314dedf73d95e0c23d5c4fb80a194d29c",
+    "data/raw/20261030T000046831896Z-cdc/dictionary.json": "03f079f25f7a3be674b2b35f1089b4e7f06791e885d2e76cd970ebf5db4ef23e",
+    "data/raw/20261030T000046831896Z-cdc/landing.html": "226d3c0ef85d50c05ba6382223a9a59d01f2fe9aee5cddeaaa130c4581ddd41f",
+    "data/raw/20261030T000046831896Z-cdc/metadata-after.json": "03f079f25f7a3be674b2b35f1089b4e7f06791e885d2e76cd970ebf5db4ef23e",
+    "data/raw/20261030T000046831896Z-cdc/metadata-before.json": "03f079f25f7a3be674b2b35f1089b4e7f06791e885d2e76cd970ebf5db4ef23e",
+    "data/raw/20261030T000046831896Z-cdc/page-00000000.json": "8110916d3bcaf966aaa933821c1bfb4248d58abe3b796f965f2b6a98c4047e9f",
+    "data/raw/20261030T000046831896Z-cdc/page-00010000.json": "465ff532f0ee1ecd46e62eec80cc9f54a04808e9ce7727b18f5b5f7c7f782cbc",
+    "data/raw/20261030T000046831896Z-cdc/page-00020000.json": "3ce7f5cd205ab60819f449eb347cb56c27589dfa4377c2b4e9654b4aa38a2891",
+    "data/raw/20261030T000046831896Z-cdc/page-00030000.json": "6326ab2e59104a16adbd8ecc91406da0bf799a00e7d2db3336b04d679bc1c45f",
+    "data/raw/20261030T000046831896Z-cdc/page-00040000.json": "f91104e4ca1106481716eb41e89b1dcebf0f8a6b125b631c1783967e5ee587ac",
+    "data/raw/20261030T000046831896Z-cdc/page-00050000.json": "2c875013d586095d8efbcabeaeae7c1618d4b19f149efdb75ec78e62a024426b",
+    "data/raw/20261030T000046831896Z-cdc/page-00060000.json": "817f8c6f46cde8daa5751b8b4bc06dbaf1763b156dd79f2120873fd5e4aaee90",
+    "data/raw/20261030T000103862201Z-tiger/dictionary.pdf": "5f837b8e8ed2d2da9389c3572a9e00c1253af9e2957323c754f42b21c9a16faf",
+    "data/raw/20261030T000103862201Z-tiger/landing.html": "8609f974e472d2937f4a69ab2a30004f9ba9a0818be474c6907626a21d93581a",
+    "data/raw/20261030T000103862201Z-tiger/source.zip": "85f043057ca16c1cbb3c44e67187670da863e17a46d1fb93a5a05257c1d52986",
+    "data/raw/20261030T000106642583Z-irs/dictionary.pdf": "c9b037fdf8597a9394fff299113b5fd906f4f84a074c76ec1f92d5a629748f93",
+    "data/raw/20261030T000106642583Z-irs/landing.html": "cdbdc120c0ce7902f51c117b23429ef127e4a3d6428802f98e0d9768f76a51b3",
+    "data/raw/20261030T000106642583Z-irs/source.csv": "94311aa879052b894fbc0753d70f04e8b213b846c334884421bdb3c446d0e5f7",
+    "data/raw/20261030T000106642583Z-irs/terms.html": "824a9eee969ae59a381afe6152f39796a095e8bf5415fc89e8ca4798869841c5",
+    "data/raw/20261030T000109067950Z-fars/source.zip": "edde841eb493e55751961b36bac2d1ce8750f601cb8e6e183a525723bb62bab0",
+    "data/raw/20261030T003714587632Z-tiger/tl_2020_18_tract.zip": "593b679ee7a2d7f55559eb8a7a0701706428851ca2d9fe0216498d1837014f4c",
+    "docs/data/cdc_measure_acceptance.json": "53205ebb65cf62c5450767464c0821e25c496fb77d3b98e7da9980eb2b87bf58",
+    "scripts/data/curate.py": "e6d9a2d0489016a6846f53c99de0ce425c24d30a950f1a4f717af52c5f9cdae9",
+    "scripts/data/profile.py": "a868cdf2ca3a8b8486a4f914a20e5bac538bb6ba4cd30ba2a8a56d183f6963de",
+    "scripts/data/requirements-phase2.txt": "8cb406613c793188f9203b6bcf0582fa590846d96d178670820e79f3766864fd"
+  },
+  "load_order": [
+    "dataset",
+    "dataset_version",
+    "source_asset",
+    "source_record",
+    "geography",
+    "uncertainty_method",
+    "period",
+    "indicator",
+    "observation_series",
+    "evidence",
+    "geography_boundary",
+    "observation",
+    "crash_record",
+    "location",
+    "user",
+    "admin",
+    "issue",
+    "local_issue",
+    "category",
+    "belongs_to",
+    "local_issue_geography",
+    "issue_evidence",
+    "comment",
+    "geography_compatibility"
+  ],
+  "model_version": "closure-v1",
+  "not_claimed": "Projection counts are not database-loaded counts; no compatibility inferred from GEOIDs.",
+  "projection_id": "stage3-v1",
+  "relation_counts": {
+    "admin": 0,
+    "belongs_to": 0,
+    "category": 0,
+    "comment": 0,
+    "crash_record": 848,
+    "dataset": 4,
+    "dataset_version": 5,
+    "evidence": 34702,
+    "geography": 1789,
+    "geography_boundary": 1696,
+    "geography_compatibility": 0,
+    "indicator": 20,
+    "issue": 0,
+    "issue_evidence": 0,
+    "local_issue": 0,
+    "local_issue_geography": 0,
+    "location": 0,
+    "observation": 33854,
+    "observation_series": 20,
+    "period": 2,
+    "source_asset": 28,
+    "source_record": 19438,
+    "uncertainty_method": 2,
+    "user": 0
+  },
+  "source_dependencies": "Referenced source records plus all non-IRS captured assets/documentation; parent geography and source context retained.",
+  "substantive_basis": {
+    "crash_record": 848,
+    "geography": 1789,
+    "geography_boundary": 1696,
+    "indicator": 20,
+    "observation": 33738
+  }
+}

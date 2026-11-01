@@ -1,0 +1,29 @@
+{
+  "candidate_key_checks": 49,
+  "canonical_output_files_checked": 39,
+  "database_loaded_rows_created": 0,
+  "fd_specs_checked": 64,
+  "limitations": [
+    "No SQL/trigger/RLS/concurrency/authorization tests.",
+    "Closure verifies stated FDs, not their semantic completeness.",
+    "No crash spatial assignment or causal/cross-period aggregation."
+  ],
+  "lineage_checks": {
+    "acs_decoding_from_raw_fields": 23744,
+    "acs_moe_decoding": 23744,
+    "cdc_values_and_intervals": 10110,
+    "crash_attributes_from_raw_fields": 848,
+    "crash_record_lineage": 848,
+    "derived_arithmetic_and_roles": 3392,
+    "geography_boundary_lineage": 3392,
+    "organization_attributes_from_raw_fields": 44650,
+    "organization_snapshot_lineage": 44650,
+    "source_observation_lineage": 33854
+  },
+  "non_audit_schema_values_checked": 2675985,
+  "output_manifests_identical": true,
+  "passed": true,
+  "raw_scalar_fields_checked": 798934,
+  "source_record_counts": 159993,
+  "verifier_sha256": "940c6a9bea5d6037d7faea3e5dd72c335e0ebcd3c3acf988c06bb54161ef25ea"
+}

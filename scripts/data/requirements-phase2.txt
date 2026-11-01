@@ -1,0 +1,15 @@
+# Complete isolated Phase 2 environment resolved on Python 3.14.2, macOS arm64.
+cairocffi==1.7.1
+CairoSVG==2.8.2
+certifi==2025.10.5
+cffi==2.1.1
+cssselect2==0.10.1
+defusedxml==0.7.1
+numpy==2.5.4
+pillow==13.0.0
+pycparser==3.12
+pyproj==3.7.2
+pyshp==2.3.1
+shapely==2.1.2
+tinycss2==1.5.1
+webencodings==0.6.1

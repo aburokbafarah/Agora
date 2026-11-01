@@ -1,0 +1,124 @@
+{
+  "actual_counts": {
+    "admin": 0,
+    "belongs_to": 0,
+    "category": 0,
+    "comment": 0,
+    "crash_record": 848,
+    "dataset": 4,
+    "dataset_version": 5,
+    "evidence": 34702,
+    "geography": 1789,
+    "geography_boundary": 1696,
+    "geography_compatibility": 0,
+    "indicator": 20,
+    "issue": 0,
+    "issue_evidence": 0,
+    "local_issue": 0,
+    "local_issue_geography": 0,
+    "location": 0,
+    "observation": 33854,
+    "observation_series": 20,
+    "period": 2,
+    "source_asset": 28,
+    "source_record": 19438,
+    "uncertainty_method": 2,
+    "user": 0
+  },
+  "all_applied_migration_checksums_verified": true,
+  "applied_0001_through_0008_unchanged": {
+    "db/migrations/0001_foundation.sql": true,
+    "db/migrations/0002_integrity.sql": true,
+    "db/migrations/0003_read_tools_and_roles.sql": true,
+    "db/migrations/0004_reviewed_deletion_actions.sql": true,
+    "db/migrations/0005_preserve_geometry_status.sql": true,
+    "db/migrations/0006_semantic_source_keys.sql": true,
+    "db/migrations/0007_nonempty_anchor_keys.sql": true,
+    "db/migrations/0008_stage3_fars_year.sql": true
+  },
+  "applied_migrations": [
+    "0001_foundation.sql",
+    "0002_integrity.sql",
+    "0003_read_tools_and_roles.sql",
+    "0004_reviewed_deletion_actions.sql",
+    "0005_preserve_geometry_status.sql",
+    "0006_semantic_source_keys.sql",
+    "0007_nonempty_anchor_keys.sql",
+    "0008_stage3_fars_year.sql",
+    "0009_publication_protocol.sql"
+  ],
+  "counts_unchanged_from_v1": true,
+  "genuine_civic_fixture_rows_remaining": 0,
+  "imported_content_digests": {
+    "crash_record": {
+      "database_sha256": "31e739b6807f06bd2d7d0fb28cdd0a6d00f6d58f586f3a06cb842b9d02fd4344",
+      "expected_sha256": "31e739b6807f06bd2d7d0fb28cdd0a6d00f6d58f586f3a06cb842b9d02fd4344",
+      "rows": 848
+    },
+    "dataset": {
+      "database_sha256": "8f34a812f4f1af0fd954d0accd5c6524726640760bab8ce352b5662f24d523a3",
+      "expected_sha256": "8f34a812f4f1af0fd954d0accd5c6524726640760bab8ce352b5662f24d523a3",
+      "rows": 4
+    },
+    "dataset_version": {
+      "database_sha256": "fa449186e520f85ac621a6c93d053425bca63650a93d7d251c1c6c831a71b5b1",
+      "expected_sha256": "fa449186e520f85ac621a6c93d053425bca63650a93d7d251c1c6c831a71b5b1",
+      "rows": 5
+    },
+    "evidence": {
+      "database_sha256": "70959d191373f26e5ee128f16cc8cbc3fe6ef5191f3254f5f999d86189d51056",
+      "expected_sha256": "70959d191373f26e5ee128f16cc8cbc3fe6ef5191f3254f5f999d86189d51056",
+      "rows": 34702
+    },
+    "geography": {
+      "database_sha256": "ebd540ac8c0dec33e0f91cd05fc37fd9786c2e379d64c220c83ac14b8d51bbe7",
+      "expected_sha256": "ebd540ac8c0dec33e0f91cd05fc37fd9786c2e379d64c220c83ac14b8d51bbe7",
+      "rows": 1789
+    },
+    "geography_boundary": {
+      "database_sha256": "00b250d970f73803a70940f54045f5f35f8d2e1634c93fa8ef513be41a92c47a",
+      "expected_sha256": "00b250d970f73803a70940f54045f5f35f8d2e1634c93fa8ef513be41a92c47a",
+      "rows": 1696
+    },
+    "indicator": {
+      "database_sha256": "b37123afc93eac2611460c0e5e962b98cb02191625f58946a4b6b0164e68e735",
+      "expected_sha256": "b37123afc93eac2611460c0e5e962b98cb02191625f58946a4b6b0164e68e735",
+      "rows": 20
+    },
+    "observation": {
+      "database_sha256": "fbed4d2bd05cf1eaddd7ddb30c21b682cc8d970aac4a8da804f181a07ebafede",
+      "expected_sha256": "fbed4d2bd05cf1eaddd7ddb30c21b682cc8d970aac4a8da804f181a07ebafede",
+      "rows": 33854
+    },
+    "observation_series": {
+      "database_sha256": "176cbb7eec9a18822793f18406ef018aab07f31cb03f9fcee6694917da7afcc7",
+      "expected_sha256": "176cbb7eec9a18822793f18406ef018aab07f31cb03f9fcee6694917da7afcc7",
+      "rows": 20
+    },
+    "period": {
+      "database_sha256": "5f9529620c74ca140c9c8eec355c6a8cdf8c4706c9fe4070c2a9d74846165611",
+      "expected_sha256": "5f9529620c74ca140c9c8eec355c6a8cdf8c4706c9fe4070c2a9d74846165611",
+      "rows": 2
+    },
+    "source_asset": {
+      "database_sha256": "cb5b7f55d31328f199a16e2a003e334c6815a04c351870fe1bd85bfb3c497a02",
+      "expected_sha256": "cb5b7f55d31328f199a16e2a003e334c6815a04c351870fe1bd85bfb3c497a02",
+      "rows": 28
+    },
+    "source_record": {
+      "database_sha256": "1734d116a5e5bfaf7d7764932af3d8e3264831ea0eb3824b0cffb0cdee8a7220",
+      "expected_sha256": "1734d116a5e5bfaf7d7764932af3d8e3264831ea0eb3824b0cffb0cdee8a7220",
+      "rows": 19438
+    },
+    "uncertainty_method": {
+      "database_sha256": "0761f35e7dc41951c3041b02514a24a1a8323f40ac05089d44646fd9a6ea2b86",
+      "expected_sha256": "0761f35e7dc41951c3041b02514a24a1a8323f40ac05089d44646fd9a6ea2b86",
+      "rows": 2
+    }
+  },
+  "prior_package": "agora-local-db-review-v1.zip",
+  "projection_manifest_unchanged": true,
+  "publication_ledger_identity_verified": true,
+  "read_only_verification": true,
+  "substantive_total_unchanged": 38091
+}

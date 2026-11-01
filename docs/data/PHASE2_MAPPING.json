@@ -1,0 +1,1385 @@
+{
+  "policy_version": "agora-curation-1.0.0",
+  "coverage": "Every observed column in the curated release source_columns.json has an explicit mapping or raw-only disposition.",
+  "fields": [
+    {
+      "source": "acs:B01003",
+      "source_field": "B01003_001E",
+      "target_or_disposition": "Observation + SourceValue",
+      "rule": "Decode reviewed sentinel/annotation policy; unavailable/suppressed/censored value NULL. Valid components retained separately for rates."
+    },
+    {
+      "source": "acs:B01003",
+      "source_field": "B01003_001EA",
+      "target_or_disposition": "SourceValue + parsed quality/censor status",
+      "rule": "Preserve exact annotation including null/blank. Top/bottom-code markers are not exact numbers."
+    },
+    {
+      "source": "acs:B01003",
+      "source_field": "B01003_001M",
+      "target_or_disposition": "ObservationUncertainty + SourceValue",
+      "rule": "Keep MOE attached; decode special codes; never count as another estimate or manufacture derived MOE."
+    },
+    {
+      "source": "acs:B01003",
+      "source_field": "B01003_001MA",
+      "target_or_disposition": "SourceValue + parsed quality/censor status",
+      "rule": "Preserve exact annotation including null/blank. Top/bottom-code markers are not exact numbers."
+    },
+    {
+      "source": "acs:B01003",
+      "source_field": "NAME",
+      "target_or_disposition": "SourceValue audit only",
+      "rule": "Do not overwrite TIGER boundary labels or invent Location/civic records."
+    },
+    {
+      "source": "acs:B01003",
+      "source_field": "county",
+      "target_or_disposition": "Geography + SourceRecord + SourceValue",
+      "rule": "Width-validate text; concatenate state+county+tract; join only unique reporting identities."
+    },
+    {
+      "source": "acs:B01003",
+      "source_field": "state",
+      "target_or_disposition": "Geography + SourceRecord + SourceValue",
+      "rule": "Width-validate text; concatenate state+county+tract; join only unique reporting identities."
+    },
+    {
+      "source": "acs:B01003",
+      "source_field": "tract",
+      "target_or_disposition": "Geography + SourceRecord + SourceValue",
+      "rule": "Width-validate text; concatenate state+county+tract; join only unique reporting identities."
+    },
+    {
+      "source": "acs:B19013",
+      "source_field": "B19013_001E",
+      "target_or_disposition": "Observation + SourceValue",
+      "rule": "Decode reviewed sentinel/annotation policy; unavailable/suppressed/censored value NULL. Valid components retained separately for rates."
+    },
+    {
+      "source": "acs:B19013",
+      "source_field": "B19013_001EA",
+      "target_or_disposition": "SourceValue + parsed quality/censor status",
+      "rule": "Preserve exact annotation including null/blank. Top/bottom-code markers are not exact numbers."
+    },
+    {
+      "source": "acs:B19013",
+      "source_field": "B19013_001M",
+      "target_or_disposition": "ObservationUncertainty + SourceValue",
+      "rule": "Keep MOE attached; decode special codes; never count as another estimate or manufacture derived MOE."
+    },
+    {
+      "source": "acs:B19013",
+      "source_field": "B19013_001MA",
+      "target_or_disposition": "SourceValue + parsed quality/censor status",
+      "rule": "Preserve exact annotation including null/blank. Top/bottom-code markers are not exact numbers."
+    },
+    {
+      "source": "acs:B19013",
+      "source_field": "NAME",
+      "target_or_disposition": "SourceValue audit only",
+      "rule": "Do not overwrite TIGER boundary labels or invent Location/civic records."
+    },
+    {
+      "source": "acs:B19013",
+      "source_field": "county",
+      "target_or_disposition": "Geography + SourceRecord + SourceValue",
+      "rule": "Width-validate text; concatenate state+county+tract; join only unique reporting identities."
+    },
+    {
+      "source": "acs:B19013",
+      "source_field": "state",
+      "target_or_disposition": "Geography + SourceRecord + SourceValue",
+      "rule": "Width-validate text; concatenate state+county+tract; join only unique reporting identities."
+    },
+    {
+      "source": "acs:B19013",
+      "source_field": "tract",
+      "target_or_disposition": "Geography + SourceRecord + SourceValue",
+      "rule": "Width-validate text; concatenate state+county+tract; join only unique reporting identities."
+    },
+    {
+      "source": "acs:B25064",
+      "source_field": "B25064_001E",
+      "target_or_disposition": "Observation + SourceValue",
+      "rule": "Decode reviewed sentinel/annotation policy; unavailable/suppressed/censored value NULL. Valid components retained separately for rates."
+    },
+    {
+      "source": "acs:B25064",
+      "source_field": "B25064_001EA",
+      "target_or_disposition": "SourceValue + parsed quality/censor status",
+      "rule": "Preserve exact annotation including null/blank. Top/bottom-code markers are not exact numbers."
+    },
+    {
+      "source": "acs:B25064",
+      "source_field": "B25064_001M",
+      "target_or_disposition": "ObservationUncertainty + SourceValue",
+      "rule": "Keep MOE attached; decode special codes; never count as another estimate or manufacture derived MOE."
+    },
+    {
+      "source": "acs:B25064",
+      "source_field": "B25064_001MA",
+      "target_or_disposition": "SourceValue + parsed quality/censor status",
+      "rule": "Preserve exact annotation including null/blank. Top/bottom-code markers are not exact numbers."
+    },
+    {
+      "source": "acs:B25064",
+      "source_field": "NAME",
+      "target_or_disposition": "SourceValue audit only",
+      "rule": "Do not overwrite TIGER boundary labels or invent Location/civic records."
+    },
+    {
+      "source": "acs:B25064",
+      "source_field": "county",
+      "target_or_disposition": "Geography + SourceRecord + SourceValue",
+      "rule": "Width-validate text; concatenate state+county+tract; join only unique reporting identities."
+    },
+    {
+      "source": "acs:B25064",
+      "source_field": "state",
+      "target_or_disposition": "Geography + SourceRecord + SourceValue",
+      "rule": "Width-validate text; concatenate state+county+tract; join only unique reporting identities."
+    },
+    {
+      "source": "acs:B25064",
+      "source_field": "tract",
+      "target_or_disposition": "Geography + SourceRecord + SourceValue",
+      "rule": "Width-validate text; concatenate state+county+tract; join only unique reporting identities."
+    },
+    {
+      "source": "acs:B25070",
+      "source_field": "B25070_001E",
+      "target_or_disposition": "Observation + SourceValue",
+      "rule": "Decode reviewed sentinel/annotation policy; unavailable/suppressed/censored value NULL. Valid components retained separately for rates."
+    },
+    {
+      "source": "acs:B25070",
+      "source_field": "B25070_001EA",
+      "target_or_disposition": "SourceValue + parsed quality/censor status",
+      "rule": "Preserve exact annotation including null/blank. Top/bottom-code markers are not exact numbers."
+    },
+    {
+      "source": "acs:B25070",
+      "source_field": "B25070_001M",
+      "target_or_disposition": "ObservationUncertainty + SourceValue",
+      "rule": "Keep MOE attached; decode special codes; never count as another estimate or manufacture derived MOE."
+    },
+    {
+      "source": "acs:B25070",
+      "source_field": "B25070_001MA",
+      "target_or_disposition": "SourceValue + parsed quality/censor status",
+      "rule": "Preserve exact annotation including null/blank. Top/bottom-code markers are not exact numbers."
+    },
+    {
+      "source": "acs:B25070",
+      "source_field": "B25070_002E",
+      "target_or_disposition": "Observation + SourceValue",
+      "rule": "Decode reviewed sentinel/annotation policy; unavailable/suppressed/censored value NULL. Valid components retained separately for rates."
+    },
+    {
+      "source": "acs:B25070",
+      "source_field": "B25070_002EA",
+      "target_or_disposition": "SourceValue + parsed quality/censor status",
+      "rule": "Preserve exact annotation including null/blank. Top/bottom-code markers are not exact numbers."
+    },
+    {
+      "source": "acs:B25070",
+      "source_field": "B25070_002M",
+      "target_or_disposition": "ObservationUncertainty + SourceValue",
+      "rule": "Keep MOE attached; decode special codes; never count as another estimate or manufacture derived MOE."
+    },
+    {
+      "source": "acs:B25070",
+      "source_field": "B25070_002MA",
+      "target_or_disposition": "SourceValue + parsed quality/censor status",
+      "rule": "Preserve exact annotation including null/blank. Top/bottom-code markers are not exact numbers."
+    },
+    {
+      "source": "acs:B25070",
+      "source_field": "B25070_003E",
+      "target_or_disposition": "Observation + SourceValue",
+      "rule": "Decode reviewed sentinel/annotation policy; unavailable/suppressed/censored value NULL. Valid components retained separately for rates."
+    },
+    {
+      "source": "acs:B25070",
+      "source_field": "B25070_003EA",
+      "target_or_disposition": "SourceValue + parsed quality/censor status",
+      "rule": "Preserve exact annotation including null/blank. Top/bottom-code markers are not exact numbers."
+    },
+    {
+      "source": "acs:B25070",
+      "source_field": "B25070_003M",
+      "target_or_disposition": "ObservationUncertainty + SourceValue",
+      "rule": "Keep MOE attached; decode special codes; never count as another estimate or manufacture derived MOE."
+    },
+    {
+      "source": "acs:B25070",
+      "source_field": "B25070_003MA",
+      "target_or_disposition": "SourceValue + parsed quality/censor status",
+      "rule": "Preserve exact annotation including null/blank. Top/bottom-code markers are not exact numbers."
+    },
+    {
+      "source": "acs:B25070",
+      "source_field": "B25070_004E",
+      "target_or_disposition": "Observation + SourceValue",
+      "rule": "Decode reviewed sentinel/annotation policy; unavailable/suppressed/censored value NULL. Valid components retained separately for rates."
+    },
+    {
+      "source": "acs:B25070",
+      "source_field": "B25070_004EA",
+      "target_or_disposition": "SourceValue + parsed quality/censor status",
+      "rule": "Preserve exact annotation including null/blank. Top/bottom-code markers are not exact numbers."
+    },
+    {
+      "source": "acs:B25070",
+      "source_field": "B25070_004M",
+      "target_or_disposition": "ObservationUncertainty + SourceValue",
+      "rule": "Keep MOE attached; decode special codes; never count as another estimate or manufacture derived MOE."
+    },
+    {
+      "source": "acs:B25070",
+      "source_field": "B25070_004MA",
+      "target_or_disposition": "SourceValue + parsed quality/censor status",
+      "rule": "Preserve exact annotation including null/blank. Top/bottom-code markers are not exact numbers."
+    },
+    {
+      "source": "acs:B25070",
+      "source_field": "B25070_005E",
+      "target_or_disposition": "Observation + SourceValue",
+      "rule": "Decode reviewed sentinel/annotation policy; unavailable/suppressed/censored value NULL. Valid components retained separately for rates."
+    },
+    {
+      "source": "acs:B25070",
+      "source_field": "B25070_005EA",
+      "target_or_disposition": "SourceValue + parsed quality/censor status",
+      "rule": "Preserve exact annotation including null/blank. Top/bottom-code markers are not exact numbers."
+    },
+    {
+      "source": "acs:B25070",
+      "source_field": "B25070_005M",
+      "target_or_disposition": "ObservationUncertainty + SourceValue",
+      "rule": "Keep MOE attached; decode special codes; never count as another estimate or manufacture derived MOE."
+    },
+    {
+      "source": "acs:B25070",
+      "source_field": "B25070_005MA",
+      "target_or_disposition": "SourceValue + parsed quality/censor status",
+      "rule": "Preserve exact annotation including null/blank. Top/bottom-code markers are not exact numbers."
+    },
+    {
+      "source": "acs:B25070",
+      "source_field": "B25070_006E",
+      "target_or_disposition": "Observation + SourceValue",
+      "rule": "Decode reviewed sentinel/annotation policy; unavailable/suppressed/censored value NULL. Valid components retained separately for rates."
+    },
+    {
+      "source": "acs:B25070",
+      "source_field": "B25070_006EA",
+      "target_or_disposition": "SourceValue + parsed quality/censor status",
+      "rule": "Preserve exact annotation including null/blank. Top/bottom-code markers are not exact numbers."
+    },
+    {
+      "source": "acs:B25070",
+      "source_field": "B25070_006M",
+      "target_or_disposition": "ObservationUncertainty + SourceValue",
+      "rule": "Keep MOE attached; decode special codes; never count as another estimate or manufacture derived MOE."
+    },
+    {
+      "source": "acs:B25070",
+      "source_field": "B25070_006MA",
+      "target_or_disposition": "SourceValue + parsed quality/censor status",
+      "rule": "Preserve exact annotation including null/blank. Top/bottom-code markers are not exact numbers."
+    },
+    {
+      "source": "acs:B25070",
+      "source_field": "B25070_007E",
+      "target_or_disposition": "Observation + SourceValue",
+      "rule": "Decode reviewed sentinel/annotation policy; unavailable/suppressed/censored value NULL. Valid components retained separately for rates."
+    },
+    {
+      "source": "acs:B25070",
+      "source_field": "B25070_007EA",
+      "target_or_disposition": "SourceValue + parsed quality/censor status",
+      "rule": "Preserve exact annotation including null/blank. Top/bottom-code markers are not exact numbers."
+    },
+    {
+      "source": "acs:B25070",
+      "source_field": "B25070_007M",
+      "target_or_disposition": "ObservationUncertainty + SourceValue",
+      "rule": "Keep MOE attached; decode special codes; never count as another estimate or manufacture derived MOE."
+    },
+    {
+      "source": "acs:B25070",
+      "source_field": "B25070_007MA",
+      "target_or_disposition": "SourceValue + parsed quality/censor status",
+      "rule": "Preserve exact annotation including null/blank. Top/bottom-code markers are not exact numbers."
+    },
+    {
+      "source": "acs:B25070",
+      "source_field": "B25070_008E",
+      "target_or_disposition": "Observation + SourceValue",
+      "rule": "Decode reviewed sentinel/annotation policy; unavailable/suppressed/censored value NULL. Valid components retained separately for rates."
+    },
+    {
+      "source": "acs:B25070",
+      "source_field": "B25070_008EA",
+      "target_or_disposition": "SourceValue + parsed quality/censor status",
+      "rule": "Preserve exact annotation including null/blank. Top/bottom-code markers are not exact numbers."
+    },
+    {
+      "source": "acs:B25070",
+      "source_field": "B25070_008M",
+      "target_or_disposition": "ObservationUncertainty + SourceValue",
+      "rule": "Keep MOE attached; decode special codes; never count as another estimate or manufacture derived MOE."
+    },
+    {
+      "source": "acs:B25070",
+      "source_field": "B25070_008MA",
+      "target_or_disposition": "SourceValue + parsed quality/censor status",
+      "rule": "Preserve exact annotation including null/blank. Top/bottom-code markers are not exact numbers."
+    },
+    {
+      "source": "acs:B25070",
+      "source_field": "B25070_009E",
+      "target_or_disposition": "Observation + SourceValue",
+      "rule": "Decode reviewed sentinel/annotation policy; unavailable/suppressed/censored value NULL. Valid components retained separately for rates."
+    },
+    {
+      "source": "acs:B25070",
+      "source_field": "B25070_009EA",
+      "target_or_disposition": "SourceValue + parsed quality/censor status",
+      "rule": "Preserve exact annotation including null/blank. Top/bottom-code markers are not exact numbers."
+    },
+    {
+      "source": "acs:B25070",
+      "source_field": "B25070_009M",
+      "target_or_disposition": "ObservationUncertainty + SourceValue",
+      "rule": "Keep MOE attached; decode special codes; never count as another estimate or manufacture derived MOE."
+    },
+    {
+      "source": "acs:B25070",
+      "source_field": "B25070_009MA",
+      "target_or_disposition": "SourceValue + parsed quality/censor status",
+      "rule": "Preserve exact annotation including null/blank. Top/bottom-code markers are not exact numbers."
+    },
+    {
+      "source": "acs:B25070",
+      "source_field": "B25070_010E",
+      "target_or_disposition": "Observation + SourceValue",
+      "rule": "Decode reviewed sentinel/annotation policy; unavailable/suppressed/censored value NULL. Valid components retained separately for rates."
+    },
+    {
+      "source": "acs:B25070",
+      "source_field": "B25070_010EA",
+      "target_or_disposition": "SourceValue + parsed quality/censor status",
+      "rule": "Preserve exact annotation including null/blank. Top/bottom-code markers are not exact numbers."
+    },
+    {
+      "source": "acs:B25070",
+      "source_field": "B25070_010M",
+      "target_or_disposition": "ObservationUncertainty + SourceValue",
+      "rule": "Keep MOE attached; decode special codes; never count as another estimate or manufacture derived MOE."
+    },
+    {
+      "source": "acs:B25070",
+      "source_field": "B25070_010MA",
+      "target_or_disposition": "SourceValue + parsed quality/censor status",
+      "rule": "Preserve exact annotation including null/blank. Top/bottom-code markers are not exact numbers."
+    },
+    {
+      "source": "acs:B25070",
+      "source_field": "B25070_011E",
+      "target_or_disposition": "Observation + SourceValue",
+      "rule": "Decode reviewed sentinel/annotation policy; unavailable/suppressed/censored value NULL. Valid components retained separately for rates."
+    },
+    {
+      "source": "acs:B25070",
+      "source_field": "B25070_011EA",
+      "target_or_disposition": "SourceValue + parsed quality/censor status",
+      "rule": "Preserve exact annotation including null/blank. Top/bottom-code markers are not exact numbers."
+    },
+    {
+      "source": "acs:B25070",
+      "source_field": "B25070_011M",
+      "target_or_disposition": "ObservationUncertainty + SourceValue",
+      "rule": "Keep MOE attached; decode special codes; never count as another estimate or manufacture derived MOE."
+    },
+    {
+      "source": "acs:B25070",
+      "source_field": "B25070_011MA",
+      "target_or_disposition": "SourceValue + parsed quality/censor status",
+      "rule": "Preserve exact annotation including null/blank. Top/bottom-code markers are not exact numbers."
+    },
+    {
+      "source": "acs:B25070",
+      "source_field": "NAME",
+      "target_or_disposition": "SourceValue audit only",
+      "rule": "Do not overwrite TIGER boundary labels or invent Location/civic records."
+    },
+    {
+      "source": "acs:B25070",
+      "source_field": "county",
+      "target_or_disposition": "Geography + SourceRecord + SourceValue",
+      "rule": "Width-validate text; concatenate state+county+tract; join only unique reporting identities."
+    },
+    {
+      "source": "acs:B25070",
+      "source_field": "state",
+      "target_or_disposition": "Geography + SourceRecord + SourceValue",
+      "rule": "Width-validate text; concatenate state+county+tract; join only unique reporting identities."
+    },
+    {
+      "source": "acs:B25070",
+      "source_field": "tract",
+      "target_or_disposition": "Geography + SourceRecord + SourceValue",
+      "rule": "Width-validate text; concatenate state+county+tract; join only unique reporting identities."
+    },
+    {
+      "source": "cdc",
+      "source_field": "category",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Retain immutable raw context; not necessary for the six initial application measures. No population totals, category labels or representative points are counted as extra health observations."
+    },
+    {
+      "source": "cdc",
+      "source_field": "categoryid",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Retain immutable raw context; not necessary for the six initial application measures. No population totals, category labels or representative points are counted as extra health observations."
+    },
+    {
+      "source": "cdc",
+      "source_field": "countyfips",
+      "target_or_disposition": "Scope validation + SourceValue",
+      "rule": "Validate code composition with tract; no patient location interpretation."
+    },
+    {
+      "source": "cdc",
+      "source_field": "countyname",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Retain immutable raw context; not necessary for the six initial application measures. No population totals, category labels or representative points are counted as extra health observations."
+    },
+    {
+      "source": "cdc",
+      "source_field": "data_value",
+      "target_or_disposition": "Observation.value + SourceValue",
+      "rule": "Finite decimal percentage; modeled point estimate, not patient data."
+    },
+    {
+      "source": "cdc",
+      "source_field": "data_value_type",
+      "target_or_disposition": "Estimate-type review/context",
+      "rule": "Raw-only label; normalized CrdPrv code retained."
+    },
+    {
+      "source": "cdc",
+      "source_field": "data_value_unit",
+      "target_or_disposition": "Indicator.unit + SourceValue",
+      "rule": "Verify source %; normalized unit name percent is a documented transformation."
+    },
+    {
+      "source": "cdc",
+      "source_field": "datasource",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Retain immutable raw context; not necessary for the six initial application measures. No population totals, category labels or representative points are counted as extra health observations."
+    },
+    {
+      "source": "cdc",
+      "source_field": "datavaluetypeid",
+      "target_or_disposition": "ObservationSeries.estimate_type + SourceValue",
+      "rule": "Retain CrdPrv; no synthetic age-adjusted rows."
+    },
+    {
+      "source": "cdc",
+      "source_field": "geolocation",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Retain immutable raw context; not necessary for the six initial application measures. No population totals, category labels or representative points are counted as extra health observations."
+    },
+    {
+      "source": "cdc",
+      "source_field": "high_confidence_limit",
+      "target_or_disposition": "ObservationUncertainty.ci_high + SourceValue",
+      "rule": "Keep publisher interval; validate ordering."
+    },
+    {
+      "source": "cdc",
+      "source_field": "locationid",
+      "target_or_disposition": "Geography + SourceRecord",
+      "rule": "Validate 11-digit text; resolve reporting identity; no missing geography rows invented."
+    },
+    {
+      "source": "cdc",
+      "source_field": "locationname",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Retain immutable raw context; not necessary for the six initial application measures. No population totals, category labels or representative points are counted as extra health observations."
+    },
+    {
+      "source": "cdc",
+      "source_field": "low_confidence_limit",
+      "target_or_disposition": "ObservationUncertainty.ci_low + SourceValue",
+      "rule": "Keep publisher interval; validate ordering."
+    },
+    {
+      "source": "cdc",
+      "source_field": "measure",
+      "target_or_disposition": "Indicator via pinned review registry",
+      "rule": "Registry retains acquired label; raw source field stays in immutable assets."
+    },
+    {
+      "source": "cdc",
+      "source_field": "measureid",
+      "target_or_disposition": "Indicator.code + SourceRecord",
+      "rule": "Allow only six documentation-approved codes for initial outputs."
+    },
+    {
+      "source": "cdc",
+      "source_field": "short_question_text",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Retain immutable raw context; not necessary for the six initial application measures. No population totals, category labels or representative points are counted as extra health observations."
+    },
+    {
+      "source": "cdc",
+      "source_field": "stateabbr",
+      "target_or_disposition": "Scope validation",
+      "rule": "Require IN; not an extra observation."
+    },
+    {
+      "source": "cdc",
+      "source_field": "statedesc",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Retain immutable raw context; not necessary for the six initial application measures. No population totals, category labels or representative points are counted as extra health observations."
+    },
+    {
+      "source": "cdc",
+      "source_field": "totalpop18plus",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Retain immutable raw context; not necessary for the six initial application measures. No population totals, category labels or representative points are counted as extra health observations."
+    },
+    {
+      "source": "cdc",
+      "source_field": "totalpopulation",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Retain immutable raw context; not necessary for the six initial application measures. No population totals, category labels or representative points are counted as extra health observations."
+    },
+    {
+      "source": "cdc",
+      "source_field": "year",
+      "target_or_disposition": "Period through ObservationSeries + SourceValue",
+      "rule": "Preserve 2023 reference for selected measures; do not substitute 2025 release."
+    },
+    {
+      "source": "fars:accident",
+      "source_field": "ARR_HOUR",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Not exposed in initial county-level fatal-crash scope; coordinates, vehicles/persons/weather/context need their own review."
+    },
+    {
+      "source": "fars:accident",
+      "source_field": "ARR_HOURNAME",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Not exposed in initial county-level fatal-crash scope; coordinates, vehicles/persons/weather/context need their own review."
+    },
+    {
+      "source": "fars:accident",
+      "source_field": "ARR_MIN",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Not exposed in initial county-level fatal-crash scope; coordinates, vehicles/persons/weather/context need their own review."
+    },
+    {
+      "source": "fars:accident",
+      "source_field": "ARR_MINNAME",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Not exposed in initial county-level fatal-crash scope; coordinates, vehicles/persons/weather/context need their own review."
+    },
+    {
+      "source": "fars:accident",
+      "source_field": "CITY",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Not exposed in initial county-level fatal-crash scope; coordinates, vehicles/persons/weather/context need their own review."
+    },
+    {
+      "source": "fars:accident",
+      "source_field": "CITYNAME",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Not exposed in initial county-level fatal-crash scope; coordinates, vehicles/persons/weather/context need their own review."
+    },
+    {
+      "source": "fars:accident",
+      "source_field": "COUNTY",
+      "target_or_disposition": "CrashRecord.county_geography_id + SourceValue",
+      "rule": "Known numeric GSA county code padded to three digits under documented FARS code domain, prefixed 18. Special codes are not invented counties."
+    },
+    {
+      "source": "fars:accident",
+      "source_field": "COUNTYNAME",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Not exposed in initial county-level fatal-crash scope; coordinates, vehicles/persons/weather/context need their own review."
+    },
+    {
+      "source": "fars:accident",
+      "source_field": "DAY",
+      "target_or_disposition": "CrashRecord.occurred_on + SourceValue",
+      "rule": "Validate real calendar date with source YEAR. No timestamp/timezone derived."
+    },
+    {
+      "source": "fars:accident",
+      "source_field": "DAYNAME",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Not exposed in initial county-level fatal-crash scope; coordinates, vehicles/persons/weather/context need their own review."
+    },
+    {
+      "source": "fars:accident",
+      "source_field": "DAY_WEEK",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Not exposed in initial county-level fatal-crash scope; coordinates, vehicles/persons/weather/context need their own review."
+    },
+    {
+      "source": "fars:accident",
+      "source_field": "DAY_WEEKNAME",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Not exposed in initial county-level fatal-crash scope; coordinates, vehicles/persons/weather/context need their own review."
+    },
+    {
+      "source": "fars:accident",
+      "source_field": "FATALS",
+      "target_or_disposition": "CrashRecord.fatalities + SourceValue",
+      "rule": "Positive count; count crash rows separately from summed fatalities."
+    },
+    {
+      "source": "fars:accident",
+      "source_field": "FUNC_SYS",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Not exposed in initial county-level fatal-crash scope; coordinates, vehicles/persons/weather/context need their own review."
+    },
+    {
+      "source": "fars:accident",
+      "source_field": "FUNC_SYSNAME",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Not exposed in initial county-level fatal-crash scope; coordinates, vehicles/persons/weather/context need their own review."
+    },
+    {
+      "source": "fars:accident",
+      "source_field": "HARM_EV",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Not exposed in initial county-level fatal-crash scope; coordinates, vehicles/persons/weather/context need their own review."
+    },
+    {
+      "source": "fars:accident",
+      "source_field": "HARM_EVNAME",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Not exposed in initial county-level fatal-crash scope; coordinates, vehicles/persons/weather/context need their own review."
+    },
+    {
+      "source": "fars:accident",
+      "source_field": "HOSP_HR",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Not exposed in initial county-level fatal-crash scope; coordinates, vehicles/persons/weather/context need their own review."
+    },
+    {
+      "source": "fars:accident",
+      "source_field": "HOSP_HRNAME",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Not exposed in initial county-level fatal-crash scope; coordinates, vehicles/persons/weather/context need their own review."
+    },
+    {
+      "source": "fars:accident",
+      "source_field": "HOSP_MN",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Not exposed in initial county-level fatal-crash scope; coordinates, vehicles/persons/weather/context need their own review."
+    },
+    {
+      "source": "fars:accident",
+      "source_field": "HOSP_MNNAME",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Not exposed in initial county-level fatal-crash scope; coordinates, vehicles/persons/weather/context need their own review."
+    },
+    {
+      "source": "fars:accident",
+      "source_field": "HOUR",
+      "target_or_disposition": "CrashRecord optional components + SourceValue",
+      "rule": "Known 24-hour components retained; 99 -> NULL with warning. Never create 99:99 or guess timezone."
+    },
+    {
+      "source": "fars:accident",
+      "source_field": "HOURNAME",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Not exposed in initial county-level fatal-crash scope; coordinates, vehicles/persons/weather/context need their own review."
+    },
+    {
+      "source": "fars:accident",
+      "source_field": "LATITUDE",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Not exposed in initial county-level fatal-crash scope; coordinates, vehicles/persons/weather/context need their own review."
+    },
+    {
+      "source": "fars:accident",
+      "source_field": "LATITUDENAME",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Not exposed in initial county-level fatal-crash scope; coordinates, vehicles/persons/weather/context need their own review."
+    },
+    {
+      "source": "fars:accident",
+      "source_field": "LGT_COND",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Not exposed in initial county-level fatal-crash scope; coordinates, vehicles/persons/weather/context need their own review."
+    },
+    {
+      "source": "fars:accident",
+      "source_field": "LGT_CONDNAME",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Not exposed in initial county-level fatal-crash scope; coordinates, vehicles/persons/weather/context need their own review."
+    },
+    {
+      "source": "fars:accident",
+      "source_field": "LONGITUD",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Not exposed in initial county-level fatal-crash scope; coordinates, vehicles/persons/weather/context need their own review."
+    },
+    {
+      "source": "fars:accident",
+      "source_field": "LONGITUDNAME",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Not exposed in initial county-level fatal-crash scope; coordinates, vehicles/persons/weather/context need their own review."
+    },
+    {
+      "source": "fars:accident",
+      "source_field": "MAN_COLL",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Not exposed in initial county-level fatal-crash scope; coordinates, vehicles/persons/weather/context need their own review."
+    },
+    {
+      "source": "fars:accident",
+      "source_field": "MAN_COLLNAME",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Not exposed in initial county-level fatal-crash scope; coordinates, vehicles/persons/weather/context need their own review."
+    },
+    {
+      "source": "fars:accident",
+      "source_field": "MILEPT",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Not exposed in initial county-level fatal-crash scope; coordinates, vehicles/persons/weather/context need their own review."
+    },
+    {
+      "source": "fars:accident",
+      "source_field": "MILEPTNAME",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Not exposed in initial county-level fatal-crash scope; coordinates, vehicles/persons/weather/context need their own review."
+    },
+    {
+      "source": "fars:accident",
+      "source_field": "MINUTE",
+      "target_or_disposition": "CrashRecord optional components + SourceValue",
+      "rule": "Known 24-hour components retained; 99 -> NULL with warning. Never create 99:99 or guess timezone."
+    },
+    {
+      "source": "fars:accident",
+      "source_field": "MINUTENAME",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Not exposed in initial county-level fatal-crash scope; coordinates, vehicles/persons/weather/context need their own review."
+    },
+    {
+      "source": "fars:accident",
+      "source_field": "MONTH",
+      "target_or_disposition": "CrashRecord.occurred_on + SourceValue",
+      "rule": "Validate real calendar date with source YEAR. No timestamp/timezone derived."
+    },
+    {
+      "source": "fars:accident",
+      "source_field": "MONTHNAME",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Not exposed in initial county-level fatal-crash scope; coordinates, vehicles/persons/weather/context need their own review."
+    },
+    {
+      "source": "fars:accident",
+      "source_field": "NHS",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Not exposed in initial county-level fatal-crash scope; coordinates, vehicles/persons/weather/context need their own review."
+    },
+    {
+      "source": "fars:accident",
+      "source_field": "NHSNAME",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Not exposed in initial county-level fatal-crash scope; coordinates, vehicles/persons/weather/context need their own review."
+    },
+    {
+      "source": "fars:accident",
+      "source_field": "NOT_HOUR",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Not exposed in initial county-level fatal-crash scope; coordinates, vehicles/persons/weather/context need their own review."
+    },
+    {
+      "source": "fars:accident",
+      "source_field": "NOT_HOURNAME",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Not exposed in initial county-level fatal-crash scope; coordinates, vehicles/persons/weather/context need their own review."
+    },
+    {
+      "source": "fars:accident",
+      "source_field": "NOT_MIN",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Not exposed in initial county-level fatal-crash scope; coordinates, vehicles/persons/weather/context need their own review."
+    },
+    {
+      "source": "fars:accident",
+      "source_field": "NOT_MINNAME",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Not exposed in initial county-level fatal-crash scope; coordinates, vehicles/persons/weather/context need their own review."
+    },
+    {
+      "source": "fars:accident",
+      "source_field": "PEDS",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Not exposed in initial county-level fatal-crash scope; coordinates, vehicles/persons/weather/context need their own review."
+    },
+    {
+      "source": "fars:accident",
+      "source_field": "PERMVIT",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Not exposed in initial county-level fatal-crash scope; coordinates, vehicles/persons/weather/context need their own review."
+    },
+    {
+      "source": "fars:accident",
+      "source_field": "PERNOTMVIT",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Not exposed in initial county-level fatal-crash scope; coordinates, vehicles/persons/weather/context need their own review."
+    },
+    {
+      "source": "fars:accident",
+      "source_field": "PERSONS",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Not exposed in initial county-level fatal-crash scope; coordinates, vehicles/persons/weather/context need their own review."
+    },
+    {
+      "source": "fars:accident",
+      "source_field": "PVH_INVL",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Not exposed in initial county-level fatal-crash scope; coordinates, vehicles/persons/weather/context need their own review."
+    },
+    {
+      "source": "fars:accident",
+      "source_field": "RAIL",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Not exposed in initial county-level fatal-crash scope; coordinates, vehicles/persons/weather/context need their own review."
+    },
+    {
+      "source": "fars:accident",
+      "source_field": "RAILNAME",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Not exposed in initial county-level fatal-crash scope; coordinates, vehicles/persons/weather/context need their own review."
+    },
+    {
+      "source": "fars:accident",
+      "source_field": "RD_OWNER",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Not exposed in initial county-level fatal-crash scope; coordinates, vehicles/persons/weather/context need their own review."
+    },
+    {
+      "source": "fars:accident",
+      "source_field": "RD_OWNERNAME",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Not exposed in initial county-level fatal-crash scope; coordinates, vehicles/persons/weather/context need their own review."
+    },
+    {
+      "source": "fars:accident",
+      "source_field": "RELJCT1",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Not exposed in initial county-level fatal-crash scope; coordinates, vehicles/persons/weather/context need their own review."
+    },
+    {
+      "source": "fars:accident",
+      "source_field": "RELJCT1NAME",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Not exposed in initial county-level fatal-crash scope; coordinates, vehicles/persons/weather/context need their own review."
+    },
+    {
+      "source": "fars:accident",
+      "source_field": "RELJCT2",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Not exposed in initial county-level fatal-crash scope; coordinates, vehicles/persons/weather/context need their own review."
+    },
+    {
+      "source": "fars:accident",
+      "source_field": "RELJCT2NAME",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Not exposed in initial county-level fatal-crash scope; coordinates, vehicles/persons/weather/context need their own review."
+    },
+    {
+      "source": "fars:accident",
+      "source_field": "REL_ROAD",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Not exposed in initial county-level fatal-crash scope; coordinates, vehicles/persons/weather/context need their own review."
+    },
+    {
+      "source": "fars:accident",
+      "source_field": "REL_ROADNAME",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Not exposed in initial county-level fatal-crash scope; coordinates, vehicles/persons/weather/context need their own review."
+    },
+    {
+      "source": "fars:accident",
+      "source_field": "ROUTE",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Not exposed in initial county-level fatal-crash scope; coordinates, vehicles/persons/weather/context need their own review."
+    },
+    {
+      "source": "fars:accident",
+      "source_field": "ROUTENAME",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Not exposed in initial county-level fatal-crash scope; coordinates, vehicles/persons/weather/context need their own review."
+    },
+    {
+      "source": "fars:accident",
+      "source_field": "RUR_URB",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Not exposed in initial county-level fatal-crash scope; coordinates, vehicles/persons/weather/context need their own review."
+    },
+    {
+      "source": "fars:accident",
+      "source_field": "RUR_URBNAME",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Not exposed in initial county-level fatal-crash scope; coordinates, vehicles/persons/weather/context need their own review."
+    },
+    {
+      "source": "fars:accident",
+      "source_field": "SCH_BUS",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Not exposed in initial county-level fatal-crash scope; coordinates, vehicles/persons/weather/context need their own review."
+    },
+    {
+      "source": "fars:accident",
+      "source_field": "SCH_BUSNAME",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Not exposed in initial county-level fatal-crash scope; coordinates, vehicles/persons/weather/context need their own review."
+    },
+    {
+      "source": "fars:accident",
+      "source_field": "SP_JUR",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Not exposed in initial county-level fatal-crash scope; coordinates, vehicles/persons/weather/context need their own review."
+    },
+    {
+      "source": "fars:accident",
+      "source_field": "SP_JURNAME",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Not exposed in initial county-level fatal-crash scope; coordinates, vehicles/persons/weather/context need their own review."
+    },
+    {
+      "source": "fars:accident",
+      "source_field": "STATE",
+      "target_or_disposition": "Scope validation + SourceValue",
+      "rule": "Only numeric state code 18 retained; other national rows explicitly excluded by scope."
+    },
+    {
+      "source": "fars:accident",
+      "source_field": "STATENAME",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Not exposed in initial county-level fatal-crash scope; coordinates, vehicles/persons/weather/context need their own review."
+    },
+    {
+      "source": "fars:accident",
+      "source_field": "ST_CASE",
+      "target_or_disposition": "Crash identity + SourceRecord + SourceValue",
+      "rule": "Year + six-character source case identifies event across captures; versioned facts live on CrashRecord."
+    },
+    {
+      "source": "fars:accident",
+      "source_field": "TWAY_ID",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Not exposed in initial county-level fatal-crash scope; coordinates, vehicles/persons/weather/context need their own review."
+    },
+    {
+      "source": "fars:accident",
+      "source_field": "TWAY_ID2",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Not exposed in initial county-level fatal-crash scope; coordinates, vehicles/persons/weather/context need their own review."
+    },
+    {
+      "source": "fars:accident",
+      "source_field": "TYP_INT",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Not exposed in initial county-level fatal-crash scope; coordinates, vehicles/persons/weather/context need their own review."
+    },
+    {
+      "source": "fars:accident",
+      "source_field": "TYP_INTNAME",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Not exposed in initial county-level fatal-crash scope; coordinates, vehicles/persons/weather/context need their own review."
+    },
+    {
+      "source": "fars:accident",
+      "source_field": "VE_FORMS",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Not exposed in initial county-level fatal-crash scope; coordinates, vehicles/persons/weather/context need their own review."
+    },
+    {
+      "source": "fars:accident",
+      "source_field": "VE_TOTAL",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Not exposed in initial county-level fatal-crash scope; coordinates, vehicles/persons/weather/context need their own review."
+    },
+    {
+      "source": "fars:accident",
+      "source_field": "WEATHER",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Not exposed in initial county-level fatal-crash scope; coordinates, vehicles/persons/weather/context need their own review."
+    },
+    {
+      "source": "fars:accident",
+      "source_field": "WEATHERNAME",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Not exposed in initial county-level fatal-crash scope; coordinates, vehicles/persons/weather/context need their own review."
+    },
+    {
+      "source": "fars:accident",
+      "source_field": "WRK_ZONE",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Not exposed in initial county-level fatal-crash scope; coordinates, vehicles/persons/weather/context need their own review."
+    },
+    {
+      "source": "fars:accident",
+      "source_field": "WRK_ZONENAME",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Not exposed in initial county-level fatal-crash scope; coordinates, vehicles/persons/weather/context need their own review."
+    },
+    {
+      "source": "fars:accident",
+      "source_field": "YEAR",
+      "target_or_disposition": "Crash identity + SourceRecord + SourceValue",
+      "rule": "Year + six-character source case identifies event across captures; versioned facts live on CrashRecord."
+    },
+    {
+      "source": "irs",
+      "source_field": "ACCT_PD",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Not retained for current application use; original bytes remain private and immutable."
+    },
+    {
+      "source": "irs",
+      "source_field": "ACTIVITY",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Not retained for current application use; original bytes remain private and immutable."
+    },
+    {
+      "source": "irs",
+      "source_field": "AFFILIATION",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Not retained for current application use; original bytes remain private and immutable."
+    },
+    {
+      "source": "irs",
+      "source_field": "ASSET_AMT",
+      "target_or_disposition": "OrganizationSnapshot financial attribute + SourceValue",
+      "rule": "Empty != zero; finite integer-valued decimal; retain legitimate signed income/revenue."
+    },
+    {
+      "source": "irs",
+      "source_field": "ASSET_CD",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Not retained for current application use; original bytes remain private and immutable."
+    },
+    {
+      "source": "irs",
+      "source_field": "CITY",
+      "target_or_disposition": "OrganizationSnapshot.mailing_city + SourceValue",
+      "rule": "Retain source meaning; empty -> NULL where allowed; never infer service area, eligibility or verified civic relevance."
+    },
+    {
+      "source": "irs",
+      "source_field": "CLASSIFICATION",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Not retained for current application use; original bytes remain private and immutable."
+    },
+    {
+      "source": "irs",
+      "source_field": "DEDUCTIBILITY",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Not retained for current application use; original bytes remain private and immutable."
+    },
+    {
+      "source": "irs",
+      "source_field": "EIN",
+      "target_or_disposition": "Organization + SourceRecord + SourceValue",
+      "rule": "Exactly nine text digits; stable ein: identity, no float conversion/padding."
+    },
+    {
+      "source": "irs",
+      "source_field": "FILING_REQ_CD",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Not retained for current application use; original bytes remain private and immutable."
+    },
+    {
+      "source": "irs",
+      "source_field": "FOUNDATION",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Not retained for current application use; original bytes remain private and immutable."
+    },
+    {
+      "source": "irs",
+      "source_field": "GROUP",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Not retained for current application use; original bytes remain private and immutable."
+    },
+    {
+      "source": "irs",
+      "source_field": "ICO",
+      "target_or_disposition": "raw_only_privacy_exclusion",
+      "rule": "No contact/residential-address fields in application snapshots or duplicated SourceValue audit output."
+    },
+    {
+      "source": "irs",
+      "source_field": "INCOME_AMT",
+      "target_or_disposition": "OrganizationSnapshot financial attribute + SourceValue",
+      "rule": "Empty != zero; finite integer-valued decimal; retain legitimate signed income/revenue."
+    },
+    {
+      "source": "irs",
+      "source_field": "INCOME_CD",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Not retained for current application use; original bytes remain private and immutable."
+    },
+    {
+      "source": "irs",
+      "source_field": "NAME",
+      "target_or_disposition": "OrganizationSnapshot.name + SourceValue",
+      "rule": "Retain source meaning; empty -> NULL where allowed; never infer service area, eligibility or verified civic relevance."
+    },
+    {
+      "source": "irs",
+      "source_field": "NTEE_CD",
+      "target_or_disposition": "OrganizationSnapshot.ntee_code + SourceValue",
+      "rule": "Retain source meaning; empty -> NULL where allowed; never infer service area, eligibility or verified civic relevance."
+    },
+    {
+      "source": "irs",
+      "source_field": "ORGANIZATION",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Not retained for current application use; original bytes remain private and immutable."
+    },
+    {
+      "source": "irs",
+      "source_field": "PF_FILING_REQ_CD",
+      "target_or_disposition": "raw_only_initial_exclusion",
+      "rule": "Not retained for current application use; original bytes remain private and immutable."
+    },
+    {
+      "source": "irs",
+      "source_field": "REVENUE_AMT",
+      "target_or_disposition": "OrganizationSnapshot financial attribute + SourceValue",
+      "rule": "Empty != zero; finite integer-valued decimal; retain legitimate signed income/revenue."
+    },
+    {
+      "source": "irs",
+      "source_field": "RULING",
+      "target_or_disposition": "OrganizationSnapshot period/status + SourceValue",
+      "rule": "Distinguish missing, 000000 zero token, valid YYYYMM and invalid tokens; do not invent a day."
+    },
+    {
+      "source": "irs",
+      "source_field": "SORT_NAME",
+      "target_or_disposition": "raw_only_privacy_exclusion",
+      "rule": "No contact/residential-address fields in application snapshots or duplicated SourceValue audit output."
+    },
+    {
+      "source": "irs",
+      "source_field": "STATE",
+      "target_or_disposition": "OrganizationSnapshot.mailing_state + SourceValue",
+      "rule": "Retain source meaning; empty -> NULL where allowed; never infer service area, eligibility or verified civic relevance."
+    },
+    {
+      "source": "irs",
+      "source_field": "STATUS",
+      "target_or_disposition": "OrganizationSnapshot.status_code + SourceValue",
+      "rule": "Retain source meaning; empty -> NULL where allowed; never infer service area, eligibility or verified civic relevance."
+    },
+    {
+      "source": "irs",
+      "source_field": "STREET",
+      "target_or_disposition": "raw_only_privacy_exclusion",
+      "rule": "No contact/residential-address fields in application snapshots or duplicated SourceValue audit output."
+    },
+    {
+      "source": "irs",
+      "source_field": "SUBSECTION",
+      "target_or_disposition": "OrganizationSnapshot.subsection_code + SourceValue",
+      "rule": "Retain source meaning; empty -> NULL where allowed; never infer service area, eligibility or verified civic relevance."
+    },
+    {
+      "source": "irs",
+      "source_field": "TAX_PERIOD",
+      "target_or_disposition": "OrganizationSnapshot period/status + SourceValue",
+      "rule": "Distinguish missing, 000000 zero token, valid YYYYMM and invalid tokens; do not invent a day."
+    },
+    {
+      "source": "irs",
+      "source_field": "ZIP",
+      "target_or_disposition": "raw_only_privacy_exclusion",
+      "rule": "No contact/residential-address fields in application snapshots or duplicated SourceValue audit output."
+    },
+    {
+      "source": "tiger",
+      "source_field": "ALAND",
+      "target_or_disposition": "GeographyBoundary.land_area_m2 + SourceValue",
+      "rule": "Integer m², not polygon-computed area."
+    },
+    {
+      "source": "tiger",
+      "source_field": "AWATER",
+      "target_or_disposition": "GeographyBoundary.water_area_m2 + SourceValue",
+      "rule": "Integer m², not a derived prevalence denominator."
+    },
+    {
+      "source": "tiger",
+      "source_field": "COUNTYFP",
+      "target_or_disposition": "Geography hierarchy + SourceValue",
+      "rule": "Validate width; derive county identity and local-pilot scope 18141."
+    },
+    {
+      "source": "tiger",
+      "source_field": "FUNCSTAT",
+      "target_or_disposition": "SourceValue audit/raw only",
+      "rule": "Retain raw attribute; not an initial application identity or statistical measure."
+    },
+    {
+      "source": "tiger",
+      "source_field": "GEOID",
+      "target_or_disposition": "Geography + SourceRecord",
+      "rule": "One 11-digit tract identifier within 2020 definition scheme; core identity not duplicated across polygon versions."
+    },
+    {
+      "source": "tiger",
+      "source_field": "GEOIDFQ",
+      "target_or_disposition": "SourceValue audit/raw only",
+      "rule": "Retain raw attribute; not an initial application identity or statistical measure."
+    },
+    {
+      "source": "tiger",
+      "source_field": "INTPTLAT",
+      "target_or_disposition": "GeographyBoundary.internal_latitude + SourceValue",
+      "rule": "Source internal point; not a guaranteed centroid."
+    },
+    {
+      "source": "tiger",
+      "source_field": "INTPTLON",
+      "target_or_disposition": "GeographyBoundary.internal_longitude + SourceValue",
+      "rule": "Source internal point; not a geocoded address."
+    },
+    {
+      "source": "tiger",
+      "source_field": "MTFCC",
+      "target_or_disposition": "SourceValue audit/raw only",
+      "rule": "Retain raw attribute; not an initial application identity or statistical measure."
+    },
+    {
+      "source": "tiger",
+      "source_field": "NAME",
+      "target_or_disposition": "SourceValue audit/raw only",
+      "rule": "Retain raw attribute; not an initial application identity or statistical measure."
+    },
+    {
+      "source": "tiger",
+      "source_field": "NAMELSAD",
+      "target_or_disposition": "GeographyBoundary.label + SourceValue",
+      "rule": "Version-specific boundary label."
+    },
+    {
+      "source": "tiger",
+      "source_field": "STATEFP",
+      "target_or_disposition": "Geography hierarchy + SourceValue",
+      "rule": "Validate width; derive existing state reporting identity."
+    },
+    {
+      "source": "tiger",
+      "source_field": "TRACTCE",
+      "target_or_disposition": "Geography composition validation + SourceValue",
+      "rule": "Preserve six-digit text; never float-convert."
+    },
+    {
+      "source": "tiger2020_reference",
+      "source_field": "ALAND",
+      "target_or_disposition": "GeographyBoundary.land_area_m2 + SourceValue",
+      "rule": "Integer m², not polygon-computed area."
+    },
+    {
+      "source": "tiger2020_reference",
+      "source_field": "AWATER",
+      "target_or_disposition": "GeographyBoundary.water_area_m2 + SourceValue",
+      "rule": "Integer m², not a derived prevalence denominator."
+    },
+    {
+      "source": "tiger2020_reference",
+      "source_field": "COUNTYFP",
+      "target_or_disposition": "Geography hierarchy + SourceValue",
+      "rule": "Validate width; derive county identity and local-pilot scope 18141."
+    },
+    {
+      "source": "tiger2020_reference",
+      "source_field": "FUNCSTAT",
+      "target_or_disposition": "SourceValue audit/raw only",
+      "rule": "Retain raw attribute; not an initial application identity or statistical measure."
+    },
+    {
+      "source": "tiger2020_reference",
+      "source_field": "GEOID",
+      "target_or_disposition": "Geography + SourceRecord",
+      "rule": "One 11-digit tract identifier within 2020 definition scheme; core identity not duplicated across polygon versions."
+    },
+    {
+      "source": "tiger2020_reference",
+      "source_field": "INTPTLAT",
+      "target_or_disposition": "GeographyBoundary.internal_latitude + SourceValue",
+      "rule": "Source internal point; not a guaranteed centroid."
+    },
+    {
+      "source": "tiger2020_reference",
+      "source_field": "INTPTLON",
+      "target_or_disposition": "GeographyBoundary.internal_longitude + SourceValue",
+      "rule": "Source internal point; not a geocoded address."
+    },
+    {
+      "source": "tiger2020_reference",
+      "source_field": "MTFCC",
+      "target_or_disposition": "SourceValue audit/raw only",
+      "rule": "Retain raw attribute; not an initial application identity or statistical measure."
+    },
+    {
+      "source": "tiger2020_reference",
+      "source_field": "NAME",
+      "target_or_disposition": "SourceValue audit/raw only",
+      "rule": "Retain raw attribute; not an initial application identity or statistical measure."
+    },
+    {
+      "source": "tiger2020_reference",
+      "source_field": "NAMELSAD",
+      "target_or_disposition": "GeographyBoundary.label + SourceValue",
+      "rule": "Version-specific boundary label."
+    },
+    {
+      "source": "tiger2020_reference",
+      "source_field": "STATEFP",
+      "target_or_disposition": "Geography hierarchy + SourceValue",
+      "rule": "Validate width; derive existing state reporting identity."
+    },
+    {
+      "source": "tiger2020_reference",
+      "source_field": "TRACTCE",
+      "target_or_disposition": "Geography composition validation + SourceValue",
+      "rule": "Preserve six-digit text; never float-convert."
+    }
+  ],
+  "non_tabular_inputs": [
+    {
+      "source": "TIGER .shp/.shx/.prj",
+      "target": "GeometryLayer + CRS + GeographyBoundary.geometry_wkb_hex",
+      "rule": "Read complete geometry with PyShp, validate/explicit make_valid only if needed, retain raw NAD83. EPSG:5070 transform is validation only."
+    },
+    {
+      "source": "data/phase2_rules.json + docs/data/cdc_measure_acceptance.json + source dictionaries",
+      "target": "Indicator, Period, Scope, Transformation and typed interpretation rules",
+      "rule": "Documented configuration/review inputs hashed in canonical manifest; no fabricated civic activity."
+    },
+    {
+      "source": "acquisition manifests",
+      "target": "Dataset, DatasetVersion, SourceAsset",
+      "rule": "Pin actual captures/bytes and redacted provenance. No mandatory human uploader."
+    }
+  ]
+}

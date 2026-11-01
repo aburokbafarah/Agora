@@ -1,0 +1,18 @@
+{
+  "after_correction": {
+    "direct_pool_results": {
+      "ok": 60
+    },
+    "http_status_counts": {
+      "200": 30
+    }
+  },
+  "before_correction": {
+    "direct_pool_failures_sqlstate_26000": 4,
+    "direct_pool_successes": 56,
+    "http_failures_503": 2,
+    "http_successes": 28
+  },
+  "correction": "backend/db.py disables automatic prepared statements (prepare_threshold=None) because pooled sessions use DISCARD ALL",
+  "scope": "Actual local restricted runtime TCP login and public HTTP reads only; no fixture/source writes"
+}

@@ -1,0 +1,77 @@
+{
+  "scope": "South Bend / St. Joseph County pilot; Indiana comparison records",
+  "sources": {
+    "cdc": {
+      "publisher": "Centers for Disease Control and Prevention",
+      "release": "PLACES 2025 census tract release, cwsq-ngmh",
+      "url": "https://data.cdc.gov/resource/cwsq-ngmh.json",
+      "dictionary": "https://data.cdc.gov/api/views/cwsq-ngmh.json",
+      "landing": "https://data.cdc.gov/d/cwsq-ngmh",
+      "terms": "https://data.cdc.gov/about",
+      "methodology": "https://www.cdc.gov/places/methodology/index.html",
+      "definitions": "https://www.cdc.gov/places/measure-definitions/index.html",
+      "filter": "stateabbr='IN'",
+      "key": [
+        "locationid",
+        "measureid",
+        "year",
+        "datavaluetypeid"
+      ]
+    },
+    "tiger": {
+      "publisher": "US Census Bureau",
+      "release": "TIGER/Line 2024 Indiana census tracts",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2024/TRACT/tl_2024_18_tract.zip",
+      "dictionary": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2024/TGRSHP2024_TechDoc.pdf",
+      "landing": "https://www.census.gov/geographies/mapping-files/2024/geo/tiger-line-file.html",
+      "terms": "https://www2.census.gov/foia/ds_policies/ds027.pdf",
+      "key": [
+        "GEOID"
+      ]
+    },
+    "irs": {
+      "publisher": "Internal Revenue Service",
+      "release": "Indiana EO BMF; live snapshot pinned by retrieval time and SHA256",
+      "url": "https://www.irs.gov/pub/irs-soi/eo_in.csv",
+      "dictionary": "https://www.irs.gov/pub/irs-soi/eo-info.pdf",
+      "landing": "https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf",
+      "terms": "https://www.irs.gov/about-irs/use-of-content-from-irsgov",
+      "key": [
+        "EIN"
+      ]
+    },
+    "fars": {
+      "publisher": "National Highway Traffic Safety Administration",
+      "release": "FARS 2023 Final (2026-04-01); national CSV archive; Indiana accident records",
+      "url": "https://static.nhtsa.gov/nhtsa/downloads/FARS/2023/National/FARS2023NationalCSV.zip",
+      "dictionary": "https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/813695",
+      "landing": "https://www.nhtsa.gov/research-data/fatality-analysis-reporting-system-fars",
+      "terms": "https://www.nhtsa.gov/about-nhtsa/terms-use",
+      "key": [
+        "YEAR",
+        "ST_CASE"
+      ],
+      "release_notes": "https://static.nhtsa.gov/nhtsa/downloads/FARS/2023/FARS2023%20Release%20Notes.txt"
+    },
+    "acs": {
+      "publisher": "US Census Bureau",
+      "release": "2024 ACS five-year detailed tables; 2020\u20132024 reference period",
+      "url": "https://api.census.gov/data/2024/acs/acs5",
+      "dictionary": "https://api.census.gov/data/2024/acs/acs5/variables.json",
+      "landing": "https://api.census.gov/data/2024/acs/acs5.html",
+      "terms": "https://www.census.gov/data/developers/about/terms-of-service.html",
+      "groups": [
+        "B01003",
+        "B19013",
+        "B25064",
+        "B25070"
+      ],
+      "key": [
+        "state",
+        "county",
+        "tract"
+      ],
+      "annotations": "https://www.census.gov/data/developers/data-sets/acs-1year/notes-on-acs-estimate-and-annotation-values.html"
+    }
+  }
+}

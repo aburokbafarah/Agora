@@ -1,0 +1,213 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="2460" viewBox="0 0 1800 2460">
+<rect width="100%" height="100%" fill="#fbfcfe"/>
+<metadata>model_version=closure-v1; conceptual_sha256=c9ac97e9959c23f2eac1fac349b2b27640c057c1f60179b1570bed8eb8968889; relational_sha256=8cef809c6831eb9c2885daa1f97bac9eab72f081ff1d3b518918762c32d588ec</metadata>
+<defs><marker id="one" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#243b5a" stroke-width="1.5"/></marker></defs>
+<text x="65" y="55" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="30" fill="#172338">AGORA · closure-v1 · E/R · 02 discussion</text>
+<text x="65" y="95" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" fill="#172338">Repeated boxes denote the same entity set across modules. Attributes are conceptual; there are no FK columns.</text>
+<text x="65" y="125" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#172338">Underlined key · double box/diamond = weak/support · triangle points to superclass · filled dot = exactly-one target</text>
+<text x="65" y="155" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#172338">Endpoint (min,max) labels are participation counts for one endpoint instance. Cross-relationship constraints: conceptual_model.json.</text>
+<rect x="50" y="190" width="470" height="230" rx="2" fill="#fff7d4" stroke="#52647b" stroke-width="2"/>
+<text x="68" y="221" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" fill="#172338">Issue</text>
+<line x1="50" y1="235" x2="520" y2="235" stroke="#52647b"/>
+<text x="68" y="258" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338" text-decoration="underline">issue_id</text>
+<text x="68" y="279" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">title</text>
+<text x="68" y="300" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">description</text>
+<text x="68" y="321" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">created_at</text>
+<text x="68" y="342" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">content_origin</text>
+<text x="68" y="363" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">publication_state</text>
+<text x="68" y="384" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">published_at (optional)</text>
+<rect x="1280" y="190" width="470" height="230" rx="2" fill="#fff7d4" stroke="#52647b" stroke-width="2"/>
+<text x="1298" y="221" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" fill="#172338">User</text>
+<line x1="1280" y1="235" x2="1750" y2="235" stroke="#52647b"/>
+<text x="1298" y="258" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338" text-decoration="underline">user_id (stable application UUID)</text>
+<text x="1298" y="275" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">auth_subject (optional, unique when present)</text>
+<text x="1298" y="292" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">username (canonical, optional after deletion)</text>
+<text x="1298" y="309" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">display_name</text>
+<text x="1298" y="326" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">account_state</text>
+<text x="1298" y="343" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">bio (optional)</text>
+<text x="1298" y="360" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">latitude, longitude (private, optional)</text>
+<text x="1298" y="377" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">map_visibility</text>
+<text x="1298" y="394" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">joined_on</text>
+<polygon points="900,237 1110,282 900,327 690,282" fill="#e9eff9" stroke="#52647b" stroke-width="2"/>
+<text x="900" y="288" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" fill="#172338">Posts</text>
+<line x1="520" y1="282" x2="690" y2="282" stroke="#243b5a" stroke-width="2"/>
+<text x="605.0" y="264" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">(1,1)</text>
+<line x1="1110" y1="282" x2="1280" y2="282" stroke="#243b5a" stroke-width="2" marker-end="url(#one)"/>
+<circle cx="1280" cy="282" r="5" fill="#243b5a"/>
+<text x="1195.0" y="264" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">(0,N)</text>
+<text x="600" y="317" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" fill="#172338">Issue</text>
+<text x="1200" y="317" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" fill="#172338">User</text>
+<rect x="50" y="490" width="470" height="230" rx="2" fill="#fff7d4" stroke="#52647b" stroke-width="2"/>
+<text x="68" y="521" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" fill="#172338">Issue</text>
+<line x1="50" y1="535" x2="520" y2="535" stroke="#52647b"/>
+<text x="68" y="558" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338" text-decoration="underline">issue_id</text>
+<text x="68" y="579" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">title</text>
+<text x="68" y="600" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">description</text>
+<text x="68" y="621" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">created_at</text>
+<text x="68" y="642" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">content_origin</text>
+<text x="68" y="663" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">publication_state</text>
+<text x="68" y="684" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">published_at (optional)</text>
+<rect x="1280" y="490" width="470" height="230" rx="2" fill="#fff7d4" stroke="#52647b" stroke-width="2"/>
+<text x="1298" y="521" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" fill="#172338">Category</text>
+<line x1="1280" y1="535" x2="1750" y2="535" stroke="#52647b"/>
+<text x="1298" y="558" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338" text-decoration="underline">category_id</text>
+<text x="1298" y="579" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">name</text>
+<text x="1298" y="600" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">description</text>
+<polygon points="900,537 1110,582 900,627 690,582" fill="#e9eff9" stroke="#52647b" stroke-width="2"/>
+<text x="900" y="588" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" fill="#172338">BelongsTo</text>
+<line x1="520" y1="582" x2="690" y2="582" stroke="#243b5a" stroke-width="2"/>
+<text x="605.0" y="564" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">(0,N)</text>
+<line x1="1280" y1="582" x2="1110" y2="582" stroke="#243b5a" stroke-width="2"/>
+<text x="1195.0" y="564" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">(0,N)</text>
+<text x="600" y="617" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" fill="#172338">Issue</text>
+<text x="1200" y="617" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" fill="#172338">Category</text>
+<rect x="50" y="790" width="470" height="230" rx="2" fill="#fff7d4" stroke="#52647b" stroke-width="2"/>
+<text x="68" y="821" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" fill="#172338">User</text>
+<line x1="50" y1="835" x2="520" y2="835" stroke="#52647b"/>
+<text x="68" y="858" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338" text-decoration="underline">user_id (stable application UUID)</text>
+<text x="68" y="875" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">auth_subject (optional, unique when present)</text>
+<text x="68" y="892" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">username (canonical, optional after deletion)</text>
+<text x="68" y="909" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">display_name</text>
+<text x="68" y="926" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">account_state</text>
+<text x="68" y="943" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">bio (optional)</text>
+<text x="68" y="960" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">latitude, longitude (private, optional)</text>
+<text x="68" y="977" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">map_visibility</text>
+<text x="68" y="994" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">joined_on</text>
+<rect x="1280" y="790" width="470" height="230" rx="2" fill="#fff7d4" stroke="#52647b" stroke-width="2"/>
+<text x="1298" y="821" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" fill="#172338">Issue</text>
+<line x1="1280" y1="835" x2="1750" y2="835" stroke="#52647b"/>
+<text x="1298" y="858" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338" text-decoration="underline">issue_id</text>
+<text x="1298" y="879" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">title</text>
+<text x="1298" y="900" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">description</text>
+<text x="1298" y="921" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">created_at</text>
+<text x="1298" y="942" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">content_origin</text>
+<text x="1298" y="963" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">publication_state</text>
+<text x="1298" y="984" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">published_at (optional)</text>
+<polygon points="900,837 1110,882 900,927 690,882" fill="#e9eff9" stroke="#52647b" stroke-width="2"/>
+<text x="900" y="888" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" fill="#172338">Follows</text>
+<line x1="520" y1="882" x2="690" y2="882" stroke="#243b5a" stroke-width="2"/>
+<text x="605.0" y="864" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">(0,N)</text>
+<line x1="1280" y1="882" x2="1110" y2="882" stroke="#243b5a" stroke-width="2"/>
+<text x="1195.0" y="864" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">(0,N)</text>
+<text x="600" y="917" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" fill="#172338">User</text>
+<text x="1200" y="917" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" fill="#172338">Issue</text>
+<line x1="900" y1="927" x2="900.0" y2="980" stroke="#8492a8"/>
+<ellipse cx="900.0" cy="995" rx="120" ry="22" fill="#eef6f3" stroke="#657f75"/>
+<text x="900.0" y="1000" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="12" fill="#172338">followed_at</text>
+<rect x="50" y="1090" width="470" height="230" rx="2" fill="#fff7d4" stroke="#52647b" stroke-width="2"/>
+<text x="68" y="1121" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" fill="#172338">Comment</text>
+<line x1="50" y1="1135" x2="520" y2="1135" stroke="#52647b"/>
+<text x="68" y="1158" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338" text-decoration="underline">comment_id</text>
+<text x="68" y="1179" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">body (optional only if tombstoned)</text>
+<text x="68" y="1200" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">created_at</text>
+<text x="68" y="1221" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">visibility_state</text>
+<rect x="1280" y="1090" width="470" height="230" rx="2" fill="#fff7d4" stroke="#52647b" stroke-width="2"/>
+<text x="1298" y="1121" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" fill="#172338">User</text>
+<line x1="1280" y1="1135" x2="1750" y2="1135" stroke="#52647b"/>
+<text x="1298" y="1158" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338" text-decoration="underline">user_id (stable application UUID)</text>
+<text x="1298" y="1175" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">auth_subject (optional, unique when present)</text>
+<text x="1298" y="1192" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">username (canonical, optional after deletion)</text>
+<text x="1298" y="1209" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">display_name</text>
+<text x="1298" y="1226" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">account_state</text>
+<text x="1298" y="1243" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">bio (optional)</text>
+<text x="1298" y="1260" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">latitude, longitude (private, optional)</text>
+<text x="1298" y="1277" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">map_visibility</text>
+<text x="1298" y="1294" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">joined_on</text>
+<polygon points="900,1137 1110,1182 900,1227 690,1182" fill="#e9eff9" stroke="#52647b" stroke-width="2"/>
+<text x="900" y="1188" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" fill="#172338">Writes</text>
+<line x1="520" y1="1182" x2="690" y2="1182" stroke="#243b5a" stroke-width="2"/>
+<text x="605.0" y="1164" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">(1,1)</text>
+<line x1="1110" y1="1182" x2="1280" y2="1182" stroke="#243b5a" stroke-width="2" marker-end="url(#one)"/>
+<circle cx="1280" cy="1182" r="5" fill="#243b5a"/>
+<text x="1195.0" y="1164" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">(0,N)</text>
+<text x="600" y="1217" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" fill="#172338">Comment</text>
+<text x="1200" y="1217" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" fill="#172338">User</text>
+<rect x="50" y="1390" width="470" height="230" rx="2" fill="#fff7d4" stroke="#52647b" stroke-width="2"/>
+<text x="68" y="1421" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" fill="#172338">Comment</text>
+<line x1="50" y1="1435" x2="520" y2="1435" stroke="#52647b"/>
+<text x="68" y="1458" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338" text-decoration="underline">comment_id</text>
+<text x="68" y="1479" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">body (optional only if tombstoned)</text>
+<text x="68" y="1500" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">created_at</text>
+<text x="68" y="1521" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">visibility_state</text>
+<rect x="1280" y="1390" width="470" height="230" rx="2" fill="#fff7d4" stroke="#52647b" stroke-width="2"/>
+<text x="1298" y="1421" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" fill="#172338">Issue</text>
+<line x1="1280" y1="1435" x2="1750" y2="1435" stroke="#52647b"/>
+<text x="1298" y="1458" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338" text-decoration="underline">issue_id</text>
+<text x="1298" y="1479" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">title</text>
+<text x="1298" y="1500" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">description</text>
+<text x="1298" y="1521" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">created_at</text>
+<text x="1298" y="1542" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">content_origin</text>
+<text x="1298" y="1563" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">publication_state</text>
+<text x="1298" y="1584" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">published_at (optional)</text>
+<polygon points="900,1437 1110,1482 900,1527 690,1482" fill="#e9eff9" stroke="#52647b" stroke-width="2"/>
+<text x="900" y="1488" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" fill="#172338">Discusses</text>
+<line x1="520" y1="1482" x2="690" y2="1482" stroke="#243b5a" stroke-width="2"/>
+<text x="605.0" y="1464" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">(1,1)</text>
+<line x1="1110" y1="1482" x2="1280" y2="1482" stroke="#243b5a" stroke-width="2" marker-end="url(#one)"/>
+<circle cx="1280" cy="1482" r="5" fill="#243b5a"/>
+<text x="1195.0" y="1464" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">(0,N)</text>
+<text x="600" y="1517" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" fill="#172338">Comment</text>
+<text x="1200" y="1517" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" fill="#172338">Issue</text>
+<rect x="50" y="1690" width="470" height="230" rx="2" fill="#fff7d4" stroke="#52647b" stroke-width="2"/>
+<text x="68" y="1721" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" fill="#172338">Comment</text>
+<line x1="50" y1="1735" x2="520" y2="1735" stroke="#52647b"/>
+<text x="68" y="1758" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338" text-decoration="underline">comment_id</text>
+<text x="68" y="1779" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">body (optional only if tombstoned)</text>
+<text x="68" y="1800" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">created_at</text>
+<text x="68" y="1821" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">visibility_state</text>
+<rect x="1280" y="1690" width="470" height="230" rx="2" fill="#fff7d4" stroke="#52647b" stroke-width="2"/>
+<text x="1298" y="1721" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" fill="#172338">Comment</text>
+<line x1="1280" y1="1735" x2="1750" y2="1735" stroke="#52647b"/>
+<text x="1298" y="1758" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338" text-decoration="underline">comment_id</text>
+<text x="1298" y="1779" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">body (optional only if tombstoned)</text>
+<text x="1298" y="1800" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">created_at</text>
+<text x="1298" y="1821" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">visibility_state</text>
+<polygon points="900,1737 1110,1782 900,1827 690,1782" fill="#e9eff9" stroke="#52647b" stroke-width="2"/>
+<text x="900" y="1788" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" fill="#172338">RepliesTo</text>
+<line x1="520" y1="1782" x2="690" y2="1782" stroke="#243b5a" stroke-width="2"/>
+<text x="605.0" y="1764" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">(0,1)</text>
+<line x1="1110" y1="1782" x2="1280" y2="1782" stroke="#243b5a" stroke-width="2" marker-end="url(#one)"/>
+<text x="1195.0" y="1764" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">(0,N)</text>
+<text x="600" y="1817" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" fill="#172338">child</text>
+<text x="1200" y="1817" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" fill="#172338">parent</text>
+<rect x="50" y="1990" width="470" height="230" rx="2" fill="#fff7d4" stroke="#52647b" stroke-width="2"/>
+<text x="68" y="2021" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" fill="#172338">User</text>
+<line x1="50" y1="2035" x2="520" y2="2035" stroke="#52647b"/>
+<text x="68" y="2058" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338" text-decoration="underline">user_id (stable application UUID)</text>
+<text x="68" y="2075" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">auth_subject (optional, unique when present)</text>
+<text x="68" y="2092" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">username (canonical, optional after deletion)</text>
+<text x="68" y="2109" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">display_name</text>
+<text x="68" y="2126" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">account_state</text>
+<text x="68" y="2143" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">bio (optional)</text>
+<text x="68" y="2160" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">latitude, longitude (private, optional)</text>
+<text x="68" y="2177" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">map_visibility</text>
+<text x="68" y="2194" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#172338">joined_on</text>
+<rect x="1280" y="1990" width="470" height="230" rx="2" fill="#fff7d4" stroke="#52647b" stroke-width="2"/>
+<text x="1298" y="2021" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" fill="#172338">Issue</text>
+<line x1="1280" y1="2035" x2="1750" y2="2035" stroke="#52647b"/>
+<text x="1298" y="2058" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338" text-decoration="underline">issue_id</text>
+<text x="1298" y="2079" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">title</text>
+<text x="1298" y="2100" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">description</text>
+<text x="1298" y="2121" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">created_at</text>
+<text x="1298" y="2142" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">content_origin</text>
+<text x="1298" y="2163" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">publication_state</text>
+<text x="1298" y="2184" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">published_at (optional)</text>
+<polygon points="900,2037 1110,2082 900,2127 690,2082" fill="#e9eff9" stroke="#52647b" stroke-width="2"/>
+<text x="900" y="2088" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" fill="#172338">RecommendsIssue</text>
+<line x1="520" y1="2082" x2="690" y2="2082" stroke="#243b5a" stroke-width="2"/>
+<text x="605.0" y="2064" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">(0,N)</text>
+<line x1="1280" y1="2082" x2="1110" y2="2082" stroke="#243b5a" stroke-width="2"/>
+<text x="1195.0" y="2064" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172338">(0,N)</text>
+<text x="600" y="2117" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" fill="#172338">viewer</text>
+<text x="1200" y="2117" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="13" fill="#172338">suggested issue</text>
+<line x1="900" y1="2127" x2="660.0" y2="2180" stroke="#8492a8"/>
+<ellipse cx="660.0" cy="2195" rx="115.0" ry="22" fill="#eef6f3" stroke="#657f75" stroke-dasharray="5,4"/>
+<text x="660.0" y="2200" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="12" fill="#172338">score (derived)</text>
+<line x1="900" y1="2127" x2="900.0" y2="2180" stroke="#8492a8"/>
+<ellipse cx="900.0" cy="2195" rx="115.0" ry="22" fill="#eef6f3" stroke="#657f75" stroke-dasharray="5,4"/>
+<text x="900.0" y="2200" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="12" fill="#172338">component explanation (derived)</text>
+<line x1="900" y1="2127" x2="1140.0" y2="2180" stroke="#8492a8"/>
+<ellipse cx="1140.0" cy="2195" rx="115.0" ry="22" fill="#eef6f3" stroke="#657f75" stroke-dasharray="5,4"/>
+<text x="1140.0" y="2200" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="12" fill="#172338">policy hash (derived)</text>
+<text x="65" y="2395" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" fill="#172338">PROPOSAL FOR REVIEW · no schema implementation · authentic source data do not create civic activity</text>
+</svg>

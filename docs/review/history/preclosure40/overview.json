@@ -1,0 +1,98 @@
+{
+  "notation": "entity boxes, semantic keys, relationship diamonds, endpoint participation per instance; overview projections of detailed ternary relationships",
+  "edges": [
+    [
+      "User",
+      "Posts",
+      "Issue",
+      "0,N",
+      "1,1"
+    ],
+    [
+      "LocalIssue",
+      "DeclaresScope",
+      "Geography",
+      "1,N",
+      "0,N"
+    ],
+    [
+      "Issue",
+      "Cites",
+      "Evidence",
+      "0,N",
+      "0,N"
+    ],
+    [
+      "Observation",
+      "InSeries",
+      "ObservationSeries",
+      "1,1",
+      "0,N"
+    ],
+    [
+      "ObservationSeries",
+      "Measures",
+      "Indicator",
+      "1,1",
+      "0,N"
+    ],
+    [
+      "SourceObservation",
+      "ObservedFrom",
+      "SourceRecord",
+      "1,1",
+      "0,N"
+    ],
+    [
+      "SourceRecord",
+      "ContainsRecord",
+      "SourceAsset",
+      "1,1",
+      "0,N"
+    ],
+    [
+      "Opportunity",
+      "Offers",
+      "Issue",
+      "1,1",
+      "0,N"
+    ],
+    [
+      "Opportunity",
+      "Covers",
+      "Geography",
+      "0,N",
+      "0,N"
+    ],
+    [
+      "Contribution",
+      "Logs",
+      "User",
+      "1,1",
+      "0,N"
+    ],
+    [
+      "Contribution",
+      "Through",
+      "Opportunity",
+      "0,1",
+      "0,N"
+    ],
+    [
+      "Contribution",
+      "DirectSupport",
+      "Issue",
+      "0,1",
+      "0,N"
+    ]
+  ],
+  "notes": [
+    "Contribution DirectSupport XOR Through: exactly one; no copied indirect issue.",
+    "Issue ISA LocalIssue / WorldIssue; inherited issue_id shown in panels.",
+    "Evidence ISA Observation / CrashRecord, total disjoint.",
+    "Cites, DeclaresScope, Covers include actual author/reviewer User in detailed panels.",
+    "Cites attributes rationale, linked_at attach to Cites diamond.",
+    "DerivationInput weak under DerivedObservation + role; component reused in multiple roles permitted.",
+    "Opportunity has optional verified Organization; city Location does not define reporting coverage."
+  ]
+}

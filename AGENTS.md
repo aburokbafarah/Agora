@@ -1,0 +1,3 @@
+# Living Agora handoff
+
+After each completed stage, review, correction or material project decision, update the living [team handoff](team-handoff/README.md) following [UPDATE_PROTOCOL.md](team-handoff/UPDATE_PROTOCOL.md). Record actual implementation/data/model changes, decisions and authority/status, saved test evidence, current state and remaining course/product requirements. Preserve existing work, accepted bundles and applied migration checksums. Do not create sharing archives/exports unless explicitly requested. This maintenance supports development and does not add an upload or external-review gate; follow the current task authorization.

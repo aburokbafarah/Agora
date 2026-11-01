@@ -1,0 +1,135 @@
+{
+  "boundary": "Actual dedicated PostgreSQL tests, not Auth/endpoints/Supabase permission tests",
+  "database": "agora_stage3_dev",
+  "errors": 0,
+  "failures": 0,
+  "fixtures": "all transactions rolled back; no real identity/content setup",
+  "passed": 31,
+  "tests": [
+    {
+      "name": "__main__.PostgreSQLTests.test_all_projection_fields_and_24_relation_counts_match_database",
+      "result": "passed"
+    },
+    {
+      "name": "__main__.PostgreSQLTests.test_boundary_bytes_crs_and_gis_validity",
+      "result": "passed"
+    },
+    {
+      "name": "__main__.PostgreSQLTests.test_candidate_keys_and_foreign_keys_have_no_duplicates_or_orphans",
+      "result": "passed"
+    },
+    {
+      "name": "__main__.PostgreSQLTests.test_censored_numeric_value_and_overprecision_rejected",
+      "result": "passed"
+    },
+    {
+      "name": "__main__.PostgreSQLTests.test_cli_functions_parameterized_bounded_and_no_fanout",
+      "result": "passed"
+    },
+    {
+      "name": "__main__.PostgreSQLTests.test_conflicting_database_content_detected_without_repair",
+      "result": "passed"
+    },
+    {
+      "name": "__main__.PostgreSQLTests.test_conflicting_manifest_fails_without_overwrite",
+      "result": "passed"
+    },
+    {
+      "name": "__main__.PostgreSQLTests.test_crash_counts_unknown_time_and_date_types",
+      "result": "passed"
+    },
+    {
+      "name": "__main__.PostgreSQLTests.test_duplicate_candidate_key_rejected",
+      "result": "passed"
+    },
+    {
+      "name": "__main__.PostgreSQLTests.test_empty_anchor_identity_rejected",
+      "result": "passed"
+    },
+    {
+      "name": "__main__.PostgreSQLTests.test_identical_rerun_verifies_all_existing_content",
+      "result": "passed"
+    },
+    {
+      "name": "__main__.PostgreSQLTests.test_import_immutable_even_for_owner_normal_dml",
+      "result": "passed"
+    },
+    {
+      "name": "__main__.PostgreSQLTests.test_invalid_crash_year_identity_rejected",
+      "result": "passed"
+    },
+    {
+      "name": "__main__.PostgreSQLTests.test_invalid_publication_and_missing_local_scope_rejected",
+      "result": "passed"
+    },
+    {
+      "name": "__main__.PostgreSQLTests.test_loader_cannot_modify_published_imports_or_insert_profiles",
+      "result": "passed"
+    },
+    {
+      "name": "__main__.PostgreSQLTests.test_map_comparison_and_aggregation_stay_disabled",
+      "result": "passed"
+    },
+    {
+      "name": "__main__.PostgreSQLTests.test_matching_but_wrong_fars_year_cannot_enter_2023_slice",
+      "result": "passed"
+    },
+    {
+      "name": "__main__.PostgreSQLTests.test_missing_censored_zero_and_uncertainty_preserved",
+      "result": "passed"
+    },
+    {
+      "name": "__main__.PostgreSQLTests.test_missing_fk_rejected",
+      "result": "passed"
+    },
+    {
+      "name": "__main__.PostgreSQLTests.test_nonfinite_numbers_rejected",
+      "result": "passed"
+    },
+    {
+      "name": "__main__.PostgreSQLTests.test_numeric_identifier_token_in_source_key_rejected",
+      "result": "passed"
+    },
+    {
+      "name": "__main__.PostgreSQLTests.test_orphan_evidence_rejected_at_transaction_constraint_boundary",
+      "result": "passed"
+    },
+    {
+      "name": "__main__.PostgreSQLTests.test_partial_copy_failure_rolls_back_fixture_rows",
+      "result": "passed"
+    },
+    {
+      "name": "__main__.PostgreSQLTests.test_portable_profile_partial_keys_and_no_fake_managed_auth",
+      "result": "passed"
+    },
+    {
+      "name": "__main__.PostgreSQLTests.test_reader_cannot_select_base_or_write_imports_and_civic_tables",
+      "result": "passed"
+    },
+    {
+      "name": "__main__.PostgreSQLTests.test_roles_are_not_superuser_and_have_no_owner_membership",
+      "result": "passed"
+    },
+    {
+      "name": "__main__.PostgreSQLTests.test_semantic_source_key_duplicate_with_different_whitespace_rejected",
+      "result": "passed"
+    },
+    {
+      "name": "__main__.PostgreSQLTests.test_subtype_total_disjoint_coverage",
+      "result": "passed"
+    },
+    {
+      "name": "__main__.PostgreSQLTests.test_unknown_time_token_99_is_not_accepted_as_ordinary_hour",
+      "result": "passed"
+    },
+    {
+      "name": "__main__.PostgreSQLTests.test_wrong_series_type_and_period_rejected",
+      "result": "passed"
+    },
+    {
+      "name": "__main__.PostgreSQLTests.test_wrong_source_capture_rejected",
+      "result": "passed"
+    }
+  ],
+  "tests_run": 31
+}

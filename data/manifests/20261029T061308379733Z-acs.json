@@ -1,0 +1,59 @@
+{
+  "run_id": "20261029T061308379733Z-acs",
+  "source": "acs",
+  "publisher": "US Census Bureau",
+  "release": "2024 ACS five-year detailed tables; 2020\u20132024 reference period",
+  "started_at": "2026-10-29T06:13:08.380247+00:00",
+  "status": "failed",
+  "assets": [
+    {
+      "name": "B01003-dictionary.json",
+      "request_url_redacted": "https://api.census.gov/data/2024/acs/acs5/groups/B01003.json",
+      "format": "json",
+      "role": "dictionary",
+      "retrieval_started_at": "2026-10-29T06:13:08.425139+00:00",
+      "status": "failed",
+      "error_class": "URLError",
+      "failed_at": "2026-10-29T06:13:08.585953+00:00"
+    },
+    {
+      "name": "landing.html",
+      "request_url_redacted": "https://api.census.gov/data/2024/acs/acs5.html",
+      "format": "html",
+      "role": "documentation",
+      "retrieval_started_at": "2026-10-29T06:13:08.586767+00:00",
+      "status": "failed",
+      "error_class": "URLError",
+      "failed_at": "2026-10-29T06:13:08.663784+00:00"
+    },
+    {
+      "name": "dictionary.json",
+      "request_url_redacted": "https://api.census.gov/data/2024/acs/acs5/variables.json",
+      "format": "json",
+      "role": "documentation",
+      "retrieval_started_at": "2026-10-29T06:13:08.664615+00:00",
+      "status": "failed",
+      "error_class": "URLError",
+      "failed_at": "2026-10-29T06:13:08.740252+00:00"
+    },
+    {
+      "name": "terms.html",
+      "request_url_redacted": "https://www.census.gov/about/policies/quality/data_stewardship.html",
+      "format": "html",
+      "role": "documentation",
+      "retrieval_started_at": "2026-10-29T06:13:08.741087+00:00",
+      "status": "failed",
+      "error_class": "URLError",
+      "failed_at": "2026-10-29T06:13:08.844294+00:00"
+    }
+  ],
+  "dictionary_url": "https://api.census.gov/data/2024/acs/acs5/variables.json",
+  "reuse_url": "https://www.census.gov/about/policies/quality/data_stewardship.html",
+  "reuse_review": "pending; see source inventory",
+  "python_version": "3.14.2",
+  "acquisition_script_sha256": "79bff1afe4a41ee7f09e4ab06fc41752734399b16465e409213cf6984d6516f4",
+  "source_catalog_sha256": "85516004910236bb348a559d96cff220c81433a1350cd7caa7d288e5bbb01b29",
+  "error_class": "URLError",
+  "finished_at": "2026-10-29T06:13:08.845073+00:00",
+  "documentation_complete": false
+}

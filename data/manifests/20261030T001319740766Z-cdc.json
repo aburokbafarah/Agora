@@ -1,0 +1,107 @@
+{
+  "run_id": "20261030T001319740766Z-cdc",
+  "source": "cdc",
+  "publisher": "Centers for Disease Control and Prevention",
+  "release": "PLACES 2025 census tract release, cwsq-ngmh",
+  "started_at": "2026-10-30T00:13:19.741220+00:00",
+  "status": "documentation_only",
+  "assets": [
+    {
+      "name": "definitions-index.html",
+      "request_url_redacted": "https://www.cdc.gov/places/measure-definitions/index.html",
+      "format": "html",
+      "role": "documentation",
+      "retrieval_started_at": "2026-10-30T00:13:19.742835+00:00",
+      "status": "failed",
+      "error_class": "HTTPError",
+      "failed_at": "2026-10-30T00:13:19.891502+00:00",
+      "http_status": 403
+    },
+    {
+      "name": "prevention.html",
+      "request_url_redacted": "https://www.cdc.gov/places/measure-definitions/prevention.html",
+      "format": "html",
+      "role": "documentation",
+      "retrieval_started_at": "2026-10-30T00:13:19.892700+00:00",
+      "status": "failed",
+      "error_class": "HTTPError",
+      "failed_at": "2026-10-30T00:13:19.992876+00:00",
+      "http_status": 403
+    },
+    {
+      "name": "health-outcomes.html",
+      "request_url_redacted": "https://www.cdc.gov/places/measure-definitions/health-outcomes.html",
+      "format": "html",
+      "role": "documentation",
+      "retrieval_started_at": "2026-10-30T00:13:19.994117+00:00",
+      "status": "failed",
+      "error_class": "HTTPError",
+      "failed_at": "2026-10-30T00:13:20.092424+00:00",
+      "http_status": 403
+    },
+    {
+      "name": "health-status.html",
+      "request_url_redacted": "https://www.cdc.gov/places/measure-definitions/health-status.html",
+      "format": "html",
+      "role": "documentation",
+      "retrieval_started_at": "2026-10-30T00:13:20.093415+00:00",
+      "status": "failed",
+      "error_class": "HTTPError",
+      "failed_at": "2026-10-30T00:13:20.187255+00:00",
+      "http_status": 403
+    },
+    {
+      "name": "social-needs.html",
+      "request_url_redacted": "https://www.cdc.gov/places/measure-definitions/health-related-social-needs.html",
+      "format": "html",
+      "role": "documentation",
+      "retrieval_started_at": "2026-10-30T00:13:20.187870+00:00",
+      "status": "failed",
+      "error_class": "HTTPError",
+      "failed_at": "2026-10-30T00:13:20.361137+00:00",
+      "http_status": 403
+    },
+    {
+      "name": "methodology.html",
+      "request_url_redacted": "https://www.cdc.gov/places/methodology/index.html",
+      "format": "html",
+      "role": "documentation",
+      "retrieval_started_at": "2026-10-30T00:13:20.362193+00:00",
+      "status": "failed",
+      "error_class": "HTTPError",
+      "failed_at": "2026-10-30T00:13:20.451489+00:00",
+      "http_status": 403
+    },
+    {
+      "name": "release-notes.html",
+      "request_url_redacted": "https://www.cdc.gov/places/current-release-notes/index.html",
+      "format": "html",
+      "role": "documentation",
+      "retrieval_started_at": "2026-10-30T00:13:20.452152+00:00",
+      "status": "failed",
+      "error_class": "HTTPError",
+      "failed_at": "2026-10-30T00:13:20.559396+00:00",
+      "http_status": 403
+    },
+    {
+      "name": "faqs.html",
+      "request_url_redacted": "https://www.cdc.gov/places/faqs/index.html",
+      "format": "html",
+      "role": "documentation",
+      "retrieval_started_at": "2026-10-30T00:13:20.560507+00:00",
+      "status": "failed",
+      "error_class": "HTTPError",
+      "failed_at": "2026-10-30T00:13:20.652941+00:00",
+      "http_status": 403
+    }
+  ],
+  "dictionary_url": "https://data.cdc.gov/api/views/cwsq-ngmh.json",
+  "reuse_url": "https://data.cdc.gov/about",
+  "reuse_review": "pending; see source inventory",
+  "python_version": "3.14.2",
+  "acquisition_script_sha256": "6fa98c55f64f7fb0779495b4d56f8e64667e854d2807904698ff68e0e0538805",
+  "source_catalog_sha256": "8fbd06bcdc5c455193dcda4bf95355f42edde99cc9f30373e313843be7268ade",
+  "purpose": "Phase 1 acceptance verification",
+  "finished_at": "2026-10-30T00:13:20.654027+00:00",
+  "documentation_complete": false
+}

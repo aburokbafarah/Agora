@@ -1,0 +1,298 @@
+{
+  "database_loaded_rows_created": 0,
+  "environment": {
+    "geos": "3.13.1",
+    "packages": {
+      "CairoSVG": "2.8.2",
+      "cairocffi": "1.7.1",
+      "certifi": "2025.10.5",
+      "cffi": "2.1.1",
+      "cssselect2": "0.10.1",
+      "defusedxml": "0.7.1",
+      "numpy": "2.5.4",
+      "pillow": "13.0.0",
+      "pycparser": "3.12",
+      "pyproj": "3.7.2",
+      "pyshp": "2.3.1",
+      "shapely": "2.1.2",
+      "tinycss2": "1.5.1",
+      "webencodings": "0.6.1"
+    },
+    "proj": "9.5.1",
+    "pyproj": "3.7.2",
+    "pyshp": "2.3.1",
+    "python": "3.14.2",
+    "shapely": "2.1.2"
+  },
+  "files": {
+    "county_crash_summary.json": {
+      "bytes": 14493,
+      "sha256": "9be9fed81aad1edb01dae5209526d6198a4b6349f0d2cd97700449df4514dc93"
+    },
+    "crash.jsonl": {
+      "bytes": 99216,
+      "sha256": "3ddc461cc3a17b5851a2662079877bd0699926a7f5781c32a34f4ae417efd99c"
+    },
+    "crash_record.jsonl": {
+      "bytes": 358282,
+      "sha256": "67857c447d9fd29e353a59928ae2acf5ed8e32979fa43f880444ae15634a39c9"
+    },
+    "crs.jsonl": {
+      "bytes": 419,
+      "sha256": "b44fc068f2b706739356e2c3d84d80a1dda960cf0f205b104613888ad8040a3d"
+    },
+    "curation_release.jsonl": {
+      "bytes": 346,
+      "sha256": "7414ed1b94b4f5d88f9af116174608ab65f1f3d4016c756e44939790017418aa"
+    },
+    "dataset.jsonl": {
+      "bytes": 488,
+      "sha256": "dcdca02a25e734a006a29825183f3fae30d4f682c6dc5f53d618e3737137b4df"
+    },
+    "dataset_version.jsonl": {
+      "bytes": 1495,
+      "sha256": "ed0a4a03c932c6fb48bb401c32191c8372b43499a857b50307b7c95c53c6f522"
+    },
+    "derivation_input.jsonl": {
+      "bytes": 3297024,
+      "sha256": "6bf07eaed81c6a58bc99a19b66b63371184433229b55d5517cef27a7ef72192c"
+    },
+    "derived_observation.jsonl": {
+      "bytes": 750653,
+      "sha256": "8917c1f0ac9676281b5d62dd80ad5f98ad7c8abb6337c430118f0e3774de3189"
+    },
+    "evidence.jsonl": {
+      "bytes": 4465478,
+      "sha256": "02c312c334dc57dd843514f2125f1bcdf79485f6d12b9f1737b2dca5f331b63d"
+    },
+    "geographic_identifier_sets.json": {
+      "bytes": 73241,
+      "sha256": "d33489d88f35260c2dd0878f78665d4660ea0fb5ceaae32fb072ec6a04266b4a"
+    },
+    "geography.jsonl": {
+      "bytes": 265236,
+      "sha256": "966854ed663857c2b4a1e0cd966787638d5de67c8da641878fe7da5400600ffe"
+    },
+    "geography_alignment.jsonl": {
+      "bytes": 1089168,
+      "sha256": "dcfdd71562221a2989aae70c12445035645eab1bac26d248a3c89e4344d66b36"
+    },
+    "geography_boundary.jsonl": {
+      "bytes": 44651623,
+      "sha256": "2480a44dba510a688ad7bf7271504529d454bfa4ef110ecbd91d682df59fee33"
+    },
+    "geography_scheme.jsonl": {
+      "bytes": 326,
+      "sha256": "f2941e86a17dbfb5b46caabffb83f995115be31eec5310b6bdfddd67f987f1aa"
+    },
+    "geography_scope.jsonl": {
+      "bytes": 149037,
+      "sha256": "a5060367c1784fa41fc1313e0806efbd3873edf07ad4eddd80d92a1d3265d27d"
+    },
+    "geography_validation.json": {
+      "bytes": 260367,
+      "sha256": "656941981d09806c926bb4c35551805df76d7b90a62dc763300fa6ab48274908"
+    },
+    "geometry_layer.jsonl": {
+      "bytes": 248,
+      "sha256": "b2eb3dbed7c6dee894a03742caebb4ac8b50a09a01404f5a576c2b9ce569742d"
+    },
+    "indicator.jsonl": {
+      "bytes": 13180,
+      "sha256": "fd911aa18a7bff03f417fef3bbd91699ef83f97e5dd12341bcbe2a3205d97a1f"
+    },
+    "indicator_source.jsonl": {
+      "bytes": 2701,
+      "sha256": "32fc984ed4e4eaa069beabfac66b140652c613cfbc1fe5e439d9bbb456ccc7e7"
+    },
+    "observation.jsonl": {
+      "bytes": 10442661,
+      "sha256": "594f89a8cdab500b03987d8302ca423c6699c4ba3eba0d0eca050d9722da07cf"
+    },
+    "observation_series.jsonl": {
+      "bytes": 4935,
+      "sha256": "a695723db3766d123846a6fd8c3cf952ffdba75557013dc576cf6786d7006127"
+    },
+    "observation_uncertainty.jsonl": {
+      "bytes": 6700902,
+      "sha256": "2dccaf350138c97e80488e5d32edd1f2a57c927a63334f845d6bb802a674f2c4"
+    },
+    "organization.jsonl": {
+      "bytes": 2411100,
+      "sha256": "590623b46b3cca927078749d44a089598a56592bc0e4e54be96d550dc0691f39"
+    },
+    "organization_snapshot.jsonl": {
+      "bytes": 21554436,
+      "sha256": "8fb247b97f2cbcb60ef3c55812ccc2de657ab9d5212ea7b10f156267e4c0c097"
+    },
+    "period.jsonl": {
+      "bytes": 298,
+      "sha256": "6c19b39021b89874bdd861908c6f7e4c9c5550539d40381e3acecfa7a8111b87"
+    },
+    "quality_summary.json": {
+      "bytes": 472,
+      "sha256": "1ef956272030d73561c4b1bb810b3414abd4f93c1a1399a930d8c8bf4137aabd"
+    },
+    "quality_warning.jsonl": {
+      "bytes": 7893236,
+      "sha256": "bb0ea3871907f9d30723529962b1d5c30c49621ce0e59c2d128db24638a85996"
+    },
+    "reconciliation.json": {
+      "bytes": 770,
+      "sha256": "4fd29731f72817ef72fc408af7ea052dc634ae63cd3384afb4d311d02e9880f4"
+    },
+    "rejected_records.jsonl": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "scope.jsonl": {
+      "bytes": 146,
+      "sha256": "8d6437f26577faf756a24163db96bb48abef6f7ef77a1b512f33272c442f7f39"
+    },
+    "source_asset.jsonl": {
+      "bytes": 15381,
+      "sha256": "a6d4d7c79359fe1fc8c23c81fb0f3d7baa8701c110b854ff6d56b37c8fc51e83"
+    },
+    "source_columns.json": {
+      "bytes": 4058,
+      "sha256": "71cf61dc230c7200aa87c7884d1b56da15fcf7bd903ba00d7fea0389e05a7213"
+    },
+    "source_observation.jsonl": {
+      "bytes": 5992158,
+      "sha256": "7e7e96c2dd7cc813f35cfcd899a46a4eebafe9f73a625275e5fab035858587ad"
+    },
+    "source_record.jsonl": {
+      "bytes": 53180099,
+      "sha256": "06e3c2645fc7b2614f3ae311e38677774cb0a9749af723ce640edba0ad1b564a"
+    },
+    "source_value.jsonl": {
+      "bytes": 106155994,
+      "sha256": "b7c9a0588a90129810f20e5ac444acfc37fb5cae0f7c0f7848052449a51f8783"
+    },
+    "transformation.jsonl": {
+      "bytes": 312,
+      "sha256": "d1b7f6aec08cd628efd8df02a84821186b3b4f1550d721d762f7c7effc39b6e6"
+    },
+    "uncertainty_method.jsonl": {
+      "bytes": 343,
+      "sha256": "d6d017b9210a37e8223ff620823d3d0cced270b5628940de37807fb3aa91d056"
+    },
+    "validation.json": {
+      "bytes": 722,
+      "sha256": "ad464f45a10dd990f5c614d26da869c4b4ff5d25f81d7753d27773d37afc6e03"
+    }
+  },
+  "format": "agora-phase2-jsonl-v1",
+  "input_checksums": {
+    "data/manifests/20261029T062040457756Z-acs.json": "d732f32f06655f323cbbb2e8848d79283fd2ca0d0fae44fba77babc492e439ef",
+    "data/manifests/20261030T000046831896Z-cdc.json": "f47dc9c2c419c98f8318e6feefd078edcd1163492f3e98b8613a2c207405c9e7",
+    "data/manifests/20261030T000103862201Z-tiger.json": "2565761656927457e5f7ba7a1e25beb1af3256fbe3d5078247317d8399100cd0",
+    "data/manifests/20261030T000106642583Z-irs.json": "08e5a883d7da5a58328c4f12c70443ae67095f9eb483a45f21d0a29b8ae3baed",
+    "data/manifests/20261030T000109067950Z-fars.json": "abe6242b2e0f6d79cc8a62e2933a9820772afce93ef7f7973c8fdff85d05f563",
+    "data/manifests/20261030T003714587632Z-tiger.json": "e31a9c389371003c1384414cd2085f0062a458fef7bdb46388ba6cd7ee0dab79",
+    "data/phase2_rules.json": "a6967ec26d26c66b190b9643c292009046c89b55c07a3e1b706e675f6049a7fa",
+    "data/raw/20261029T062040457756Z-acs/B01003-dictionary.json": "f692fa121bf007948893c312945d86abc83c6bae6420540ccf4c66891467b904",
+    "data/raw/20261029T062040457756Z-acs/B01003.json": "642f7d318e0e2007a75b25a76b7fb9d5c2c7f7a1c14937c7d69e97911f0ad612",
+    "data/raw/20261029T062040457756Z-acs/B19013-dictionary.json": "304b5d72b144edcddf9d76bdb3d3928d2240d2a1c3071770666a313df32bfae9",
+    "data/raw/20261029T062040457756Z-acs/B19013.json": "ba470b45b71c65741be279f171b110ae2b6de783e2af08cdfd922982299f2a8c",
+    "data/raw/20261029T062040457756Z-acs/B25064-dictionary.json": "6e7536d071748c25add9844650d785a5dc59d8047f2923f4fd2889731fc8b670",
+    "data/raw/20261029T062040457756Z-acs/B25064.json": "5612948bde8c417aa9b9b4e340ba234fe4f68093120dbcdb6382dff6a19ffd36",
+    "data/raw/20261029T062040457756Z-acs/B25070-dictionary.json": "81516d5733ff2931eab994443db33bcf9057fdb39263336cf3768bcb2d848638",
+    "data/raw/20261029T062040457756Z-acs/B25070.json": "a8c35ad875c8ee40df8e892fff849bb2e30ddd0a8a235f53f7c7e7796f12ea66",
+    "data/raw/20261029T062040457756Z-acs/dictionary.json": "f689926f9a34944a7d5e66f78e5eb47ae801dc06e7b09cd2b724950a7546e4a8",
+    "data/raw/20261029T062040457756Z-acs/landing.html": "1a16d3aaf523305e2daab5882644e56de30607a77bfbc39f41c1f5baed004420",
+    "data/raw/20261030T000046831896Z-cdc/count-after.json": "1be8d0cc240af6b3566bdb33245cb8e314dedf73d95e0c23d5c4fb80a194d29c",
+    "data/raw/20261030T000046831896Z-cdc/count-before.json": "1be8d0cc240af6b3566bdb33245cb8e314dedf73d95e0c23d5c4fb80a194d29c",
+    "data/raw/20261030T000046831896Z-cdc/dictionary.json": "03f079f25f7a3be674b2b35f1089b4e7f06791e885d2e76cd970ebf5db4ef23e",
+    "data/raw/20261030T000046831896Z-cdc/landing.html": "226d3c0ef85d50c05ba6382223a9a59d01f2fe9aee5cddeaaa130c4581ddd41f",
+    "data/raw/20261030T000046831896Z-cdc/metadata-after.json": "03f079f25f7a3be674b2b35f1089b4e7f06791e885d2e76cd970ebf5db4ef23e",
+    "data/raw/20261030T000046831896Z-cdc/metadata-before.json": "03f079f25f7a3be674b2b35f1089b4e7f06791e885d2e76cd970ebf5db4ef23e",
+    "data/raw/20261030T000046831896Z-cdc/page-00000000.json": "8110916d3bcaf966aaa933821c1bfb4248d58abe3b796f965f2b6a98c4047e9f",
+    "data/raw/20261030T000046831896Z-cdc/page-00010000.json": "465ff532f0ee1ecd46e62eec80cc9f54a04808e9ce7727b18f5b5f7c7f782cbc",
+    "data/raw/20261030T000046831896Z-cdc/page-00020000.json": "3ce7f5cd205ab60819f449eb347cb56c27589dfa4377c2b4e9654b4aa38a2891",
+    "data/raw/20261030T000046831896Z-cdc/page-00030000.json": "6326ab2e59104a16adbd8ecc91406da0bf799a00e7d2db3336b04d679bc1c45f",
+    "data/raw/20261030T000046831896Z-cdc/page-00040000.json": "f91104e4ca1106481716eb41e89b1dcebf0f8a6b125b631c1783967e5ee587ac",
+    "data/raw/20261030T000046831896Z-cdc/page-00050000.json": "2c875013d586095d8efbcabeaeae7c1618d4b19f149efdb75ec78e62a024426b",
+    "data/raw/20261030T000046831896Z-cdc/page-00060000.json": "817f8c6f46cde8daa5751b8b4bc06dbaf1763b156dd79f2120873fd5e4aaee90",
+    "data/raw/20261030T000103862201Z-tiger/dictionary.pdf": "5f837b8e8ed2d2da9389c3572a9e00c1253af9e2957323c754f42b21c9a16faf",
+    "data/raw/20261030T000103862201Z-tiger/landing.html": "8609f974e472d2937f4a69ab2a30004f9ba9a0818be474c6907626a21d93581a",
+    "data/raw/20261030T000103862201Z-tiger/source.zip": "85f043057ca16c1cbb3c44e67187670da863e17a46d1fb93a5a05257c1d52986",
+    "data/raw/20261030T000106642583Z-irs/dictionary.pdf": "c9b037fdf8597a9394fff299113b5fd906f4f84a074c76ec1f92d5a629748f93",
+    "data/raw/20261030T000106642583Z-irs/landing.html": "cdbdc120c0ce7902f51c117b23429ef127e4a3d6428802f98e0d9768f76a51b3",
+    "data/raw/20261030T000106642583Z-irs/source.csv": "94311aa879052b894fbc0753d70f04e8b213b846c334884421bdb3c446d0e5f7",
+    "data/raw/20261030T000106642583Z-irs/terms.html": "824a9eee969ae59a381afe6152f39796a095e8bf5415fc89e8ca4798869841c5",
+    "data/raw/20261030T000109067950Z-fars/source.zip": "edde841eb493e55751961b36bac2d1ce8750f601cb8e6e183a525723bb62bab0",
+    "data/raw/20261030T003714587632Z-tiger/tl_2020_18_tract.zip": "593b679ee7a2d7f55559eb8a7a0701706428851ca2d9fe0216498d1837014f4c",
+    "docs/data/cdc_measure_acceptance.json": "53205ebb65cf62c5450767464c0821e25c496fb77d3b98e7da9980eb2b87bf58",
+    "scripts/data/curate.py": "e6d9a2d0489016a6846f53c99de0ce425c24d30a950f1a4f717af52c5f9cdae9",
+    "scripts/data/profile.py": "a868cdf2ca3a8b8486a4f914a20e5bac538bb6ba4cd30ba2a8a56d183f6963de",
+    "scripts/data/requirements-phase2.txt": "8cb406613c793188f9203b6bcf0582fa590846d96d178670820e79f3766864fd"
+  },
+  "input_fingerprint": "046b020de06a86610296556d3cee635d932b701bd5e1092c6c0d7ce617af2686",
+  "limitations": [
+    "No user/issue/opportunity/participation rows produced.",
+    "IRS registrations do not establish service areas or civic eligibility.",
+    "No point-to-tract assignment or causal/ecological aggregate analysis.",
+    "No derived MOEs; geometry vintage differences are explicitly reported."
+  ],
+  "policy_version": "agora-curation-1.0.0",
+  "relation_counts": {
+    "crash": 848,
+    "crash_record": 848,
+    "crs": 1,
+    "curation_release": 1,
+    "dataset": 5,
+    "dataset_version": 6,
+    "derivation_input": 15264,
+    "derived_observation": 3392,
+    "evidence": 38094,
+    "geography": 1789,
+    "geography_alignment": 5066,
+    "geography_boundary": 3392,
+    "geography_scheme": 3,
+    "geography_scope": 1872,
+    "geometry_layer": 2,
+    "indicator": 22,
+    "indicator_source": 22,
+    "observation": 37246,
+    "observation_series": 22,
+    "observation_uncertainty": 37246,
+    "organization": 44650,
+    "organization_snapshot": 44650,
+    "period": 2,
+    "quality_warning": 62017,
+    "scope": 2,
+    "source_asset": 32,
+    "source_observation": 33854,
+    "source_record": 159993,
+    "source_value": 798934,
+    "transformation": 1,
+    "uncertainty_method": 3
+  },
+  "substantive_count_basis": {
+    "crash": 848,
+    "exact_source_observation": 33738,
+    "geography": 1789,
+    "indicator": 22,
+    "organization": 44650
+  },
+  "substantive_total": 81047,
+  "transformation_id": "transform:2579e0fe9311eb1d837272c74c1e32a99cd10b81c9d0f30fa588704c99ba6f07",
+  "validation": {
+    "candidate_key_checks": 49,
+    "county_crash_summary_fatalities": 904,
+    "county_crash_summary_total": 848,
+    "crash_point_assignment": "not_attempted",
+    "database_loaded_rows_created": 0,
+    "derivation_geography_period_version_integrity": "passed",
+    "duplicate_candidate_keys": 0,
+    "join_preserved_observation_count": true,
+    "lineage": "SourceValue fields reference SourceRecord; retained source facts have typed source links; derivations reference original component observations.",
+    "observation_geography_join_rows": 37246,
+    "observation_series_join_rows": 37246,
+    "orphan_relationship_checks": 684299,
+    "source_derived_partition": "passed",
+    "synthetic_production_records": 0,
+    "unintended_orphans": 0
+  }
+}

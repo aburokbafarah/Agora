@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="2350" viewBox="0 0 1700 2350"><rect width="100%" height="100%" fill="#fbfcfe"/>
+<metadata>model_version=closure-v1; conceptual_sha256=c9ac97e9959c23f2eac1fac349b2b27640c057c1f60179b1570bed8eb8968889; relational_sha256=8cef809c6831eb9c2885daa1f97bac9eab72f081ff1d3b518918762c32d588ec</metadata>
+<text x="850" y="45" text-anchor="middle" font-family="Arial" font-size="32" fill="#243b5a">AGORA · closure-v1 · Conceptual overview</text>
+<text x="850" y="82" text-anchor="middle" font-family="Arial" font-size="22" fill="#243b5a">Discover issue → inspect traceable evidence → find reviewed action → record real participation</text>
+<text x="850" y="112" text-anchor="middle" font-family="Arial" font-size="17" fill="#243b5a">Endpoint ranges = participation per instance; overview omits some roles. Detailed panels are authoritative.</text>
+<rect x="60" y="160" width="440" height="95" fill="#fff7d4" stroke="#52647b" stroke-width="2"/>
+<text x="280" y="192" text-anchor="middle" font-family="Arial" font-size="22" fill="#243b5a">User</text>
+<text x="280" y="226" text-anchor="middle" font-family="Arial" font-size="16" fill="#243b5a">user_id</text>
+<line x1="150" y1="230" x2="410" y2="230" stroke="#52647b"/>
+<rect x="1200" y="160" width="440" height="95" fill="#fff7d4" stroke="#52647b" stroke-width="2"/>
+<text x="1420" y="192" text-anchor="middle" font-family="Arial" font-size="22" fill="#243b5a">Issue</text>
+<text x="1420" y="226" text-anchor="middle" font-family="Arial" font-size="16" fill="#243b5a">issue_id</text>
+<line x1="1290" y1="230" x2="1550" y2="230" stroke="#52647b"/>
+<polygon points="850,165 1080,202 850,239 620,202" fill="#e9eff9" stroke="#52647b"/>
+<path d="M500,202 H620 M1080,202 H1200" stroke="#52647b" fill="none"/>
+<text x="850" y="208" text-anchor="middle" font-family="Arial" font-size="18" fill="#243b5a">Posts</text>
+<text x="555" y="189" text-anchor="middle" font-family="Arial" font-size="16" fill="#243b5a">0,N</text>
+<text x="1140" y="189" text-anchor="middle" font-family="Arial" font-size="16" fill="#243b5a">1,1</text>
+<rect x="60" y="300" width="440" height="95" fill="#fff7d4" stroke="#52647b" stroke-width="2"/>
+<text x="280" y="332" text-anchor="middle" font-family="Arial" font-size="22" fill="#243b5a">LocalIssue</text>
+<text x="280" y="366" text-anchor="middle" font-family="Arial" font-size="16" fill="#243b5a">issue_id (inherited key)</text>
+<line x1="150" y1="370" x2="410" y2="370" stroke="#52647b"/>
+<rect x="1200" y="300" width="440" height="95" fill="#fff7d4" stroke="#52647b" stroke-width="2"/>
+<text x="1420" y="332" text-anchor="middle" font-family="Arial" font-size="22" fill="#243b5a">Geography</text>
+<text x="1420" y="366" text-anchor="middle" font-family="Arial" font-size="16" fill="#243b5a">geography_id</text>
+<line x1="1290" y1="370" x2="1550" y2="370" stroke="#52647b"/>
+<polygon points="850,305 1080,342 850,379 620,342" fill="#e9eff9" stroke="#52647b"/>
+<path d="M500,342 H620 M1080,342 H1200" stroke="#52647b" fill="none"/>
+<text x="850" y="348" text-anchor="middle" font-family="Arial" font-size="18" fill="#243b5a">DeclaresScope</text>
+<text x="555" y="329" text-anchor="middle" font-family="Arial" font-size="16" fill="#243b5a">1,N</text>
+<text x="1140" y="329" text-anchor="middle" font-family="Arial" font-size="16" fill="#243b5a">0,N</text>
+<rect x="60" y="440" width="440" height="95" fill="#fff7d4" stroke="#52647b" stroke-width="2"/>
+<text x="280" y="472" text-anchor="middle" font-family="Arial" font-size="22" fill="#243b5a">Issue</text>
+<text x="280" y="506" text-anchor="middle" font-family="Arial" font-size="16" fill="#243b5a">issue_id</text>
+<line x1="150" y1="510" x2="410" y2="510" stroke="#52647b"/>
+<rect x="1200" y="440" width="440" height="95" fill="#fff7d4" stroke="#52647b" stroke-width="2"/>
+<text x="1420" y="472" text-anchor="middle" font-family="Arial" font-size="22" fill="#243b5a">Evidence</text>
+<text x="1420" y="506" text-anchor="middle" font-family="Arial" font-size="16" fill="#243b5a">evidence_id</text>
+<line x1="1290" y1="510" x2="1550" y2="510" stroke="#52647b"/>
+<polygon points="850,445 1080,482 850,519 620,482" fill="#e9eff9" stroke="#52647b"/>
+<path d="M500,482 H620 M1080,482 H1200" stroke="#52647b" fill="none"/>
+<text x="850" y="488" text-anchor="middle" font-family="Arial" font-size="18" fill="#243b5a">Cites</text>
+<text x="555" y="469" text-anchor="middle" font-family="Arial" font-size="16" fill="#243b5a">0,N</text>
+<text x="1140" y="469" text-anchor="middle" font-family="Arial" font-size="16" fill="#243b5a">0,N</text>
+<line x1="850" y1="519" x2="850" y2="557" stroke="#52647b"/><ellipse cx="850" cy="567" rx="190" ry="17" fill="#eef6f3" stroke="#52647b"/>
+<text x="850" y="572" text-anchor="middle" font-family="Arial" font-size="14" fill="#243b5a">rationale, linked_at</text>
+<rect x="60" y="580" width="440" height="95" fill="#fff7d4" stroke="#52647b" stroke-width="2"/>
+<text x="280" y="612" text-anchor="middle" font-family="Arial" font-size="22" fill="#243b5a">Observation</text>
+<text x="280" y="646" text-anchor="middle" font-family="Arial" font-size="16" fill="#243b5a">evidence_id (inherited key)</text>
+<line x1="150" y1="650" x2="410" y2="650" stroke="#52647b"/>
+<rect x="1200" y="580" width="440" height="95" fill="#fff7d4" stroke="#52647b" stroke-width="2"/>
+<text x="1420" y="612" text-anchor="middle" font-family="Arial" font-size="22" fill="#243b5a">ObservationSeries</text>
+<text x="1420" y="646" text-anchor="middle" font-family="Arial" font-size="16" fill="#243b5a">series_id</text>
+<line x1="1290" y1="650" x2="1550" y2="650" stroke="#52647b"/>
+<polygon points="850,585 1080,622 850,659 620,622" fill="#e9eff9" stroke="#52647b"/>
+<path d="M500,622 H620 M1080,622 H1200" stroke="#52647b" fill="none"/>
+<text x="850" y="628" text-anchor="middle" font-family="Arial" font-size="18" fill="#243b5a">InSeries</text>
+<text x="555" y="609" text-anchor="middle" font-family="Arial" font-size="16" fill="#243b5a">1,1</text>
+<text x="1140" y="609" text-anchor="middle" font-family="Arial" font-size="16" fill="#243b5a">0,N</text>
+<rect x="60" y="720" width="440" height="95" fill="#fff7d4" stroke="#52647b" stroke-width="2"/>
+<text x="280" y="752" text-anchor="middle" font-family="Arial" font-size="22" fill="#243b5a">ObservationSeries</text>
+<text x="280" y="786" text-anchor="middle" font-family="Arial" font-size="16" fill="#243b5a">series_id</text>
+<line x1="150" y1="790" x2="410" y2="790" stroke="#52647b"/>
+<rect x="1200" y="720" width="440" height="95" fill="#fff7d4" stroke="#52647b" stroke-width="2"/>
+<text x="1420" y="752" text-anchor="middle" font-family="Arial" font-size="22" fill="#243b5a">Indicator</text>
+<text x="1420" y="786" text-anchor="middle" font-family="Arial" font-size="16" fill="#243b5a">indicator_id</text>
+<line x1="1290" y1="790" x2="1550" y2="790" stroke="#52647b"/>
+<polygon points="850,725 1080,762 850,799 620,762" fill="#e9eff9" stroke="#52647b"/>
+<path d="M500,762 H620 M1080,762 H1200" stroke="#52647b" fill="none"/>
+<text x="850" y="768" text-anchor="middle" font-family="Arial" font-size="18" fill="#243b5a">Measures</text>
+<text x="555" y="749" text-anchor="middle" font-family="Arial" font-size="16" fill="#243b5a">1,1</text>
+<text x="1140" y="749" text-anchor="middle" font-family="Arial" font-size="16" fill="#243b5a">0,N</text>
+<rect x="60" y="860" width="440" height="95" fill="#fff7d4" stroke="#52647b" stroke-width="2"/>
+<text x="280" y="892" text-anchor="middle" font-family="Arial" font-size="22" fill="#243b5a">SourceObservation</text>
+<text x="280" y="926" text-anchor="middle" font-family="Arial" font-size="16" fill="#243b5a">evidence_id (inherited key)</text>
+<line x1="150" y1="930" x2="410" y2="930" stroke="#52647b"/>
+<rect x="1200" y="860" width="440" height="95" fill="#fff7d4" stroke="#52647b" stroke-width="2"/>
+<text x="1420" y="892" text-anchor="middle" font-family="Arial" font-size="22" fill="#243b5a">SourceRecord</text>
+<rect x="1205" y="865" width="430" height="85" fill="none" stroke="#52647b"/>
+<text x="1420" y="926" text-anchor="middle" font-family="Arial" font-size="16" fill="#243b5a">asset + source_key</text>
+<line x1="1290" y1="930" x2="1550" y2="930" stroke="#52647b"/>
+<polygon points="850,865 1080,902 850,939 620,902" fill="#e9eff9" stroke="#52647b"/>
+<path d="M500,902 H620 M1080,902 H1200" stroke="#52647b" fill="none"/>
+<text x="850" y="908" text-anchor="middle" font-family="Arial" font-size="18" fill="#243b5a">ObservedFrom</text>
+<text x="555" y="889" text-anchor="middle" font-family="Arial" font-size="16" fill="#243b5a">1,1</text>
+<text x="1140" y="889" text-anchor="middle" font-family="Arial" font-size="16" fill="#243b5a">0,N</text>
+<rect x="60" y="1000" width="440" height="95" fill="#fff7d4" stroke="#52647b" stroke-width="2"/>
+<text x="280" y="1032" text-anchor="middle" font-family="Arial" font-size="22" fill="#243b5a">SourceRecord</text>
+<rect x="65" y="1005" width="430" height="85" fill="none" stroke="#52647b"/>
+<text x="280" y="1066" text-anchor="middle" font-family="Arial" font-size="16" fill="#243b5a">asset + source_key</text>
+<line x1="150" y1="1070" x2="410" y2="1070" stroke="#52647b"/>
+<rect x="1200" y="1000" width="440" height="95" fill="#fff7d4" stroke="#52647b" stroke-width="2"/>
+<text x="1420" y="1032" text-anchor="middle" font-family="Arial" font-size="22" fill="#243b5a">SourceAsset</text>
+<text x="1420" y="1066" text-anchor="middle" font-family="Arial" font-size="16" fill="#243b5a">asset_id</text>
+<line x1="1290" y1="1070" x2="1550" y2="1070" stroke="#52647b"/>
+<polygon points="850,1005 1080,1042 850,1079 620,1042" fill="#e9eff9" stroke="#52647b"/>
+<path d="M500,1042 H620 M1080,1042 H1200" stroke="#52647b" fill="none"/>
+<text x="850" y="1048" text-anchor="middle" font-family="Arial" font-size="18" fill="#243b5a">ContainsRecord</text>
+<text x="555" y="1029" text-anchor="middle" font-family="Arial" font-size="16" fill="#243b5a">1,1</text>
+<text x="1140" y="1029" text-anchor="middle" font-family="Arial" font-size="16" fill="#243b5a">0,N</text>
+<rect x="60" y="1140" width="440" height="95" fill="#fff7d4" stroke="#52647b" stroke-width="2"/>
+<text x="280" y="1172" text-anchor="middle" font-family="Arial" font-size="22" fill="#243b5a">Opportunity</text>
+<text x="280" y="1206" text-anchor="middle" font-family="Arial" font-size="16" fill="#243b5a">opportunity_id</text>
+<line x1="150" y1="1210" x2="410" y2="1210" stroke="#52647b"/>
+<rect x="1200" y="1140" width="440" height="95" fill="#fff7d4" stroke="#52647b" stroke-width="2"/>
+<text x="1420" y="1172" text-anchor="middle" font-family="Arial" font-size="22" fill="#243b5a">Issue</text>
+<text x="1420" y="1206" text-anchor="middle" font-family="Arial" font-size="16" fill="#243b5a">issue_id</text>
+<line x1="1290" y1="1210" x2="1550" y2="1210" stroke="#52647b"/>
+<polygon points="850,1145 1080,1182 850,1219 620,1182" fill="#e9eff9" stroke="#52647b"/>
+<path d="M500,1182 H620 M1080,1182 H1200" stroke="#52647b" fill="none"/>
+<text x="850" y="1188" text-anchor="middle" font-family="Arial" font-size="18" fill="#243b5a">Offers</text>
+<text x="555" y="1169" text-anchor="middle" font-family="Arial" font-size="16" fill="#243b5a">1,1</text>
+<text x="1140" y="1169" text-anchor="middle" font-family="Arial" font-size="16" fill="#243b5a">0,N</text>
+<rect x="60" y="1280" width="440" height="95" fill="#fff7d4" stroke="#52647b" stroke-width="2"/>
+<text x="280" y="1312" text-anchor="middle" font-family="Arial" font-size="22" fill="#243b5a">Opportunity</text>
+<text x="280" y="1346" text-anchor="middle" font-family="Arial" font-size="16" fill="#243b5a">opportunity_id</text>
+<line x1="150" y1="1350" x2="410" y2="1350" stroke="#52647b"/>
+<rect x="1200" y="1280" width="440" height="95" fill="#fff7d4" stroke="#52647b" stroke-width="2"/>
+<text x="1420" y="1312" text-anchor="middle" font-family="Arial" font-size="22" fill="#243b5a">Geography</text>
+<text x="1420" y="1346" text-anchor="middle" font-family="Arial" font-size="16" fill="#243b5a">geography_id</text>
+<line x1="1290" y1="1350" x2="1550" y2="1350" stroke="#52647b"/>
+<polygon points="850,1285 1080,1322 850,1359 620,1322" fill="#e9eff9" stroke="#52647b"/>
+<path d="M500,1322 H620 M1080,1322 H1200" stroke="#52647b" fill="none"/>
+<text x="850" y="1328" text-anchor="middle" font-family="Arial" font-size="18" fill="#243b5a">Covers</text>
+<text x="555" y="1309" text-anchor="middle" font-family="Arial" font-size="16" fill="#243b5a">0,N</text>
+<text x="1140" y="1309" text-anchor="middle" font-family="Arial" font-size="16" fill="#243b5a">0,N</text>
+<rect x="60" y="1420" width="440" height="95" fill="#fff7d4" stroke="#52647b" stroke-width="2"/>
+<text x="280" y="1452" text-anchor="middle" font-family="Arial" font-size="22" fill="#243b5a">Contribution</text>
+<text x="280" y="1486" text-anchor="middle" font-family="Arial" font-size="16" fill="#243b5a">contribution_id</text>
+<line x1="150" y1="1490" x2="410" y2="1490" stroke="#52647b"/>
+<rect x="1200" y="1420" width="440" height="95" fill="#fff7d4" stroke="#52647b" stroke-width="2"/>
+<text x="1420" y="1452" text-anchor="middle" font-family="Arial" font-size="22" fill="#243b5a">User</text>
+<text x="1420" y="1486" text-anchor="middle" font-family="Arial" font-size="16" fill="#243b5a">user_id</text>
+<line x1="1290" y1="1490" x2="1550" y2="1490" stroke="#52647b"/>
+<polygon points="850,1425 1080,1462 850,1499 620,1462" fill="#e9eff9" stroke="#52647b"/>
+<path d="M500,1462 H620 M1080,1462 H1200" stroke="#52647b" fill="none"/>
+<text x="850" y="1468" text-anchor="middle" font-family="Arial" font-size="18" fill="#243b5a">Logs</text>
+<text x="555" y="1449" text-anchor="middle" font-family="Arial" font-size="16" fill="#243b5a">1,1</text>
+<text x="1140" y="1449" text-anchor="middle" font-family="Arial" font-size="16" fill="#243b5a">0,N</text>
+<rect x="60" y="1560" width="440" height="95" fill="#fff7d4" stroke="#52647b" stroke-width="2"/>
+<text x="280" y="1592" text-anchor="middle" font-family="Arial" font-size="22" fill="#243b5a">Contribution</text>
+<text x="280" y="1626" text-anchor="middle" font-family="Arial" font-size="16" fill="#243b5a">contribution_id</text>
+<line x1="150" y1="1630" x2="410" y2="1630" stroke="#52647b"/>
+<rect x="1200" y="1560" width="440" height="95" fill="#fff7d4" stroke="#52647b" stroke-width="2"/>
+<text x="1420" y="1592" text-anchor="middle" font-family="Arial" font-size="22" fill="#243b5a">Opportunity</text>
+<text x="1420" y="1626" text-anchor="middle" font-family="Arial" font-size="16" fill="#243b5a">opportunity_id</text>
+<line x1="1290" y1="1630" x2="1550" y2="1630" stroke="#52647b"/>
+<polygon points="850,1565 1080,1602 850,1639 620,1602" fill="#e9eff9" stroke="#52647b"/>
+<path d="M500,1602 H620 M1080,1602 H1200" stroke="#52647b" fill="none"/>
+<text x="850" y="1608" text-anchor="middle" font-family="Arial" font-size="18" fill="#243b5a">Through</text>
+<text x="555" y="1589" text-anchor="middle" font-family="Arial" font-size="16" fill="#243b5a">0,1</text>
+<text x="1140" y="1589" text-anchor="middle" font-family="Arial" font-size="16" fill="#243b5a">0,N</text>
+<rect x="60" y="1700" width="440" height="95" fill="#fff7d4" stroke="#52647b" stroke-width="2"/>
+<text x="280" y="1732" text-anchor="middle" font-family="Arial" font-size="22" fill="#243b5a">Contribution</text>
+<text x="280" y="1766" text-anchor="middle" font-family="Arial" font-size="16" fill="#243b5a">contribution_id</text>
+<line x1="150" y1="1770" x2="410" y2="1770" stroke="#52647b"/>
+<rect x="1200" y="1700" width="440" height="95" fill="#fff7d4" stroke="#52647b" stroke-width="2"/>
+<text x="1420" y="1732" text-anchor="middle" font-family="Arial" font-size="22" fill="#243b5a">Issue</text>
+<text x="1420" y="1766" text-anchor="middle" font-family="Arial" font-size="16" fill="#243b5a">issue_id</text>
+<line x1="1290" y1="1770" x2="1550" y2="1770" stroke="#52647b"/>
+<polygon points="850,1705 1080,1742 850,1779 620,1742" fill="#e9eff9" stroke="#52647b"/>
+<path d="M500,1742 H620 M1080,1742 H1200" stroke="#52647b" fill="none"/>
+<text x="850" y="1748" text-anchor="middle" font-family="Arial" font-size="18" fill="#243b5a">DirectSupport</text>
+<text x="555" y="1729" text-anchor="middle" font-family="Arial" font-size="16" fill="#243b5a">0,1</text>
+<text x="1140" y="1729" text-anchor="middle" font-family="Arial" font-size="16" fill="#243b5a">0,N</text>
+<text x="850" y="1950" text-anchor="middle" font-family="Arial" font-size="18" fill="#243b5a">Contribution DirectSupport XOR Through: exactly one; no copied indirect issue.</text>
+<text x="850" y="1988" text-anchor="middle" font-family="Arial" font-size="18" fill="#243b5a">Issue ISA LocalIssue / WorldIssue; inherited issue_id shown in panels.</text>
+<text x="850" y="2026" text-anchor="middle" font-family="Arial" font-size="18" fill="#243b5a">Evidence ISA Observation / CrashRecord, total disjoint.</text>
+<text x="850" y="2064" text-anchor="middle" font-family="Arial" font-size="18" fill="#243b5a">Cites, DeclaresScope, Covers include actual author/reviewer User in detailed panels.</text>
+<text x="850" y="2102" text-anchor="middle" font-family="Arial" font-size="18" fill="#243b5a">Cites attributes rationale, linked_at attach to Cites diamond.</text>
+<text x="850" y="2140" text-anchor="middle" font-family="Arial" font-size="18" fill="#243b5a">DerivationInput weak under DerivedObservation + role; component reused in multiple roles permitted.</text>
+<text x="850" y="2178" text-anchor="middle" font-family="Arial" font-size="18" fill="#243b5a">Opportunity has optional verified Organization; city Location does not define reporting coverage.</text>
+</svg>

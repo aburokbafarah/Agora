@@ -1,0 +1,39 @@
+{
+  "policy_version": "agora-curation-1.0.0",
+  "snapshots": {
+    "acs": "20261029T062040457756Z-acs",
+    "cdc": "20261030T000046831896Z-cdc",
+    "tiger": "20261030T000103862201Z-tiger",
+    "irs": "20261030T000106642583Z-irs",
+    "fars": "20261030T000109067950Z-fars"
+  },
+  "geometry_reference_manifest": "20261030T003714587632Z-tiger",
+  "initial_cdc": ["ACCESS2", "DIABETES", "OBESITY", "MHLTH", "LACKTRPT", "HOUSINSECU"],
+  "pilot_county_geoid": "18141",
+  "geography_definition_vintage": "2020",
+  "stored_geometry_crs": "EPSG:4269",
+  "area_validation_crs": "EPSG:5070",
+  "positive_overlap_tolerance_m2": "1",
+  "crash_point_assignment": "not_attempted_county_scope_only",
+  "derived_rate_decimal_places": 6,
+  "acs_universes": {
+    "B01003": "Total population",
+    "B19013": "Households",
+    "B25064": "Renter-occupied housing units paying cash rent",
+    "B25070": "Renter-occupied housing units; derived rates exclude the not-computed category"
+  },
+  "acs_universe_sources": {
+    "B01003": "https://data.census.gov/table/ACSDT5Y2024.B01003",
+    "B19013": "https://data.census.gov/table/ACSDT5Y2024.B19013",
+    "B25064": "https://data.census.gov/table/ACSDT5Y2024.B25064",
+    "B25070": "https://data.census.gov/table/ACSDT5Y2024.B25070?g=0500000US46127"
+  },
+  "acs_guidance": "https://www.census.gov/data/developers/data-sets/acs-1year/notes-on-acs-estimate-and-annotation-values.html",
+  "irs_snapshot_fields": ["NAME", "CITY", "STATE", "NTEE_CD", "STATUS", "SUBSECTION", "RULING", "TAX_PERIOD", "ASSET_AMT", "INCOME_AMT", "REVENUE_AMT"],
+  "irs_private_fields_not_exposed": ["STREET", "ICO", "SORT_NAME", "ZIP"],
+  "fars_retained_fields": ["STATE", "ST_CASE", "YEAR", "MONTH", "DAY", "COUNTY", "HOUR", "MINUTE", "FATALS"],
+  "missing_pair_policy": "do_not_fill_or_infer_reason",
+  "derived_moe_policy": "not_computed",
+  "polygon_repair_policy": "make_valid_if_invalid_keep_raw_and_record_result",
+  "auth_ownership": "deferred_no_password_implementation"
+}

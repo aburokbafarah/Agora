@@ -1,0 +1,50 @@
+
+> agora@0.0.0 test
+> vitest run
+
+
+ RUN  v5.0.5 /Users/appolinaire/Developer/Agora
+
+ ✓ tests/frontend/presentation.test.tsx (2 tests) 109ms
+ ✓ tests/frontend/home.test.tsx (1 test) 330ms
+   ✓ explains the journey and offers a labelled issue search with honest availability 329ms
+ ✓ tests/frontend/session.test.tsx (6 tests) 413ms
+ ✓ tests/frontend/comments.test.tsx (7 tests) 974ms
+ ✓ tests/frontend/client.test.ts (7 tests) 8ms
+ ✓ tests/frontend/discovery.test.tsx (3 tests) 1216ms
+   ✓ offers published titles without requiring a typed exact title 316ms
+   ✓ clears old suggestions and rejects late responses after a changed search 516ms
+   ✓ keeps search usable on suggestion failure and provides topics without inventing content 383ms
+ ✓ tests/frontend/public.test.tsx (8 tests) 673ms
+ ✓ tests/frontend/authForms.test.tsx (4 tests) 2500ms
+   ✓ calls provider password sign-in, blocks duplicate submit and only reports success on resolution 990ms
+   ✓ uses provider signup confirmation contract with approved callback; never creates a local password 867ms
+   ✓ reports provider errors without fabricated success and keeps email for recovery 547ms
+
+ Test Files  8 passed (8)
+      Tests  38 passed (38)
+   Start at  15:08:52
+   Duration  5.32s (environment 43%, tests 32%, import 14%, setup 8%, transform 3%)
+
+JSON report written to /Users/appolinaire/Developer/Agora/docs/implementation/frontend_test_results.json
+
+BUILD
+
+> agora@0.0.0 build
+> tsc -b && vite build
+
+vite v8.3.5 building client environment for production...
+transforming...
+✓ 973 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.66 kB │ gzip:   0.42 kB
+dist/assets/index-DbPtUSl-.css   13.39 kB │ gzip:   3.69 kB
+dist/assets/index-DE2cuUSo.js   755.74 kB │ gzip: 223.84 kB
+
+[plugin builtin:vite-reporter]
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 396ms

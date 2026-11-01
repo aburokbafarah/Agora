@@ -1,0 +1,14 @@
+{
+  "notice": "Placeholder/reference only. VITE_* values are public browser configuration. Do not put database credentials or service-role keys here. Nothing in this file is automatically loaded.",
+  "VITE_API_BASE_URL": "/api/v1",
+  "VITE_API_TRUSTED_ORIGIN": "<APPROVED_API_OR_SAME_FRONTEND_ORIGIN>",
+  "VITE_SUPABASE_URL": "https://<PROJECT_REFERENCE>.supabase.co",
+  "VITE_SUPABASE_PUBLISHABLE_KEY": "<BROWSER_SAFE_PUBLISHABLE_OR_ANON_KEY>",
+  "VITE_AUTH_METHOD": "email_password",
+  "VITE_AUTH_REDIRECT_URL": "<APPROVED_SAME_ORIGIN>/auth/callback",
+  "backend_only": {
+    "SUPABASE_URL": "<SAME_REAL_PROJECT_ORIGIN>",
+    "SUPABASE_JWT_ALGORITHM": "<PROJECT_ES256_OR_RS256>",
+    "AGORA_CORS_ORIGINS": "<EXPLICIT_APPROVED_FRONTEND_ORIGINS>"
+  }
+}

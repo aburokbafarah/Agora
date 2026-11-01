@@ -1,0 +1,69 @@
+# Data catalogue — pinned, not reacquired
+
+Indiana is comparison context; St. Joseph County (18141), including 82 retained tracts, is the pilot. Source-specific reference periods and geometry vintages are separate. This page summarizes current facts; authoritative definitions, row/field mappings and checksums remain in the linked files. All dataset references below point to existing ignored files, not copies in this handoff.
+
+## Inventory and counts
+
+| Source | Actual raw/acquired rows | Accepted curation | Exclusion / current loaded source facts |
+|---|---:|---|---|
+| ACS 2024 five-year | 6,784 table rows, four tables × 1,696 tracts | 23,744 source estimates/components; 3,392 additional derived-rate records | No source rows excluded; 23,744 source observations loaded; derived rates not loaded |
+| CDC PLACES 2025 | 67,398 Indiana tract-measure rows / 40 measures | 10,110 observations, six reviewed measures / 1,685 tracts | 57,288 other-measure rows excluded from initial use, not discarded; 10,110 loaded |
+| TIGER/Line® | 1,696 Indiana tracts each in 2024 and 2020 reference layers | Both source boundary representations retained; same 1,696 tract identifiers | 1,696 **2020** boundary facts loaded; 2024 boundaries excluded from this projection, not deleted |
+| FARS 2023 Final | 37,769 national crash rows | 848 Indiana crashes / 904 fatalities | 36,921 outside Indiana excluded; 848 CrashRecord loaded; 28 county-141 crashes |
+| IRS EO BMF | 44,650 Indiana organization rows | 44,650 text EIN identities + one snapshot each | Zero source-row exclusions in accepted curation; **zero IRS rows loaded**, all out of current slice |
+
+Counts have different grains and must not be added as comparable observations. SourceRecord provenance, uncertainty columns and identity/subtype duplicates are not extra substantive evidence. Current 1,789 Geography identities represent 1 state + 92 counties + 1,696 tracts; reporting identities are not two duplicate sets for two boundary vintages.
+
+## ACS — population, household income, cash rent, rent burden components
+
+Publisher: U.S. Census Bureau. Capture **20261029T062040457756Z-acs**, started 2026-10-29 06:20:40 UTC. Release 2024 ACS five-year, reference **2020–2024**. Official [landing](https://api.census.gov/data/2024/acs/acs5.html), [API](https://api.census.gov/data/2024/acs/acs5), [variables](https://api.census.gov/data/2024/acs/acs5/variables.json), [sentinel guidance](https://www.census.gov/data/developers/data-sets/acs-1year/notes-on-acs-estimate-and-annotation-values.html), [API terms](https://www.census.gov/data/developers/about/terms-of-service.html). The reviewed generic estimate/annotation guidance is used for the specific acquired fields, not a change to a one-year dataset.
+
+Keys: asset/table + text state/county/tract; observation key includes series/capture/geography. Tables: B01003 total population (persons), B19013 median household income (households; dollars), B25064 median gross cash rent (cash-rent renter-occupied units; dollars), B25070 rent-to-income distribution (renter-occupied housing units; component counts). Fourteen source indicators give 23,744 observations. Do not use adult CDC denominators for these populations.
+
+Preserve 90% MOEs, annotation status, raw tokens externally, missing versus zero and censor thresholds. Actual estimates include 113 unavailable, two top-coded and one bottom-coded; 250,000+, 3,500+ and 100- are not ordinary exact numbers. Median/rate aggregation across tracts is not supported. Housing affordability questions can browse and trace income/rent/component evidence; derived rates remain external until lineage support is implemented. No individual household or eligibility inference.
+
+Reuse: existing Census API terms require attribution/nonendorsement and disclaim warranties; Census materials reproduction basis was reviewed with existing policy/technical documentation. API notice: “This product uses the Census Bureau Data API but is not endorsed or certified by the Census Bureau.” No fresh terms retrieval or unrestricted worldwide-rights guarantee is made here. [ACS profile](../../docs/data/ACS_PROFILE.md), [mapping](../../docs/data/PHASE2_MAPPING.md), [capture manifest](../../data/manifests/20261029T062040457756Z-acs.json). Raw files remain under `data/raw/20261029T062040457756Z-acs/`; each table asset hash and byte size is in that manifest. B01003 data SHA-256: `642f7d318e0e2007a75b25a76b7fb9d5c2c7f7a1c14937c7d69e97911f0ad612`.
+
+## CDC PLACES — modeled adult population estimates
+
+Publisher: CDC/NCCDPHP/Division of Population Health. Capture **20261030T000046831896Z-cdc**, started 2026-10-30 00:00:46 UTC. Release **2025**, acquired resource `cwsq-ngmh`; selected rows reference **2023**, crude prevalence (`CrdPrv`), percent, **95% CIs**. [Official landing](https://data.cdc.gov/d/cwsq-ngmh), [JSON endpoint](https://data.cdc.gov/resource/cwsq-ngmh.json), [metadata](https://data.cdc.gov/api/views/cwsq-ngmh.json), [methodology](https://www.cdc.gov/places/methodology/index.html), [definitions](https://www.cdc.gov/places/measure-definitions/index.html).
+
+Natural source key: text locationid + measureid + year + datavaluetypeid within capture. Initial indicators: ACCESS2 (uninsured adults 18–64), DIABETES, OBESITY, MHLTH (frequent mental distress), LACKTRPT and HOUSINSECU. The last five generally concern eligible adults 18+, with measure-specific response exclusions/recall windows. [Exact reviewed definitions/universes](../../docs/data/CDC_MEASURES.md) and [machine registry](../../docs/data/cdc_measure_acceptance.json) are authoritative; eligibility is not assumed identical across measures.
+
+Six measures × 1,685 tracts = 10,110 observations, including 492 local-pilot observations. No missing pair is fabricated and no absence reason inferred. Eleven TIGER tracts lack CDC records; retain their geography/boundary facts. These estimates support descriptive health/housing/transportation questions, not patient records, intervention effects or current 2026 diagnoses. They do not establish an organization's services or a resident's need.
+
+Reuse: pinned Socrata metadata declares Public Domain and CDC attribution; direct historical terms/definition HTTP failures are documented, with official-page verification recorded separately. No new HTML snapshot is invented. [Capture manifest](../../data/manifests/20261030T000046831896Z-cdc.json) lists all seven page hashes; first page SHA-256 `8110916d3bcaf966aaa933821c1bfb4248d58abe3b796f965f2b6a98c4047e9f`. Raw path: `data/raw/20261030T000046831896Z-cdc/`. Other 34 measures remain acquired/profiled, not initially approved.
+
+## TIGER/Line® — geography and boundaries
+
+Publisher: U.S. Census Bureau. Primary capture **20261030T000103862201Z-tiger**, 2026-10-30 00:01:03 UTC, 2024 Indiana tract layer. Reference capture **20261030T003714587632Z-tiger**, 2026-10-30 00:37:14 UTC, actual **2020** asset. [2024 landing](https://www.census.gov/geographies/mapping-files/2024/geo/tiger-line-file.html), [2024 ZIP](https://www2.census.gov/geo/tiger/TIGER2024/TRACT/tl_2024_18_tract.zip), [2020 ZIP](https://www2.census.gov/geo/tiger/TIGER2020/TRACT/tl_2020_18_tract.zip), [technical documentation](https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2024/TGRSHP2024_TechDoc.pdf), [Census policy](https://www2.census.gov/foia/ds_policies/ds027.pdf).
+
+Key: text GEOID within vintage/asset; selected Boundary key geography + dataset version. Retain source-coordinate WKB, declared NAD83 EPSG:4269, land/water area, labels and internal label coordinates. All 1,696 polygons in each layer validate using Shapely; no repairs were necessary. All identifiers match across vintages but all polygon representations differ topologically; 55 have IoU < .999. This is not proof of error or permission to redistribute prevalence. CRS declaration and reporting cohort are different metadata.
+
+Current database stores 1,696 **2020** boundaries as BYTEA, with source CRS context, not PostGIS topology enforcement. Map/comparison operations stay disabled until genuine compatibility approvals and tested paths. Boundary validity does not establish service coverage or exact ground/legal boundary rights. The 2020 acquisition manifest inherited a 2024 free-text release label; inspect its 2020 asset filename/URL, curated version context and hashes rather than that label alone. Accepted manifests were not edited here.
+
+Reuse: existing technical doc §1.2 permits reproduction of Census materials with source citation; trademark/representation/nonendorsement caveats remain. TIGER/Line® is a Census Bureau registered trademark, used here only to describe data, not a proprietary product name. Policy notes potential foreign-country/third-party rights limitations. This documentation task makes no new export or worldwide-rights decision. Hashes: [2024 manifest](../../data/manifests/20261030T000103862201Z-tiger.json), ZIP `85f043057ca16c1cbb3c44e67187670da863e17a46d1fb93a5a05257c1d52986`; [2020 manifest](../../data/manifests/20261030T003714587632Z-tiger.json), ZIP `593b679ee7a2d7f55559eb8a7a0701706428851ca2d9fe0216498d1837014f4c`.
+
+## FARS — fatal crashes, not all traffic incidents
+
+Publisher: NHTSA. Capture **20261030T000109067950Z-fars**, 2026-10-30 00:01:09 UTC; **2023 Final**, release notes identify 2026-04-01 final release. [Official landing](https://www.nhtsa.gov/research-data/fatality-analysis-reporting-system-fars), [2023 CSV ZIP](https://static.nhtsa.gov/nhtsa/downloads/FARS/2023/National/FARS2023NationalCSV.zip), [release notes](https://static.nhtsa.gov/nhtsa/downloads/FARS/2023/FARS2023%20Release%20Notes.txt), [2023 coding manual](https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/813695), [reuse terms](https://www.nhtsa.gov/about-nhtsa/terms-use).
+
+Natural key YEAR + text ST_CASE within capture. Curated fields: identity, SQL date, nullable hour/minute, reporting county and fatalities. All Indiana county IDs resolve; 848 records sum to 904 fatalities. One unknown 99/99 time remains NULL/NULL; no timezone or timestamp is invented. No people/vehicles, exact crash-point geography enrichment, weather interpretation or all-crash risk denominator is loaded. Supports county/year fatal-crash counts and trace, not exposure-adjusted danger, causality or individual resident safety.
+
+Reuse: recorded review of NHTSA ownership terms permits distribution/copying of public information with attribution, liability/nonendorsement limits. Direct downloader returned 403 for terms; online verification is recorded, not a local successful terms snapshot. No third-party/confidential source rights claimed. The reviewed coding manual is April 2025 Revised; analytical year-applicable code tables were separately checked. [Full FARS review](../../docs/data/FARS_REVIEW.md), [capture manifest](../../data/manifests/20261030T000109067950Z-fars.json); raw ZIP SHA-256 `edde841eb493e55751961b36bac2d1ce8750f601cb8e6e183a525723bb62bab0`.
+
+## IRS — reference registrations for later provider review
+
+Publisher: IRS. Capture **20261030T000106642583Z-irs**, 2026-10-30 00:01:06 UTC; live Indiana EO Business Master File snapshot, not a fabricated annual release. [Official catalogue](https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf), [Indiana CSV](https://www.irs.gov/pub/irs-soi/eo_in.csv), [dictionary](https://www.irs.gov/pub/irs-soi/eo-info.pdf), [IRS content-use policy](https://www.irs.gov/about-irs/use-of-content-from-irsgov).
+
+EIN is text, nine characters. Identity separate from snapshot attributes: organization name, mailing city/state, status/classification tokens and selected signed financial values. Missing codes/dates differ from zero tokens (224 ruling-date zero tokens); legitimate negatives remain. Application-facing curation omits street/ZIP/care-of/contact fields. Even public names may identify a person; later publication policy still needed.
+
+44,650 accepted identities/snapshots remain external to this database slice; 1,514 historical four-city mailing matches were merely candidates, not verified county providers. EIN/name/NTEE/mailing address do not prove service area, eligibility, participation route, civic relevance or current slot. Full recommended Organization uses stable internal identity and optional unique EIN, supporting government/non-IRS providers. No IRS records are copied into handoff or a new export.
+
+Existing IRS dictionary/terms capture and review support public reference-data use, not automatic unrestricted republishing of every personal-looking field or separate third-party content. See [source inventory](../../docs/data/SOURCE_INVENTORY.md), [mapping](../../docs/data/PHASE2_MAPPING.md), [capture manifest](../../data/manifests/20261030T000106642583Z-irs.json). Raw CSV SHA-256 `94311aa879052b894fbc0753d70f04e8b213b846c334884421bdb3c446d0e5f7`.
+
+## Exact input/output identity and workflow boundary
+
+The [accepted curated manifest](../../data/manifests/curated/phase2-v1.json), [review-v3 manifest](../../data/manifests/curated/review-v3.json) and [Stage 3 manifest](../../data/manifests/curated/stage3-v1.json) list per-file bytes/hashes and pinned raw/code inputs. Data files themselves stay under ignored `data/curated/` and `data/raw/`. Definition URLs are references from existing reviewed evidence; none was reacquired here. Public source facts do not create authored issues, categories, opportunities, accounts or activity. Team-controlled categories are legitimate configuration; genuine issue descriptions need accountable authors; user participation must be real.
+
+Backend stage: imported fields/counts/source selection remain unchanged; [post-API reconciliation](../../docs/implementation/backend_reconciliation.json) verifies preservation. No dataset copies/exports were added.

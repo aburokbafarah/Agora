@@ -6,3 +6,13 @@ build/
 .env.*
 !.env.example
 .DS_Store
+
+# Private configuration, isolated Python, and immutable bulk assets
+.local/
+.venv-data/
+__pycache__/
+*.pyc
+data/raw/
+data/staging/
+data/curated/
+data/rejected/

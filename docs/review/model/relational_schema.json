@@ -1,0 +1,4086 @@
+{
+  "baseline_count": 64,
+  "data_contract_note": "Existing review-v3 data files are preserved. New organization/profile/lifecycle columns and two new relations are logical proposals, not regenerated curated outputs.",
+  "model_version": "closure-v1",
+  "relation_specs": [
+    {
+      "assumptions": "Only the listed semantic keys determine all attributes; no extra FD is inferred from coincidentally unique values.",
+      "attributes": [
+        {
+          "domain": "nonempty stable opaque text identity; referenced domain exactly matches target key; human profile ID provider-owned/deferred",
+          "name": "dataset_id",
+          "nullable": false
+        },
+        {
+          "domain": "Unicode text preserving stated source or author meaning; required nonempty unless nullable; no HTML execution; names/cities do not prove identity/service area",
+          "name": "name",
+          "nullable": false
+        },
+        {
+          "domain": "acs | cdc | tiger | irs | fars",
+          "name": "namespace",
+          "nullable": false
+        },
+        {
+          "domain": "Unicode text preserving stated source or author meaning; required nonempty unless nullable; no HTML execution; names/cities do not prove identity/service area",
+          "name": "publisher",
+          "nullable": false
+        }
+      ],
+      "candidate_keys": [
+        [
+          "dataset_id"
+        ],
+        [
+          "namespace"
+        ]
+      ],
+      "conceptual_meaning": "A publisher product, independent of releases, files or uploaders.",
+      "curated_rows": 5,
+      "foreign_keys": [],
+      "functional_dependencies": [
+        {
+          "dependent": [
+            "name",
+            "namespace",
+            "publisher"
+          ],
+          "determinant": [
+            "dataset_id"
+          ]
+        },
+        {
+          "dependent": [
+            "dataset_id",
+            "name",
+            "publisher"
+          ],
+          "determinant": [
+            "namespace"
+          ]
+        }
+      ],
+      "generated_in_phase2": true,
+      "integrity_rules": [],
+      "normal_form": "BCNF under stated key FDs; conditional and arithmetic dependencies discussed in FD_ANALYSIS.md",
+      "primary_key": [
+        "dataset_id"
+      ],
+      "relation": "dataset"
+    },
+    {
+      "assumptions": "Only the listed semantic keys determine all attributes; no extra FD is inferred from coincidentally unique values.",
+      "attributes": [
+        {
+          "domain": "timezone-aware UTC instant ISO-8601; NULL only when optional action has not occurred; never invented from FARS date",
+          "name": "captured_at",
+          "nullable": false
+        },
+        {
+          "domain": "nonempty stable opaque text identity; referenced domain exactly matches target key; human profile ID provider-owned/deferred",
+          "name": "dataset_id",
+          "nullable": false
+        },
+        {
+          "domain": "documented reporting-cohort/capture description; no equality from labels",
+          "name": "geographic_basis",
+          "nullable": false
+        },
+        {
+          "domain": "nonempty version/capture label; never a substitute for immutable capture identity",
+          "name": "release_label",
+          "nullable": false
+        },
+        {
+          "domain": "nonempty stable opaque text identity; referenced domain exactly matches target key; human profile ID provider-owned/deferred",
+          "name": "version_id",
+          "nullable": false
+        },
+        {
+          "domain": "EPSG:4269 for retained polygon captures; NULL for nongeometry capture",
+          "name": "declared_crs",
+          "nullable": true
+        }
+      ],
+      "candidate_keys": [
+        [
+          "version_id"
+        ]
+      ],
+      "conceptual_meaning": "One immutable acquisition snapshot of a product; release labels alone are not unique.",
+      "curated_rows": 6,
+      "foreign_keys": [
+        {
+          "attributes": [
+            "dataset_id"
+          ],
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows.",
+          "on_delete": "RESTRICT",
+          "target_attributes": [
+            "dataset_id"
+          ],
+          "target_relation": "dataset"
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "dependent": [
+            "captured_at",
+            "dataset_id",
+            "geographic_basis",
+            "release_label",
+            "declared_crs"
+          ],
+          "determinant": [
+            "version_id"
+          ]
+        }
+      ],
+      "generated_in_phase2": true,
+      "integrity_rules": [],
+      "normal_form": "BCNF under stated key FDs; conditional and arithmetic dependencies discussed in FD_ANALYSIS.md",
+      "primary_key": [
+        "version_id"
+      ],
+      "relation": "dataset_version"
+    },
+    {
+      "assumptions": "A raw_path names one immutable received asset; URL and SHA256 are deliberately not assumed candidate keys.",
+      "attributes": [
+        {
+          "domain": "nonempty stable opaque text identity; referenced domain exactly matches target key; human profile ID provider-owned/deferred",
+          "name": "asset_id",
+          "nullable": false
+        },
+        {
+          "domain": "Unicode text preserving stated source or author meaning; required nonempty unless nullable; no HTML execution; names/cities do not prove identity/service area",
+          "name": "asset_name",
+          "nullable": false
+        },
+        {
+          "domain": "nonnegative integer; area m², bytes octets; zero not missing",
+          "name": "byte_count",
+          "nullable": false
+        },
+        {
+          "domain": "publisher MIME/validated asset format string",
+          "name": "format",
+          "nullable": false
+        },
+        {
+          "domain": "immutable repository-relative asset path, unique per captured receipt; no secret paths",
+          "name": "raw_path",
+          "nullable": false
+        },
+        {
+          "domain": "data | dictionary | documentation | metadata | geography_reference; exact pinned acquisition role required",
+          "name": "role",
+          "nullable": false
+        },
+        {
+          "domain": "64 lowercase hexadecimal SHA-256 characters",
+          "name": "sha256",
+          "nullable": false
+        },
+        {
+          "domain": "absolute HTTPS publisher/source URL, no credential query values; NULL=not supplied, never a synthetic verification",
+          "name": "url",
+          "nullable": false
+        },
+        {
+          "domain": "nonempty stable opaque text identity; referenced domain exactly matches target key; human profile ID provider-owned/deferred",
+          "name": "version_id",
+          "nullable": false
+        }
+      ],
+      "candidate_keys": [
+        [
+          "asset_id"
+        ],
+        [
+          "version_id",
+          "asset_name"
+        ],
+        [
+          "raw_path"
+        ]
+      ],
+      "conceptual_meaning": "One exact received asset within a capture; identical hashes do not collapse distinct receipts.",
+      "curated_rows": 32,
+      "foreign_keys": [
+        {
+          "attributes": [
+            "version_id"
+          ],
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows.",
+          "on_delete": "RESTRICT",
+          "target_attributes": [
+            "version_id"
+          ],
+          "target_relation": "dataset_version"
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "dependent": [
+            "asset_name",
+            "byte_count",
+            "format",
+            "raw_path",
+            "role",
+            "sha256",
+            "url",
+            "version_id"
+          ],
+          "determinant": [
+            "asset_id"
+          ]
+        },
+        {
+          "dependent": [
+            "asset_id",
+            "byte_count",
+            "format",
+            "raw_path",
+            "role",
+            "sha256",
+            "url"
+          ],
+          "determinant": [
+            "version_id",
+            "asset_name"
+          ]
+        },
+        {
+          "dependent": [
+            "asset_id",
+            "asset_name",
+            "byte_count",
+            "format",
+            "role",
+            "sha256",
+            "url",
+            "version_id"
+          ],
+          "determinant": [
+            "raw_path"
+          ]
+        }
+      ],
+      "generated_in_phase2": true,
+      "integrity_rules": [],
+      "normal_form": "BCNF under stated key FDs; conditional and arithmetic dependencies discussed in FD_ANALYSIS.md",
+      "primary_key": [
+        "asset_id"
+      ],
+      "relation": "source_asset"
+    },
+    {
+      "assumptions": "Source_key and row_ordinal each uniquely locate a record within its particular physical asset; neither is global.",
+      "attributes": [
+        {
+          "domain": "nonempty stable opaque text identity; referenced domain exactly matches target key; human profile ID provider-owned/deferred",
+          "name": "asset_id",
+          "nullable": false
+        },
+        {
+          "domain": "accepted | accepted_reference_geometry | excluded_measure | excluded_scope | rejected",
+          "name": "disposition",
+          "nullable": false
+        },
+        {
+          "domain": "nullable exclusion diagnostic string",
+          "name": "reason",
+          "nullable": true
+        },
+        {
+          "domain": "nonempty stable opaque text identity; referenced domain exactly matches target key; human profile ID provider-owned/deferred",
+          "name": "record_id",
+          "nullable": false
+        },
+        {
+          "domain": "positive integer; source row ordinal 1-based",
+          "name": "row_ordinal",
+          "nullable": false
+        },
+        {
+          "domain": "canonical JSON scalar-string encoding of asset-scoped natural key; exact mapping in PHASE2_MAPPING.json",
+          "name": "source_key",
+          "nullable": false
+        }
+      ],
+      "candidate_keys": [
+        [
+          "record_id"
+        ],
+        [
+          "asset_id",
+          "source_key"
+        ],
+        [
+          "asset_id",
+          "row_ordinal"
+        ]
+      ],
+      "conceptual_meaning": "One physical source row within an asset, including excluded rows and their disposition.",
+      "curated_rows": 159993,
+      "foreign_keys": [
+        {
+          "attributes": [
+            "asset_id"
+          ],
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows.",
+          "on_delete": "RESTRICT",
+          "target_attributes": [
+            "asset_id"
+          ],
+          "target_relation": "source_asset"
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "dependent": [
+            "asset_id",
+            "disposition",
+            "reason",
+            "row_ordinal",
+            "source_key"
+          ],
+          "determinant": [
+            "record_id"
+          ]
+        },
+        {
+          "dependent": [
+            "disposition",
+            "reason",
+            "record_id",
+            "row_ordinal"
+          ],
+          "determinant": [
+            "asset_id",
+            "source_key"
+          ]
+        },
+        {
+          "dependent": [
+            "disposition",
+            "reason",
+            "record_id",
+            "source_key"
+          ],
+          "determinant": [
+            "asset_id",
+            "row_ordinal"
+          ]
+        }
+      ],
+      "generated_in_phase2": true,
+      "integrity_rules": [
+        "Disposition is accepted, accepted_reference_geometry, excluded_measure, excluded_scope or rejected; reason is null only where no explanation is needed.",
+        "Data-row source count = accepted + excluded + rejected; do not count unpivoting as new source rows."
+      ],
+      "normal_form": "BCNF under stated key FDs; conditional and arithmetic dependencies discussed in FD_ANALYSIS.md",
+      "primary_key": [
+        "record_id"
+      ],
+      "relation": "source_record"
+    },
+    {
+      "assumptions": "Scheme metadata is factored out; scheme/type/vintage are not repeatedly stored or inferred as extra candidate keys from this snapshot.",
+      "attributes": [
+        {
+          "domain": "nonempty stable opaque text identity; referenced domain exactly matches target key; human profile ID provider-owned/deferred",
+          "name": "geography_id",
+          "nullable": false
+        },
+        {
+          "domain": "ASCII digits as text; state=2, county=5, tract=11 characters; scheme-qualified",
+          "name": "geoid",
+          "nullable": false
+        },
+        {
+          "domain": "nonempty stable opaque text identity; referenced domain exactly matches target key; human profile ID provider-owned/deferred",
+          "name": "parent_geography_id",
+          "nullable": true
+        },
+        {
+          "domain": "US_CENSUS",
+          "name": "namespace",
+          "nullable": false
+        },
+        {
+          "domain": "state | county | tract",
+          "name": "geo_type",
+          "nullable": false
+        },
+        {
+          "domain": "four ASCII digits, currently 2020",
+          "name": "definition_vintage",
+          "nullable": false
+        }
+      ],
+      "candidate_keys": [
+        [
+          "geography_id"
+        ],
+        [
+          "namespace",
+          "geo_type",
+          "definition_vintage",
+          "geoid"
+        ]
+      ],
+      "conceptual_meaning": "One reporting-unit identity within a scheme, not its polygon representation.",
+      "curated_rows": 1789,
+      "foreign_keys": [
+        {
+          "attributes": [
+            "parent_geography_id"
+          ],
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows.",
+          "on_delete": "RESTRICT",
+          "target_attributes": [
+            "geography_id"
+          ],
+          "target_relation": "geography"
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "dependent": [
+            "geoid",
+            "parent_geography_id",
+            "namespace",
+            "geo_type",
+            "definition_vintage"
+          ],
+          "determinant": [
+            "geography_id"
+          ]
+        },
+        {
+          "dependent": [
+            "geography_id",
+            "parent_geography_id"
+          ],
+          "determinant": [
+            "namespace",
+            "geo_type",
+            "definition_vintage",
+            "geoid"
+          ]
+        }
+      ],
+      "generated_in_phase2": true,
+      "integrity_rules": [
+        "Parent must be an existing less-granular unit in the compatible definition scheme; no self-parent/cycles.",
+        "geoid remains width-validated text; never float-convert or pad a malformed source identifier."
+      ],
+      "normal_form": "BCNF under scheme-qualified identity FDs; prefix parent derivation and namespace assumptions require review.",
+      "primary_key": [
+        "geography_id"
+      ],
+      "relation": "geography"
+    },
+    {
+      "assumptions": "Only the listed semantic keys determine all attributes; no extra FD is inferred from coincidentally unique values.",
+      "attributes": [
+        {
+          "domain": "nonempty stable opaque text identity; referenced domain exactly matches target key; human profile ID provider-owned/deferred",
+          "name": "geography_id",
+          "nullable": false
+        },
+        {
+          "domain": "valid | repaired_make_valid",
+          "name": "geometry_status",
+          "nullable": false
+        },
+        {
+          "domain": "nonempty valid Polygon/MultiPolygon WKB hex in capture declared_crs; not EPSG:4326 by inference",
+          "name": "geometry_wkb_hex",
+          "nullable": false
+        },
+        {
+          "domain": "finite decimal degrees [-90,90]; NULL only if attribute nullable",
+          "name": "internal_latitude",
+          "nullable": false
+        },
+        {
+          "domain": "finite decimal degrees [-180,180]; NULL only if attribute nullable",
+          "name": "internal_longitude",
+          "nullable": false
+        },
+        {
+          "domain": "Unicode text preserving stated source or author meaning; required nonempty unless nullable; no HTML execution; names/cities do not prove identity/service area",
+          "name": "label",
+          "nullable": false
+        },
+        {
+          "domain": "nonnegative integer; area m², bytes octets; zero not missing",
+          "name": "land_area_m2",
+          "nullable": false
+        },
+        {
+          "domain": "nonempty stable opaque text identity; referenced domain exactly matches target key; human profile ID provider-owned/deferred",
+          "name": "source_record_id",
+          "nullable": false
+        },
+        {
+          "domain": "nonempty stable opaque text identity; referenced domain exactly matches target key; human profile ID provider-owned/deferred",
+          "name": "version_id",
+          "nullable": false
+        },
+        {
+          "domain": "nonnegative integer; area m², bytes octets; zero not missing",
+          "name": "water_area_m2",
+          "nullable": false
+        }
+      ],
+      "candidate_keys": [
+        [
+          "geography_id",
+          "version_id"
+        ],
+        [
+          "source_record_id"
+        ]
+      ],
+      "conceptual_meaning": "One reporting geography in one polygon layer, sourced by exactly one raw shapefile record.",
+      "curated_rows": 3392,
+      "foreign_keys": [
+        {
+          "attributes": [
+            "geography_id"
+          ],
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows.",
+          "on_delete": "RESTRICT",
+          "target_attributes": [
+            "geography_id"
+          ],
+          "target_relation": "geography"
+        },
+        {
+          "attributes": [
+            "version_id"
+          ],
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows.",
+          "on_delete": "RESTRICT",
+          "target_attributes": [
+            "version_id"
+          ],
+          "target_relation": "dataset_version"
+        },
+        {
+          "attributes": [
+            "source_record_id"
+          ],
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows.",
+          "on_delete": "RESTRICT",
+          "target_attributes": [
+            "record_id"
+          ],
+          "target_relation": "source_record"
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "dependent": [
+            "geometry_status",
+            "geometry_wkb_hex",
+            "internal_latitude",
+            "internal_longitude",
+            "label",
+            "land_area_m2",
+            "source_record_id",
+            "water_area_m2"
+          ],
+          "determinant": [
+            "geography_id",
+            "version_id"
+          ]
+        },
+        {
+          "dependent": [
+            "geography_id",
+            "geometry_status",
+            "geometry_wkb_hex",
+            "internal_latitude",
+            "internal_longitude",
+            "label",
+            "land_area_m2",
+            "version_id",
+            "water_area_m2"
+          ],
+          "determinant": [
+            "source_record_id"
+          ]
+        }
+      ],
+      "generated_in_phase2": true,
+      "integrity_rules": [
+        "Polygon/MultiPolygon must be valid and nonempty; repairs explicit, raw untouched.",
+        "SourceRecord identifies the same GEOID and source version; WKB uses layer CRS.",
+        "Internal point is not necessarily a centroid; area units m²; zero not missing."
+      ],
+      "normal_form": "BCNF under stated key FDs; conditional and arithmetic dependencies discussed in FD_ANALYSIS.md",
+      "primary_key": [
+        "geography_id",
+        "version_id"
+      ],
+      "relation": "geography_boundary"
+    },
+    {
+      "assumptions": "Only the listed semantic keys determine all attributes; no extra FD is inferred from coincidentally unique values.",
+      "attributes": [
+        {
+          "domain": "Unicode text preserving stated source or author meaning; required nonempty unless nullable; no HTML execution; names/cities do not prove identity/service area",
+          "name": "case_definition_period",
+          "nullable": false
+        },
+        {
+          "domain": "reviewed namespace code: six CDC codes, 14 ACS variables or two derived rate codes",
+          "name": "code",
+          "nullable": false
+        },
+        {
+          "domain": "Unicode text preserving stated source or author meaning; required nonempty unless nullable; no HTML execution; names/cities do not prove identity/service area",
+          "name": "definition",
+          "nullable": false
+        },
+        {
+          "domain": "absolute HTTPS publisher/source URL, no credential query values; NULL=not supplied, never a synthetic verification",
+          "name": "definition_url",
+          "nullable": false
+        },
+        {
+          "domain": "nonempty version/capture label; never a substitute for immutable capture identity",
+          "name": "definition_version",
+          "nullable": false
+        },
+        {
+          "domain": "nonempty stable opaque text identity; referenced domain exactly matches target key; human profile ID provider-owned/deferred",
+          "name": "indicator_id",
+          "nullable": false
+        },
+        {
+          "domain": "Unicode text preserving stated source or author meaning; required nonempty unless nullable; no HTML execution; names/cities do not prove identity/service area",
+          "name": "interpretation_limit",
+          "nullable": false
+        },
+        {
+          "domain": "Unicode text preserving stated source or author meaning; required nonempty unless nullable; no HTML execution; names/cities do not prove identity/service area",
+          "name": "label",
+          "nullable": false
+        },
+        {
+          "domain": "CDC_PLACES | ACS | AGORA_DERIVED",
+          "name": "namespace",
+          "nullable": false
+        },
+        {
+          "domain": "persons | renter_occupied_housing_units | USD_2024 | USD_per_month | percent; retain exact source unit label in Indicator mapping",
+          "name": "unit",
+          "nullable": false
+        },
+        {
+          "domain": "Unicode text preserving stated source or author meaning; required nonempty unless nullable; no HTML execution; names/cities do not prove identity/service area",
+          "name": "universe",
+          "nullable": false
+        },
+        {
+          "domain": "modeled_prevalence | source_estimate | derived_rate",
+          "name": "value_kind",
+          "nullable": false
+        },
+        {
+          "domain": "nonempty stable opaque text identity; referenced domain exactly matches target key; human profile ID provider-owned/deferred",
+          "name": "definition_asset_id",
+          "nullable": false
+        }
+      ],
+      "candidate_keys": [
+        [
+          "indicator_id"
+        ],
+        [
+          "namespace",
+          "code",
+          "definition_version"
+        ]
+      ],
+      "conceptual_meaning": "One namespace/code/definition-version measure; definitions/universes/units are not repeated in observations.",
+      "curated_rows": 22,
+      "foreign_keys": [
+        {
+          "attributes": [
+            "definition_asset_id"
+          ],
+          "on_delete": "RESTRICT",
+          "target_attributes": [
+            "asset_id"
+          ],
+          "target_relation": "source_asset"
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "dependent": [
+            "case_definition_period",
+            "code",
+            "definition",
+            "definition_url",
+            "definition_version",
+            "interpretation_limit",
+            "label",
+            "namespace",
+            "unit",
+            "universe",
+            "value_kind",
+            "definition_asset_id"
+          ],
+          "determinant": [
+            "indicator_id"
+          ]
+        },
+        {
+          "dependent": [
+            "case_definition_period",
+            "definition",
+            "definition_url",
+            "indicator_id",
+            "interpretation_limit",
+            "label",
+            "unit",
+            "universe",
+            "value_kind",
+            "definition_asset_id"
+          ],
+          "determinant": [
+            "namespace",
+            "code",
+            "definition_version"
+          ]
+        }
+      ],
+      "generated_in_phase2": true,
+      "integrity_rules": [
+        "Only the six accepted CDC codes are initial; other 34 remain excluded. ACS has 14 source variables plus two declared Agora rate definitions."
+      ],
+      "normal_form": "BCNF under stated key FDs; conditional and arithmetic dependencies discussed in FD_ANALYSIS.md",
+      "primary_key": [
+        "indicator_id"
+      ],
+      "relation": "indicator"
+    },
+    {
+      "assumptions": "Only the listed semantic keys determine all attributes; no extra FD is inferred from coincidentally unique values.",
+      "attributes": [
+        {
+          "domain": "ISO calendar date YYYY-MM-DD; FARS date has no timezone; windows inclusive",
+          "name": "end_date",
+          "nullable": false
+        },
+        {
+          "domain": "Unicode text preserving stated source or author meaning; required nonempty unless nullable; no HTML execution; names/cities do not prove identity/service area",
+          "name": "label",
+          "nullable": false
+        },
+        {
+          "domain": "nonempty stable opaque text identity; referenced domain exactly matches target key; human profile ID provider-owned/deferred",
+          "name": "period_id",
+          "nullable": false
+        },
+        {
+          "domain": "survey_reference_year | acs_five_year",
+          "name": "period_kind",
+          "nullable": false
+        },
+        {
+          "domain": "ISO calendar date YYYY-MM-DD; FARS date has no timezone; windows inclusive",
+          "name": "start_date",
+          "nullable": false
+        }
+      ],
+      "candidate_keys": [
+        [
+          "period_id"
+        ],
+        [
+          "period_kind",
+          "start_date"
+        ]
+      ],
+      "conceptual_meaning": "One kind/start-defined reference window; kind fixes duration in this bounded design.",
+      "curated_rows": 2,
+      "foreign_keys": [],
+      "functional_dependencies": [
+        {
+          "dependent": [
+            "end_date",
+            "label",
+            "period_kind",
+            "start_date"
+          ],
+          "determinant": [
+            "period_id"
+          ]
+        },
+        {
+          "dependent": [
+            "end_date",
+            "label",
+            "period_id"
+          ],
+          "determinant": [
+            "period_kind",
+            "start_date"
+          ]
+        }
+      ],
+      "generated_in_phase2": true,
+      "integrity_rules": [
+        "survey_reference_year is Jan 1–Dec 31; acs_five_year is a calendar five-year interval. Under these definitions (kind,start) determines end.",
+        "A future irregular period kind needs its own key/window rules, never silently reuse an existing kind."
+      ],
+      "normal_form": "BCNF under stated key FDs; conditional and arithmetic dependencies discussed in FD_ANALYSIS.md",
+      "primary_key": [
+        "period_id"
+      ],
+      "relation": "period"
+    },
+    {
+      "assumptions": "Only the listed semantic keys determine all attributes; no extra FD is inferred from coincidentally unique values.",
+      "attributes": [
+        {
+          "domain": "nonempty stable opaque text identity; referenced domain exactly matches target key; human profile ID provider-owned/deferred",
+          "name": "evidence_id",
+          "nullable": false
+        },
+        {
+          "domain": "observation | crash_record",
+          "name": "evidence_kind",
+          "nullable": false
+        }
+      ],
+      "candidate_keys": [
+        [
+          "evidence_id"
+        ]
+      ],
+      "conceptual_meaning": "A citable source/derived fact identity; total disjoint Observation, CrashRecord or manual Statistic subtype.",
+      "curated_rows": 38094,
+      "foreign_keys": [],
+      "functional_dependencies": [
+        {
+          "dependent": [
+            "evidence_kind"
+          ],
+          "determinant": [
+            "evidence_id"
+          ]
+        }
+      ],
+      "generated_in_phase2": true,
+      "integrity_rules": [
+        "Exactly one Observation or CrashRecord, matching evidence_kind; manual Statistic deferred."
+      ],
+      "normal_form": "BCNF under stated key FDs; conditional and arithmetic dependencies discussed in FD_ANALYSIS.md",
+      "primary_key": [
+        "evidence_id"
+      ],
+      "relation": "evidence"
+    },
+    {
+      "assumptions": "One reference period per released indicator/type is an explicit accepted-source constraint, not an accidental inferred FD.",
+      "attributes": [
+        {
+          "domain": "CrdPrv | acs5_estimate | derived_ratio",
+          "name": "estimate_type",
+          "nullable": false
+        },
+        {
+          "domain": "nonempty stable opaque text identity; referenced domain exactly matches target key; human profile ID provider-owned/deferred",
+          "name": "indicator_id",
+          "nullable": false
+        },
+        {
+          "domain": "nonempty stable opaque text identity; referenced domain exactly matches target key; human profile ID provider-owned/deferred",
+          "name": "period_id",
+          "nullable": false
+        },
+        {
+          "domain": "nonempty stable opaque text identity; referenced domain exactly matches target key; human profile ID provider-owned/deferred",
+          "name": "series_id",
+          "nullable": false
+        },
+        {
+          "domain": "nonempty stable opaque text identity; referenced domain exactly matches target key; human profile ID provider-owned/deferred",
+          "name": "version_id",
+          "nullable": false
+        },
+        {
+          "domain": "acs_moe_90 | cdc_simulation_95 | derived_moe_not_computed",
+          "name": "method_id",
+          "nullable": false
+        }
+      ],
+      "candidate_keys": [
+        [
+          "series_id"
+        ],
+        [
+          "version_id",
+          "indicator_id",
+          "estimate_type"
+        ]
+      ],
+      "conceptual_meaning": "One released indicator and estimate type, with one declared reference period for the accepted sources.",
+      "curated_rows": 22,
+      "foreign_keys": [
+        {
+          "attributes": [
+            "version_id"
+          ],
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows.",
+          "on_delete": "RESTRICT",
+          "target_attributes": [
+            "version_id"
+          ],
+          "target_relation": "dataset_version"
+        },
+        {
+          "attributes": [
+            "indicator_id"
+          ],
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows.",
+          "on_delete": "RESTRICT",
+          "target_attributes": [
+            "indicator_id"
+          ],
+          "target_relation": "indicator"
+        },
+        {
+          "attributes": [
+            "period_id"
+          ],
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows.",
+          "on_delete": "RESTRICT",
+          "target_attributes": [
+            "period_id"
+          ],
+          "target_relation": "period"
+        },
+        {
+          "attributes": [
+            "method_id"
+          ],
+          "on_delete": "RESTRICT",
+          "target_attributes": [
+            "method_id"
+          ],
+          "target_relation": "uncertainty_method"
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "dependent": [
+            "estimate_type",
+            "indicator_id",
+            "period_id",
+            "version_id",
+            "method_id"
+          ],
+          "determinant": [
+            "series_id"
+          ]
+        },
+        {
+          "dependent": [
+            "period_id",
+            "series_id",
+            "method_id"
+          ],
+          "determinant": [
+            "version_id",
+            "indicator_id",
+            "estimate_type"
+          ]
+        }
+      ],
+      "generated_in_phase2": true,
+      "integrity_rules": [
+        "Accepted publisher contract: (version,indicator,estimate_type) identifies one reference period; pipeline rejects a conflicting period.",
+        "No functional dependency from release year to all source reference years is assumed."
+      ],
+      "normal_form": "BCNF under stated key FDs; conditional and arithmetic dependencies discussed in FD_ANALYSIS.md",
+      "primary_key": [
+        "series_id"
+      ],
+      "relation": "observation_series"
+    },
+    {
+      "assumptions": "Only (series,geography) identifies the estimate; geography alone, indicator alone and an observed unique numeric value are not keys.",
+      "attributes": [
+        {
+          "domain": "finite base-10 decimal; unit inherited from Indicator; percent in [0,100], USD medians nonnegative, counts nonnegative integers; MOE≥0; NULL=explicit unavailable/censored/no uncertainty per status",
+          "name": "censor_threshold",
+          "nullable": true
+        },
+        {
+          "domain": "nonempty stable opaque text identity; referenced domain exactly matches target key; human profile ID provider-owned/deferred",
+          "name": "evidence_id",
+          "nullable": false
+        },
+        {
+          "domain": "nonempty stable opaque text identity; referenced domain exactly matches target key; human profile ID provider-owned/deferred",
+          "name": "geography_id",
+          "nullable": false
+        },
+        {
+          "domain": "exact | unavailable | suppressed | not_applicable | missing | top_coded | bottom_coded | nonpositive_denominator; reject unpublished invalid tokens",
+          "name": "quality_status",
+          "nullable": false
+        },
+        {
+          "domain": "nonempty stable opaque text identity; referenced domain exactly matches target key; human profile ID provider-owned/deferred",
+          "name": "series_id",
+          "nullable": false
+        },
+        {
+          "domain": "finite base-10 decimal; unit inherited from Indicator; percent in [0,100], USD medians nonnegative, counts nonnegative integers; MOE≥0; NULL=explicit unavailable/censored/no uncertainty per status",
+          "name": "value",
+          "nullable": true
+        },
+        {
+          "domain": "nonempty stable opaque text identity; referenced domain exactly matches target key; human profile ID provider-owned/deferred",
+          "name": "source_record_id",
+          "nullable": true
+        },
+        {
+          "domain": "finite base-10 decimal; unit inherited from Indicator; percent in [0,100], USD medians nonnegative, counts nonnegative integers; MOE≥0; NULL=explicit unavailable/censored/no uncertainty per status",
+          "name": "moe",
+          "nullable": true
+        },
+        {
+          "domain": "exact | moe_unavailable | moe_unavailable_censored_median | not_provided | not_computed; future parser statuses require review",
+          "name": "moe_status",
+          "nullable": false
+        },
+        {
+          "domain": "finite base-10 decimal; unit inherited from Indicator; percent in [0,100], USD medians nonnegative, counts nonnegative integers; MOE≥0; NULL=explicit unavailable/censored/no uncertainty per status",
+          "name": "ci_low",
+          "nullable": true
+        },
+        {
+          "domain": "finite base-10 decimal; unit inherited from Indicator; percent in [0,100], USD medians nonnegative, counts nonnegative integers; MOE≥0; NULL=explicit unavailable/censored/no uncertainty per status",
+          "name": "ci_high",
+          "nullable": true
+        }
+      ],
+      "candidate_keys": [
+        [
+          "evidence_id"
+        ],
+        [
+          "series_id",
+          "geography_id"
+        ]
+      ],
+      "conceptual_meaning": "One series/reporting-geography fact. Numeric point estimate optional; censoring and missingness explicit.",
+      "curated_rows": 37246,
+      "foreign_keys": [
+        {
+          "attributes": [
+            "evidence_id"
+          ],
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows.",
+          "on_delete": "RESTRICT",
+          "target_attributes": [
+            "evidence_id"
+          ],
+          "target_relation": "evidence"
+        },
+        {
+          "attributes": [
+            "series_id"
+          ],
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows.",
+          "on_delete": "RESTRICT",
+          "target_attributes": [
+            "series_id"
+          ],
+          "target_relation": "observation_series"
+        },
+        {
+          "attributes": [
+            "geography_id"
+          ],
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows.",
+          "on_delete": "RESTRICT",
+          "target_attributes": [
+            "geography_id"
+          ],
+          "target_relation": "geography"
+        },
+        {
+          "attributes": [
+            "source_record_id"
+          ],
+          "on_delete": "RESTRICT",
+          "target_attributes": [
+            "record_id"
+          ],
+          "target_relation": "source_record"
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "dependent": [
+            "censor_threshold",
+            "geography_id",
+            "quality_status",
+            "series_id",
+            "value",
+            "source_record_id",
+            "moe",
+            "moe_status",
+            "ci_low",
+            "ci_high"
+          ],
+          "determinant": [
+            "evidence_id"
+          ]
+        },
+        {
+          "dependent": [
+            "censor_threshold",
+            "evidence_id",
+            "quality_status",
+            "value",
+            "source_record_id",
+            "moe",
+            "moe_status",
+            "ci_low",
+            "ci_high"
+          ],
+          "determinant": [
+            "series_id",
+            "geography_id"
+          ]
+        }
+      ],
+      "generated_in_phase2": true,
+      "integrity_rules": [
+        "Source observations have source_record_id; derived_ratio series have NULL source_record_id and complete original-role inputs. No redundant source-kind flag stored.",
+        "Censored/unavailable/suppressed values NULL, threshold only for censored; exact numeric values retain source unit through Indicator.",
+        "MOE/CI attach to one estimate, method controls confidence. Derived method not_computed, no fabricated MOE.",
+        "Same-grain derivation, role cover and source-disposition checks need cross-row enforcement."
+      ],
+      "normal_form": "Key-FD BCNF for source facts under stated contracts; derived values intentionally materialize cross-row arithmetic, checked against role inputs.",
+      "primary_key": [
+        "evidence_id"
+      ],
+      "relation": "observation"
+    },
+    {
+      "assumptions": "Only the listed semantic keys determine all attributes; no extra FD is inferred from coincidentally unique values.",
+      "attributes": [
+        {
+          "domain": "decimal probability: 0.90 ACS, 0.95 CDC, NULL for not-computed derived method",
+          "name": "confidence_level",
+          "nullable": true
+        },
+        {
+          "domain": "Unicode text preserving stated source or author meaning; required nonempty unless nullable; no HTML execution; names/cities do not prove identity/service area",
+          "name": "description",
+          "nullable": false
+        },
+        {
+          "domain": "acs_moe_90 | cdc_simulation_95 | derived_moe_not_computed",
+          "name": "method_id",
+          "nullable": false
+        }
+      ],
+      "candidate_keys": [
+        [
+          "method_id"
+        ]
+      ],
+      "conceptual_meaning": "An uncertainty method with its confidence level; no invented derived confidence.",
+      "curated_rows": 3,
+      "foreign_keys": [],
+      "functional_dependencies": [
+        {
+          "dependent": [
+            "confidence_level",
+            "description"
+          ],
+          "determinant": [
+            "method_id"
+          ]
+        }
+      ],
+      "generated_in_phase2": true,
+      "integrity_rules": [],
+      "normal_form": "BCNF under stated key FDs; conditional and arithmetic dependencies discussed in FD_ANALYSIS.md",
+      "primary_key": [
+        "method_id"
+      ],
+      "relation": "uncertainty_method"
+    },
+    {
+      "assumptions": "Only the listed semantic keys determine all attributes; no extra FD is inferred from coincidentally unique values.",
+      "attributes": [
+        {
+          "domain": "nonempty stable opaque text identity; referenced domain exactly matches target key; human profile ID provider-owned/deferred",
+          "name": "component_evidence_id",
+          "nullable": false
+        },
+        {
+          "domain": "nonempty stable opaque text identity; referenced domain exactly matches target key; human profile ID provider-owned/deferred",
+          "name": "derived_evidence_id",
+          "nullable": false
+        },
+        {
+          "domain": "B25070_001 | B25070_007 | B25070_008 | B25070_009 | B25070_010 | B25070_011, unique within derivation",
+          "name": "input_role",
+          "nullable": false
+        }
+      ],
+      "candidate_keys": [
+        [
+          "derived_evidence_id",
+          "input_role"
+        ]
+      ],
+      "conceptual_meaning": "One named original component role within a derived observation.",
+      "curated_rows": 15264,
+      "foreign_keys": [
+        {
+          "attributes": [
+            "derived_evidence_id"
+          ],
+          "on_delete": "RESTRICT",
+          "target_attributes": [
+            "evidence_id"
+          ],
+          "target_relation": "observation"
+        },
+        {
+          "attributes": [
+            "component_evidence_id"
+          ],
+          "on_delete": "RESTRICT",
+          "target_attributes": [
+            "evidence_id"
+          ],
+          "target_relation": "observation"
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "dependent": [
+            "component_evidence_id"
+          ],
+          "determinant": [
+            "derived_evidence_id",
+            "input_role"
+          ]
+        }
+      ],
+      "generated_in_phase2": true,
+      "integrity_rules": [
+        "PK(derived_evidence_id,input_role). Same component_evidence_id may appear under distinct roles; no uniqueness on the component pair.",
+        "Derived target series estimate_type=derived_ratio; components have a real source_record_id; same version/period/geography and exact required role set."
+      ],
+      "normal_form": "BCNF under stated key FDs; conditional and arithmetic dependencies discussed in FD_ANALYSIS.md",
+      "primary_key": [
+        "derived_evidence_id",
+        "input_role"
+      ],
+      "relation": "derivation_input"
+    },
+    {
+      "assumptions": "Only the listed semantic keys determine all attributes; no extra FD is inferred from coincidentally unique values.",
+      "attributes": [
+        {
+          "domain": "nonempty stable opaque text identity; referenced domain exactly matches target key; human profile ID provider-owned/deferred",
+          "name": "county_geography_id",
+          "nullable": true
+        },
+        {
+          "domain": "nonempty stable opaque text identity; referenced domain exactly matches target key; human profile ID provider-owned/deferred",
+          "name": "evidence_id",
+          "nullable": false
+        },
+        {
+          "domain": "positive integer; source row ordinal 1-based",
+          "name": "fatalities",
+          "nullable": false
+        },
+        {
+          "domain": "integer 0..23 or NULL=source unknown 99",
+          "name": "hour",
+          "nullable": true
+        },
+        {
+          "domain": "integer 0..59 or NULL=source unknown 99",
+          "name": "minute",
+          "nullable": true
+        },
+        {
+          "domain": "ISO calendar date YYYY-MM-DD; FARS date has no timezone; windows inclusive",
+          "name": "occurred_on",
+          "nullable": false
+        },
+        {
+          "domain": "nonempty stable opaque text identity; referenced domain exactly matches target key; human profile ID provider-owned/deferred",
+          "name": "source_record_id",
+          "nullable": false
+        },
+        {
+          "domain": "nonempty stable opaque text identity; referenced domain exactly matches target key; human profile ID provider-owned/deferred",
+          "name": "version_id",
+          "nullable": false
+        },
+        {
+          "domain": "exactly 6 ASCII digits as text; 18 prefix in Indiana; one-year release key context",
+          "name": "st_case",
+          "nullable": false
+        }
+      ],
+      "candidate_keys": [
+        [
+          "evidence_id"
+        ],
+        [
+          "version_id",
+          "st_case"
+        ],
+        [
+          "source_record_id"
+        ]
+      ],
+      "conceptual_meaning": "One versioned description of a crash, including known date, optional time components and fatalities.",
+      "curated_rows": 848,
+      "foreign_keys": [
+        {
+          "attributes": [
+            "evidence_id"
+          ],
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows.",
+          "on_delete": "RESTRICT",
+          "target_attributes": [
+            "evidence_id"
+          ],
+          "target_relation": "evidence"
+        },
+        {
+          "attributes": [
+            "version_id"
+          ],
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows.",
+          "on_delete": "RESTRICT",
+          "target_attributes": [
+            "version_id"
+          ],
+          "target_relation": "dataset_version"
+        },
+        {
+          "attributes": [
+            "county_geography_id"
+          ],
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows.",
+          "on_delete": "RESTRICT",
+          "target_attributes": [
+            "geography_id"
+          ],
+          "target_relation": "geography"
+        },
+        {
+          "attributes": [
+            "source_record_id"
+          ],
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows.",
+          "on_delete": "RESTRICT",
+          "target_attributes": [
+            "record_id"
+          ],
+          "target_relation": "source_record"
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "dependent": [
+            "county_geography_id",
+            "fatalities",
+            "hour",
+            "minute",
+            "occurred_on",
+            "source_record_id",
+            "version_id",
+            "st_case"
+          ],
+          "determinant": [
+            "evidence_id"
+          ]
+        },
+        {
+          "dependent": [
+            "county_geography_id",
+            "evidence_id",
+            "fatalities",
+            "hour",
+            "minute",
+            "occurred_on",
+            "source_record_id"
+          ],
+          "determinant": [
+            "version_id",
+            "st_case"
+          ]
+        },
+        {
+          "dependent": [
+            "county_geography_id",
+            "evidence_id",
+            "fatalities",
+            "hour",
+            "minute",
+            "occurred_on",
+            "version_id",
+            "st_case"
+          ],
+          "determinant": [
+            "source_record_id"
+          ]
+        }
+      ],
+      "generated_in_phase2": true,
+      "integrity_rules": [
+        "ST_CASE six digits, source year equals occurred_on year and one-year DatasetVersion contract; CK(version_id,st_case).",
+        "hour 0..23 or NULL, minute 0..59 or NULL; unknown source tokens retained externally. No invented timestamp.",
+        "county FK resolves official reporting code; fatalities positive; RESTRICT immutable source/evidence deletion."
+      ],
+      "normal_form": "BCNF under stated key FDs; conditional and arithmetic dependencies discussed in FD_ANALYSIS.md",
+      "primary_key": [
+        "evidence_id"
+      ],
+      "relation": "crash_record"
+    },
+    {
+      "assumptions": "Internal organization identity is the only universal key. EIN uniquely identifies IRS-backed identity only when supplied; names/URLs are not unique. IRS snapshots do not establish present services.",
+      "attributes": [
+        {
+          "domain": "exactly 9 ASCII digits as text, including leading zeros",
+          "name": "ein",
+          "nullable": true
+        },
+        {
+          "domain": "nonempty stable opaque text identity; referenced domain exactly matches target key; human profile ID provider-owned/deferred",
+          "name": "organization_id",
+          "nullable": false
+        },
+        {
+          "domain": "nonempty plain Unicode text; no executable markup",
+          "name": "display_name",
+          "nullable": false
+        },
+        {
+          "domain": "HTTPS official identity source; nullable until actually verified",
+          "name": "official_url",
+          "nullable": true
+        },
+        {
+          "domain": "registry_only | pending_review | identity_verified | rejected | archived",
+          "name": "verification_state",
+          "nullable": false
+        },
+        {
+          "domain": "UTC instant; validity evaluated per operation, not only at process startup",
+          "name": "identity_checked_at",
+          "nullable": true
+        },
+        {
+          "domain": "nonempty stable opaque text identity; referenced domain exactly matches target key; human profile ID provider-owned/deferred",
+          "name": "identity_reviewer_id",
+          "nullable": true
+        },
+        {
+          "domain": "nonempty plain Unicode text; no executable markup",
+          "name": "verification_note",
+          "nullable": true
+        }
+      ],
+      "candidate_keys": [
+        [
+          "organization_id"
+        ]
+      ],
+      "conceptual_meaning": "An institution identifier; EIN is text. Names and mailing attributes belong to captures, not immutable identity.",
+      "conditional_unique_keys": [
+        {
+          "attributes": [
+            "ein"
+          ],
+          "where": "ein IS NOT NULL"
+        }
+      ],
+      "curated_rows": 44650,
+      "foreign_keys": [
+        {
+          "attributes": [
+            "identity_reviewer_id"
+          ],
+          "on_delete": "RESTRICT",
+          "target_attributes": [
+            "user_id"
+          ],
+          "target_relation": "admin"
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "dependent": [
+            "ein",
+            "display_name",
+            "official_url",
+            "verification_state",
+            "identity_checked_at",
+            "identity_reviewer_id",
+            "verification_note"
+          ],
+          "determinant": [
+            "organization_id"
+          ]
+        }
+      ],
+      "generated_in_phase2": true,
+      "integrity_rules": [
+        "EIN is optional nine-digit text and unique only when present; never invent EIN for government/non-IRS provider.",
+        "identity_verified requires official_url, real active reviewer, checked_at and a source-backed identity decision; IRS registration alone remains registry_only.",
+        "Identity review establishes existence/identity, not services, coverage, eligibility, route intake or scheduled capacity. Stable organization_id never recomputed after EIN/label correction."
+      ],
+      "normal_form": "BCNF under stated key FDs; conditional and arithmetic dependencies discussed in FD_ANALYSIS.md",
+      "primary_key": [
+        "organization_id"
+      ],
+      "relation": "organization"
+    },
+    {
+      "assumptions": "Only the listed semantic keys determine all attributes; no extra FD is inferred from coincidentally unique values.",
+      "attributes": [
+        {
+          "domain": "signed base-10 USD integer decimal, including valid negatives; NULL=blank, 0=reported zero",
+          "name": "asset_amount",
+          "nullable": true
+        },
+        {
+          "domain": "signed base-10 USD integer decimal, including valid negatives; NULL=blank, 0=reported zero",
+          "name": "income_amount",
+          "nullable": true
+        },
+        {
+          "domain": "Unicode text preserving stated source or author meaning; required nonempty unless nullable; no HTML execution; names/cities do not prove identity/service area",
+          "name": "mailing_city",
+          "nullable": true
+        },
+        {
+          "domain": "source postal state code text; no inferred service geography",
+          "name": "mailing_state",
+          "nullable": true
+        },
+        {
+          "domain": "Unicode text preserving stated source or author meaning; required nonempty unless nullable; no HTML execution; names/cities do not prove identity/service area",
+          "name": "name",
+          "nullable": false
+        },
+        {
+          "domain": "original publisher code text, leading zeros retained; blank→NULL, zero token stays text; no service inference",
+          "name": "ntee_code",
+          "nullable": true
+        },
+        {
+          "domain": "nonempty stable opaque text identity; referenced domain exactly matches target key; human profile ID provider-owned/deferred",
+          "name": "organization_id",
+          "nullable": false
+        },
+        {
+          "domain": "signed base-10 USD integer decimal, including valid negatives; NULL=blank, 0=reported zero",
+          "name": "revenue_amount",
+          "nullable": true
+        },
+        {
+          "domain": "YYYY-MM calendar month or NULL; original zero/missing state retained separately",
+          "name": "ruling_period",
+          "nullable": true
+        },
+        {
+          "domain": "valid | missing | zero_token | invalid",
+          "name": "ruling_status",
+          "nullable": false
+        },
+        {
+          "domain": "nonempty stable opaque text identity; referenced domain exactly matches target key; human profile ID provider-owned/deferred",
+          "name": "source_record_id",
+          "nullable": false
+        },
+        {
+          "domain": "original publisher code text, leading zeros retained; blank→NULL, zero token stays text; no service inference",
+          "name": "status_code",
+          "nullable": true
+        },
+        {
+          "domain": "original publisher code text, leading zeros retained; blank→NULL, zero token stays text; no service inference",
+          "name": "subsection_code",
+          "nullable": true
+        },
+        {
+          "domain": "YYYY-MM calendar month or NULL; original zero/missing state retained separately",
+          "name": "tax_period",
+          "nullable": true
+        },
+        {
+          "domain": "valid | missing | zero_token | invalid",
+          "name": "tax_period_status",
+          "nullable": false
+        },
+        {
+          "domain": "nonempty stable opaque text identity; referenced domain exactly matches target key; human profile ID provider-owned/deferred",
+          "name": "version_id",
+          "nullable": false
+        }
+      ],
+      "candidate_keys": [
+        [
+          "organization_id",
+          "version_id"
+        ],
+        [
+          "source_record_id"
+        ]
+      ],
+      "conceptual_meaning": "One organization/source-version snapshot of IRS facts, not verified civic relevance or service eligibility.",
+      "curated_rows": 44650,
+      "foreign_keys": [
+        {
+          "attributes": [
+            "organization_id"
+          ],
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows.",
+          "on_delete": "RESTRICT",
+          "target_attributes": [
+            "organization_id"
+          ],
+          "target_relation": "organization"
+        },
+        {
+          "attributes": [
+            "version_id"
+          ],
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows.",
+          "on_delete": "RESTRICT",
+          "target_attributes": [
+            "version_id"
+          ],
+          "target_relation": "dataset_version"
+        },
+        {
+          "attributes": [
+            "source_record_id"
+          ],
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows.",
+          "on_delete": "RESTRICT",
+          "target_attributes": [
+            "record_id"
+          ],
+          "target_relation": "source_record"
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "dependent": [
+            "asset_amount",
+            "income_amount",
+            "mailing_city",
+            "mailing_state",
+            "name",
+            "ntee_code",
+            "revenue_amount",
+            "ruling_period",
+            "ruling_status",
+            "source_record_id",
+            "status_code",
+            "subsection_code",
+            "tax_period",
+            "tax_period_status"
+          ],
+          "determinant": [
+            "organization_id",
+            "version_id"
+          ]
+        },
+        {
+          "dependent": [
+            "asset_amount",
+            "income_amount",
+            "mailing_city",
+            "mailing_state",
+            "name",
+            "ntee_code",
+            "organization_id",
+            "revenue_amount",
+            "ruling_period",
+            "ruling_status",
+            "status_code",
+            "subsection_code",
+            "tax_period",
+            "tax_period_status",
+            "version_id"
+          ],
+          "determinant": [
+            "source_record_id"
+          ]
+        }
+      ],
+      "generated_in_phase2": true,
+      "integrity_rules": [
+        "EIN/identity is not a service area. Mailing state/city are coarse source facts.",
+        "Missing codes, missing dates, zero tokens and invalid date states are distinct; legitimate signed income/revenue retained.",
+        "No STREET, ICO, SORT_NAME, ZIP, contact details, geocoded residence, eligibility or fabricated civic relevance."
+      ],
+      "normal_form": "BCNF under stated key FDs; conditional and arithmetic dependencies discussed in FD_ANALYSIS.md",
+      "primary_key": [
+        "organization_id",
+        "version_id"
+      ],
+      "relation": "organization_snapshot"
+    },
+    {
+      "assumptions": "Only the listed semantic key dependencies are asserted; snapshot uniqueness of other values is not a proof.",
+      "attributes": [
+        {
+          "domain": "nonempty stable opaque text identity; referenced domain exactly matches target key; human profile ID provider-owned/deferred",
+          "name": "location_id",
+          "nullable": false
+        },
+        {
+          "domain": "Unicode text preserving stated source or author meaning; required nonempty unless nullable; no HTML execution; names/cities do not prove identity/service area",
+          "name": "city",
+          "nullable": false
+        },
+        {
+          "domain": "source postal state code text; no inferred service geography",
+          "name": "state",
+          "nullable": false
+        },
+        {
+          "domain": "ISO 3166-1 alpha-2 country code; city label context only",
+          "name": "country",
+          "nullable": false
+        },
+        {
+          "domain": "finite decimal degrees [-90,90]; NULL only if attribute nullable",
+          "name": "latitude",
+          "nullable": true
+        },
+        {
+          "domain": "finite decimal degrees [-180,180]; NULL only if attribute nullable",
+          "name": "longitude",
+          "nullable": true
+        }
+      ],
+      "candidate_keys": [
+        [
+          "location_id"
+        ],
+        [
+          "city",
+          "state",
+          "country"
+        ]
+      ],
+      "conceptual_meaning": "Baseline named city-context label, separate from census reporting geography.",
+      "curated_rows": 0,
+      "foreign_keys": [],
+      "functional_dependencies": [
+        {
+          "dependent": [
+            "city",
+            "state",
+            "country",
+            "latitude",
+            "longitude"
+          ],
+          "determinant": [
+            "location_id"
+          ]
+        },
+        {
+          "dependent": [
+            "location_id",
+            "latitude",
+            "longitude"
+          ],
+          "determinant": [
+            "city",
+            "state",
+            "country"
+          ]
+        }
+      ],
+      "generated_in_phase2": false,
+      "integrity_rules": [
+        "City/state/country key is an application label-deduplication contract, not proof of unique real-world municipality identity.",
+        "Representative coordinates optional; do not infer census membership from city names."
+      ],
+      "normal_form": "BCNF under stated key FDs; conditional and arithmetic dependencies discussed in FD_ANALYSIS.md",
+      "primary_key": [
+        "location_id"
+      ],
+      "relation": "location"
+    },
+    {
+      "assumptions": "Application UUID is stable; subject and canonical username uniqueness are conditional on non-NULL. Email remains entirely provider-owned.",
+      "attributes": [
+        {
+          "domain": "stable application UUID, independent of auth-subject lifetime; no imported fake profiles",
+          "name": "user_id",
+          "nullable": false
+        },
+        {
+          "domain": "trim ASCII whitespace, lowercase ASCII [a-z0-9_]{3,32}; NULL only for deleted profile; unique among non-NULL",
+          "name": "username",
+          "nullable": true
+        },
+        {
+          "domain": "Unicode text preserving stated source or author meaning; required nonempty unless nullable; no HTML execution; names/cities do not prove identity/service area",
+          "name": "display_name",
+          "nullable": false
+        },
+        {
+          "domain": "Unicode text preserving stated source or author meaning; required nonempty unless nullable; no HTML execution; names/cities do not prove identity/service area",
+          "name": "bio",
+          "nullable": true
+        },
+        {
+          "domain": "finite decimal degrees [-90,90]; NULL only if attribute nullable",
+          "name": "latitude",
+          "nullable": true
+        },
+        {
+          "domain": "finite decimal degrees [-180,180]; NULL only if attribute nullable",
+          "name": "longitude",
+          "nullable": true
+        },
+        {
+          "domain": "hidden | city_only | approximate",
+          "name": "map_visibility",
+          "nullable": false
+        },
+        {
+          "domain": "timezone-aware UTC instant ISO-8601; NULL only when optional action has not occurred; never invented from FARS date",
+          "name": "joined_on",
+          "nullable": false
+        },
+        {
+          "domain": "nonempty stable opaque text identity; referenced domain exactly matches target key; human profile ID provider-owned/deferred",
+          "name": "location_id",
+          "nullable": true
+        },
+        {
+          "domain": "nullable unique UUID referencing Supabase auth.users.id; external managed identity",
+          "name": "auth_subject",
+          "nullable": true
+        },
+        {
+          "domain": "active | suspended | closing | deleted",
+          "name": "account_state",
+          "nullable": false
+        }
+      ],
+      "candidate_keys": [
+        [
+          "user_id"
+        ]
+      ],
+      "conceptual_meaning": "Baseline application profile, with auth ownership deferred.",
+      "conditional_unique_keys": [
+        {
+          "attributes": [
+            "auth_subject"
+          ],
+          "where": "auth_subject IS NOT NULL"
+        },
+        {
+          "attributes": [
+            "username"
+          ],
+          "where": "username IS NOT NULL"
+        }
+      ],
+      "curated_rows": 0,
+      "external_foreign_keys": [
+        {
+          "attributes": [
+            "auth_subject"
+          ],
+          "on_delete": "SET NULL",
+          "ownership": "Supabase managed; never cascades application civic history",
+          "target": "auth.users(id)"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "attributes": [
+            "location_id"
+          ],
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows.",
+          "on_delete": "RESTRICT",
+          "target_attributes": [
+            "location_id"
+          ],
+          "target_relation": "location"
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "dependent": [
+            "username",
+            "display_name",
+            "bio",
+            "latitude",
+            "longitude",
+            "map_visibility",
+            "joined_on",
+            "location_id",
+            "auth_subject",
+            "account_state"
+          ],
+          "determinant": [
+            "user_id"
+          ]
+        }
+      ],
+      "generated_in_phase2": false,
+      "integrity_rules": [
+        "Active profile requires a real verified Auth subject; no app passwords or email shadow store.",
+        "Deleted profile has NULL auth_subject/username/bio/location/coordinates and display_name=Deleted user; profile UUID retained for civic references.",
+        "Every authenticated write checks live account_state=active; an unexpired JWT alone does not bypass a closing/suspended profile."
+      ],
+      "normal_form": "BCNF under stated key FDs; conditional and arithmetic dependencies discussed in FD_ANALYSIS.md",
+      "primary_key": [
+        "user_id"
+      ],
+      "relation": "user"
+    },
+    {
+      "assumptions": "Only the listed semantic key dependencies are asserted; snapshot uniqueness of other values is not a proof.",
+      "attributes": [
+        {
+          "domain": "stable application UUID, independent of auth-subject lifetime; no imported fake profiles",
+          "name": "user_id",
+          "nullable": false
+        },
+        {
+          "domain": "boolean; true iff administrator currently authorized",
+          "name": "role_active",
+          "nullable": false
+        }
+      ],
+      "candidate_keys": [
+        [
+          "user_id"
+        ]
+      ],
+      "conceptual_meaning": "Baseline optional User ISA moderator role; inactive roles preserve review identity.",
+      "curated_rows": 0,
+      "foreign_keys": [
+        {
+          "attributes": [
+            "user_id"
+          ],
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows.",
+          "on_delete": "RESTRICT",
+          "target_attributes": [
+            "user_id"
+          ],
+          "target_relation": "user"
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "dependent": [
+            "role_active"
+          ],
+          "determinant": [
+            "user_id"
+          ]
+        }
+      ],
+      "generated_in_phase2": false,
+      "integrity_rules": [
+        "Admin is a User; role_active controls new assignments; historical reviewers are retained."
+      ],
+      "normal_form": "BCNF under stated key FDs; conditional and arithmetic dependencies discussed in FD_ANALYSIS.md",
+      "primary_key": [
+        "user_id"
+      ],
+      "relation": "admin"
+    },
+    {
+      "assumptions": "Only the listed semantic key dependencies are asserted; snapshot uniqueness of other values is not a proof.",
+      "attributes": [
+        {
+          "domain": "stable application UUID, independent of auth-subject lifetime; no imported fake profiles",
+          "name": "requester_id",
+          "nullable": false
+        },
+        {
+          "domain": "stable application UUID, independent of auth-subject lifetime; no imported fake profiles",
+          "name": "addressee_id",
+          "nullable": false
+        },
+        {
+          "domain": "pending | accepted | rejected | blocked",
+          "name": "status",
+          "nullable": false
+        },
+        {
+          "domain": "timezone-aware UTC instant ISO-8601; NULL only when optional action has not occurred; never invented from FARS date",
+          "name": "since",
+          "nullable": false
+        }
+      ],
+      "candidate_keys": [
+        [
+          "requester_id",
+          "addressee_id"
+        ]
+      ],
+      "conceptual_meaning": "One directed social-request pair as in baseline.",
+      "curated_rows": 0,
+      "foreign_keys": [
+        {
+          "attributes": [
+            "requester_id"
+          ],
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows.",
+          "on_delete": "RESTRICT",
+          "target_attributes": [
+            "user_id"
+          ],
+          "target_relation": "user"
+        },
+        {
+          "attributes": [
+            "addressee_id"
+          ],
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows.",
+          "on_delete": "RESTRICT",
+          "target_attributes": [
+            "user_id"
+          ],
+          "target_relation": "user"
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "dependent": [
+            "status",
+            "since"
+          ],
+          "determinant": [
+            "requester_id",
+            "addressee_id"
+          ]
+        }
+      ],
+      "generated_in_phase2": false,
+      "integrity_rules": [
+        "Directed requester/addressee pair; requester != addressee. Reverse pair is distinct. Only recipient accepts/rejects request; reciprocal accepted edges are not inferred."
+      ],
+      "normal_form": "BCNF under stated key FDs; conditional and arithmetic dependencies discussed in FD_ANALYSIS.md",
+      "primary_key": [
+        "requester_id",
+        "addressee_id"
+      ],
+      "relation": "connects"
+    },
+    {
+      "assumptions": "Only the listed semantic key dependencies are asserted; snapshot uniqueness of other values is not a proof.",
+      "attributes": [
+        {
+          "domain": "nonempty stable opaque text identity; referenced domain exactly matches target key; human profile ID provider-owned/deferred",
+          "name": "issue_id",
+          "nullable": false
+        },
+        {
+          "domain": "Unicode text preserving stated source or author meaning; required nonempty unless nullable; no HTML execution; names/cities do not prove identity/service area",
+          "name": "title",
+          "nullable": false
+        },
+        {
+          "domain": "Unicode text preserving stated source or author meaning; required nonempty unless nullable; no HTML execution; names/cities do not prove identity/service area",
+          "name": "description",
+          "nullable": false
+        },
+        {
+          "domain": "timezone-aware UTC instant ISO-8601; NULL only when optional action has not occurred; never invented from FARS date",
+          "name": "created_at",
+          "nullable": false
+        },
+        {
+          "domain": "stable application UUID, independent of auth-subject lifetime; no imported fake profiles",
+          "name": "poster_id",
+          "nullable": false
+        },
+        {
+          "domain": "administrator_curated | user_authored; public datasets never create authored civic issues",
+          "name": "content_origin",
+          "nullable": false
+        },
+        {
+          "domain": "draft | pending_review | published | archived",
+          "name": "publication_state",
+          "nullable": false
+        },
+        {
+          "domain": "stable application UUID, independent of auth-subject lifetime; no imported fake profiles",
+          "name": "publisher_id",
+          "nullable": true
+        },
+        {
+          "domain": "UTC instant; validity evaluated per operation, not only at process startup",
+          "name": "published_at",
+          "nullable": true
+        }
+      ],
+      "candidate_keys": [
+        [
+          "issue_id"
+        ]
+      ],
+      "conceptual_meaning": "Baseline civic issue created by a real User.",
+      "curated_rows": 0,
+      "foreign_keys": [
+        {
+          "attributes": [
+            "poster_id"
+          ],
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows.",
+          "on_delete": "RESTRICT",
+          "target_attributes": [
+            "user_id"
+          ],
+          "target_relation": "user"
+        },
+        {
+          "attributes": [
+            "publisher_id"
+          ],
+          "on_delete": "RESTRICT",
+          "target_attributes": [
+            "user_id"
+          ],
+          "target_relation": "admin"
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "dependent": [
+            "title",
+            "description",
+            "created_at",
+            "poster_id",
+            "content_origin",
+            "publication_state",
+            "publisher_id",
+            "published_at"
+          ],
+          "determinant": [
+            "issue_id"
+          ]
+        }
+      ],
+      "generated_in_phase2": false,
+      "integrity_rules": [
+        "Imported public facts never manufacture issues or posters.",
+        "Only real active Admin publishes; ordinary owner creates/edits drafts and submits review. Public reads only published rows.",
+        "Published edits that change scope/content/provider/route return to pending_review; archive is reversible withholding, not cascading deletion."
+      ],
+      "normal_form": "BCNF under stated key FDs; conditional and arithmetic dependencies discussed in FD_ANALYSIS.md",
+      "primary_key": [
+        "issue_id"
+      ],
+      "relation": "issue"
+    },
+    {
+      "assumptions": "Only the listed semantic key dependencies are asserted; snapshot uniqueness of other values is not a proof.",
+      "attributes": [
+        {
+          "domain": "nonempty stable opaque text identity; referenced domain exactly matches target key; human profile ID provider-owned/deferred",
+          "name": "issue_id",
+          "nullable": false
+        },
+        {
+          "domain": "open | in_progress | resolved",
+          "name": "status",
+          "nullable": false
+        },
+        {
+          "domain": "absolute HTTPS publisher/source URL, no credential query values; NULL=not supplied, never a synthetic verification",
+          "name": "photo_url",
+          "nullable": true
+        },
+        {
+          "domain": "nonempty stable opaque text identity; referenced domain exactly matches target key; human profile ID provider-owned/deferred",
+          "name": "location_id",
+          "nullable": true
+        }
+      ],
+      "candidate_keys": [
+        [
+          "issue_id"
+        ]
+      ],
+      "conceptual_meaning": "Baseline Issue ISA local subclass.",
+      "curated_rows": 0,
+      "foreign_keys": [
+        {
+          "attributes": [
+            "issue_id"
+          ],
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows.",
+          "on_delete": "RESTRICT",
+          "target_attributes": [
+            "issue_id"
+          ],
+          "target_relation": "issue"
+        },
+        {
+          "attributes": [
+            "location_id"
+          ],
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows.",
+          "on_delete": "RESTRICT",
+          "target_attributes": [
+            "location_id"
+          ],
+          "target_relation": "location"
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "dependent": [
+            "status",
+            "photo_url",
+            "location_id"
+          ],
+          "determinant": [
+            "issue_id"
+          ]
+        }
+      ],
+      "generated_in_phase2": false,
+      "integrity_rules": [
+        "status ∈ open/in_progress/resolved; LocalIssue/WorldIssue cover/exclusivity remain unspecified as in baseline; strengthening is optional and requires review."
+      ],
+      "normal_form": "BCNF under stated key FDs; conditional and arithmetic dependencies discussed in FD_ANALYSIS.md",
+      "primary_key": [
+        "issue_id"
+      ],
+      "relation": "local_issue"
+    },
+    {
+      "assumptions": "Only the listed semantic key dependencies are asserted; snapshot uniqueness of other values is not a proof.",
+      "attributes": [
+        {
+          "domain": "nonempty stable opaque text identity; referenced domain exactly matches target key; human profile ID provider-owned/deferred",
+          "name": "issue_id",
+          "nullable": false
+        },
+        {
+          "domain": "global | national",
+          "name": "scope",
+          "nullable": false
+        }
+      ],
+      "candidate_keys": [
+        [
+          "issue_id"
+        ]
+      ],
+      "conceptual_meaning": "Baseline Issue ISA wider-scope subclass.",
+      "curated_rows": 0,
+      "foreign_keys": [
+        {
+          "attributes": [
+            "issue_id"
+          ],
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows.",
+          "on_delete": "RESTRICT",
+          "target_attributes": [
+            "issue_id"
+          ],
+          "target_relation": "issue"
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "dependent": [
+            "scope"
+          ],
+          "determinant": [
+            "issue_id"
+          ]
+        }
+      ],
+      "generated_in_phase2": false,
+      "integrity_rules": [
+        "scope ∈ global/national; no fake local geography required."
+      ],
+      "normal_form": "BCNF under stated key FDs; conditional and arithmetic dependencies discussed in FD_ANALYSIS.md",
+      "primary_key": [
+        "issue_id"
+      ],
+      "relation": "world_issue"
+    },
+    {
+      "assumptions": "Only the listed semantic key dependencies are asserted; snapshot uniqueness of other values is not a proof.",
+      "attributes": [
+        {
+          "domain": "nonempty stable opaque text identity; referenced domain exactly matches target key; human profile ID provider-owned/deferred",
+          "name": "category_id",
+          "nullable": false
+        },
+        {
+          "domain": "Unicode text preserving stated source or author meaning; required nonempty unless nullable; no HTML execution; names/cities do not prove identity/service area",
+          "name": "name",
+          "nullable": false
+        },
+        {
+          "domain": "Unicode text preserving stated source or author meaning; required nonempty unless nullable; no HTML execution; names/cities do not prove identity/service area",
+          "name": "description",
+          "nullable": false
+        }
+      ],
+      "candidate_keys": [
+        [
+          "category_id"
+        ],
+        [
+          "name"
+        ]
+      ],
+      "conceptual_meaning": "Baseline civic classification, not a statistical indicator.",
+      "curated_rows": 0,
+      "foreign_keys": [],
+      "functional_dependencies": [
+        {
+          "dependent": [
+            "name",
+            "description"
+          ],
+          "determinant": [
+            "category_id"
+          ]
+        },
+        {
+          "dependent": [
+            "category_id",
+            "description"
+          ],
+          "determinant": [
+            "name"
+          ]
+        }
+      ],
+      "generated_in_phase2": false,
+      "integrity_rules": [],
+      "normal_form": "BCNF under stated key FDs; conditional and arithmetic dependencies discussed in FD_ANALYSIS.md",
+      "primary_key": [
+        "category_id"
+      ],
+      "relation": "category"
+    },
+    {
+      "assumptions": "Only the listed semantic key dependencies are asserted; snapshot uniqueness of other values is not a proof.",
+      "attributes": [
+        {
+          "domain": "nonempty stable opaque text identity; referenced domain exactly matches target key; human profile ID provider-owned/deferred",
+          "name": "issue_id",
+          "nullable": false
+        },
+        {
+          "domain": "nonempty stable opaque text identity; referenced domain exactly matches target key; human profile ID provider-owned/deferred",
+          "name": "category_id",
+          "nullable": false
+        }
+      ],
+      "candidate_keys": [
+        [
+          "issue_id",
+          "category_id"
+        ]
+      ],
+      "conceptual_meaning": "Issue–Category membership.",
+      "curated_rows": 0,
+      "foreign_keys": [
+        {
+          "attributes": [
+            "issue_id"
+          ],
+          "note": "Owned/cache association only; never cascade from public data into user activity.",
+          "on_delete": "CASCADE",
+          "target_attributes": [
+            "issue_id"
+          ],
+          "target_relation": "issue"
+        },
+        {
+          "attributes": [
+            "category_id"
+          ],
+          "note": "Owned/cache association only; never cascade from public data into user activity.",
+          "on_delete": "CASCADE",
+          "target_attributes": [
+            "category_id"
+          ],
+          "target_relation": "category"
+        }
+      ],
+      "functional_dependencies": [],
+      "generated_in_phase2": false,
+      "integrity_rules": [],
+      "normal_form": "BCNF under stated key FDs; conditional and arithmetic dependencies discussed in FD_ANALYSIS.md",
+      "primary_key": [
+        "issue_id",
+        "category_id"
+      ],
+      "relation": "belongs_to"
+    },
+    {
+      "assumptions": "Only the listed semantic key dependencies are asserted; snapshot uniqueness of other values is not a proof.",
+      "attributes": [
+        {
+          "domain": "stable application UUID, independent of auth-subject lifetime; no imported fake profiles",
+          "name": "user_id",
+          "nullable": false
+        },
+        {
+          "domain": "nonempty stable opaque text identity; referenced domain exactly matches target key; human profile ID provider-owned/deferred",
+          "name": "category_id",
+          "nullable": false
+        },
+        {
+          "domain": "finite decimal [0,1]; policy-normalized, never inferred when missing",
+          "name": "weight",
+          "nullable": false
+        }
+      ],
+      "candidate_keys": [
+        [
+          "user_id",
+          "category_id"
+        ]
+      ],
+      "conceptual_meaning": "User–Category interest with relationship weight.",
+      "curated_rows": 0,
+      "foreign_keys": [
+        {
+          "attributes": [
+            "user_id"
+          ],
+          "note": "Owned/cache association only; never cascade from public data into user activity.",
+          "on_delete": "CASCADE",
+          "target_attributes": [
+            "user_id"
+          ],
+          "target_relation": "user"
+        },
+        {
+          "attributes": [
+            "category_id"
+          ],
+          "note": "Owned/cache association only; never cascade from public data into user activity.",
+          "on_delete": "CASCADE",
+          "target_attributes": [
+            "category_id"
+          ],
+          "target_relation": "category"
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "dependent": [
+            "weight"
+          ],
+          "determinant": [
+            "user_id",
+            "category_id"
+          ]
+        }
+      ],
+      "generated_in_phase2": false,
+      "integrity_rules": [
+        "weight domain declared by recommendation policy."
+      ],
+      "normal_form": "BCNF under stated key FDs; conditional and arithmetic dependencies discussed in FD_ANALYSIS.md",
+      "primary_key": [
+        "user_id",
+        "category_id"
+      ],
+      "relation": "interested_in"
+    },
+    {
+      "assumptions": "Only the listed semantic key dependencies are asserted; snapshot uniqueness of other values is not a proof.",
+      "attributes": [
+        {
+          "domain": "stable application UUID, independent of auth-subject lifetime; no imported fake profiles",
+          "name": "user_id",
+          "nullable": false
+        },
+        {
+          "domain": "nonempty stable opaque text identity; referenced domain exactly matches target key; human profile ID provider-owned/deferred",
+          "name": "issue_id",
+          "nullable": false
+        },
+        {
+          "domain": "timezone-aware UTC instant ISO-8601; NULL only when optional action has not occurred; never invented from FARS date",
+          "name": "followed_at",
+          "nullable": false
+        }
+      ],
+      "candidate_keys": [
+        [
+          "user_id",
+          "issue_id"
+        ]
+      ],
+      "conceptual_meaning": "Baseline User–Issue follow relationship.",
+      "curated_rows": 0,
+      "foreign_keys": [
+        {
+          "attributes": [
+            "user_id"
+          ],
+          "note": "Owned/cache association only; never cascade from public data into user activity.",
+          "on_delete": "CASCADE",
+          "target_attributes": [
+            "user_id"
+          ],
+          "target_relation": "user"
+        },
+        {
+          "attributes": [
+            "issue_id"
+          ],
+          "note": "Owned/cache association only; never cascade from public data into user activity.",
+          "on_delete": "CASCADE",
+          "target_attributes": [
+            "issue_id"
+          ],
+          "target_relation": "issue"
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "dependent": [
+            "followed_at"
+          ],
+          "determinant": [
+            "user_id",
+            "issue_id"
+          ]
+        }
+      ],
+      "generated_in_phase2": false,
+      "integrity_rules": [],
+      "normal_form": "BCNF under stated key FDs; conditional and arithmetic dependencies discussed in FD_ANALYSIS.md",
+      "primary_key": [
+        "user_id",
+        "issue_id"
+      ],
+      "relation": "follows"
+    },
+    {
+      "assumptions": "Only the listed semantic key dependencies are asserted; snapshot uniqueness of other values is not a proof.",
+      "attributes": [
+        {
+          "domain": "nonempty stable opaque text identity; referenced domain exactly matches target key; human profile ID provider-owned/deferred",
+          "name": "comment_id",
+          "nullable": false
+        },
+        {
+          "domain": "Unicode text preserving stated source or author meaning; required nonempty unless nullable; no HTML execution; names/cities do not prove identity/service area",
+          "name": "body",
+          "nullable": true
+        },
+        {
+          "domain": "timezone-aware UTC instant ISO-8601; NULL only when optional action has not occurred; never invented from FARS date",
+          "name": "created_at",
+          "nullable": false
+        },
+        {
+          "domain": "stable application UUID, independent of auth-subject lifetime; no imported fake profiles",
+          "name": "author_id",
+          "nullable": false
+        },
+        {
+          "domain": "nonempty stable opaque text identity; referenced domain exactly matches target key; human profile ID provider-owned/deferred",
+          "name": "issue_id",
+          "nullable": false
+        },
+        {
+          "domain": "visible | hidden | tombstoned",
+          "name": "visibility_state",
+          "nullable": false
+        }
+      ],
+      "candidate_keys": [
+        [
+          "comment_id"
+        ]
+      ],
+      "conceptual_meaning": "One baseline comment on exactly one issue.",
+      "curated_rows": 0,
+      "foreign_keys": [
+        {
+          "attributes": [
+            "author_id"
+          ],
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows.",
+          "on_delete": "RESTRICT",
+          "target_attributes": [
+            "user_id"
+          ],
+          "target_relation": "user"
+        },
+        {
+          "attributes": [
+            "issue_id"
+          ],
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows.",
+          "on_delete": "RESTRICT",
+          "target_attributes": [
+            "issue_id"
+          ],
+          "target_relation": "issue"
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "dependent": [
+            "body",
+            "created_at",
+            "author_id",
+            "issue_id",
+            "visibility_state"
+          ],
+          "determinant": [
+            "comment_id"
+          ]
+        }
+      ],
+      "generated_in_phase2": false,
+      "integrity_rules": [
+        "Roots have no CommentReply row; parent relation does not duplicate issue_id.",
+        "Hard deletion only of an unreferenced leaf, otherwise tombstone body and keep identity, replies and report targets.",
+        "Only own visible content may be corrected by ordinary author; moderation hides, it does not rewrite authorship."
+      ],
+      "normal_form": "BCNF under comment_id→own content/author/issue/state; parent issue equality is a separate cross-row assertion.",
+      "primary_key": [
+        "comment_id"
+      ],
+      "relation": "comment"
+    },
+    {
+      "assumptions": "Only the listed semantic key dependencies are asserted; snapshot uniqueness of other values is not a proof.",
+      "attributes": [
+        {
+          "domain": "nonempty stable opaque text identity; referenced domain exactly matches target key; human profile ID provider-owned/deferred",
+          "name": "report_id",
+          "nullable": false
+        },
+        {
+          "domain": "spam | harassment | misinformation | off_topic | other",
+          "name": "reason",
+          "nullable": false
+        },
+        {
+          "domain": "Unicode text preserving stated source or author meaning; required nonempty unless nullable; no HTML execution; names/cities do not prove identity/service area",
+          "name": "details",
+          "nullable": true
+        },
+        {
+          "domain": "pending | action_taken | dismissed",
+          "name": "status",
+          "nullable": false
+        },
+        {
+          "domain": "stable application UUID, independent of auth-subject lifetime; no imported fake profiles",
+          "name": "filer_id",
+          "nullable": false
+        },
+        {
+          "domain": "stable application UUID, independent of auth-subject lifetime; no imported fake profiles",
+          "name": "reviewer_id",
+          "nullable": true
+        },
+        {
+          "domain": "nonempty stable opaque text identity; referenced domain exactly matches target key; human profile ID provider-owned/deferred",
+          "name": "comment_id",
+          "nullable": true
+        },
+        {
+          "domain": "nonempty stable opaque text identity; referenced domain exactly matches target key; human profile ID provider-owned/deferred",
+          "name": "issue_id",
+          "nullable": true
+        }
+      ],
+      "candidate_keys": [
+        [
+          "report_id"
+        ]
+      ],
+      "conceptual_meaning": "Baseline moderation report with exclusive optional target roles.",
+      "curated_rows": 0,
+      "foreign_keys": [
+        {
+          "attributes": [
+            "filer_id"
+          ],
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows.",
+          "on_delete": "RESTRICT",
+          "target_attributes": [
+            "user_id"
+          ],
+          "target_relation": "user"
+        },
+        {
+          "attributes": [
+            "reviewer_id"
+          ],
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows.",
+          "on_delete": "RESTRICT",
+          "target_attributes": [
+            "user_id"
+          ],
+          "target_relation": "admin"
+        },
+        {
+          "attributes": [
+            "comment_id"
+          ],
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows.",
+          "on_delete": "RESTRICT",
+          "target_attributes": [
+            "comment_id"
+          ],
+          "target_relation": "comment"
+        },
+        {
+          "attributes": [
+            "issue_id"
+          ],
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows.",
+          "on_delete": "RESTRICT",
+          "target_attributes": [
+            "issue_id"
+          ],
+          "target_relation": "issue"
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "dependent": [
+            "reason",
+            "details",
+            "status",
+            "filer_id",
+            "reviewer_id",
+            "comment_id",
+            "issue_id"
+          ],
+          "determinant": [
+            "report_id"
+          ]
+        }
+      ],
+      "generated_in_phase2": false,
+      "integrity_rules": [
+        "Exactly one of comment_id/issue_id is present; do not also copy a comment target’s owning issue into the other target field.",
+        "reviewer optional for pending; resolved review requires a real Admin reviewer. No fabricated reviewer.",
+        "reason ∈ spam/harassment/misinformation/off_topic/other; status ∈ pending/action_taken/dismissed."
+      ],
+      "normal_form": "BCNF under stated key FDs; conditional and arithmetic dependencies discussed in FD_ANALYSIS.md",
+      "primary_key": [
+        "report_id"
+      ],
+      "relation": "report"
+    },
+    {
+      "assumptions": "Only the listed semantic key dependencies are asserted; snapshot uniqueness of other values is not a proof.",
+      "attributes": [
+        {
+          "domain": "nonempty stable opaque text identity; referenced domain exactly matches target key; human profile ID provider-owned/deferred",
+          "name": "opportunity_id",
+          "nullable": false
+        },
+        {
+          "domain": "Unicode text preserving stated source or author meaning; required nonempty unless nullable; no HTML execution; names/cities do not prove identity/service area",
+          "name": "title",
+          "nullable": false
+        },
+        {
+          "domain": "Unicode text preserving stated source or author meaning; required nonempty unless nullable; no HTML execution; names/cities do not prove identity/service area",
+          "name": "description",
+          "nullable": false
+        },
+        {
+          "domain": "absolute HTTPS publisher/source URL, no credential query values; NULL=not supplied, never a synthetic verification",
+          "name": "url",
+          "nullable": true
+        },
+        {
+          "domain": "Unicode text preserving stated source or author meaning; required nonempty unless nullable; no HTML execution; names/cities do not prove identity/service area",
+          "name": "organization_display_text",
+          "nullable": false
+        },
+        {
+          "domain": "pending | approved | rejected",
+          "name": "approval_status",
+          "nullable": false
+        },
+        {
+          "domain": "nonempty stable opaque text identity; referenced domain exactly matches target key; human profile ID provider-owned/deferred",
+          "name": "issue_id",
+          "nullable": false
+        },
+        {
+          "domain": "nonempty stable opaque text identity; referenced domain exactly matches target key; human profile ID provider-owned/deferred",
+          "name": "location_id",
+          "nullable": true
+        },
+        {
+          "domain": "nonempty stable opaque text identity; referenced domain exactly matches target key; human profile ID provider-owned/deferred",
+          "name": "organization_id",
+          "nullable": true
+        },
+        {
+          "domain": "absolute HTTPS publisher/source URL, no credential query values; NULL=not supplied, never a synthetic verification",
+          "name": "verification_url",
+          "nullable": true
+        },
+        {
+          "domain": "timezone-aware UTC instant ISO-8601; NULL only when optional action has not occurred; never invented from FARS date",
+          "name": "verified_at",
+          "nullable": true
+        },
+        {
+          "domain": "Unicode text preserving stated source or author meaning; required nonempty unless nullable; no HTML execution; names/cities do not prove identity/service area",
+          "name": "verification_note",
+          "nullable": true
+        },
+        {
+          "domain": "stable application UUID, independent of auth-subject lifetime; no imported fake profiles",
+          "name": "curator_user_id",
+          "nullable": false
+        },
+        {
+          "domain": "draft | pending_review | published | archived",
+          "name": "publication_state",
+          "nullable": false
+        },
+        {
+          "domain": "stable application UUID, independent of auth-subject lifetime; no imported fake profiles",
+          "name": "publisher_id",
+          "nullable": true
+        },
+        {
+          "domain": "UTC instant; validity evaluated per operation, not only at process startup",
+          "name": "published_at",
+          "nullable": true
+        },
+        {
+          "domain": "unverified | listed | withdrawn",
+          "name": "route_state",
+          "nullable": false
+        },
+        {
+          "domain": "UTC instant; validity evaluated per operation, not only at process startup",
+          "name": "route_checked_at",
+          "nullable": true
+        }
+      ],
+      "candidate_keys": [
+        [
+          "opportunity_id"
+        ]
+      ],
+      "conceptual_meaning": "Baseline opportunity belonging to one Issue; organization caption remains distinct from institutional identity.",
+      "curated_rows": 0,
+      "foreign_keys": [
+        {
+          "attributes": [
+            "issue_id"
+          ],
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows.",
+          "on_delete": "RESTRICT",
+          "target_attributes": [
+            "issue_id"
+          ],
+          "target_relation": "issue"
+        },
+        {
+          "attributes": [
+            "location_id"
+          ],
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows.",
+          "on_delete": "RESTRICT",
+          "target_attributes": [
+            "location_id"
+          ],
+          "target_relation": "location"
+        },
+        {
+          "attributes": [
+            "organization_id"
+          ],
+          "on_delete": "RESTRICT",
+          "target_attributes": [
+            "organization_id"
+          ],
+          "target_relation": "organization"
+        },
+        {
+          "attributes": [
+            "curator_user_id"
+          ],
+          "on_delete": "RESTRICT",
+          "target_attributes": [
+            "user_id"
+          ],
+          "target_relation": "user"
+        },
+        {
+          "attributes": [
+            "publisher_id"
+          ],
+          "on_delete": "RESTRICT",
+          "target_attributes": [
+            "user_id"
+          ],
+          "target_relation": "admin"
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "dependent": [
+            "title",
+            "description",
+            "url",
+            "organization_display_text",
+            "approval_status",
+            "issue_id",
+            "location_id",
+            "organization_id",
+            "verification_url",
+            "verified_at",
+            "verification_note",
+            "curator_user_id",
+            "publication_state",
+            "publisher_id",
+            "published_at",
+            "route_state",
+            "route_checked_at"
+          ],
+          "determinant": [
+            "opportunity_id"
+          ]
+        }
+      ],
+      "generated_in_phase2": false,
+      "integrity_rules": [
+        "approval_status ∈ pending/approved/rejected; organization_display_text is an independent presentation caption, not a key or canonical Organization.name.",
+        "Verified institutional link is optional and separate. Mailing addresses cannot populate it automatically.",
+        "Only real active Admin publishes; ordinary owner creates/edits drafts and submits review. Public reads only published rows.",
+        "Published edits that change scope/content/provider/route return to pending_review; archive is reversible withholding, not cascading deletion.",
+        "Published requires approval_status=approved, verified Organization identity, official association verification, route_state=listed, current route check and reviewed coverage intersecting declared issue scope.",
+        "Freeze issue_id and organization_id once any real Contribution references listing; archival/new listing is the correction path. No automatic reassignment.",
+        "Scheduled availability is not implied by a published route; no capacities/slots introduced."
+      ],
+      "normal_form": "BCNF under stated key FDs; conditional and arithmetic dependencies discussed in FD_ANALYSIS.md",
+      "primary_key": [
+        "opportunity_id"
+      ],
+      "relation": "opportunity"
+    },
+    {
+      "assumptions": "Only the listed semantic key dependencies are asserted; snapshot uniqueness of other values is not a proof.",
+      "attributes": [
+        {
+          "domain": "nonempty stable opaque text identity; referenced domain exactly matches target key; human profile ID provider-owned/deferred",
+          "name": "opportunity_id",
+          "nullable": false
+        },
+        {
+          "domain": "ISO calendar date YYYY-MM-DD; FARS date has no timezone; windows inclusive",
+          "name": "shift_date",
+          "nullable": false
+        },
+        {
+          "domain": "finite decimal hours >0; hours NULL unless volunteered",
+          "name": "hours_needed",
+          "nullable": false
+        }
+      ],
+      "candidate_keys": [
+        [
+          "opportunity_id"
+        ]
+      ],
+      "conceptual_meaning": "Baseline Opportunity ISA volunteer subtype.",
+      "curated_rows": 0,
+      "foreign_keys": [
+        {
+          "attributes": [
+            "opportunity_id"
+          ],
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows.",
+          "on_delete": "RESTRICT",
+          "target_attributes": [
+            "opportunity_id"
+          ],
+          "target_relation": "opportunity"
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "dependent": [
+            "shift_date",
+            "hours_needed"
+          ],
+          "determinant": [
+            "opportunity_id"
+          ]
+        }
+      ],
+      "generated_in_phase2": false,
+      "integrity_rules": [
+        "hours_needed > 0."
+      ],
+      "normal_form": "BCNF under stated key FDs; conditional and arithmetic dependencies discussed in FD_ANALYSIS.md",
+      "primary_key": [
+        "opportunity_id"
+      ],
+      "relation": "volunteer_shift"
+    },
+    {
+      "assumptions": "Only the listed semantic key dependencies are asserted; snapshot uniqueness of other values is not a proof.",
+      "attributes": [
+        {
+          "domain": "nonempty stable opaque text identity; referenced domain exactly matches target key; human profile ID provider-owned/deferred",
+          "name": "opportunity_id",
+          "nullable": false
+        },
+        {
+          "domain": "positive integer; source row ordinal 1-based",
+          "name": "signature_goal",
+          "nullable": false
+        },
+        {
+          "domain": "ISO calendar date YYYY-MM-DD; FARS date has no timezone; windows inclusive",
+          "name": "deadline",
+          "nullable": false
+        }
+      ],
+      "candidate_keys": [
+        [
+          "opportunity_id"
+        ]
+      ],
+      "conceptual_meaning": "Baseline Opportunity ISA petition subtype.",
+      "curated_rows": 0,
+      "foreign_keys": [
+        {
+          "attributes": [
+            "opportunity_id"
+          ],
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows.",
+          "on_delete": "RESTRICT",
+          "target_attributes": [
+            "opportunity_id"
+          ],
+          "target_relation": "opportunity"
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "dependent": [
+            "signature_goal",
+            "deadline"
+          ],
+          "determinant": [
+            "opportunity_id"
+          ]
+        }
+      ],
+      "generated_in_phase2": false,
+      "integrity_rules": [
+        "signature_goal > 0."
+      ],
+      "normal_form": "BCNF under stated key FDs; conditional and arithmetic dependencies discussed in FD_ANALYSIS.md",
+      "primary_key": [
+        "opportunity_id"
+      ],
+      "relation": "petition"
+    },
+    {
+      "assumptions": "Only the listed semantic key dependencies are asserted; snapshot uniqueness of other values is not a proof.",
+      "attributes": [
+        {
+          "domain": "nonempty stable opaque text identity; referenced domain exactly matches target key; human profile ID provider-owned/deferred",
+          "name": "opportunity_id",
+          "nullable": false
+        },
+        {
+          "domain": "timezone-aware UTC instant ISO-8601; NULL only when optional action has not occurred; never invented from FARS date",
+          "name": "start_time",
+          "nullable": false
+        },
+        {
+          "domain": "timezone-aware UTC instant ISO-8601; NULL only when optional action has not occurred; never invented from FARS date",
+          "name": "end_time",
+          "nullable": false
+        },
+        {
+          "domain": "Unicode text preserving stated source or author meaning; required nonempty unless nullable; no HTML execution; names/cities do not prove identity/service area",
+          "name": "venue",
+          "nullable": false
+        }
+      ],
+      "candidate_keys": [
+        [
+          "opportunity_id"
+        ]
+      ],
+      "conceptual_meaning": "Baseline Opportunity ISA event subtype, never a fatal crash.",
+      "curated_rows": 0,
+      "foreign_keys": [
+        {
+          "attributes": [
+            "opportunity_id"
+          ],
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows.",
+          "on_delete": "RESTRICT",
+          "target_attributes": [
+            "opportunity_id"
+          ],
+          "target_relation": "opportunity"
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "dependent": [
+            "start_time",
+            "end_time",
+            "venue"
+          ],
+          "determinant": [
+            "opportunity_id"
+          ]
+        }
+      ],
+      "generated_in_phase2": false,
+      "integrity_rules": [
+        "end_time ≥ start_time; opportunity subclasses may overlap as baseline did not assert exclusivity."
+      ],
+      "normal_form": "BCNF under stated key FDs; conditional and arithmetic dependencies discussed in FD_ANALYSIS.md",
+      "primary_key": [
+        "opportunity_id"
+      ],
+      "relation": "event"
+    },
+    {
+      "assumptions": "Only the listed semantic key dependencies are asserted; snapshot uniqueness of other values is not a proof.",
+      "attributes": [
+        {
+          "domain": "nonempty stable opaque text identity; referenced domain exactly matches target key; human profile ID provider-owned/deferred",
+          "name": "contribution_id",
+          "nullable": false
+        },
+        {
+          "domain": "volunteered | signed | donated | attended | other",
+          "name": "type",
+          "nullable": false
+        },
+        {
+          "domain": "finite decimal hours >0; hours NULL unless volunteered",
+          "name": "hours",
+          "nullable": true
+        },
+        {
+          "domain": "Unicode text preserving stated source or author meaning; required nonempty unless nullable; no HTML execution; names/cities do not prove identity/service area",
+          "name": "notes",
+          "nullable": true
+        },
+        {
+          "domain": "ISO calendar date YYYY-MM-DD; FARS date has no timezone; windows inclusive",
+          "name": "occurred_on",
+          "nullable": false
+        },
+        {
+          "domain": "stable application UUID, independent of auth-subject lifetime; no imported fake profiles",
+          "name": "user_id",
+          "nullable": false
+        },
+        {
+          "domain": "nonempty stable opaque text identity; referenced domain exactly matches target key; human profile ID provider-owned/deferred",
+          "name": "direct_issue_id",
+          "nullable": true
+        },
+        {
+          "domain": "nonempty stable opaque text identity; referenced domain exactly matches target key; human profile ID provider-owned/deferred",
+          "name": "opportunity_id",
+          "nullable": true
+        }
+      ],
+      "candidate_keys": [
+        [
+          "contribution_id"
+        ]
+      ],
+      "conceptual_meaning": "Baseline real contribution, with nonredundant support path.",
+      "curated_rows": 0,
+      "foreign_keys": [
+        {
+          "attributes": [
+            "user_id"
+          ],
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows.",
+          "on_delete": "RESTRICT",
+          "target_attributes": [
+            "user_id"
+          ],
+          "target_relation": "user"
+        },
+        {
+          "attributes": [
+            "direct_issue_id"
+          ],
+          "on_delete": "RESTRICT",
+          "target_attributes": [
+            "issue_id"
+          ],
+          "target_relation": "issue"
+        },
+        {
+          "attributes": [
+            "opportunity_id"
+          ],
+          "on_delete": "RESTRICT",
+          "target_attributes": [
+            "opportunity_id"
+          ],
+          "target_relation": "opportunity"
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "dependent": [
+            "type",
+            "hours",
+            "notes",
+            "occurred_on",
+            "user_id",
+            "direct_issue_id",
+            "opportunity_id"
+          ],
+          "determinant": [
+            "contribution_id"
+          ]
+        }
+      ],
+      "generated_in_phase2": false,
+      "integrity_rules": [
+        "Exactly one direct_issue_id/opportunity_id is non-NULL. If indirect, resolve the issue through Opportunity; do not persist a duplicate supported issue.",
+        "Owner user alone can edit/delete; administrator moderation policy explicit. Delete only owned contribution, never Opportunity/Issue.",
+        "Hours > 0 only for volunteered; otherwise NULL. occurred_on cannot be future at transaction date."
+      ],
+      "normal_form": "Key-FD BCNF on direct/indirect support partitions; XOR and inferred indirect issue are nonlocal semantic constraints.",
+      "primary_key": [
+        "contribution_id"
+      ],
+      "relation": "contribution"
+    },
+    {
+      "assumptions": "Only the listed semantic key dependencies are asserted; snapshot uniqueness of other values is not a proof.",
+      "attributes": [
+        {
+          "domain": "nonempty stable opaque text identity; referenced domain exactly matches target key; human profile ID provider-owned/deferred",
+          "name": "issue_id",
+          "nullable": false
+        },
+        {
+          "domain": "nonempty stable opaque text identity; referenced domain exactly matches target key; human profile ID provider-owned/deferred",
+          "name": "evidence_id",
+          "nullable": false
+        },
+        {
+          "domain": "stable application UUID, independent of auth-subject lifetime; no imported fake profiles",
+          "name": "author_id",
+          "nullable": false
+        },
+        {
+          "domain": "Unicode text preserving stated source or author meaning; required nonempty unless nullable; no HTML execution; names/cities do not prove identity/service area",
+          "name": "rationale",
+          "nullable": false
+        },
+        {
+          "domain": "timezone-aware UTC instant ISO-8601; NULL only when optional action has not occurred; never invented from FARS date",
+          "name": "linked_at",
+          "nullable": false
+        }
+      ],
+      "candidate_keys": [
+        [
+          "issue_id",
+          "evidence_id"
+        ]
+      ],
+      "conceptual_meaning": "Ternary conceptual citation: Issue + Evidence identifies one User-authored citation and its attributes.",
+      "curated_rows": 0,
+      "foreign_keys": [
+        {
+          "attributes": [
+            "issue_id"
+          ],
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows.",
+          "on_delete": "RESTRICT",
+          "target_attributes": [
+            "issue_id"
+          ],
+          "target_relation": "issue"
+        },
+        {
+          "attributes": [
+            "evidence_id"
+          ],
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows.",
+          "on_delete": "RESTRICT",
+          "target_attributes": [
+            "evidence_id"
+          ],
+          "target_relation": "evidence"
+        },
+        {
+          "attributes": [
+            "author_id"
+          ],
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows.",
+          "on_delete": "RESTRICT",
+          "target_attributes": [
+            "user_id"
+          ],
+          "target_relation": "user"
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "dependent": [
+            "author_id",
+            "rationale",
+            "linked_at"
+          ],
+          "determinant": [
+            "issue_id",
+            "evidence_id"
+          ]
+        }
+      ],
+      "generated_in_phase2": false,
+      "integrity_rules": [
+        "Evidence may support many real issues and each issue many facts. No mandatory issue back-link on bulk observations.",
+        "Crash citations target a particular CrashRecord/version; no ambiguity across revised captures."
+      ],
+      "normal_form": "BCNF under stated key FDs; conditional and arithmetic dependencies discussed in FD_ANALYSIS.md",
+      "primary_key": [
+        "issue_id",
+        "evidence_id"
+      ],
+      "relation": "issue_evidence"
+    },
+    {
+      "assumptions": "Only the listed semantic key dependencies are asserted; snapshot uniqueness of other values is not a proof.",
+      "attributes": [
+        {
+          "domain": "nonempty stable opaque text identity; referenced domain exactly matches target key; human profile ID provider-owned/deferred",
+          "name": "query_id",
+          "nullable": false
+        },
+        {
+          "domain": "Unicode text preserving stated source or author meaning; required nonempty unless nullable; no HTML execution; names/cities do not prove identity/service area",
+          "name": "question",
+          "nullable": false
+        },
+        {
+          "domain": "pending | complete | failed",
+          "name": "status",
+          "nullable": false
+        },
+        {
+          "domain": "timezone-aware UTC instant ISO-8601; NULL only when optional action has not occurred; never invented from FARS date",
+          "name": "asked_at",
+          "nullable": false
+        },
+        {
+          "domain": "stable application UUID, independent of auth-subject lifetime; no imported fake profiles",
+          "name": "asker_id",
+          "nullable": false
+        },
+        {
+          "domain": "nonempty stable opaque text identity; referenced domain exactly matches target key; human profile ID provider-owned/deferred",
+          "name": "dataset_id",
+          "nullable": false
+        }
+      ],
+      "candidate_keys": [
+        [
+          "query_id"
+        ]
+      ],
+      "conceptual_meaning": "Baseline analytical request with primary product context.",
+      "curated_rows": 0,
+      "foreign_keys": [
+        {
+          "attributes": [
+            "asker_id"
+          ],
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows.",
+          "on_delete": "RESTRICT",
+          "target_attributes": [
+            "user_id"
+          ],
+          "target_relation": "user"
+        },
+        {
+          "attributes": [
+            "dataset_id"
+          ],
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows.",
+          "on_delete": "RESTRICT",
+          "target_attributes": [
+            "dataset_id"
+          ],
+          "target_relation": "dataset"
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "dependent": [
+            "question",
+            "status",
+            "asked_at",
+            "asker_id",
+            "dataset_id"
+          ],
+          "determinant": [
+            "query_id"
+          ]
+        }
+      ],
+      "generated_in_phase2": false,
+      "integrity_rules": [
+        "Approved pinned datasets only in first scope; arbitrary upload profiling explicitly deferred for team approval."
+      ],
+      "normal_form": "BCNF under stated key FDs; conditional and arithmetic dependencies discussed in FD_ANALYSIS.md",
+      "primary_key": [
+        "query_id"
+      ],
+      "relation": "analysis_query"
+    },
+    {
+      "assumptions": "Only the listed semantic key dependencies are asserted; snapshot uniqueness of other values is not a proof.",
+      "attributes": [
+        {
+          "domain": "nonempty stable opaque text identity; referenced domain exactly matches target key; human profile ID provider-owned/deferred",
+          "name": "query_id",
+          "nullable": false
+        },
+        {
+          "domain": "B25070_001 | B25070_007 | B25070_008 | B25070_009 | B25070_010 | B25070_011, unique within derivation",
+          "name": "input_role",
+          "nullable": false
+        },
+        {
+          "domain": "nonempty stable opaque text identity; referenced domain exactly matches target key; human profile ID provider-owned/deferred",
+          "name": "version_id",
+          "nullable": false
+        }
+      ],
+      "candidate_keys": [
+        [
+          "query_id",
+          "input_role"
+        ]
+      ],
+      "conceptual_meaning": "Exact dataset-version inputs for reproducible analysis; no existing feature is removed.",
+      "curated_rows": 0,
+      "foreign_keys": [
+        {
+          "attributes": [
+            "query_id"
+          ],
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows.",
+          "on_delete": "RESTRICT",
+          "target_attributes": [
+            "query_id"
+          ],
+          "target_relation": "analysis_query"
+        },
+        {
+          "attributes": [
+            "version_id"
+          ],
+          "note": "Preserve evidence/audit ownership; use a reviewed tombstone/lifecycle policy instead of orphaning rows.",
+          "on_delete": "RESTRICT",
+          "target_attributes": [
+            "version_id"
+          ],
+          "target_relation": "dataset_version"
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "dependent": [
+            "version_id"
+          ],
+          "determinant": [
+            "query_id",
+            "input_role"
+          ]
+        }
+      ],
+      "generated_in_phase2": false,
+      "integrity_rules": [
+        "One version per named input role; source periods and modeled-estimate limits constrain analysis."
+      ],
+      "normal_form": "BCNF under stated key FDs; conditional and arithmetic dependencies discussed in FD_ANALYSIS.md",
+      "primary_key": [
+        "query_id",
+        "input_role"
+      ],
+      "relation": "analysis_input"
+    },
+    {
+      "assumptions": "Only the listed semantic key dependencies are asserted; snapshot uniqueness of other values is not a proof.",
+      "attributes": [
+        {
+          "domain": "nonempty stable opaque text identity; referenced domain exactly matches target key; human profile ID provider-owned/deferred",
+          "name": "query_id",
+          "nullable": false
+        },
+        {
+          "domain": "positive integer; source row ordinal 1-based",
+          "name": "result_no",
+          "nullable": false
+        },
+        {
+          "domain": "Unicode text preserving stated source or author meaning; required nonempty unless nullable; no HTML execution; names/cities do not prove identity/service area",
+          "name": "sub_question",
+          "nullable": false
+        },
+        {
+          "domain": "correlation | group_comparison | trend | summary; bounded approved analytical methods",
+          "name": "method",
+          "nullable": false
+        },
+        {
+          "domain": "finite base-10 decimal; unit inherited from Indicator; percent in [0,100], USD medians nonnegative, counts nonnegative integers; MOE≥0; NULL=explicit unavailable/censored/no uncertainty per status",
+          "name": "value",
+          "nullable": true
+        },
+        {
+          "domain": "finite decimal probability [0,1] or NULL when no valid statistical test",
+          "name": "p_value",
+          "nullable": true
+        }
+      ],
+      "candidate_keys": [
+        [
+          "query_id",
+          "result_no"
+        ]
+      ],
+      "conceptual_meaning": "Baseline AnalysisResult weak entity owned by the query.",
+      "curated_rows": 0,
+      "foreign_keys": [
+        {
+          "attributes": [
+            "query_id"
+          ],
+          "note": "Owned/cache association only; never cascade from public data into user activity.",
+          "on_delete": "CASCADE",
+          "target_attributes": [
+            "query_id"
+          ],
+          "target_relation": "analysis_query"
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "dependent": [
+            "sub_question",
+            "method",
+            "value",
+            "p_value"
+          ],
+          "determinant": [
+            "query_id",
+            "result_no"
+          ]
+        }
+      ],
+      "generated_in_phase2": false,
+      "integrity_rules": [
+        "result_no is partial key; method ∈ correlation/group_comparison/trend/summary; p_value optional in [0,1].",
+        "Permitted method for a data source must be reviewed; PLACES does not authorize local trend/intervention-effect claims."
+      ],
+      "normal_form": "BCNF under stated key FDs; conditional and arithmetic dependencies discussed in FD_ANALYSIS.md",
+      "primary_key": [
+        "query_id",
+        "result_no"
+      ],
+      "relation": "analysis_result"
+    },
+    {
+      "assumptions": "One current reviewed scope assertion per owner/geography; history external until required.",
+      "attributes": [
+        {
+          "domain": "nonempty stable opaque text identity; referenced domain exactly matches target key; human profile ID provider-owned/deferred",
+          "name": "issue_id",
+          "nullable": false
+        },
+        {
+          "domain": "nonempty stable opaque text identity; referenced domain exactly matches target key; human profile ID provider-owned/deferred",
+          "name": "geography_id",
+          "nullable": false
+        },
+        {
+          "domain": "stable application UUID, independent of auth-subject lifetime; no imported fake profiles",
+          "name": "reviewer_id",
+          "nullable": false
+        },
+        {
+          "domain": "absolute HTTPS publisher/source URL, no credential query values; NULL=not supplied, never a synthetic verification",
+          "name": "source_url",
+          "nullable": true
+        },
+        {
+          "domain": "Unicode text preserving stated source or author meaning; required nonempty unless nullable; no HTML execution; names/cities do not prove identity/service area",
+          "name": "note",
+          "nullable": false
+        },
+        {
+          "domain": "timezone-aware UTC instant ISO-8601; NULL only when optional action has not occurred; never invented from FARS date",
+          "name": "reviewed_at",
+          "nullable": false
+        }
+      ],
+      "candidate_keys": [
+        [
+          "issue_id",
+          "geography_id"
+        ]
+      ],
+      "conceptual_meaning": "Explicit administrator-declared reporting scope; many-to-many, no inference from citations or city.",
+      "curated_rows": 0,
+      "foreign_keys": [
+        {
+          "attributes": [
+            "issue_id"
+          ],
+          "on_delete": "RESTRICT",
+          "target_attributes": [
+            "issue_id"
+          ],
+          "target_relation": "local_issue"
+        },
+        {
+          "attributes": [
+            "geography_id"
+          ],
+          "on_delete": "RESTRICT",
+          "target_attributes": [
+            "geography_id"
+          ],
+          "target_relation": "geography"
+        },
+        {
+          "attributes": [
+            "reviewer_id"
+          ],
+          "on_delete": "RESTRICT",
+          "target_attributes": [
+            "user_id"
+          ],
+          "target_relation": "admin"
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "dependent": [
+            "reviewer_id",
+            "source_url",
+            "note",
+            "reviewed_at"
+          ],
+          "determinant": [
+            "issue_id",
+            "geography_id"
+          ]
+        }
+      ],
+      "generated_in_phase2": false,
+      "integrity_rules": [
+        "Explicit administrator-declared reporting scope; many-to-many, no inference from citations or city."
+      ],
+      "normal_form": "BCNF under stated key FDs; conditional and arithmetic dependencies discussed in FD_ANALYSIS.md",
+      "primary_key": [
+        "issue_id",
+        "geography_id"
+      ],
+      "relation": "local_issue_geography"
+    },
+    {
+      "assumptions": "One current reviewed scope assertion per owner/geography; history external until required.",
+      "attributes": [
+        {
+          "domain": "nonempty stable opaque text identity; referenced domain exactly matches target key; human profile ID provider-owned/deferred",
+          "name": "opportunity_id",
+          "nullable": false
+        },
+        {
+          "domain": "nonempty stable opaque text identity; referenced domain exactly matches target key; human profile ID provider-owned/deferred",
+          "name": "geography_id",
+          "nullable": false
+        },
+        {
+          "domain": "stable application UUID, independent of auth-subject lifetime; no imported fake profiles",
+          "name": "reviewer_id",
+          "nullable": false
+        },
+        {
+          "domain": "absolute HTTPS publisher/source URL, no credential query values; NULL=not supplied, never a synthetic verification",
+          "name": "source_url",
+          "nullable": false
+        },
+        {
+          "domain": "Unicode text preserving stated source or author meaning; required nonempty unless nullable; no HTML execution; names/cities do not prove identity/service area",
+          "name": "note",
+          "nullable": false
+        },
+        {
+          "domain": "timezone-aware UTC instant ISO-8601; NULL only when optional action has not occurred; never invented from FARS date",
+          "name": "reviewed_at",
+          "nullable": false
+        }
+      ],
+      "candidate_keys": [
+        [
+          "opportunity_id",
+          "geography_id"
+        ]
+      ],
+      "conceptual_meaning": "Explicit reviewed action coverage, separate from venue or provider mailing location.",
+      "curated_rows": 0,
+      "foreign_keys": [
+        {
+          "attributes": [
+            "opportunity_id"
+          ],
+          "on_delete": "RESTRICT",
+          "target_attributes": [
+            "opportunity_id"
+          ],
+          "target_relation": "opportunity"
+        },
+        {
+          "attributes": [
+            "geography_id"
+          ],
+          "on_delete": "RESTRICT",
+          "target_attributes": [
+            "geography_id"
+          ],
+          "target_relation": "geography"
+        },
+        {
+          "attributes": [
+            "reviewer_id"
+          ],
+          "on_delete": "RESTRICT",
+          "target_attributes": [
+            "user_id"
+          ],
+          "target_relation": "admin"
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "dependent": [
+            "reviewer_id",
+            "source_url",
+            "note",
+            "reviewed_at"
+          ],
+          "determinant": [
+            "opportunity_id",
+            "geography_id"
+          ]
+        }
+      ],
+      "generated_in_phase2": false,
+      "integrity_rules": [
+        "Explicit reviewed action coverage, separate from venue or provider mailing location."
+      ],
+      "normal_form": "BCNF under stated key FDs; conditional and arithmetic dependencies discussed in FD_ANALYSIS.md",
+      "primary_key": [
+        "opportunity_id",
+        "geography_id"
+      ],
+      "relation": "opportunity_geography"
+    },
+    {
+      "assumptions": "Each child has at most one parent; many children may share parent.",
+      "attributes": [
+        {
+          "domain": "nonempty stable opaque text identity; referenced domain exactly matches target key; human profile ID provider-owned/deferred",
+          "name": "child_comment_id",
+          "nullable": false
+        },
+        {
+          "domain": "nonempty stable opaque text identity; referenced domain exactly matches target key; human profile ID provider-owned/deferred",
+          "name": "parent_comment_id",
+          "nullable": false
+        }
+      ],
+      "candidate_keys": [
+        [
+          "child_comment_id"
+        ]
+      ],
+      "conceptual_meaning": "One optional parent relationship for a child Comment; roots have no row.",
+      "curated_rows": 0,
+      "foreign_keys": [
+        {
+          "attributes": [
+            "child_comment_id"
+          ],
+          "on_delete": "RESTRICT",
+          "target_attributes": [
+            "comment_id"
+          ],
+          "target_relation": "comment"
+        },
+        {
+          "attributes": [
+            "parent_comment_id"
+          ],
+          "on_delete": "RESTRICT",
+          "target_attributes": [
+            "comment_id"
+          ],
+          "target_relation": "comment"
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "dependent": [
+            "parent_comment_id"
+          ],
+          "determinant": [
+            "child_comment_id"
+          ]
+        }
+      ],
+      "generated_in_phase2": false,
+      "integrity_rules": [
+        "Reject self-parent, duplicate child parent, cycles and cross-issue edges; lock coordinated edits/reparenting to prevent races.",
+        "No edge deletion as a side effect of parent removal; tombstone parent instead."
+      ],
+      "normal_form": "BCNF for child→parent; equality of their issue values and acyclicity are cross-row assertions.",
+      "primary_key": [
+        "child_comment_id"
+      ],
+      "relation": "comment_reply"
+    },
+    {
+      "assumptions": "Exact tuple approval; compare requires two area entries and identical series semantics; no aggregation approved.",
+      "attributes": [
+        {
+          "domain": "stable review record identity",
+          "name": "compatibility_id",
+          "nullable": false
+        },
+        {
+          "domain": "nonempty stable opaque text identity; referenced domain exactly matches target key; human profile ID provider-owned/deferred",
+          "name": "source_version_id",
+          "nullable": false
+        },
+        {
+          "domain": "nonempty stable opaque text identity; referenced domain exactly matches target key; human profile ID provider-owned/deferred",
+          "name": "geography_id",
+          "nullable": false
+        },
+        {
+          "domain": "nonempty stable opaque text identity; referenced domain exactly matches target key; human profile ID provider-owned/deferred",
+          "name": "target_version_id",
+          "nullable": false
+        },
+        {
+          "domain": "identifier_link | display | compare | aggregate; no implication hierarchy",
+          "name": "operation",
+          "nullable": false
+        },
+        {
+          "domain": "64 lowercase hex SHA-256 of canonical complete batch excluding revision field; trusted deployment pin",
+          "name": "policy_revision",
+          "nullable": false
+        },
+        {
+          "domain": "proposed | approved | revoked",
+          "name": "decision",
+          "nullable": false
+        },
+        {
+          "domain": "UTC instant; validity evaluated per operation, not only at process startup",
+          "name": "valid_from",
+          "nullable": false
+        },
+        {
+          "domain": "UTC instant; validity evaluated per operation, not only at process startup",
+          "name": "valid_until",
+          "nullable": false
+        },
+        {
+          "domain": "stable application UUID, independent of auth-subject lifetime; no imported fake profiles",
+          "name": "reviewer_id",
+          "nullable": true
+        },
+        {
+          "domain": "nonempty plain Unicode text; no executable markup",
+          "name": "rationale",
+          "nullable": false
+        }
+      ],
+      "candidate_keys": [
+        [
+          "compatibility_id"
+        ],
+        [
+          "source_version_id",
+          "geography_id",
+          "target_version_id",
+          "operation",
+          "policy_revision"
+        ]
+      ],
+      "conceptual_meaning": "One operation-specific compatibility review for reporting area/source/target captures within a pinned policy batch.",
+      "curated_rows": 0,
+      "foreign_keys": [
+        {
+          "attributes": [
+            "source_version_id"
+          ],
+          "on_delete": "RESTRICT",
+          "target_attributes": [
+            "version_id"
+          ],
+          "target_relation": "dataset_version"
+        },
+        {
+          "attributes": [
+            "target_version_id"
+          ],
+          "on_delete": "RESTRICT",
+          "target_attributes": [
+            "version_id"
+          ],
+          "target_relation": "dataset_version"
+        },
+        {
+          "attributes": [
+            "geography_id"
+          ],
+          "on_delete": "RESTRICT",
+          "target_attributes": [
+            "geography_id"
+          ],
+          "target_relation": "geography"
+        },
+        {
+          "attributes": [
+            "reviewer_id"
+          ],
+          "on_delete": "RESTRICT",
+          "target_attributes": [
+            "user_id"
+          ],
+          "target_relation": "admin"
+        }
+      ],
+      "functional_dependencies": [
+        {
+          "dependent": [
+            "source_version_id",
+            "geography_id",
+            "target_version_id",
+            "operation",
+            "policy_revision",
+            "decision",
+            "valid_from",
+            "valid_until",
+            "reviewer_id",
+            "rationale"
+          ],
+          "determinant": [
+            "compatibility_id"
+          ]
+        },
+        {
+          "dependent": [
+            "compatibility_id",
+            "decision",
+            "valid_from",
+            "valid_until",
+            "reviewer_id",
+            "rationale"
+          ],
+          "determinant": [
+            "source_version_id",
+            "geography_id",
+            "target_version_id",
+            "operation",
+            "policy_revision"
+          ]
+        }
+      ],
+      "generated_in_phase2": false,
+      "integrity_rules": [
+        "Approve only with actual reviewer and bounded validity. identifier_link never authorizes display/compare/aggregate.",
+        "No currently approved production entries are generated by this closure review. Proposed file examples and fixtures confer no authority.",
+        "Revision pin, canonical integrity, explicit operation, capture/area membership and live expiry are all fail-closed checks."
+      ],
+      "normal_form": "BCNF under review identity and complete semantic tuple; revision is batch identity, not duplicated separate hash metadata.",
+      "primary_key": [
+        "compatibility_id"
+      ],
+      "relation": "geography_compatibility"
+    }
+  ],
+  "status": "RECOMMENDED CLOSURE, NOT TEAM APPROVED; no SQL implementation"
+}

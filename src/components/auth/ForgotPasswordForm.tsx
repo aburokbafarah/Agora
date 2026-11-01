@@ -1,35 +1,6 @@
-import { Box, Button, Stack, TextField } from '@mui/material'
-import { useState } from 'react'
-import type { FormEvent } from 'react'
+import { Alert } from '@mui/material'
 
-type ForgotPasswordFormProps = {
-  onSuccess: () => void
-}
-
-export default function ForgotPasswordForm({ onSuccess }: ForgotPasswordFormProps) {
-  const [email, setEmail] = useState('')
-
-  const handleSubmit = (event: FormEvent) => {
-    event.preventDefault()
-    if (email.includes('@')) {
-      onSuccess()
-    }
-  }
-
-  return (
-    <Box component="form" onSubmit={handleSubmit} noValidate>
-      <Stack spacing={2.5}>
-        <TextField
-          label="Email"
-          type="email"
-          fullWidth
-          value={email}
-          onChange={(event) => setEmail(event.target.value)}
-        />
-        <Button type="submit" variant="contained" fullWidth size="large">
-          Submit
-        </Button>
-      </Stack>
-    </Box>
-  )
+/** Legacy form entry point. Real provider flow lives in LoginSignupDrawer. */
+export default function ForgotPasswordForm() {
+  return <Alert severity="info">Use the account drawer for provider sign-in. This legacy form does not authenticate.</Alert>
 }

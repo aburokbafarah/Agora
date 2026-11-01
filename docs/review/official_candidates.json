@@ -1,0 +1,137 @@
+{
+  "status": "review-only research; no imported civic activity",
+  "candidates": [
+    {
+      "candidate_id": "official:habitat-sjc:volunteer",
+      "issue_area": "housing affordability",
+      "organization": "Habitat for Humanity of St. Joseph County",
+      "source_url": "https://www.hfhsjc.org/volunteer",
+      "observed_facts": [
+        "Official page describes volunteering to build and repair homes and links to volunteer signup.",
+        "Page states no construction experience needed.",
+        "Page describes work benefiting St. Joseph County families."
+      ],
+      "coverage_fact": "St. Joseph County families explicitly named; no per-tract service polygon or vacant shift verified.",
+      "opportunity_status": "verified public program listing; current availability/eligibility/schedule unverified",
+      "identity_status": "official site attribution verified; IRS EIN match NOT verified",
+      "event_date": null,
+      "capacity": null,
+      "recheck": "before publication and within 7 days before routing to signup; never promise an available place",
+      "reuse": "Store short factual paraphrase + source link; no copied photos or long text; redistribution terms not established.",
+      "retrieval_date": "2026-10-29 America/Indiana/Indianapolis (2026-10-30 UTC session)",
+      "production_issue_id": null,
+      "production_opportunity_id": null,
+      "verification_status": "page_facts_verified_candidate_match_only",
+      "course_import_approval": "unresolved: original proposal says existing public datasets; instructor should confirm manually curated official-page listings"
+    },
+    {
+      "candidate_id": "official:real-services:health-education",
+      "issue_area": "health/chronic conditions",
+      "organization": "REAL Services",
+      "source_url": "https://realservices.org/get-involved/volunteer/",
+      "observed_facts": [
+        "Official page lists a Health Education Lay Leader volunteer role for older-adult wellness classes.",
+        "It states training and certification are provided."
+      ],
+      "coverage_fact": "Selected role has no exact county/tract service assertion on inspected text; organization-wide Northern Indiana wording is not a per-role coverage polygon.",
+      "opportunity_status": "verified public role description; active intake/schedule unverified",
+      "identity_status": "official site attribution verified; IRS EIN match NOT verified",
+      "event_date": null,
+      "capacity": null,
+      "recheck": "before publishing; validate role-specific geography, eligibility and intake",
+      "reuse": "Short factual paraphrase/link only; licensing permission for bulk republication not established.",
+      "retrieval_date": "2026-10-29 America/Indiana/Indianapolis (2026-10-30 UTC session)",
+      "production_issue_id": null,
+      "production_opportunity_id": null,
+      "verification_status": "page_facts_verified_candidate_match_only",
+      "course_import_approval": "unresolved: original proposal says existing public datasets; instructor should confirm manually curated official-page listings"
+    },
+    {
+      "candidate_id": "official:real-services:meals",
+      "issue_area": "health/access support",
+      "organization": "REAL Services",
+      "source_url": "https://realservices.org/get-involved/volunteer/",
+      "observed_facts": [
+        "Official page lists Meals on Wheels delivery volunteering.",
+        "It explicitly names St. Joseph and Elkhart Counties for this opportunity."
+      ],
+      "coverage_fact": "County-level service description verified, not every address eligibility or available route.",
+      "opportunity_status": "verified program description; signup availability unverified",
+      "identity_status": "official site attribution verified; IRS EIN match NOT verified",
+      "event_date": null,
+      "capacity": null,
+      "recheck": "before publication and before application; scheduling/recipient eligibility remain provider decisions",
+      "reuse": "Same page factual summary, not a new source or extra independent evidence row.",
+      "retrieval_date": "2026-10-29 America/Indiana/Indianapolis (2026-10-30 UTC session)",
+      "production_issue_id": null,
+      "production_opportunity_id": null,
+      "verification_status": "page_facts_verified_candidate_match_only",
+      "course_import_approval": "unresolved: original proposal says existing public datasets; instructor should confirm manually curated official-page listings"
+    },
+    {
+      "candidate_id": "official:bmc:mission",
+      "issue_area": "traffic safety",
+      "organization": "Bike Michiana Coalition",
+      "source_url": "https://www.bikemichiana.org/mission",
+      "observed_facts": [
+        "Official mission promotes safe cycling for recreation and transportation in Michiana."
+      ],
+      "coverage_fact": "Michiana mission is not an administrative service boundary.",
+      "opportunity_status": "organization candidate only; no current specific traffic-safety volunteer slot verified",
+      "identity_status": "official site attribution verified; IRS EIN match NOT verified",
+      "event_date": null,
+      "capacity": null,
+      "recheck": "verify actual current action and geography before any opportunity is published",
+      "reuse": "Mission fact paraphrase/link; no endorsement or provider eligibility claim.",
+      "retrieval_date": "2026-10-29 America/Indiana/Indianapolis (2026-10-30 UTC session)",
+      "production_issue_id": null,
+      "production_opportunity_id": null,
+      "verification_status": "page_facts_verified_candidate_match_only",
+      "course_import_approval": "unresolved: original proposal says existing public datasets; instructor should confirm manually curated official-page listings"
+    },
+    {
+      "candidate_id": "official:indot:adopt-highway",
+      "issue_area": "road stewardship (not established crash-reduction intervention)",
+      "organization": "Indiana Department of Transportation",
+      "source_url": "https://www.in.gov/indot/current-programs/green-initiatives/roadside-management-program/adopt-a-highway-program/",
+      "observed_facts": [
+        "Official program coordinates group litter pickup on one-mile non-interstate highway sections.",
+        "Safety equipment/training and coordinator contact route are described."
+      ],
+      "coverage_fact": "Indiana program; no available St. Joseph segment verified.",
+      "opportunity_status": "verified statewide program description; local segment candidate only",
+      "identity_status": "official government identity verified; no IRS/EIN equivalence asserted",
+      "event_date": null,
+      "capacity": null,
+      "recheck": "coordinator confirmation/segment availability required; do not contact during this task",
+      "reuse": "Factual paraphrase/link; separate state-page terms review before republishing content.",
+      "retrieval_date": "2026-10-29 America/Indiana/Indianapolis (2026-10-30 UTC session)",
+      "production_issue_id": null,
+      "production_opportunity_id": null,
+      "verification_status": "page_facts_verified_candidate_match_only",
+      "course_import_approval": "unresolved: original proposal says existing public datasets; instructor should confirm manually curated official-page listings"
+    },
+    {
+      "candidate_id": "official:indot:bupd",
+      "issue_area": "traffic safety",
+      "organization": "Indiana Department of Transportation",
+      "source_url": "https://www.in.gov/indot/bupd/join-the-movement-individual/",
+      "observed_facts": [
+        "Official INDOT page invites individuals to make a Buckle Up Phone Down pledge."
+      ],
+      "coverage_fact": "Statewide campaign; not an available local event or tract-specific service.",
+      "opportunity_status": "verified public call to participate; no pledge submitted or account created",
+      "identity_status": "official government identity verified; no IRS/EIN equivalence asserted",
+      "event_date": null,
+      "capacity": null,
+      "recheck": "before listing; confirm link still active and action type; never label pledge completion as measured crash reduction",
+      "reuse": "Factual paraphrase/link; separate state-page terms review before republishing content.",
+      "retrieval_date": "2026-10-29 America/Indiana/Indianapolis (2026-10-30 UTC session)",
+      "production_issue_id": null,
+      "production_opportunity_id": null,
+      "verification_status": "page_facts_verified_candidate_match_only",
+      "course_import_approval": "unresolved: original proposal says existing public datasets; instructor should confirm manually curated official-page listings"
+    }
+  ],
+  "observed_at_utc": "2026-10-30T01:51:14Z"
+}

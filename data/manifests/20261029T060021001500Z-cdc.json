@@ -1,0 +1,76 @@
+{
+  "run_id": "20261029T060021001500Z-cdc",
+  "source": "cdc",
+  "publisher": "Centers for Disease Control and Prevention",
+  "release": "PLACES 2025 census tract release, cwsq-ngmh",
+  "started_at": "2026-10-29T06:00:21.002697+00:00",
+  "status": "failed",
+  "assets": [
+    {
+      "name": "metadata-before.json",
+      "request_url_redacted": "https://data.cdc.gov/api/views/cwsq-ngmh.json",
+      "format": "json",
+      "role": "dictionary",
+      "retrieval_started_at": "2026-10-29T06:00:21.003498+00:00",
+      "status": "failed",
+      "error_class": "URLError",
+      "failed_at": "2026-10-29T06:00:21.020281+00:00"
+    },
+    {
+      "name": "landing.html",
+      "request_url_redacted": "https://data.cdc.gov/d/cwsq-ngmh",
+      "format": "html",
+      "role": "documentation",
+      "retrieval_started_at": "2026-10-29T06:00:21.021127+00:00",
+      "status": "failed",
+      "error_class": "URLError",
+      "failed_at": "2026-10-29T06:00:21.022404+00:00"
+    },
+    {
+      "name": "dictionary.json",
+      "request_url_redacted": "https://data.cdc.gov/api/views/cwsq-ngmh.json",
+      "format": "json",
+      "role": "documentation",
+      "retrieval_started_at": "2026-10-29T06:00:21.022884+00:00",
+      "status": "failed",
+      "error_class": "URLError",
+      "failed_at": "2026-10-29T06:00:21.024185+00:00"
+    },
+    {
+      "name": "terms.html",
+      "request_url_redacted": "https://data.cdc.gov/about",
+      "format": "html",
+      "role": "documentation",
+      "retrieval_started_at": "2026-10-29T06:00:21.024760+00:00",
+      "status": "failed",
+      "error_class": "URLError",
+      "failed_at": "2026-10-29T06:00:21.026035+00:00"
+    },
+    {
+      "name": "methodology.html",
+      "request_url_redacted": "https://www.cdc.gov/places/methodology/index.html",
+      "format": "html",
+      "role": "documentation",
+      "retrieval_started_at": "2026-10-29T06:00:21.026580+00:00",
+      "status": "failed",
+      "error_class": "URLError",
+      "failed_at": "2026-10-29T06:00:21.027841+00:00"
+    },
+    {
+      "name": "definitions.html",
+      "request_url_redacted": "https://www.cdc.gov/places/measure-definitions/index.html",
+      "format": "html",
+      "role": "documentation",
+      "retrieval_started_at": "2026-10-29T06:00:21.028375+00:00",
+      "status": "failed",
+      "error_class": "URLError",
+      "failed_at": "2026-10-29T06:00:21.029559+00:00"
+    }
+  ],
+  "dictionary_url": "https://data.cdc.gov/api/views/cwsq-ngmh.json",
+  "reuse_url": "https://data.cdc.gov/about",
+  "reuse_review": "pending; see source inventory",
+  "error_class": "URLError",
+  "finished_at": "2026-10-29T06:00:21.030170+00:00",
+  "documentation_complete": false
+}

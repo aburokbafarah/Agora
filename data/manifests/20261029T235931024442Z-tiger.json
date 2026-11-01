@@ -1,0 +1,59 @@
+{
+  "run_id": "20261029T235931024442Z-tiger",
+  "source": "tiger",
+  "publisher": "US Census Bureau",
+  "release": "TIGER/Line 2024 Indiana census tracts",
+  "started_at": "2026-10-29T23:59:31.024784+00:00",
+  "status": "failed",
+  "assets": [
+    {
+      "name": "source.zip",
+      "request_url_redacted": "https://www2.census.gov/geo/tiger/TIGER2024/TRACT/tl_2024_18_tract.zip",
+      "format": "zip",
+      "role": "data",
+      "retrieval_started_at": "2026-10-29T23:59:31.025692+00:00",
+      "status": "failed",
+      "error_class": "URLError",
+      "failed_at": "2026-10-29T23:59:31.068154+00:00"
+    },
+    {
+      "name": "landing.html",
+      "request_url_redacted": "https://www.census.gov/geographies/mapping-files/2024/geo/tiger-line-file.html",
+      "format": "html",
+      "role": "documentation",
+      "retrieval_started_at": "2026-10-29T23:59:31.068792+00:00",
+      "status": "failed",
+      "error_class": "URLError",
+      "failed_at": "2026-10-29T23:59:31.112882+00:00"
+    },
+    {
+      "name": "dictionary.pdf",
+      "request_url_redacted": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2024/TGRSHP2024_TechDoc.pdf",
+      "format": "pdf",
+      "role": "documentation",
+      "retrieval_started_at": "2026-10-29T23:59:31.113735+00:00",
+      "status": "failed",
+      "error_class": "URLError",
+      "failed_at": "2026-10-29T23:59:31.154212+00:00"
+    },
+    {
+      "name": "terms.html",
+      "request_url_redacted": "https://www.census.gov/about/policies/quality/data_stewardship.html",
+      "format": "html",
+      "role": "documentation",
+      "retrieval_started_at": "2026-10-29T23:59:31.155194+00:00",
+      "status": "failed",
+      "error_class": "URLError",
+      "failed_at": "2026-10-29T23:59:31.193130+00:00"
+    }
+  ],
+  "dictionary_url": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2024/TGRSHP2024_TechDoc.pdf",
+  "reuse_url": "https://www.census.gov/about/policies/quality/data_stewardship.html",
+  "reuse_review": "pending; see source inventory",
+  "python_version": "3.14.2",
+  "acquisition_script_sha256": "720c5da9e0c5e211ed603ac3d1c38bc7b1205a9d6c8f84fb8fd954baf2a42530",
+  "source_catalog_sha256": "85516004910236bb348a559d96cff220c81433a1350cd7caa7d288e5bbb01b29",
+  "error_class": "URLError",
+  "finished_at": "2026-10-29T23:59:31.193947+00:00",
+  "documentation_complete": false
+}

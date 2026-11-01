@@ -6,6 +6,12 @@ import Navbar from './Navbar'
 import DevPlan from './pages/DevPlan'
 import Home from './pages/Home'
 import theme from './theme'
+import { AuthProvider } from './auth/AuthContext'
+import EvidencePage from './pages/Evidence'
+import IssuesPage from './pages/Issues'
+import IssueDetailPage from './pages/IssueDetail'
+import AccountPage from './pages/Account'
+import './workspace.css'
 
 function App() {
   const requestedMode = new URLSearchParams(window.location.search).get('auth')
@@ -22,10 +28,16 @@ function App() {
   return (
     <ThemeProvider theme={theme}>
       <CssBaseline />
-      <BrowserRouter>
+      <AuthProvider><BrowserRouter>
+        <a className="skip-link" href="#main-content">Skip to content</a>
         <Navbar onOpenAuth={openAuthDrawer} />
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/evidence" element={<EvidencePage />} />
+          <Route path="/issues" element={<IssuesPage />} />
+          <Route path="/issues/:issueId" element={<IssueDetailPage />} />
+          <Route path="/account" element={<AccountPage />} />
+          <Route path="/auth/callback" element={<AccountPage />} />
           <Route path="/devplan" element={<DevPlan />} />
           <Route path="/devplan.html" element={<Navigate to="/devplan" replace />} />
         </Routes>
@@ -34,7 +46,7 @@ function App() {
           onClose={() => setDrawerOpen(false)}
           initialMode={initialMode}
         />
-      </BrowserRouter>
+      </BrowserRouter></AuthProvider>
     </ThemeProvider>
   )
 }
