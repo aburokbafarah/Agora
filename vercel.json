@@ -1,5 +1,13 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "functions": {
+    "api/index.py": {
+      "excludeFiles": "{docs/**,team-handoff/**,data/**,tests/**,scripts/**,db/**,src/**,public/**,node_modules/**,dist/**,*.pdf,*.docx,*.png,*.dump,*.zip}"
+    }
+  },
   "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/index" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }

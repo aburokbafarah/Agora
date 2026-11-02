@@ -10,9 +10,12 @@ build/
 # Private configuration, isolated Python, and immutable bulk assets
 .local/
 .venv-data/
+.venv/
 __pycache__/
 *.pyc
 data/raw/
 data/staging/
 data/curated/
 data/rejected/
+*.dump
+/mg.zip
