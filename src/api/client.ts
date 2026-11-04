@@ -1,4 +1,4 @@
-import type { Citation, Comment, CrashSummary, CreatedComment, Evidence, Geography, Indicator, Issue, IssueDetail, Page, Profile, Provenance } from './types'
+import type { Citation, Comment, CrashSummary, CreatedComment, Evidence, Geography, Indicator, Issue, IssueDetail, NewIssue, Page, Profile, Provenance } from './types'
 
 export class ApiError extends Error {
   status: number; code: string; retryable: boolean
@@ -70,6 +70,7 @@ export class ApiClient {
   issue(id: string, signal?: AbortSignal) { return this.request<IssueDetail>(`/issues/${encodeURIComponent(id)}`, { signal }) }
   citations(id: string, after: string, signal?: AbortSignal) { return this.list<Citation>(`/issues/${encodeURIComponent(id)}/citations`, { after, limit: 100 }, { signal }) }
   comments(id: string, after: string, access: Access) { return this.list<Comment>(`/issues/${encodeURIComponent(id)}/comments`, { after, limit: 20 }, access) }
+  publishIssue(issue: NewIssue, access: Access) { return this.request<{ issue_id: string }>('/issues', access, 'POST', issue) }
   me(access: Access) { return this.request<Profile>('/me', access) }
   provision(username: string, display_name: string, access: Access) { return this.request<Profile>('/me', access, 'PUT', { username, display_name }) }
   createComment(id: string, body: string, key: string, access: Access) { return this.request<CreatedComment>(`/issues/${encodeURIComponent(id)}/comments`, access, 'POST', { body }, { 'Idempotency-Key': key }) }

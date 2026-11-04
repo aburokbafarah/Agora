@@ -8,6 +8,7 @@ export type Citation = Provenance & { rationale: string; linked_at: string }
 export type IssueDetail = Issue & { categories: { category_id: string; name: string }[]; scope: { geography_id: string }[]; citations: Citation[]; citations_next: string | null }
 export type Comment = { comment_id: string; issue_id: string; body: string; created_at: string; revision: number; author_display_name: string; is_owner?: boolean }
 export type CreatedComment = Comment & { replayed: boolean }
-export type Profile = { user_id: string; username: string; display_name: string; account_state: 'active'; joined_on: string }
+export type Profile = { user_id: string; username: string; display_name: string; account_state: 'active'; joined_on: string; is_admin?: boolean }
+export type NewIssue = { title: string; description: string; category_id: string; category_name: string; geoid: string; citations: { evidence_id: string; rationale: string }[] }
 
 export type CrashSummary = { county_geoid: string; version_id: string; crash_year: number; crashes: number; fatalities: number }

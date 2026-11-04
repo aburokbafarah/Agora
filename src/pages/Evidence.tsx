@@ -3,9 +3,11 @@ import { api, errorMessage } from '../api/client'
 import type { Geography, Indicator } from '../api/types'
 import { CountyCrashes } from '../features/CountyCrashes'
 import { usePaged } from '../hooks/usePaged'
+import { useAuth } from '../auth/AuthContext'
 import { EvidenceCard, Feedback } from '../features/common'
 import { geographyLabel, indicatorLabel, safeSource } from '../features/labels'
 export default function EvidencePage() {
+  const admin = useAuth().profile?.is_admin === true
   const [indicators, setIndicators] = useState<Indicator[]>([]); const [counties, setCounties] = useState<Geography[]>([])
   const [indicator, setIndicator] = useState('HOUSINSECU'); const [county, setCounty] = useState('18141'); const [tract, setTract] = useState('')
   const [error, setError] = useState(''); const [attempt, setAttempt] = useState(0)
@@ -34,7 +36,7 @@ export default function EvidencePage() {
     <CountyCrashes county={county} />
     <section aria-label="Evidence results" aria-busy={rows.loading}><Feedback error={rows.error} loading={rows.loading} retry={rows.retry} />
       {!rows.loading && !rows.error && rows.items.length === 0 && <p className="empty-state">No information is available for this topic and area. Missing information does not mean zero; the source may not explain why it is missing.</p>}
-      <div className="record-grid">{rows.items.map(row => <EvidenceCard key={row.evidence_id} row={row} />)}</div>
+      <div className="record-grid">{rows.items.map(row => <EvidenceCard key={row.evidence_id} row={row} showId={admin} />)}</div>
       {rows.next && <button type="button" className="primary-button" disabled={rows.loading} onClick={rows.more}>Show more results</button>}
     </section></main>
 }

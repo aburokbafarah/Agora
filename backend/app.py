@@ -38,6 +38,21 @@ class ProfileBody(Body):
     def display(cls,v):
         if not v.strip() or any(ord(c)<32 for c in v):raise ValueError('Printable display name required')
         return v.strip()
+class CitationBody(Body):
+    evidence_id:str=Field(min_length=1,max_length=250)
+    rationale:str=Field(min_length=1,max_length=500)
+class IssueBody(Body):
+    title:str=Field(min_length=1,max_length=200)
+    description:str=Field(min_length=1,max_length=4000)
+    category_id:str=Field(pattern=r'^[a-z0-9_]{2,40}$')
+    category_name:str=Field(min_length=1,max_length=80)
+    geoid:str=Field(pattern=r'^18[0-9]{3}([0-9]{6})?$')
+    citations:list[CitationBody]=Field(min_length=1,max_length=5)
+    @field_validator('title','description','category_name')
+    @classmethod
+    def nonblank(cls,v):
+        if not v.strip() or '\x00' in v:raise ValueError('Nonblank text required')
+        return v
 def no_store(reply):
     reply.headers['Cache-Control']='no-store'
     reply.headers['Pragma']='no-cache'
@@ -168,6 +183,18 @@ def create_app(settings=None,database=None,verifier=None):
         with database.transaction(subject(request)) as c:
             r=Q.create_comment(c,issue_id,body.body,key)
             return response(r,200 if r['replayed'] else 201,{'ETag':f'"{r["revision"]}"'})
+    @app.post('/api/v1/issues')
+    def publish_issue(body:IssueBody,request:Request):
+        # The database function enforces active administrator status and the 0009 publication protocol.
+        try:
+            with database.transaction(subject(request)) as c:
+                return response(Q.publish_issue(c,body.title,body.description,body.category_id,body.category_name,body.geoid,
+                    [x.model_dump() for x in body.citations]),201)
+        except psycopg.Error as e:
+            # Say which reference was missing; the generic 404 hides whether it was the area or a fact.
+            if e.sqlstate=='P0002':raise HTTPException(404,{'County or tract not found':'area_not_found',
+                'Cited evidence not found':'evidence_not_found'}.get(e.diag.message_primary,'not_found')) from None
+            raise
     @app.patch('/api/v1/comments/{comment_id}')
     def edit_comment(comment_id:str,body:CommentBody,request:Request,if_match:str|None=Header(None)):
         if len(comment_id)>250:raise HTTPException(422,'invalid_id')
