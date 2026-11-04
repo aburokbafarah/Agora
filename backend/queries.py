@@ -1,4 +1,5 @@
 """Demo-facing parameterized SQL. One result per fact/citation/comment, no fanout."""
+from psycopg.types.json import Jsonb
 
 def page(c,query,params,limit,*,key):
     rows=c.execute(query,params+(limit+1,)).fetchall()
@@ -57,3 +58,6 @@ def create_comment(c,issue_id,body,key):
     return c.execute('SELECT agora.backend_create_comment(%s,%s,%s) AS result',(issue_id,body,key)).fetchone()['result']
 def change_comment(c,comment_id,revision,body=None,delete=False):
     return c.execute('SELECT agora.backend_change_comment(%s,%s,%s,%s) AS result',(comment_id,revision,body,delete)).fetchone()['result']
+def publish_issue(c,title,description,category_id,category_name,geoid,citations):
+    return c.execute('SELECT agora.backend_publish_issue(%s,%s,%s,%s,%s,%s) AS result',
+        (title,description,category_id,category_name,geoid,Jsonb(citations))).fetchone()['result']
