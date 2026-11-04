@@ -22,7 +22,7 @@ with psycopg.connect(operator,sslmode='require',connect_timeout=10) as c:
  flags=c.execute("SELECT rolsuper,rolcreatedb,rolcreaterole,rolbypassrls,rolreplication FROM pg_roles WHERE rolname='agora_backend'").fetchone()
  if flags is None or any(flags):raise RuntimeError('Runtime role missing or privileged')
  if c.execute("SELECT EXISTS(SELECT FROM pg_auth_members WHERE member='agora_backend'::regrole)").fetchone()[0]:raise RuntimeError('Runtime role must have no memberships')
- c.execute(sql.SQL('ALTER ROLE agora_backend LOGIN NOINHERIT CONNECTION LIMIT 6 PASSWORD {}').format(sql.Literal(password)))
+ c.execute(sql.SQL('ALTER ROLE agora_backend LOGIN NOINHERIT CONNECTION LIMIT 12 PASSWORD {}').format(sql.Literal(password)))
  # Role defaults replace the startup options the local runtime passes, which poolers may not forward.
  c.execute("ALTER ROLE agora_backend SET statement_timeout='2000ms'")
  c.execute("ALTER ROLE agora_backend SET lock_timeout='1000ms'")
