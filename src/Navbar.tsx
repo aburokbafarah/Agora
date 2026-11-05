@@ -4,6 +4,7 @@ import SearchIcon from '@mui/icons-material/Search'
 import { Drawer } from '@mui/material'
 import { useState, useSyncExternalStore } from 'react'
 import { Link as RouterLink, useLocation } from 'react-router-dom'
+import GetStartedPanel from './components/GetStartedPanel'
 
 type NavbarProps = {
   onOpenAuth: (mode: 'login' | 'signup') => void
@@ -50,6 +51,8 @@ export default function Navbar({ onOpenAuth }: NavbarProps) {
   const { pathname } = useLocation()
   const pastHero = useSyncExternalStore(subscribeToViewport, isPastHero)
   const solid = pathname !== '/' || pastHero
+  const [panelOpen, setPanelOpen] = useState(false)
+  if (auth.session && panelOpen) setPanelOpen(false)
 
   const closeMobile = () => setMobileOpen(false)
 
@@ -62,12 +65,14 @@ export default function Navbar({ onOpenAuth }: NavbarProps) {
           <div className="nav-actions">
             {auth.session
               ? <RouterLink className="nav-cta" to="/account">My account</RouterLink>
-              : <button className="nav-cta" type="button" onClick={() => onOpenAuth('login')}>Get started</button>}
+              : <button className="nav-cta" type="button" onClick={() => setPanelOpen(true)}>Get started</button>}
             <RouterLink className="nav-icon-button" to="/issues" aria-label="Issue search"><SearchIcon fontSize="small" /></RouterLink>
             <button className="nav-icon-button" type="button" aria-label="Open navigation" onClick={() => setMobileOpen(true)}><MenuIcon fontSize="small" /></button>
           </div>
         </div>
       </nav>
+
+      <GetStartedPanel open={panelOpen} onClose={() => setPanelOpen(false)} onChoose={onOpenAuth} />
 
       <Drawer
         anchor="right"

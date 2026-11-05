@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react'
+import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import { beforeEach, expect, it, vi } from 'vitest'
@@ -10,11 +10,38 @@ beforeEach(() => { auth.session = null; auth.logout.mockClear(); vi.stubGlobal('
 const show = (path = '/', onOpenAuth = vi.fn()) => { render(<MemoryRouter initialEntries={[path]}><Navbar onOpenAuth={onOpenAuth} /></MemoryRouter>); return onOpenAuth }
 const bar = () => screen.getByRole('navigation', { name: 'Main navigation' })
 
-it('shows a plain wordmark and sends logged-out visitors to the sign-in drawer', async () => {
+const openPanel = async () => { await userEvent.click(within(bar()).getByRole('button', { name: 'Get started' })); return screen.findByRole('dialog', { name: 'Ready to help your community?' }) }
+
+it('shows a plain wordmark and opens the Get started panel for logged-out visitors', async () => {
   const open = show()
   expect(within(bar()).getByRole('link', { name: 'Agora' })).toHaveAttribute('href', '/')
-  await userEvent.click(within(bar()).getByRole('button', { name: 'Get started' }))
-  expect(open).toHaveBeenCalledWith('login')
+  const panel = await openPanel()
+  expect(within(panel).getByText('GET STARTED')).toBeInTheDocument()
+  expect(open).not.toHaveBeenCalled()
+})
+
+it.each([['SIGN UP', 'signup'], ['Sign up', 'signup'], ['LOG IN', 'login'], ['Log in', 'login']])('panel choice %s opens the existing %s form', async (name, mode) => {
+  const open = show()
+  await userEvent.click(within(await openPanel()).getByRole('button', { name }))
+  expect(open).toHaveBeenCalledOnce(); expect(open).toHaveBeenCalledWith(mode)
+})
+
+it('closes the panel with the X button and with Escape', async () => {
+  show()
+  await userEvent.click(within(await openPanel()).getByRole('button', { name: 'Close' }))
+  await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+  await openPanel(); await userEvent.keyboard('{Escape}')
+  await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+})
+
+it('closes the panel after sign-in and does not reopen it after logout', async () => {
+  const tree = () => <MemoryRouter><Navbar onOpenAuth={vi.fn()} /></MemoryRouter>
+  const { rerender } = render(tree())
+  await openPanel()
+  auth.session = {}; rerender(tree())
+  await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+  auth.session = null; rerender(tree())
+  expect(screen.queryByRole('dialog')).toBeNull()
 })
 
 it('links logged-in visitors to their account instead', () => {

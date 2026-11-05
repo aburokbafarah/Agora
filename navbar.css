@@ -48,7 +48,8 @@
   gap: 8px;
 }
 
-.site-navbar .nav-cta {
+.site-navbar .nav-cta,
+.get-started-panel .nav-cta {
   display: inline-flex;
   height: 40px;
   align-items: center;
@@ -64,7 +65,8 @@
   white-space: nowrap;
 }
 
-.site-navbar .nav-cta:hover {
+.site-navbar .nav-cta:hover,
+.get-started-panel .nav-cta:hover {
   background: #f5f1ea;
 }
 
@@ -89,6 +91,108 @@
 .site-navbar a:focus-visible,
 .site-navbar button:focus-visible {
   /* !important: workspace.css sets a brown :focus-visible ring with !important, too faint on the dark bar. */
+  outline: 2px solid #fff !important;
+  outline-offset: 2px;
+}
+
+/* Get started panel (rendered by the MUI Dialog, outside .site-navbar) */
+.MuiDialog-paper.get-started-panel {
+  display: flex;
+  flex-direction: column;
+  background: #1a1714;
+  color: #fff;
+}
+
+.get-started-bar,
+.get-started-start,
+.get-started-links {
+  display: flex;
+  align-items: center;
+}
+
+.get-started-bar {
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px 32px;
+}
+
+.get-started-start,
+.get-started-links {
+  gap: 20px;
+}
+
+.get-started-label {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  white-space: nowrap;
+}
+
+button.get-started-label {
+  cursor: pointer;
+}
+
+button.get-started-label:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.get-started-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 32px 32px 64px;
+}
+
+.get-started-body h2 {
+  max-width: 900px;
+  margin: 0;
+  font-size: clamp(2.5rem, 7vw, 6rem);
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.get-started-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 40px;
+}
+
+.get-started-panel .nav-cta,
+.get-started-secondary {
+  height: 48px;
+  min-width: 160px;
+  justify-content: center;
+}
+
+.get-started-secondary {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 18px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 0;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.get-started-secondary:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.get-started-panel button:focus-visible {
   outline: 2px solid #fff !important;
   outline-offset: 2px;
 }
@@ -192,5 +296,22 @@
 
   .navbar-inner {
     padding: 0 10px 0 14px;
+  }
+
+  .get-started-bar {
+    padding: 16px;
+  }
+
+  .get-started-start,
+  .get-started-links {
+    gap: 12px;
+  }
+
+  .get-started-body {
+    padding: 24px 16px 40px;
+  }
+
+  .get-started-choices button {
+    flex: 1 1 100%;
   }
 }
