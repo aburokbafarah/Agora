@@ -44,7 +44,11 @@ class Database:
                 yield c
             # Commit happens only if SQL AND route logic succeeded.
         finally:
-            if c is not None:
+            if c is not None and self.settings.database_url:
+                # Serverless: idle/frozen Vercel instances would otherwise each hold
+                # sessions against agora_backend's connection limit. Never reuse.
+                c.close();c=None
+            elif c is not None:
                 try:
                     c.rollback();c.autocommit=True;c.execute('DISCARD ALL');c.autocommit=False
                 except Exception:c.close();c=None
