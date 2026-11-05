@@ -118,3 +118,7 @@ Actual checks: on a throwaway local PostgreSQL 17 restore, admin publishes to co
 ## Vercel API live; serverless connection exhaustion fixed in code — 2026-11-04
 
 Farah's deployment of main (c9d4b27, requirements inlined in root requirements.txt) now serves the API: live /api/v1/health 200, /ready {"database":"ready","authentication":"configured"}, /issues returns the published housing issue. Under parallel requests (home page; 24 concurrent probes) most calls returned 503 database_unavailable; the cause, confirmed, was `FATAL: too many connections for role "agora_backend"`: each Vercel instance kept up to 2 pooled sessions open while idle/frozen, exceeding the role's CONNECTION LIMIT 6. Fix in [backend/db.py](../../backend/db.py): in hosted mode (AGORA_DATABASE_URL set) every connection is closed after its transaction and never reused; local mode keeps the DISCARD ALL reuse. Provisioning script limit raised 6 → 12; the live role limit is raised and stuck sessions ended by a one-time operator step run by Zelalem. Pending: commit/redeploy, then re-run the concurrency probe. No commit/push by the assistant.
+
+## Homepage redesign merged — 2026-11-05
+
+PR #5 merged to main as 16c6292, including the sync with a7beb20. On the merged code, build, typecheck and oxlint exit 0 and 63 frontend tests pass; backend and public browser tests were not run. No Vercel deployment was recorded for this commit, so deployment is unconfirmed.

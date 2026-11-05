@@ -115,3 +115,8 @@ Actual checks: on a throwaway local PostgreSQL 17 restore, admin publishes to co
 ## Homepage branch synced with main — 2026-11-05
 
 Merged origin/main (a7beb20, administrator issue publishing) into feat/homepage-hero-navbar. Only team-handoff files conflicted; both sides' entries were kept, so the homepage entries appear above the 2026-11-03 administrator entries. Actual checks on the merged code: build, typecheck and oxlint exit 0; 63 frontend tests pass (10 files). Backend tests and tests/browser/public.spec.ts were not run. The redesign is not yet on main or deployed.
+
+
+## Homepage redesign merged to main; deployment not confirmed — 2026-11-05
+
+PR #5 merged to main as 16c6292 at 2026-11-05T18:27:32Z. The redesign is on main but is not confirmed deployed. GitHub recorded no Vercel deployment or check for the PR branch or for 16c6292; the latest recorded Production deployment is still a7beb20 from 2026-11-04. The cause is unknown: the Vercel CLI is not installed here and the Vercel connector is not authorized. The live site was not inspected because the deployment URLs redirect to Vercel login. Next step: check the Vercel dashboard and redeploy main if needed, then verify the homepage, video and sign-in on the real site.
