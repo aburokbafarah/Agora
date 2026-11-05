@@ -6,7 +6,7 @@
   left: 12px;
   height: 64px;
   border-radius: 10px;
-  background: rgba(26, 23, 20, 0.45);
+  background: rgba(26, 23, 20, 0.3);
   color: #fff;
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
@@ -14,7 +14,7 @@
 }
 
 .site-navbar.is-solid {
-  background: rgba(26, 23, 20, 0.92);
+  background: rgba(26, 23, 20, 0.72);
 }
 
 #root {
