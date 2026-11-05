@@ -97,3 +97,7 @@ Branch feat/homepage-hero-navbar (not merged, not pushed, not deployed). [HomeHe
 Local sign-in was disabled because no .env or .env.local exists; src/auth/provider.ts turns auth off when values are missing. Added [.env.local.example](../../.env.local.example) and a .gitignore exception. Confirmed with placeholder values on a throwaway dev server that the forms return.
 
 Actual checks: build, typecheck and oxlint pass (0 errors, 10 existing warnings); 63 frontend tests pass; 61 real-browser checks pass at 1440, 390 and 320px with the real video. Not run: tests/browser/public.spec.ts (backend and PostgreSQL down). Real sign-in was not exercised. Known visual limits: the globe position differs between 3s and 5s, so the loop visibly snaps, and portrait phones crop the baked-in text.
+
+## Navbar color lightened — 2026-11-05
+
+Branch feat/homepage-hero-navbar (not merged, not pushed, not deployed). Lowered the opacity of the existing navbar color in [navbar.css](../../navbar.css): 0.45 to 0.3 over the hero, 0.92 to 0.72 in the solid state. No new color. Build, typecheck, oxlint and 63 frontend tests pass; screenshots checked at 1440 and 390px. tests/browser/public.spec.ts not run.

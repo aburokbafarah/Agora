@@ -89,3 +89,10 @@ Branch feat/homepage-hero-navbar (not merged, not pushed, not deployed). [HomeHe
 Local sign-in was disabled because no .env or .env.local exists; src/auth/provider.ts turns auth off when values are missing. Added [.env.local.example](../../.env.local.example) and a .gitignore exception. Confirmed with placeholder values on a throwaway dev server that the forms return.
 
 Actual checks: build, typecheck and oxlint pass (0 errors, 10 existing warnings); 63 frontend tests pass; 61 real-browser checks pass at 1440, 390 and 320px with the real video. Not run: tests/browser/public.spec.ts (backend and PostgreSQL down). Real sign-in was not exercised. Known visual limits: the globe position differs between 3s and 5s, so the loop visibly snaps, and portrait phones crop the baked-in text.
+
+
+## Navbar color lightened — 2026-11-05
+
+Branch feat/homepage-hero-navbar (not merged, not pushed, not deployed). [navbar.css](../../navbar.css) keeps the same rgb(26, 23, 20) with white text, at lower opacity: 0.3 over the hero and 0.72 in the solid state. The Get started panel is unchanged.
+
+Actual checks: build, typecheck and oxlint exit 0; 63 frontend tests pass (10 files). Screenshots taken at 1440 and 390px against Vite with no backend. Computed white-text contrast in the solid state is 7.52:1 on the page background and 7.08:1 on white. Over the hero, the lowest contrast sampled behind the bar was 12.86:1 (hero.mp4 sampled every 0.5s, 10 frames, 1440x900 crop only). A brighter replacement video could fall as low as 1.95:1 on pure white, against 2.93:1 before this change. Not run: tests/browser/public.spec.ts (needs the local backend and PostgreSQL).
