@@ -7,12 +7,12 @@ import Home from '../../src/pages/Home'
 
 const motionPreference = (reduce: boolean) => vi.stubGlobal('matchMedia', () => ({ matches: reduce, addEventListener: vi.fn(), removeEventListener: vi.fn() }))
 
-it('shows the headline and subline over a muted looping video with its poster', () => {
+it('plays a muted video once with its poster, keeping the headline for screen readers only', () => {
   const { container } = render(<HomeHero />)
-  expect(screen.getByRole('heading', { level: 1, name: 'Be the change you want to see.' })).toBeInTheDocument()
-  expect(screen.getByText(/connects local problems across the United States/)).toBeInTheDocument()
+  expect(screen.getByRole('heading', { level: 1, name: 'Be the change you want to see.' })).toHaveClass('visually-hidden')
+  expect(screen.queryByText(/connects local problems across the United States/)).toBeNull()
   const video = container.querySelector('video') as HTMLVideoElement
-  expect(video.muted).toBe(true); expect(video).toHaveAttribute('loop'); expect(video).toHaveAttribute('playsinline')
+  expect(video.muted).toBe(true); expect(video).not.toHaveAttribute('loop'); expect(video).toHaveAttribute('playsinline')
   expect(video).toHaveAttribute('poster', '/videos/hero-poster.jpg')
   expect(video.querySelector('source')).toHaveAttribute('src', '/videos/hero.mp4')
 })
@@ -38,6 +38,36 @@ it('pauses and resumes the video from the corner button', async () => {
   await userEvent.click(await screen.findByRole('button', { name: 'Play background video' }))
   expect(video.play).toHaveBeenCalledOnce()
   expect(await screen.findByRole('button', { name: 'Pause background video' })).toBeInTheDocument()
+})
+
+const endedVideo = (duration: number) => {
+  motionPreference(false)
+  const { container } = render(<HomeHero />)
+  const video = container.querySelector('video') as HTMLVideoElement
+  vi.spyOn(video, 'duration', 'get').mockReturnValue(duration)
+  vi.spyOn(video, 'play').mockResolvedValue()
+  return video
+}
+
+it('jumps back to the final two seconds when the video ends', () => {
+  const video = endedVideo(5)
+  video.dispatchEvent(new Event('ended'))
+  expect(video.currentTime).toBe(3); expect(video.play).toHaveBeenCalledOnce()
+})
+
+it.each([[1.5], [2], [Number.NaN]])('restarts from zero when duration is %s', duration => {
+  const video = endedVideo(duration)
+  video.currentTime = 1
+  video.dispatchEvent(new Event('ended'))
+  expect(video.currentTime).toBe(0); expect(video.play).toHaveBeenCalledOnce()
+})
+
+it('does not flash Play at the loop point, when browsers fire pause just before ended', async () => {
+  const video = endedVideo(5)
+  vi.spyOn(video, 'ended', 'get').mockReturnValue(true)
+  video.dispatchEvent(new Event('pause'))
+  await new Promise(resolve => setTimeout(resolve))
+  expect(screen.getByRole('button', { name: 'Pause background video' })).toBeInTheDocument()
 })
 
 it('shows Play when the browser blocks autoplay', async () => {
