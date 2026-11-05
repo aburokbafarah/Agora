@@ -88,7 +88,8 @@
 
 .site-navbar a:focus-visible,
 .site-navbar button:focus-visible {
-  outline: 2px solid #fff;
+  /* !important: workspace.css sets a brown :focus-visible ring with !important, too faint on the dark bar. */
+  outline: 2px solid #fff !important;
   outline-offset: 2px;
 }
 

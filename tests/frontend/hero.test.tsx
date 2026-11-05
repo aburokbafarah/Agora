@@ -40,6 +40,24 @@ it('pauses and resumes the video from the corner button', async () => {
   expect(await screen.findByRole('button', { name: 'Pause background video' })).toBeInTheDocument()
 })
 
+it('shows Play when the browser blocks autoplay', async () => {
+  motionPreference(false)
+  const { container } = render(<HomeHero />)
+  const video = container.querySelector('video') as HTMLVideoElement
+  vi.spyOn(video, 'paused', 'get').mockReturnValue(true)
+  video.dispatchEvent(new Event('canplay'))
+  expect(await screen.findByRole('button', { name: 'Play background video' })).toBeInTheDocument()
+})
+
+it('takes the pause button out of the tab order once the panel covers the hero', async () => {
+  motionPreference(false); vi.stubGlobal('scrollY', 0)
+  render(<HomeHero />)
+  expect(screen.getByRole('button')).not.toHaveAttribute('tabindex')
+  vi.stubGlobal('scrollY', window.innerHeight)
+  window.dispatchEvent(new Event('scroll'))
+  await vi.waitFor(() => expect(screen.getByRole('button')).toHaveAttribute('tabindex', '-1'))
+})
+
 it('keeps the search, about button and links in the panel, in order, after the hero', () => {
   const { container } = render(<MemoryRouter><Home /></MemoryRouter>)
   const panel = container.querySelector('.home-panel') as HTMLElement
