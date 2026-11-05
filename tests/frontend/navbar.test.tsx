@@ -1,6 +1,6 @@
-import { act, render, screen, waitFor, within } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { MemoryRouter, useNavigate } from 'react-router-dom'
+import { Link, MemoryRouter } from 'react-router-dom'
 import { beforeEach, expect, it, vi } from 'vitest'
 import Navbar from '../../src/Navbar'
 
@@ -35,11 +35,9 @@ it('closes the panel with the X button and with Escape', async () => {
 })
 
 it('closes the panel when the route changes, as with the browser Back button', async () => {
-  let navigate = (_path: string) => {}
-  const Grab = () => { navigate = useNavigate(); return null }
-  render(<MemoryRouter><Navbar onOpenAuth={vi.fn()} /><Grab /></MemoryRouter>)
+  render(<MemoryRouter><Navbar onOpenAuth={vi.fn()} /><Link to="/issues">Elsewhere</Link></MemoryRouter>)
   await openPanel()
-  act(() => navigate('/issues'))
+  fireEvent.click(screen.getByText('Elsewhere'))
   await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
 })
 
