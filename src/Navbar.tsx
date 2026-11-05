@@ -52,7 +52,9 @@ export default function Navbar({ onOpenAuth }: NavbarProps) {
   const pastHero = useSyncExternalStore(subscribeToViewport, isPastHero)
   const solid = pathname !== '/' || pastHero
   const [panelOpen, setPanelOpen] = useState(false)
-  if (auth.session && panelOpen) setPanelOpen(false)
+  const [panelPath, setPanelPath] = useState(pathname)
+  if (panelPath !== pathname) setPanelPath(pathname)
+  if (panelOpen && (auth.session || panelPath !== pathname)) setPanelOpen(false)
 
   const closeMobile = () => setMobileOpen(false)
 
