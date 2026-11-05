@@ -7,7 +7,7 @@ Agora is a civic participation site built as one React app with client-side rout
 ```text
 index.html                 React app entry point
 navbar.css                 Shared navbar styles
-public/navbar-scroll.js    Shared navbar scroll behavior
+public/videos/             Homepage hero video and poster (see its README)
 vercel.json                App-route fallback
 src/
   App.tsx                  App shell and route table
@@ -28,7 +28,8 @@ vite.config.ts             Vite configuration
 - App pages: add a file in `src/pages/` and its route in `src/App.tsx`
 - Home page content: `src/pages/Home.tsx`
 - Development Plan content: `src/pages/DevPlan.tsx`
-- Navbar: `src/Navbar.tsx`; styles: `navbar.css`; scroll behavior: `public/navbar-scroll.js`
+- Navbar and its scroll behavior: `src/Navbar.tsx`; styles: `navbar.css`
+- Homepage hero: `src/components/HomeHero.tsx`; video files: `public/videos/`
 - Colors and fonts: `src/theme.ts`
 - Page styles: `src/index.css`
 - Login and sign-up: `src/components/auth/`

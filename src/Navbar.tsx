@@ -1,6 +1,8 @@
 import { useAuth } from './auth/AuthContext'
+import MenuIcon from '@mui/icons-material/Menu'
+import SearchIcon from '@mui/icons-material/Search'
 import { Drawer } from '@mui/material'
-import { useState } from 'react'
+import { useState, useSyncExternalStore } from 'react'
 import { Link as RouterLink, useLocation } from 'react-router-dom'
 
 type NavbarProps = {
@@ -13,6 +15,18 @@ const navItems = [
   { label: 'Community facts', path: '/evidence' },
   { label: 'Development Plan', path: '/devplan' },
 ]
+
+// The bar turns solid once the rising panel reaches it (its bottom edge is under this offset).
+const NAVBAR_CLEARANCE = 88
+function subscribeToViewport(onChange: () => void) {
+  window.addEventListener('scroll', onChange, { passive: true })
+  window.addEventListener('resize', onChange)
+  return () => {
+    window.removeEventListener('scroll', onChange)
+    window.removeEventListener('resize', onChange)
+  }
+}
+const isPastHero = () => window.scrollY >= window.innerHeight - NAVBAR_CLEARANCE
 
 function PageLink({
   item,
@@ -34,36 +48,24 @@ export default function Navbar({ onOpenAuth }: NavbarProps) {
   const auth = useAuth()
   const [mobileOpen, setMobileOpen] = useState(false)
   const { pathname } = useLocation()
+  const pastHero = useSyncExternalStore(subscribeToViewport, isPastHero)
+  const solid = pathname !== '/' || pastHero
 
   const closeMobile = () => setMobileOpen(false)
 
   return (
     <>
-      <nav className="site-navbar" aria-label="Main navigation">
+      <nav className={`site-navbar${solid ? ' is-solid' : ''}`} aria-label="Main navigation">
         <div className="navbar-inner">
-          <RouterLink className="brand" to="/">
-            <span className="brand-mark" aria-hidden="true">A</span>
-            <span className="brand-name">Agora</span>
-          </RouterLink>
-
-          <div className="nav-links">
-            {navItems.map((item) => (
-              <PageLink key={item.path} item={item} active={pathname === item.path} />
-            ))}
-          </div>
+          <RouterLink className="brand" to="/">Agora</RouterLink>
 
           <div className="nav-actions">
-            {auth.session ? <><RouterLink className="auth-button auth-login" to="/account">My account</RouterLink><button className="auth-button auth-signup" type="button" onClick={() => void auth.logout()}>Log out</button></> : <><button className="auth-button auth-login" type="button" onClick={() => onOpenAuth('login')}>Log In</button><button className="auth-button auth-signup" type="button" onClick={() => onOpenAuth('signup')}>Sign Up</button></>}
+            {auth.session
+              ? <RouterLink className="nav-cta" to="/account">My account</RouterLink>
+              : <button className="nav-cta" type="button" onClick={() => onOpenAuth('login')}>Get started</button>}
+            <RouterLink className="nav-icon-button" to="/issues" aria-label="Issue search"><SearchIcon fontSize="small" /></RouterLink>
+            <button className="nav-icon-button" type="button" aria-label="Open navigation" onClick={() => setMobileOpen(true)}><MenuIcon fontSize="small" /></button>
           </div>
-
-          <button
-            className="mobile-menu-toggle"
-            type="button"
-            aria-label="Open navigation"
-            onClick={() => setMobileOpen(true)}
-          >
-            <span></span><span></span><span></span>
-          </button>
         </div>
       </nav>
 
@@ -88,7 +90,7 @@ export default function Navbar({ onOpenAuth }: NavbarProps) {
             ))}
           </div>
           <div className="mobile-actions">
-            {auth.session ? <><RouterLink to="/account" onClick={closeMobile}>My account</RouterLink><button className="auth-button auth-signup" type="button" onClick={() => { closeMobile(); void auth.logout() }}>Log out</button></> : <><button className="auth-button auth-login" type="button" onClick={() => { closeMobile(); onOpenAuth('login') }}>Log In</button><button className="auth-button auth-signup" type="button" onClick={() => { closeMobile(); onOpenAuth('signup') }}>Sign Up</button></>}
+            {auth.session ? <><RouterLink className="nav-link" to="/account" onClick={closeMobile}>My account</RouterLink><button className="auth-button auth-signup" type="button" onClick={() => { closeMobile(); void auth.logout() }}>Log out</button></> : <><button className="auth-button auth-login" type="button" onClick={() => { closeMobile(); onOpenAuth('login') }}>Log In</button><button className="auth-button auth-signup" type="button" onClick={() => { closeMobile(); onOpenAuth('signup') }}>Sign Up</button></>}
           </div>
         </div>
       </Drawer>
