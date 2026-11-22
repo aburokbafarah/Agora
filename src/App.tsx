@@ -12,6 +12,7 @@ import IssuesPage from './pages/Issues'
 import IssueDetailPage from './pages/IssueDetail'
 import AccountPage from './pages/Account'
 import './workspace.css'
+import PersonalizedForYou from './pages/PersonalizedForYou'
 
 function App() {
   const requestedMode = new URLSearchParams(window.location.search).get('auth')
@@ -34,6 +35,7 @@ function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/evidence" element={<EvidencePage />} />
+          <Route path="/for-you" element={<PersonalizedForYou />} />
           <Route path="/issues" element={<IssuesPage />} />
           <Route path="/issues/:issueId" element={<IssueDetailPage />} />
           <Route path="/account" element={<AccountPage />} />

@@ -7,6 +7,6 @@ it('explains the journey and offers a labelled issue search with honest availabi
   expect(screen.getByLabelText('What matters to you?')).toHaveAttribute('name', 'q')
   expect(screen.getByRole('button', { name: 'Find an issue' })).toHaveAttribute('type', 'submit')
   expect(screen.getByRole('heading', { name: 'Join the conversation' })).toBeInTheDocument()
-  expect(screen.getByText(/sign-in is not ready/)).toBeInTheDocument()
-  expect(screen.getByText(/recording participation are planned next steps/)).toBeInTheDocument()
+  expect(screen.getByText(/read published issues and explore public evidence without an account/i)).toBeInTheDocument()
+  expect(screen.getByRole('link', { name: 'Find insights and local resources' })).toHaveAttribute('href', '/for-you')
 })

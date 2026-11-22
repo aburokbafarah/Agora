@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import { AuthProvider, useAuth } from '../../src/auth/AuthContext'
 import AccountPage from '../../src/pages/Account'
+import PersonalizedForYou from '../../src/pages/PersonalizedForYou'
 import { api, ApiError } from '../../src/api/client'
 import { deferred, session } from './fixtures'
 import type { Session } from '@supabase/supabase-js'
@@ -48,6 +49,30 @@ describe('SDK session and profile isolation (mock provider, real React context)'
     render(<AuthProvider><MemoryRouter><AccountPage /></MemoryRouter></AuthProvider>); await act(async () => driver.listener?.('SIGNED_IN', session('A', 'token-A')))
     await userEvent.type(await screen.findByLabelText('Username'), 'new_user'); await userEvent.type(screen.getByLabelText('Public display name'), 'New user'); await userEvent.click(screen.getByRole('button', { name: 'Create my profile' }))
     await screen.findByRole('heading', { name: 'New user' }); expect(provision).toHaveBeenCalledWith('new_user', 'New user', expect.objectContaining({ token: 'token-A' }))
+  })
+  it('saves multiple account interests and isolates analytics and choices when switching accounts', async () => {
+    vi.spyOn(api, 'me').mockResolvedValue(profile('Test account'))
+    vi.spyOn(api, 'geographies').mockResolvedValue({ items: [], next: null })
+    const request = vi.spyOn(api, 'request').mockImplementation(async (path, access, method, body) => {
+      if (path === '/me/preferences') {
+        if (method === 'PUT') return body as never
+        return { area: null, topics: access?.token === 'token-A' ? ['housing'] : ['road_safety'] } as never
+      }
+      return { items: [] } as never
+    })
+    render(<AuthProvider><MemoryRouter><PersonalizedForYou /></MemoryRouter></AuthProvider>)
+    await act(async () => driver.listener?.('SIGNED_IN', session('A', 'token-A')))
+    expect(await screen.findByRole('checkbox', { name: 'Housing' })).toBeChecked()
+    await userEvent.click(screen.getByRole('checkbox', { name: 'Mental health' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Save preferences' }))
+    expect(await screen.findByText('Preferences saved.')).toBeInTheDocument()
+    expect(request).toHaveBeenCalledWith('/me/preferences', expect.objectContaining({ token: 'token-A' }), 'PUT', { area: null, topics: ['housing', 'health'] })
+    expect(screen.getByRole('link', { name: /SAMHSA/ })).toBeInTheDocument()
+    await act(async () => driver.listener?.('SIGNED_IN', session('B', 'token-B')))
+    expect(await screen.findByRole('checkbox', { name: 'Road safety' })).toBeChecked()
+    expect(screen.getByRole('checkbox', { name: 'Mental health' })).not.toBeChecked()
+    expect(screen.queryByRole('link', { name: /SAMHSA/ })).not.toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /INDOT/ })).toBeInTheDocument()
   })
   it('clears identity on current-token 401 and preserves the expiry explanation', async () => {
     vi.spyOn(api, 'me').mockRejectedValue(new ApiError(401, 'invalid_token'))

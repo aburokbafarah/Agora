@@ -43,7 +43,7 @@ export default function Home() {
       <section className="workspace home-journey" aria-labelledby="journey-title">
         <TopicLinks /><h2 id="journey-title">How Agora helps you take part</h2>
         <ol className="journey-steps"><li><h3>Find an issue</h3><p>Search for a concern you care about. Read where it affects people and why it matters.</p></li><li><h3>Understand the facts</h3><p>Read public estimates, their sources and their limits. You do not need to know database or statistics terms to start.</p></li><li><h3>Join the conversation</h3><p>On a published issue, sign in and set up your profile to ask a question or share your perspective. You can edit or delete your own comments.</p></li></ol>
-        <aside className="notice"><h3>What you can do today</h3><p>Explore public information for Indiana, starting with St. Joseph County. Community issues are still being prepared, and sign-in is not ready for this local demo. You can browse without an account.</p><p>Finding reviewed organizations, joining activities and recording participation are planned next steps; they are not available yet.</p></aside>
+        <aside className="notice"><h3>Start in St. Joseph County</h3><p>Read published issues and explore public evidence without an account. Sign in to save the interests and places you care about.</p><Link to="/for-you">Find insights and local resources</Link></aside>
       </section>
       </div>
       <section
@@ -62,9 +62,9 @@ export default function Home() {
             <h2 id="about-title">A civic platform built for public participation.</h2>
           </div>
           <div className="about-copy">
-            <p>Discover civic issues, inspect traceable public evidence, find reviewed actions and record genuine participation.</p>
+            <p>Discover civic issues, follow the evidence, and find local ways to act.</p>
             <p>The goal is to provide a shared civic space where people can learn, discuss, and act on issues that affect their communities and the wider world.</p>
-            <p>Indiana is our comparison context and St. Joseph County is the local pilot. Evidence browsing is available now; genuine reviewed issues and actions depend on accountable community input.</p>
+            <p>Our Indiana coverage starts with St. Joseph County. Every published issue links to evidence you can check, and local resources link back to their providers.</p>
           </div>
         </div>
       </section>

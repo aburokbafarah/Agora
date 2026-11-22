@@ -3,3 +3,19 @@
 .selected-indicator{white-space:normal;overflow-wrap:anywhere;line-height:1.6;margin:18px 0 10px}
 .home-intro{max-width:650px;line-height:1.7;margin:20px auto}.home-search{max-width:650px;margin:24px auto;text-align:left}.home-search label{display:block;font-weight:700;margin-bottom:10px}.home-search>div{display:flex;gap:10px}.home-search input{flex:1;min-width:0;padding:14px;border:1px solid #897e71;border-radius:10px;font:inherit}.journey-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;padding-left:24px;line-height:1.7}.home-journey h2{font-size:2rem}.home-journey .notice{margin-top:28px}.home-search input:focus-visible{outline:3px solid #94652f;outline-offset:3px}@media(max-width:700px){.journey-steps{grid-template-columns:1fr;gap:8px}.home-search>div{flex-direction:column}.home-intro,.home-search{width:100%}}
 .issue-search-field{flex:1;min-width:0;text-align:left}.issue-search-field input{box-sizing:border-box;width:100%}.home-search{width:min(650px,100%)}.home-search>div{align-items:flex-start}.home-search button{flex-shrink:0;margin-top:30px}.topic-browser{margin:28px 0}.topic-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.topic-links a{display:block;padding:18px;border:1px solid #897e71;border-radius:12px;color:inherit;font-weight:700;text-decoration:none}.topic-links span{display:block;font-weight:400;font-size:.9rem;margin-top:8px}.topic-links a:focus-visible{outline:3px solid #94652f;outline-offset:3px}@media(max-width:700px){.topic-links{grid-template-columns:repeat(2,minmax(0,1fr))}.home-search button{margin-top:0}}
+
+.area-percentile { display: block; width: min(100%, 32rem); height: 1.25rem; }
+.topic-choices { display: flex; flex-wrap: wrap; gap: 12px 20px; margin: 0; padding: 12px; border: 1px solid #d7cec0; border-radius: 9px; }
+.workspace .topic-choices label { flex-direction: row; align-items: center; }
+.workspace .topic-choices input { width: auto; }
+
+.insight-panel { background: #12332f; color: #f4fbf7; margin: 24px 0; padding: clamp(18px, 4vw, 36px); border-radius: 20px; }
+.insight-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 14px; margin: 18px 0; }
+.insight-card { background: #f5faf6; color: #17342f; border-radius: 14px; padding: 18px; }
+.insight-card a { color: #174f46; }
+.insight-card meter { width: 100%; display: block; }
+.insight-score { font-size: 2rem; font-weight: 750; margin: 10px 0 0; }
+.insight-score span, .insight-score small { font-size: .9rem; font-weight: 650; }
+.insight-card h4 { margin: 20px 0 6px; font-size: .97rem; }
+.insight-card h4 + p { margin-top: 6px; }
+.insight-rank { margin: 2px 0 10px; font-size: .87rem; font-weight: 650; }

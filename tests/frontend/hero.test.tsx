@@ -93,7 +93,7 @@ it('keeps the search, about button and links in the panel, in order, after the h
   const panel = container.querySelector('.home-panel') as HTMLElement
   expect(container.querySelector('.home-hero')?.nextElementSibling).toBe(panel)
   const text = panel.textContent ?? ''
-  const order = ['What matters to you?', 'Find an issue', 'About Agora', 'Explore community facts', 'Find community issues', 'Not sure what to search for?', 'How Agora helps you take part', 'What you can do today'].map(label => text.indexOf(label))
+  const order = ['What matters to you?', 'Find an issue', 'About Agora', 'Explore community facts', 'Find community issues', 'Not sure what to search for?', 'How Agora helps you take part', 'Start in St. Joseph County'].map(label => text.indexOf(label))
   expect(order.every(index => index >= 0)).toBe(true)
   expect(order).toEqual([...order].sort((a, b) => a - b))
   expect(panel.querySelector('form')).toHaveAttribute('action', '/issues')
