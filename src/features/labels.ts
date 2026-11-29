@@ -1,3 +1,5 @@
+import { indianaCounties } from './indianaCounties'
+
 // Presentation of reviewed source codes, not new indicators or transformed values.
 export function indicatorLabel(i: { code: string; label: string }) {
   const labels: Record<string, string> = {
@@ -12,6 +14,23 @@ export function geographyLabel(geoid: string) {
   if (geoid === '18141' || geoid === 'geo:2020:county:18141') return 'St. Joseph County · 18141 (pilot)'
   if (/^18\d{9}$/.test(geoid)) { const tract = geoid.slice(-6); return `Census tract ${tract.slice(0, 4).replace(/^0+(?=\d)/, '')}.${tract.slice(4)} · ${geoid}` }
   return geoid
+}
+
+export function areaPickerLabel(geoid: string) {
+  if (!/^18[0-9]{9}$/.test(geoid)) return indianaCounties[geoid] ?? geographyLabel(geoid)
+  return 'Area ' + Number(geoid.slice(-6, -2)) + '.' + geoid.slice(-2)
+}
+
+export function focusAreaLabel(geoid: string) {
+  if (/^18141[0-9]{6}$/.test(geoid)) return 'the part of St. Joseph County you selected'
+  if (geoid === '18141') return 'St. Joseph County'
+  return geoid.length === 11 ? 'the local area you selected' : 'the Indiana county you selected'
+}
+
+export function focusAreaMap(geoid: string) {
+  if (/^18[0-9]{9}$/.test(geoid)) return 'https://censusreporter.org/profiles/14000US' + geoid + '/'
+  if (/^18[0-9]{3}$/.test(geoid)) return 'https://censusreporter.org/profiles/05000US' + geoid + '/'
+  return undefined
 }
 
 export const qualityLabel = (quality: string) => quality === 'exact' ? 'Source point estimate' : quality.replaceAll('_', ' ')

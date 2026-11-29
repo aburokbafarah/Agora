@@ -7,7 +7,7 @@ import { AreaComparison } from '../features/AreaComparison'
 import type { Result } from '../features/AreaComparison'
 import { ProfileInsights } from '../features/ProfileInsights'
 import { NextSteps } from '../features/NextSteps'
-import { geographyLabel, safeSource, topicLabels } from '../features/labels'
+import { areaPickerLabel, focusAreaLabel, focusAreaMap, safeSource, topicLabels } from '../features/labels'
 import type { Topic } from '../features/labels'
 import ForYou from './ForYou'
 import type { Ranked } from './ForYou'
@@ -139,14 +139,18 @@ function AreaPicker({ area, onChange, disabled }: { area: string | null; onChang
     {error && <p role="alert">{error} <button type="button" onClick={() => { setError(''); setRetry(n => n + 1) }}>Retry area lookup</button></p>}
     <label>Focus county<select value={county} disabled={disabled} onChange={e => onChange(e.target.value || null)}>
       <option value="">No focus area</option>
-      {county && !counties.some(value => value.geoid === county) && <option value={county}>{geographyLabel(county)}</option>}
-      {counties.map(value => <option key={value.geography_id} value={value.geoid}>{geographyLabel(value.geoid)}</option>)}
+      {county && !counties.some(value => value.geoid === county) && <option value={county}>{areaPickerLabel(county)}</option>}
+      {counties.map(value => <option key={value.geography_id} value={value.geoid}>{areaPickerLabel(value.geoid)}</option>)}
     </select></label>
-    {county && <label>Census tract (optional)<select value={area ?? county} disabled={disabled} onChange={e => onChange(e.target.value)}>
-      <option value={county}>Whole county</option>
-      {area !== county && area && !options.some(value => value.geoid === area) && <option value={area}>{geographyLabel(area)}</option>}
-      {options.map(value => <option key={value.geography_id} value={value.geoid}>{geographyLabel(value.geoid)}</option>)}
-    </select></label>}
+    {county && <>
+      <label>Smaller area (optional)<select value={area ?? county} disabled={disabled} onChange={e => onChange(e.target.value)}>
+        <option value={county}>Whole county</option>
+        {area !== county && area && !options.some(value => value.geoid === area) && <option value={area}>{areaPickerLabel(area)}</option>}
+        {options.map(value => <option key={value.geography_id} value={value.geoid}>{areaPickerLabel(value.geoid)}</option>)}
+      </select></label>
+      <p className="fine-print">The Census divides counties into smaller areas called census tracts. Choose the whole county if you’re unsure. <a href="https://geocoding.geo.census.gov/geocoder/geographies/address?form" referrerPolicy="no-referrer">Find your area by address</a> and match the tract number from the result to the area number here. A ZIP code may cover more than one area.</p>
+    </>}
+    {area && focusAreaMap(area) && <p className="fine-print"><a href={focusAreaMap(area)} referrerPolicy="no-referrer">See the selected area on a map</a></p>}
   </>
 }
 
@@ -167,18 +171,17 @@ function SavedResults({ token, preferences, issue }: { token: string; preference
   return <>
     <section>
       <h2>Recommended issues</h2>
-      <p>One match against any saved topic adds 6 points. Issue scope adds 3 and exact linked evidence for your area adds 2. Ties follow issue ID order.</p>
+      <p>Find issues tied to what you follow and the place you selected.</p>
+      <details><summary>How Agora orders these issues</summary><p>Matching an interest adds 6 points, covering your area adds 3, and linking evidence from your area adds 2. Ties follow issue ID order.</p></details>
       {rankingError ? <p role="alert">{rankingError} <button onClick={() => { setRankingError(''); setRetry(n => n + 1) }}>Retry recommendations</button></p> : !items && <p role="status">Loading recommendations…</p>}
       {items?.length === 0 && <p>No published issues with traceable evidence are available. <Link to="/evidence">Browse public evidence</Link>.</p>}
       <div className="record-grid">{items?.map(item => <article className="record-card" key={item.issue_id}>
         <h3><Link to={'/issues/' + encodeURIComponent(item.issue_id)}>{item.title}</Link></h3>
-        <p>Score {item.score} / 11. {[
-          item.topic_match && 'Matches a saved topic',
-          item.area_match && 'Covers your focus area',
-          item.evidence_match && 'Has exact evidence for your focus area',
-        ].filter(Boolean).join(' · ') || 'Published with traceable evidence'}</p>
-        {item.support.map(source => <p key={source.evidence_id}>{source.rationale} <a href={safeSource(source.source_url)}>Source</a></p>)}
-        <Link to={'/for-you?' + new URLSearchParams({ issue: item.issue_id }) + '#area-comparison'}>Compare this issue in your area</Link>
+        <p>{item.topic_match ? 'This issue matches an interest you follow.' : 'This issue has published evidence you can explore.'}
+          {item.area_match && preferences.area && <> It covers {focusAreaLabel(preferences.area)}.</>}
+          {item.evidence_match && ' It includes evidence from your focus area.'}</p>
+        {item.support.map(source => <p key={source.evidence_id}>{source.rationale} <a href={safeSource(source.source_url)}>View evidence source</a></p>)}
+        <Link to={'/issues/' + encodeURIComponent(item.issue_id)}>Read the evidence and join the discussion</Link>
       </article>)}</div>
     </section>
     <section id="area-comparison">
