@@ -16,3 +16,11 @@ export function geographyLabel(geoid: string) {
 
 export const qualityLabel = (quality: string) => quality === 'exact' ? 'Source point estimate' : quality.replaceAll('_', ' ')
 export const estimateLabel = (code: string) => ({ CrdPrv: 'Estimated share of adults (modeled crude prevalence)', acs5_estimate: 'ACS five-year survey estimate' })[code] ?? 'Source estimate'
+
+export const topicLabels = {
+  housing: 'Housing',
+  health: 'Mental health',
+  road_safety: 'Road safety',
+}
+
+export type Topic = keyof typeof topicLabels

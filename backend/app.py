@@ -2,6 +2,7 @@
 from contextlib import asynccontextmanager
 from decimal import Decimal
 import re,uuid
+from typing import Literal
 import psycopg
 from fastapi import FastAPI,HTTPException,Request,Header,Query
 from fastapi.encoders import jsonable_encoder
@@ -13,6 +14,7 @@ from backend.config import Settings
 from backend.db import Database
 from backend.auth import TokenVerifier,AuthError
 from backend import queries as Q
+from backend import personalization as P
 
 class Body(BaseModel):model_config=ConfigDict(extra='forbid',strict=True)
 class CommentBody(Body):
@@ -38,6 +40,10 @@ class ProfileBody(Body):
     def display(cls,v):
         if not v.strip() or any(ord(c)<32 for c in v):raise ValueError('Printable display name required')
         return v.strip()
+class PreferencesBody(Body):
+    area:str|None=Field(pattern=r'^18[0-9]{3}([0-9]{6})?$')
+    topics:list[Literal['housing','health','road_safety']]=Field(max_length=3)
+
 class CitationBody(Body):
     evidence_id:str=Field(min_length=1,max_length=250)
     rationale:str=Field(min_length=1,max_length=500)
@@ -116,6 +122,57 @@ def create_app(settings=None,database=None,verifier=None):
         if not value.startswith('Bearer ') or not value[7:]:raise HTTPException(401,'bearer_required')
         try:return verifier.verify(value[7:])
         except AuthError as e:raise HTTPException(503 if e.unavailable else 401,'auth_unavailable' if e.unavailable else 'invalid_token') from None
+
+    @app.get('/api/v1/for-you')
+    def for_you(topic:str=Query('',pattern='^([a-z0-9_]{2,40})?$'),area:str=Query('',pattern='^(18[0-9]{3}([0-9]{6})?)?$')):
+        with database.transaction() as c:return response(P.ranking(c,topic,area))
+    @app.get('/api/v1/relates')
+    def relates(area:str=Query(...,pattern='^18[0-9]{3}([0-9]{6})?$'),measure:str=Query('HOUSINSECU'),issue:str|None=Query(None,max_length=250)):
+        if measure not in P.MEASURES:raise HTTPException(422,'unsupported_measure')
+        with database.transaction() as c:return response(P.comparison(c,area,measure,issue))
+    @app.get('/api/v1/insights')
+    def preview_insights(area:str=Query(pattern=r'^18[0-9]{3}([0-9]{6})?$'),
+                         topic:list[Literal['housing','health','road_safety']]=Query(max_length=3)):
+        with database.transaction() as c:
+            return response(P.insights(c,area,topic))
+
+    @app.get('/api/v1/me/insights')
+    def my_insights(request:Request):
+        with database.transaction(subject(request)) as c:
+            saved=P.preferences(c)
+            return response(P.insights(c,saved['area'] or '',saved['topics']))
+
+    @app.get('/api/v1/me/preferences')
+    def preferences(request:Request):
+        with database.transaction(subject(request)) as c:
+            return response(P.preferences(c))
+
+    @app.put('/api/v1/me/preferences')
+    def save_preferences(body:PreferencesBody,request:Request):
+        with database.transaction(subject(request)) as c:
+            return response(P.save_preferences(c,body.area,body.topics))
+
+    @app.get('/api/v1/me/recommendations')
+    def recommendations(request:Request):
+        with database.transaction(subject(request)) as c:
+            preferences=P.preferences(c)
+            return response(P.rank_topics(c,preferences['topics'],preferences['area'] or ''))
+
+    @app.get('/api/v1/me/comparison')
+    def my_comparison(request:Request,measure:str=Query('HOUSINSECU'),issue:str|None=Query(None,max_length=250),
+                      scenario:str|None=Query(None,pattern=r'^18[0-9]{3}([0-9]{6})?$')):
+        if measure not in P.MEASURES:raise HTTPException(422,'unsupported_measure')
+        with database.transaction(subject(request)) as c:
+            saved=P.preferences(c)
+            area=scenario or saved['area']
+            if not area:return response({'result':None,'reason':'Save an area to compare it with nearby areas.'})
+            return response(P.comparison(c,area,measure,issue))
+
+    @app.get('/api/v1/me/road-safety')
+    def my_road_safety(request:Request):
+        with database.transaction(subject(request)) as c:
+            area=P.preferences(c)['area']
+            return response({'items':Q.crashes(c,area[:5]) if area else []})
 
     @app.get('/api/v1/health')
     def health():return response({'status':'ok'})

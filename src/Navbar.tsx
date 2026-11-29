@@ -13,6 +13,7 @@ type NavbarProps = {
 const navItems = [
   { label: 'Home', path: '/' },
   { label: 'Community issues', path: '/issues' },
+  { label: 'For you', path: '/for-you' },
   { label: 'Community facts', path: '/evidence' },
   { label: 'Development Plan', path: '/devplan' },
 ]

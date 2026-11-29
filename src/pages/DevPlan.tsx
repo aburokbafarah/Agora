@@ -48,7 +48,7 @@ export default function DevPlan() {
               <li><strong>Government open-data portals</strong> (data.gov, state and city portals, hub.mph.in.gov, data.nd.edu): civic, legislative, health, and demographic data for local issues.</li>
               <li><strong>Kaggle and Google Dataset Search:</strong> supplementary data on political and social issues, such as voting records, public opinion surveys, and policy outcomes.</li>
             </ul>
-            <p>These datasets will populate the World Issues and Local Issues pages and serve as the sample datasets in the Data Analytics feature. User content (accounts, posted issues, comments, contributions) will be created by users through the application, and we&apos;ll have the site running early enough for real users to sign up and test it before the final demo.</p>
+            <p>These datasets will populate the World Issues and Local Issues pages and serve as the sample datasets in the Data Analytics feature. User content (accounts, posted issues, comments, contributions) will be created by users through the application, and we&apos;ll have the site running early enough for real users to sign up and use Agora before the final presentation.</p>
           </section>
 
           <section className="plan-section">
@@ -103,7 +103,7 @@ export default function DevPlan() {
                 </tbody>
               </table>
             </div>
-            <p className="all-members">All members: testing, the demo video, and the final report.</p>
+            <p className="all-members">All members contribute to quality checks, the product video, and the final report.</p>
           </section>
 
           <section className="plan-section">
@@ -116,9 +116,9 @@ export default function DevPlan() {
                   <tr><td>Fri, Oct 9</td><td>Supabase set up and schema created; wireframes done</td></tr>
                   <tr><td>Fri, Oct 23</td><td>10,000+ rows of real data loaded across 5+ tables; insert/update/delete working</td></tr>
                   <tr><td>Fri, Oct 30</td><td>Search and join queries working in the UI; advanced function plans finalized</td></tr>
-                  <tr className="deadline"><td>Wed, Nov 4</td><td>Stage 3: Initial Demo</td></tr>
+                  <tr className="deadline"><td>Wed, Nov 4</td><td>Stage 3: Initial Presentation</td></tr>
                   <tr><td>Fri, Nov 20</td><td>First working versions of both advanced functions</td></tr>
-                  <tr><td>Wed, Dec 2</td><td>Features complete, UI polished, site open for real users to test</td></tr>
+                  <tr><td>Wed, Dec 2</td><td>Features complete, UI polished, site open for community members to use</td></tr>
                   <tr className="deadline"><td>Fri, Dec 4</td><td>2-minute YouTube video recorded and linked on project page</td></tr>
                   <tr><td>Dec 7 &amp; 9</td><td>Video shown in class</td></tr>
                   <tr className="deadline"><td>Finals day</td><td>Final report PDF and project zip emailed to tweninge@nd.edu</td></tr>
