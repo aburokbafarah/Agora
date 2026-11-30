@@ -131,3 +131,7 @@ Migration 0015 and 552 CDC PLACES 2025 county observations loaded on Supabase; C
 ## Four real issues published — 2026-11-29
 
 Health (two tracts), road safety (St. Joseph County) and housing (Marion County) issues published on Supabase via the admin publish function; five public issues across three categories. [CURRENT_STATE](CURRENT_STATE.md).
+
+## Final-release merged and live — 2026-11-30
+
+PR #8 merged (7b05e3c) and deployed to Vercel production; live smoke test 14/14 with the new ranking. [CURRENT_STATE](CURRENT_STATE.md).
