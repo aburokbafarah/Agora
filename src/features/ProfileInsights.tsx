@@ -54,7 +54,7 @@ function InsightResults({ area, path, token }: { area: string; path: string; tok
       {items.map((item, index) => <InsightCard key={item.topic} item={item} area={area} rank={index + 1} scoredCount={scoredCount} />)}
     </div>
     <details><summary>How Agora calculates the score</summary>
-      <p>70% comes from the area percentile. The other 30% comes from the share of peers whose upper uncertainty bound is below this tract’s lower bound. The score orders your selected topics by how common each condition is in your area compared with similar areas. It describes community conditions. The interval comparison is descriptive.</p>
+      <p>70% comes from the area percentile. The other 30% comes from the share of peers whose upper uncertainty bound is below your area’s lower bound. A census tract is compared with other tracts in its county, and a whole county with the other Indiana counties. The score orders your selected topics by how common each condition is in your area compared with similar areas. It describes community conditions. The interval comparison is descriptive.</p>
     </details>
   </section>
 }

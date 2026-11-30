@@ -118,3 +118,16 @@ Actual checks: on a throwaway local PostgreSQL 17 restore, admin publishes to co
 ## Vercel API live; serverless connection exhaustion fixed in code — 2026-11-04
 
 Farah's deployment of main (c9d4b27, requirements inlined in root requirements.txt) now serves the API: live /api/v1/health 200, /ready {"database":"ready","authentication":"configured"}, /issues returns the published housing issue. Under parallel requests (home page; 24 concurrent probes) most calls returned 503 database_unavailable; the cause, confirmed, was `FATAL: too many connections for role "agora_backend"`: each Vercel instance kept up to 2 pooled sessions open while idle/frozen, exceeding the role's CONNECTION LIMIT 6. Fix in [backend/db.py](../../backend/db.py): in hosted mode (AGORA_DATABASE_URL set) every connection is closed after its transaction and never reused; local mode keeps the DISCARD ALL reuse. Provisioning script limit raised 6 → 12; the live role limit is raised and stuck sessions ended by a one-time operator step run by Zelalem. Pending: commit/redeploy, then re-run the concurrency probe. No commit/push by the assistant.
+
+
+## Final-release audit; test issue archived — 2026-11-29
+
+Audited merged PRs #6/#7 against the live site and archived the leftover public "Test 0" issue on Supabase (no deletion, no schema/code change). Findings and remaining finish list: [CURRENT_STATE](CURRENT_STATE.md), [todo.md](../../todo.md).
+
+## County comparisons live — 2026-11-29/30
+
+Migration 0015 and 552 CDC PLACES 2025 county observations loaded on Supabase; Community Priority Score now works for whole counties (compared with all 92 Indiana counties). Details: [CURRENT_STATE](CURRENT_STATE.md), [catalogue](../03_DATA_SOURCES/CATALOGUE.md).
+
+## Four real issues published — 2026-11-29
+
+Health (two tracts), road safety (St. Joseph County) and housing (Marion County) issues published on Supabase via the admin publish function; five public issues across three categories. [CURRENT_STATE](CURRENT_STATE.md).

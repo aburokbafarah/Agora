@@ -172,14 +172,14 @@ function SavedResults({ token, preferences, issue }: { token: string; preference
     <section>
       <h2>Recommended issues</h2>
       <p>Find issues tied to what you follow and the place you selected.</p>
-      <details><summary>How Agora orders these issues</summary><p>Matching an interest adds 6 points, covering your area adds 3, and linking evidence from your area adds 2. Ties follow issue ID order.</p></details>
+      <details><summary>How Agora orders these issues</summary><p>Matching an interest adds 6 points. An issue about your area, a place inside it, or the county that contains it adds 3. Citing evidence for one of those places adds 2. Ties follow issue ID order.</p></details>
       {rankingError ? <p role="alert">{rankingError} <button onClick={() => { setRankingError(''); setRetry(n => n + 1) }}>Retry recommendations</button></p> : !items && <p role="status">Loading recommendations…</p>}
       {items?.length === 0 && <p>No published issues with traceable evidence are available. <Link to="/evidence">Browse public evidence</Link>.</p>}
       <div className="record-grid">{items?.map(item => <article className="record-card" key={item.issue_id}>
         <h3><Link to={'/issues/' + encodeURIComponent(item.issue_id)}>{item.title}</Link></h3>
         <p>{item.topic_match ? 'This issue matches an interest you follow.' : 'This issue has published evidence you can explore.'}
-          {item.area_match && preferences.area && <> It covers {focusAreaLabel(preferences.area)}.</>}
-          {item.evidence_match && ' It includes evidence from your focus area.'}</p>
+          {item.area_match && preferences.area && <> It concerns {focusAreaLabel(preferences.area)} or a place in or around it.</>}
+          {item.evidence_match && ' It includes evidence for your focus area or a place in or around it.'}</p>
         {item.support.map(source => <p key={source.evidence_id}>{source.rationale} <a href={safeSource(source.source_url)}>View evidence source</a></p>)}
         <Link to={'/issues/' + encodeURIComponent(item.issue_id)}>Read the evidence and join the discussion</Link>
       </article>)}</div>

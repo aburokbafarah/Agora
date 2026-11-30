@@ -32,7 +32,7 @@ test('real-source SQL end-to-end ranking and independent what-if', async ({ page
  await page.goto('http://127.0.0.1:5179/for-you')
  await page.getByLabel('Example profiles').selectOption('A')
  await expect(page.locator('.record-card h2').first()).toContainText('Housing and the cost of staying in tract 1')
- await expect(page.locator('.record-card').first()).toContainText('It includes evidence from the selected area.')
+ await expect(page.locator('.record-card').first()).toContainText('It includes evidence for the selected area or a place in or around it.')
  await expect(page.locator('.record-card h2 a').first()).toHaveAttribute('href', /\/issues\/[^?]+\?area=/)
  await page.locator('.record-card h2 a').first().click()
  await expect(page.getByRole('heading', { name: 'Housing and the cost of staying in tract 1', exact: true })).toBeVisible()

@@ -36,3 +36,17 @@ Each card explains the interest and focus area that put the result in the user's
 The takeaway follows the sign of the peer-median gap. Each card can offer a verified county-and-topic action, independent of score, because a community estimate cannot establish individual eligibility. When a local listing is unavailable, the card links to the broader action section.
 
 Verified example for the Neighborhood organizer. Housing was first among two scored interests. Its tract estimate was 20.7%, 9.9 percentage points above the peer median, and ranked 19 of 82 areas. The card linked to REAL Services energy assistance. The local 390px Chromium check, build, 70 frontend tests, and signed-account PostgreSQL/API regression passed.
+
+## Issue ranking (For You recommendations)
+
+`backend/sql/ranking.sql` scores every published issue that has at least one traceable citation, using three yes/no features with weights from `backend/personalization.py` (`WEIGHTS`):
+
+| Feature | Points | True when |
+|---|---|---|
+| Topic match | 6 | the issue belongs to a category the user follows (`housing`, `health`, `road_safety`) |
+| Area match | 3 | the issue's reporting scope is a *related place* |
+| Evidence match | 2 | the issue cites an exact CDC/ACS observation, or a FARS crash record, located in a related place |
+
+A **related place** is the focus area itself, the areas directly inside it (a county's tracts) and the area directly containing it (a tract's county). Containment comes from `api_geography.parent_geography_id`; no distance or boundary geometry is used. Results sort by score, then issue ID. `backend/sql/recommendation_sources.sql` returns up to five cited facts per issue, putting a fact that earned the evidence feature first.
+
+Changed 2026-11-29: previously only the focus area and the areas inside it counted, and only observations counted as evidence, so a county-wide road-safety issue citing crash records could not reach users who chose one of the county's tracts. Crash records are read through the read-only view `agora.api_crash_record` ([migration 0016](../../db/migrations/0016_ranking_crash_view_and_publish_reset.sql)). Known-answer tests: `tests/backend/test_personalization_sql.py`.
