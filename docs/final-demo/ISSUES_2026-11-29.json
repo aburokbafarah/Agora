@@ -1,0 +1,56 @@
+[
+ {
+  "title": "Frequent mental distress in Census Tract 2.00, St. Joseph County",
+  "description": "CDC PLACES 2025 estimates that 20.8% of adults in Census Tract 2.00 (18141000200), St. Joseph County, Indiana, had frequent mental distress in 2023 (95% confidence interval: 18.5%–23.2%). Frequent mental distress means reporting that mental health was not good on 14 or more of the previous 30 days. For St. Joseph County as a whole, the 2023 estimate is 18.6% (95% CI: 16.5%–21.0%), above the median Indiana county (17.9%).\n\nThese are modeled survey estimates for adults. They are not diagnoses, patient counts or statements about any person. The tract and county figures come from separate CDC releases of the same 2025 PLACES data. They do not show causes, current 2026 conditions or which services are available.",
+  "category_id": "health",
+  "category_name": "Health",
+  "geoid": "18141000200",
+  "citations": [
+   {"evidence_id": "obs:ad8ddddaece9883f8f580043785ca90921ca6f21e3486d0dd2364ed9e27d72cb",
+    "rationale": "Modeled 2023 frequent-mental-distress estimate for this tract with its 95% confidence interval (CDC PLACES 2025 tract release); not individual or clinical evidence."},
+   {"evidence_id": "obs:7c031ef9cc8095248264b798c0148d430dc015c54c891ec43663c462670d0791",
+    "rationale": "County-wide 2023 estimate for St. Joseph County with its 95% confidence interval (CDC PLACES 2025 county release), for context; a separate estimate, not a sum of tracts."}
+  ]
+ },
+ {
+  "title": "Adults without health insurance in Census Tract 22.00, St. Joseph County",
+  "description": "CDC PLACES 2025 estimates that 29.9% of adults aged 18–64 in Census Tract 22.00 (18141002200), St. Joseph County, Indiana, had no health insurance in 2023 (95% confidence interval: 25.0%–34.8%). That is the highest estimate among St. Joseph County tracts in Agora's data. For the whole county, the 2023 estimate is 9.0% (95% CI: 7.1%–11.2%).\n\nThe measure covers current coverage at the time of the survey for adults 18–64 only, so it can miss people who were uninsured for part of the year and does not include children or older adults. These are modeled estimates, not enrollment records, and they do not establish anyone's eligibility for coverage or assistance.",
+  "category_id": "health",
+  "category_name": "Health",
+  "geoid": "18141002200",
+  "citations": [
+   {"evidence_id": "obs:33a73494f507d041f038c1c11297f786c732a6200a17f44925d4e5fa6e621ace",
+    "rationale": "Modeled 2023 estimate of adults 18–64 without current health insurance in this tract, with its 95% confidence interval (CDC PLACES 2025 tract release)."},
+   {"evidence_id": "obs:31a1b8a8709652d5601a416fd1d172ab79b724d6789e2faaa79fc55ede35d30f",
+    "rationale": "County-wide 2023 estimate for St. Joseph County with its 95% confidence interval (CDC PLACES 2025 county release), for context."}
+  ]
+ },
+ {
+  "title": "Fatal crashes in St. Joseph County in 2023",
+  "description": "NHTSA's Fatality Analysis Reporting System (FARS) records 28 fatal crashes in St. Joseph County, Indiana, during 2023, in which 31 people died. Three of those crashes each killed two people (February 19, July 22 and August 18, 2023); their FARS records are cited below.\n\nFARS includes only crashes on public roads in which someone died within 30 days. It does not include crashes that caused injuries or damage without a death. These are counts, not rates: they are not adjusted for population or miles driven, and they do not identify causes or predict where future crashes will happen.",
+  "category_id": "road_safety",
+  "category_name": "Road safety",
+  "geoid": "18141",
+  "citations": [
+   {"evidence_id": "crash_record:be57b92d1ca998a3a38fa11aa4a09e2e7f3d454f6950e5796ff503a46ab73542",
+    "rationale": "FARS 2023 record (case 180085, February 19, 2023): a fatal crash in St. Joseph County with two deaths."},
+   {"evidence_id": "crash_record:459875ea4fa084026c4c414ead971beb9f49ace20192815b8b5f0b73aebe786d",
+    "rationale": "FARS 2023 record (case 180450, July 22, 2023): a fatal crash in St. Joseph County with two deaths."},
+   {"evidence_id": "crash_record:cbfdd8cb25878df754c5647a3e985ea5b6407085f1e5c9424861be9f82e7e63e",
+    "rationale": "FARS 2023 record (case 180526, August 18, 2023): a fatal crash in St. Joseph County with two deaths."}
+  ]
+ },
+ {
+  "title": "Housing insecurity in Marion County",
+  "description": "CDC PLACES 2025 estimates that 14.2% of adults in Marion County, Indiana, were unable to pay their mortgage, rent or utility bills at some point in the past 12 months (2023; 95% confidence interval: 12.2%–16.5%). That is the highest estimate among Indiana's 92 counties; the median county is 10.6%. Lake County's estimate (14.1%) is nearly the same and the intervals overlap, so the order of the top counties is not certain. The same release estimates that 9.5% of Marion County adults (95% CI: 8.2%–11.0%) lacked reliable transportation in the past 12 months, also among the highest in the state.\n\nThese are modeled survey estimates for adults. They do not count evictions, describe housing quality or establish any household's need or eligibility for help, and they do not describe 2026 conditions.",
+  "category_id": "housing",
+  "category_name": "Housing",
+  "geoid": "18097",
+  "citations": [
+   {"evidence_id": "obs:9fe3324adaf748b34f341824d6e70d261c98d19318290bf592d91f24ff8d9c34",
+    "rationale": "Modeled 2023 housing-insecurity estimate for Marion County with its 95% confidence interval (CDC PLACES 2025 county release)."},
+   {"evidence_id": "obs:bbcb197cc12a9544813b49a0ba925b5d0199b851178f469222ee0ada40291ef5",
+    "rationale": "Modeled 2023 estimate of adults lacking reliable transportation in Marion County with its 95% confidence interval, as related context; it measures a different need."}
+  ]
+ }
+]

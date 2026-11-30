@@ -21,6 +21,7 @@ class PersonalizationSQL(unittest.TestCase):
   CREATE TABLE agora.api_issue_category(issue_id text,category_id text);
   CREATE TABLE agora.api_issue_scope(issue_id text,geography_id text);
   CREATE TABLE agora.api_citation(issue_id text,evidence_id text,rationale text);
+  CREATE TABLE agora.api_crash_record(evidence_id text PRIMARY KEY,county_geography_id text,occurred_on date,fatalities smallint);
   CREATE FUNCTION agora.trace_fact(text) RETURNS TABLE(evidence_id text,source_url text) LANGUAGE sql AS 'SELECT $1,''https://example.org/test-only''::text';''')
   for n,value in enumerate([10,20,20,40,50,None],1):
    geo=f'18141000{n}00'
@@ -57,6 +58,27 @@ class PersonalizationSQL(unittest.TestCase):
   row=next(r for r in P.ranking(self.c,'housing','18141')['items'] if r['issue_id']=='housing')
   self.assertTrue(row['evidence_match']);self.assertEqual(row['support'][0]['evidence_id'],'1')
   self.assertEqual(len(row['support']),5)
+ def add_countywide_crash_issue(self,crash_county='county141'):
+  self.c.execute("INSERT INTO agora.api_crash_record VALUES('crash1',%s,'2023-02-19',2)",(crash_county,))
+  self.c.execute("INSERT INTO agora.api_issue VALUES('countywide','countywide','test',now(),now())")
+  self.c.execute("INSERT INTO agora.api_issue_category VALUES('countywide','road_safety')")
+  self.c.execute("INSERT INTO agora.api_issue_scope VALUES('countywide','county141')")
+  self.c.execute("INSERT INTO agora.api_citation VALUES('countywide','crash1','test-only crash')")
+ def test_countywide_issue_reaches_tract_users_with_crash_evidence(self):
+  self.add_countywide_crash_issue()
+  rows=P.ranking(self.c,'road_safety','18141000100')['items']
+  # Scope county141 contains the focus tract (+3); its cited crash is in that county (+2).
+  self.assertEqual([(r['issue_id'],r['score']) for r in rows[:2]],[('countywide',11),('roads',9)])
+  top=rows[0];self.assertTrue(top['area_match']);self.assertTrue(top['evidence_match'])
+  self.assertEqual(top['support'][0]['evidence_id'],'crash1')
+  # Unrelated tract in another county: no area or evidence credit.
+  self.c.execute("INSERT INTO agora.api_geography VALUES('18999000100','18999000100','tract','2020','county999')")
+  far=next(r for r in P.ranking(self.c,'road_safety','18999000100')['items'] if r['issue_id']=='countywide')
+  self.assertEqual((far['score'],far['area_match'],far['evidence_match']),(6,False,False))
+ def test_crash_outside_the_area_earns_no_evidence_credit(self):
+  self.add_countywide_crash_issue(crash_county='county999')
+  row=next(r for r in P.ranking(self.c,'road_safety','18141000100')['items'] if r['issue_id']=='countywide')
+  self.assertEqual((row['score'],row['area_match'],row['evidence_match']),(9,True,False))
  def test_hand_checked_midrank_and_tie(self):
   r=P.comparison(self.c,'18141000200','HOUSINSECU',None)['result']
   # [10,20,20,40,50]: below=1, tied=2 => (1+1)/5 * 100 = 40.

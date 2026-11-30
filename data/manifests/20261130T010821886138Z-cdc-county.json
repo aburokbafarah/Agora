@@ -1,0 +1,82 @@
+{
+ "run_id": "20261130T010821886138Z-cdc-county",
+ "source": "cdc",
+ "dataset": "swc5-untb",
+ "release": "PLACES 2025 county release, swc5-untb",
+ "name": "PLACES: Local Data for Better Health, County Data, 2025 release",
+ "started_at": "2026-11-30T01:08:21.886138+00:00",
+ "completed_at": "2026-11-30T01:08:29.920545+00:00",
+ "filter": "stateabbr='IN' AND year='2023' AND datavaluetypeid='CrdPrv' AND measureid in('ACCESS2','DIABETES','HOUSINSECU','LACKTRPT','MHLTH','OBESITY')",
+ "assets": [
+  {
+   "name": "metadata-before.json",
+   "path": "data/raw/20261130T010821886138Z-cdc-county/metadata-before.json",
+   "request_url_redacted": "https://data.cdc.gov/api/views/swc5-untb.json",
+   "role": "dictionary",
+   "format": "json",
+   "bytes": 38893,
+   "sha256": "4d46da797cc7f988d7e99d637156502acab1d7c244406d8cda7a27cf4a4fcbd5",
+   "status": "acquired"
+  },
+  {
+   "name": "count-before.json",
+   "path": "data/raw/20261130T010821886138Z-cdc-county/count-before.json",
+   "request_url_redacted": "https://data.cdc.gov/resource/swc5-untb.json?%24select=count%28%2A%29+as+n&%24where=stateabbr%3D%27IN%27+AND+year%3D%272023%27+AND+datavaluetypeid%3D%27CrdPrv%27+AND+measureid+in%28%27ACCESS2%27%2C%27DIABETES%27%2C%27HOUSINSECU%27%2C%27LACKTRPT%27%2C%27MHLTH%27%2C%27OBESITY%27%29",
+   "role": "control",
+   "format": "json",
+   "bytes": 14,
+   "sha256": "2418be9f45528a5db1a9fadd4b2decc027cf02b62d04e9d7019536595d3c1b93",
+   "status": "acquired"
+  },
+  {
+   "name": "page-00000000.json",
+   "path": "data/raw/20261130T010821886138Z-cdc-county/page-00000000.json",
+   "request_url_redacted": "https://data.cdc.gov/resource/swc5-untb.json?%24where=stateabbr%3D%27IN%27+AND+year%3D%272023%27+AND+datavaluetypeid%3D%27CrdPrv%27+AND+measureid+in%28%27ACCESS2%27%2C%27DIABETES%27%2C%27HOUSINSECU%27%2C%27LACKTRPT%27%2C%27MHLTH%27%2C%27OBESITY%27%29&%24order=locationid%2Cmeasureid%2Cyear%2Cdatavaluetypeid&%24limit=1000&%24offset=0",
+   "role": "data",
+   "format": "json",
+   "bytes": 330195,
+   "sha256": "48484c0b32a18e8c34fc1472565bf2974c9632aba0be0fc57f32736e2bffc54b",
+   "status": "acquired"
+  },
+  {
+   "name": "count-after.json",
+   "path": "data/raw/20261130T010821886138Z-cdc-county/count-after.json",
+   "request_url_redacted": "https://data.cdc.gov/resource/swc5-untb.json?%24select=count%28%2A%29+as+n&%24where=stateabbr%3D%27IN%27+AND+year%3D%272023%27+AND+datavaluetypeid%3D%27CrdPrv%27+AND+measureid+in%28%27ACCESS2%27%2C%27DIABETES%27%2C%27HOUSINSECU%27%2C%27LACKTRPT%27%2C%27MHLTH%27%2C%27OBESITY%27%29",
+   "role": "control",
+   "format": "json",
+   "bytes": 14,
+   "sha256": "2418be9f45528a5db1a9fadd4b2decc027cf02b62d04e9d7019536595d3c1b93",
+   "status": "acquired"
+  },
+  {
+   "name": "metadata-after.json",
+   "path": "data/raw/20261130T010821886138Z-cdc-county/metadata-after.json",
+   "request_url_redacted": "https://data.cdc.gov/api/views/swc5-untb.json",
+   "role": "dictionary",
+   "format": "json",
+   "bytes": 38893,
+   "sha256": "4d46da797cc7f988d7e99d637156502acab1d7c244406d8cda7a27cf4a4fcbd5",
+   "status": "acquired"
+  }
+ ],
+ "reconciliation": {
+  "count_before": 552,
+  "count_after": 552,
+  "accepted": 552,
+  "counties": 92,
+  "measures": [
+   "ACCESS2",
+   "DIABETES",
+   "HOUSINSECU",
+   "LACKTRPT",
+   "MHLTH",
+   "OBESITY"
+  ],
+  "order": "locationid,measureid,year,datavaluetypeid",
+  "version_fields": {
+   "rowsUpdatedAt": 1764844506,
+   "viewLastModified": 1790118324,
+   "publicationDate": 1724419712
+  }
+ }
+}
