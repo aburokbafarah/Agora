@@ -26,7 +26,9 @@ body {
   height: 100svh;
   margin-top: -80px;
   overflow: hidden;
-  background: #1a1714;
+  /* Same image as the video's poster (the new video's first frame), so nothing else shows
+     behind the video while it loads. The color only shows if the image itself fails. */
+  background: #1a1714 url('/videos/hero-poster.jpg') center / cover no-repeat;
   color: #fff;
 }
 

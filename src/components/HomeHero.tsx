@@ -42,7 +42,7 @@ export default function HomeHero() {
     <section className="home-hero" id="home" aria-labelledby="home-hero-title">
       {reducedMotion
         ? <img className="home-hero-media" src={POSTER} alt="" />
-        : <video ref={video} className="home-hero-media" autoPlay muted loop playsInline poster={POSTER} aria-hidden="true" onCanPlay={event => setPaused(event.currentTarget.paused)} onPlay={() => setPaused(false)} onPause={() => setPaused(true)}><source src={VIDEO} type="video/mp4" /></video>}
+        : <video ref={video} className="home-hero-media" autoPlay muted loop playsInline preload="auto" poster={POSTER} aria-hidden="true" onCanPlay={event => setPaused(event.currentTarget.paused)} onPlay={() => setPaused(false)} onPause={() => setPaused(true)}><source src={VIDEO} type="video/mp4" /></video>}
       <div className="home-hero-tint" aria-hidden="true" />
       <div className="home-hero-overlay" aria-hidden="true" />
       <div className="home-hero-content">

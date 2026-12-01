@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
@@ -30,8 +32,17 @@ it('loops a muted, control-free video with its poster', () => {
   const video = container.querySelector('video') as HTMLVideoElement
   expect(video.muted).toBe(true); expect(video.autoplay).toBe(true); expect(video).toHaveAttribute('loop'); expect(video).toHaveAttribute('playsinline')
   expect(video).not.toHaveAttribute('controls')
+  expect(video).toHaveAttribute('preload', 'auto')
   expect(video).toHaveAttribute('poster', '/videos/hero-poster.jpg')
   expect(video.querySelector('source')).toHaveAttribute('src', '/videos/hero-background.mp4')
+  expect(container.innerHTML).not.toContain('/videos/hero.mp4')
+})
+
+it('uses the same poster image as the hero background, so nothing else shows behind the video', () => {
+  const css = readFileSync(resolve(__dirname, '../../src/index.css'), 'utf8')
+  const heroRule = css.match(/\.home-hero \{[^}]*\}/)?.[0] ?? ''
+  expect(heroRule).toContain("url('/videos/hero-poster.jpg')")
+  expect(css).not.toContain('hero.mp4')
 })
 
 it('layers the grey tint above the video and below the pause button', () => {
