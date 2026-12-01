@@ -9,8 +9,9 @@ export const topics = [
   { name: 'Health', search: 'health', indicator: 'DIABETES', detail: 'Health and access to care' },
   { name: 'Road safety', search: 'traffic', indicator: '', detail: 'Fatal traffic crashes' },
 ]
-export function TopicLinks() {
-  return <section className="topic-browser" aria-label="Browse by topic"><h2>Not sure what to search for?</h2><p>Choose a topic. These are starting points, not a list of published issues.</p><div className="topic-links">{topics.map(t => <Link key={t.name} to={`/issues?q=${encodeURIComponent(t.search)}`}>{t.name}<span>{t.detail}</span></Link>)}<Link to="/issues">Browse all issues<span>No search words needed</span></Link></div></section>
+// compact: topic shortcuts only, without the explanation line and the "Browse all issues" card (used on Home).
+export function TopicLinks({ compact = false }: { compact?: boolean }) {
+  return <section className={`topic-browser${compact ? ' is-compact' : ''}`} aria-label="Browse by topic"><h2>Not sure what to search for?</h2>{!compact && <p>Choose a topic. These are starting points, not a list of published issues.</p>}<div className="topic-links">{topics.map(t => <Link key={t.name} to={`/issues?q=${encodeURIComponent(t.search)}`}>{t.name}<span>{t.detail}</span></Link>)}{!compact && <Link to="/issues">Browse all issues<span>No search words needed</span></Link>}</div></section>
 }
 export function IssueSearchInput({ value, onChange, label, helpId }: { value: string; onChange: (value: string) => void; label: string; helpId?: string }) {
   const id = useId(); const [result, setResult] = useState<{ query: string; items: Issue[]; failed: boolean } | null>(null)

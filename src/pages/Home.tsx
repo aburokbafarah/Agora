@@ -1,9 +1,16 @@
+import FactCheckOutlinedIcon from '@mui/icons-material/FactCheckOutlined'
+import ForumOutlinedIcon from '@mui/icons-material/ForumOutlined'
+import SearchIcon from '@mui/icons-material/Search'
 import { useEffect, useRef, useState } from 'react'
-import HomeHero from '../components/HomeHero'
-import { IssueSearchInput, TopicLinks } from '../features/IssueDiscovery'
 import { Link } from 'react-router-dom'
+import { useAuth } from '../auth/AuthContext'
+import HomeHero from '../components/HomeHero'
+import SiteFooter from '../components/SiteFooter'
+import { IssueSearchInput, TopicLinks } from '../features/IssueDiscovery'
+import { LatestIssues } from '../features/LatestIssues'
 
-export default function Home() {
+export default function Home({ onOpenAuth }: { onOpenAuth: (mode: 'login' | 'signup') => void }) {
+  const signedIn = !!useAuth().session
   const closeButton = useRef<HTMLButtonElement>(null)
   const [aboutOpen, setAboutOpen] = useState(false)
   const [search, setSearch] = useState('')
@@ -34,17 +41,44 @@ export default function Home() {
       <div className="home-panel">
         <div className="home-panel-lead">
           <form className="home-search" action="/issues"><div><IssueSearchInput value={search} onChange={setSearch} label="What matters to you?" /><button className="primary-button" type="submit">Find an issue</button></div></form>
-          <button className="primary-button" type="button" onClick={() => setAboutOpen(true)}>
-            About Agora
-          </button>
-          <div className="hero-links"><Link to="/evidence">Explore community facts →</Link><Link to="/issues">Find community issues →</Link></div>
+          <TopicLinks compact />
         </div>
 
-      <section className="workspace home-journey" aria-labelledby="journey-title">
-        <TopicLinks /><h2 id="journey-title">How Agora helps you take part</h2>
-        <ol className="journey-steps"><li><h3>Find an issue</h3><p>Search for a concern you care about. Read where it affects people and why it matters.</p></li><li><h3>Understand the facts</h3><p>Read public estimates, their sources and their limits. You do not need to know database or statistics terms to start.</p></li><li><h3>Join the conversation</h3><p>On a published issue, sign in and set up your profile to ask a question or share your perspective. You can edit or delete your own comments.</p></li></ol>
-        <aside className="notice"><h3>Start in St. Joseph County</h3><p>Read published issues and explore public evidence without an account. Sign in to save the interests and places you care about.</p><Link to="/for-you">Find insights and local resources</Link></aside>
-      </section>
+        <LatestIssues />
+
+        <section className="home-section" aria-labelledby="how-it-works-title">
+          <h2 id="how-it-works-title">How it works</h2>
+          <ol className="how-it-works">
+            <li>
+              <SearchIcon className="how-it-works-icon" aria-hidden="true" />
+              <h3>Find an issue</h3>
+              <p>Search or browse what&apos;s affecting your area.</p>
+              <Link to="/issues">Browse issues →</Link>
+            </li>
+            <li>
+              <FactCheckOutlinedIcon className="how-it-works-icon" aria-hidden="true" />
+              <h3>Check the facts</h3>
+              <p>Every number shows where it came from.</p>
+              <Link to="/evidence">Explore the facts →</Link>
+            </li>
+            <li>
+              <ForumOutlinedIcon className="how-it-works-icon" aria-hidden="true" />
+              <h3>Speak up</h3>
+              <p>Sign in to comment and save what you care about.</p>
+              {signedIn
+                ? <Link to="/for-you">Go to For You →</Link>
+                : <button className="link-button" type="button" onClick={() => onOpenAuth('signup')}>Sign up →</button>}
+            </li>
+          </ol>
+        </section>
+
+        <section className="home-cta" aria-labelledby="home-cta-title">
+          <h2 id="home-cta-title">See what matters most in your area.</h2>
+          <Link className="home-hero-primary" to="/for-you">Find your area</Link>
+          <p>Now covering Indiana, starting with St. Joseph County.</p>
+        </section>
+
+        <SiteFooter onAbout={() => setAboutOpen(true)} />
       </div>
       <section
         className={`about-overlay${aboutOpen ? ' is-open' : ''}`}
