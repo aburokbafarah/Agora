@@ -31,7 +31,7 @@ export default function HomeHero() {
   }
 
   return (
-    <section className="home-hero" id="home" aria-labelledby="home-hero-title">
+    <section className="home-hero scene-pinned" id="home" aria-labelledby="home-hero-title">
       {reducedMotion
         ? <img className="home-hero-media" src={POSTER} alt="" />
         : <video ref={video} className="home-hero-media" autoPlay muted loop playsInline preload="auto" poster={POSTER} aria-hidden="true" onCanPlay={event => setPaused(event.currentTarget.paused)} onPlay={() => setPaused(false)} onPause={() => setPaused(true)}><source src={VIDEO} type="video/mp4" /></video>}

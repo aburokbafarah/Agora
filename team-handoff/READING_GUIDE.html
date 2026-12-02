@@ -149,7 +149,19 @@ body{font:16px/1.55 system-ui,sans-serif;color:#182b39;margin:0;background:#f5f7
 <p class="bullet">• an Indiana ZIP→county lookup from the Census 2020 ZCTA file;</p>
 <p class="bullet">• Indiana county shapes from us-atlas.</p>
 <p>New dependencies: d3-geo, topojson-client and us-atlas. They load in a separate lazy chunk, and the main JS bundle grows by 2.8 kB. No backend, route or database change.</p>
-<p>Checks: tsc and oxlint pass; vitest 15 files / 97 tests pass. The map was checked in a browser at 1440 and 390 px against the live API through a read-only proxy. See D30.</p></article><article id="doc-02_PROGRESS_AND_DECISIONS-CONTRIBUTION_SCOPE-md"><div class="path">02_PROGRESS_AND_DECISIONS/CONTRIBUTION_SCOPE.md</div><h1>Contribution scope through frontend review</h1>
+<p>Checks: tsc and oxlint pass; vitest 15 files / 97 tests pass. The map was checked in a browser at 1440 and 390 px against the live API through a read-only proxy. See D30.</p>
+<h2>Homepage slide-over scenes — 2026-12-02</h2>
+<p>Branch feat/scene-transitions, from main at 1affc43; uncommitted.</p>
+<p>The hero → cream-panel slide-over is now a shared pattern:</p>
+<p class="bullet">• <code>.scene-pinned</code> and <code>.scene-cover</code> in <code>src/index.css</code>;</p>
+<p class="bullet">• <code>SceneStage</code>, which pins a section only while it fits on one screen and the window is at least 1024px wide.</p>
+<p>The hero&#x27;s computed styles are unchanged.</p>
+<p>The &quot;Find your community&quot; map now stays pinned while a new trees scene (&quot;What matters to you?&quot; with the topic cards) slides over it. The trees scene reuses the Get Started tree video through <code>BackgroundVideo</code>:</p>
+<p class="bullet">• loaded only when near the viewport;</p>
+<p class="bullet">• paused when off screen;</p>
+<p class="bullet">• a still poster for reduced motion.</p>
+<p>It has white text, a white search button and frosted-glass topic cards. Contrast meets AA against the brightest video frames.</p>
+<p>Checks: tsc and oxlint pass; vitest 17 files / 118 tests pass. Checked in a browser at 1440×900, 1280×720, 1366×600, 1024×768, 768 and 390. No backend change.</p></article><article id="doc-02_PROGRESS_AND_DECISIONS-CONTRIBUTION_SCOPE-md"><div class="path">02_PROGRESS_AND_DECISIONS/CONTRIBUTION_SCOPE.md</div><h1>Contribution scope through frontend review</h1>
 <p>Includes local React/Vite integration while preserving original theme/proposal, public evidence and county-FARS browsing, published issues, configuration-gated SDK/profile and owner-controlled root-comment interfaces. Actual verification this stage: 30 frontend tests, three real public-browser tests, 44 actual-login backend tests; Auth frontend/provider contracts are isolated mocks. Six screenshots captured/inspected. Actual source fields/counts remain intact and no fixtures remain. No real Auth/account/admin, hosted frontend, shared DB, deployment, commit or push.</p>
 <h1>Historical boundary through backend-v2</h1>
 <p>Through backend review this contribution includes source acquisition/curation/design review, local PostgreSQL source foundation, public/owned backend routes, JWT verification boundary, separate actual restricted runtime login, measured local SQL/API tests and living handoff. Original team requirements/design/proposal/frontend remain preserved. No contributor attribution, hours, team consent, merge or hosted acceptance is invented.</p>
