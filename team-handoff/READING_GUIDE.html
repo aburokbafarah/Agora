@@ -162,14 +162,13 @@ body{font:16px/1.55 system-ui,sans-serif;color:#182b39;margin:0;background:#f5f7
 <p class="bullet">• a still poster for reduced motion.</p>
 <p>It has white text, a white search button and frosted-glass topic cards. Contrast meets AA against the brightest video frames.</p>
 <p>Checks: tsc and oxlint pass; vitest 17 files / 118 tests pass. Checked in a browser at 1440×900, 1280×720, 1366×600, 1024×768, 768 and 390. No backend change.</p>
-<h2>One trees background below the map — 2026-12-02</h2>
-<p>Branch feat/trees-background, from main at 121f70d; uncommitted.</p>
+<h2>Trees scene for &quot;What matters to you?&quot; — 2026-12-02</h2>
+<p>Branch feat/trees-background (PR #12), from main at 121f70d.</p>
 <p>The map → topic-section slide-over is removed. The map scrolls normally again, and <code>SceneStage</code> is deleted; the shared <code>.scene-pinned</code> / <code>.scene-cover</code> classes are now used only by the hero → panel transition, which is unchanged.</p>
-<p>Everything below the map (topic cards, Latest issues, How it works, call to action, footer) now sits on one <code>.trees-backdrop</code>:</p>
-<p class="bullet">• a single trees video in a sticky full-viewport layer, using <code>BackgroundVideo</code> (lazy, paused off screen, poster for reduced motion);</p>
-<p class="bullet">• one overlay, <code>--trees-section-overlay</code>;</p>
-<p class="bullet">• a 160px cream-to-transparent fade from the map section.</p>
-<p>Section content fades up once on entry (<code>Reveal</code>). Cards are frosted glass, and text is white or light, at AA against the brightest frames.</p>
+<p>Layout after the map:</p>
+<p class="bullet">• extra cream space (<code>clamp(64px, 12vh, 140px)</code>), with no gradient fade;</p>
+<p class="bullet">• then a rounded <code>.trees-backdrop</code> holding only &quot;What matters to you?&quot; (topic cards and search).</p>
+<p>That section has a single trees video through <code>BackgroundVideo</code> (lazy, paused off screen, poster for reduced motion) and one overlay, <code>--trees-section-overlay</code>. Its text is white, the topic cards are frosted glass, and the search button is white. Latest issues, How it works, the call to action and the footer are back on cream with their normal styles. Sections fade up once on entry (<code>Reveal</code>).</p>
 <p>Checks: tsc and oxlint pass; vitest 17 files / 113 tests pass. Checked in a browser at 1440×900, 1280×720, 768 and 390.</p></article><article id="doc-02_PROGRESS_AND_DECISIONS-CONTRIBUTION_SCOPE-md"><div class="path">02_PROGRESS_AND_DECISIONS/CONTRIBUTION_SCOPE.md</div><h1>Contribution scope through frontend review</h1>
 <p>Includes local React/Vite integration while preserving original theme/proposal, public evidence and county-FARS browsing, published issues, configuration-gated SDK/profile and owner-controlled root-comment interfaces. Actual verification this stage: 30 frontend tests, three real public-browser tests, 44 actual-login backend tests; Auth frontend/provider contracts are isolated mocks. Six screenshots captured/inspected. Actual source fields/counts remain intact and no fixtures remain. No real Auth/account/admin, hosted frontend, shared DB, deployment, commit or push.</p>
 <h1>Historical boundary through backend-v2</h1>
