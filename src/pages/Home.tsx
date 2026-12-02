@@ -6,7 +6,7 @@ import { Link } from 'react-router-dom'
 import { useAuth } from '../auth/AuthContext'
 import { BackgroundVideo } from '../components/BackgroundVideo'
 import HomeHero from '../components/HomeHero'
-import { SceneStage } from '../components/SceneStage'
+import { Reveal } from '../components/Reveal'
 import SiteFooter from '../components/SiteFooter'
 import { TREES_POSTER, TREES_VIDEO } from '../components/treesVideo'
 import { IssueSearchInput } from '../features/IssueDiscovery'
@@ -44,60 +44,76 @@ export default function Home({ onOpenAuth }: { onOpenAuth: (mode: 'login' | 'sig
     <main id="main-content" className="home-page">
       <HomeHero />
       <div className="home-panel scene-cover">
-        {/* The map stays pinned (on screens where it fits) while the trees scene slides up over it. */}
-        <SceneStage pinned={<FindCommunity onOpenAuth={onOpenAuth} />}>
-          <section className="trees-scene scene-cover" aria-labelledby="topics-title">
-            <BackgroundVideo className="trees-scene-video" src={TREES_VIDEO} poster={TREES_POSTER} />
-            <div className="trees-scene-overlay" aria-hidden="true" />
-            <div className="home-panel-lead">
-              <h2 id="topics-title">What matters to you?</h2>
-              <p className="topics-subheading">Real numbers from public data. Pick a topic to see the issues behind them.</p>
-              <TopicCards />
-              <form className="home-search topic-search" action="/issues">
-                <div>
-                  <IssueSearchInput value={search} onChange={setSearch} label="Or search issues" quiet />
-                  <button className="primary-button" type="submit">Find an issue</button>
-                </div>
-              </form>
-            </div>
-          </section>
-        </SceneStage>
+        <FindCommunity onOpenAuth={onOpenAuth} />
 
-        <LatestIssues />
+        {/* Everything below the map shares one trees background: a single video in a full-screen layer
+            that stays put (sticky) while the sections scroll over it, faded in from the map's cream. */}
+        <div className="trees-backdrop">
+          <div className="trees-backdrop-layer" aria-hidden="true">
+            <BackgroundVideo src={TREES_VIDEO} poster={TREES_POSTER} />
+            <div className="trees-backdrop-overlay" />
+          </div>
+          <div className="trees-backdrop-fade" aria-hidden="true" />
+          <div className="trees-backdrop-content">
+            <Reveal>
+              <section className="home-panel-lead" aria-labelledby="topics-title">
+                <h2 id="topics-title">What matters to you?</h2>
+                <p className="topics-subheading">Real numbers from public data. Pick a topic to see the issues behind them.</p>
+                <TopicCards />
+                <form className="home-search topic-search" action="/issues">
+                  <div>
+                    <IssueSearchInput value={search} onChange={setSearch} label="Or search issues" quiet />
+                    <button className="primary-button" type="submit">Find an issue</button>
+                  </div>
+                </form>
+              </section>
+            </Reveal>
 
-        <section className="home-section" aria-labelledby="how-it-works-title">
-          <h2 id="how-it-works-title">How it works</h2>
-          <ol className="how-it-works">
-            <li>
-              <SearchIcon className="how-it-works-icon" aria-hidden="true" />
-              <h3>Find an issue</h3>
-              <p>Search or browse what&apos;s affecting your area.</p>
-              <Link to="/issues">Browse issues →</Link>
-            </li>
-            <li>
-              <FactCheckOutlinedIcon className="how-it-works-icon" aria-hidden="true" />
-              <h3>Check the facts</h3>
-              <p>Every number shows where it came from.</p>
-              <Link to="/evidence">Explore the facts →</Link>
-            </li>
-            <li>
-              <ForumOutlinedIcon className="how-it-works-icon" aria-hidden="true" />
-              <h3>Speak up</h3>
-              <p>Sign in to comment and save what you care about.</p>
-              {signedIn
-                ? <Link to="/for-you">Go to For You →</Link>
-                : <button className="link-button" type="button" onClick={() => onOpenAuth('signup')}>Sign up →</button>}
-            </li>
-          </ol>
-        </section>
+            <Reveal>
+              <LatestIssues />
+            </Reveal>
 
-        <section className="home-cta" aria-labelledby="home-cta-title">
-          <h2 id="home-cta-title">See what matters most in your area.</h2>
-          <Link className="home-hero-primary" to="/for-you">Find your area</Link>
-          <p>Now covering Indiana, starting with St. Joseph County.</p>
-        </section>
+            <Reveal>
+              <section className="home-section" aria-labelledby="how-it-works-title">
+                <h2 id="how-it-works-title">How it works</h2>
+                <ol className="how-it-works">
+                  <li>
+                    <SearchIcon className="how-it-works-icon" aria-hidden="true" />
+                    <h3>Find an issue</h3>
+                    <p>Search or browse what&apos;s affecting your area.</p>
+                    <Link to="/issues">Browse issues →</Link>
+                  </li>
+                  <li>
+                    <FactCheckOutlinedIcon className="how-it-works-icon" aria-hidden="true" />
+                    <h3>Check the facts</h3>
+                    <p>Every number shows where it came from.</p>
+                    <Link to="/evidence">Explore the facts →</Link>
+                  </li>
+                  <li>
+                    <ForumOutlinedIcon className="how-it-works-icon" aria-hidden="true" />
+                    <h3>Speak up</h3>
+                    <p>Sign in to comment and save what you care about.</p>
+                    {signedIn
+                      ? <Link to="/for-you">Go to For You →</Link>
+                      : <button className="link-button" type="button" onClick={() => onOpenAuth('signup')}>Sign up →</button>}
+                  </li>
+                </ol>
+              </section>
+            </Reveal>
 
-        <SiteFooter onAbout={() => setAboutOpen(true)} />
+            <Reveal>
+              <section className="home-cta" aria-labelledby="home-cta-title">
+                <h2 id="home-cta-title">See what matters most in your area.</h2>
+                <Link className="home-hero-primary" to="/for-you">Find your area</Link>
+                <p>Now covering Indiana, starting with St. Joseph County.</p>
+              </section>
+            </Reveal>
+
+            <Reveal>
+              <SiteFooter onAbout={() => setAboutOpen(true)} />
+            </Reveal>
+          </div>
+        </div>
       </div>
       <section
         className={`about-overlay${aboutOpen ? ' is-open' : ''}`}
