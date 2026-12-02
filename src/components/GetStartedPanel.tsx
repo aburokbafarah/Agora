@@ -3,9 +3,7 @@ import { Dialog, Slide } from '@mui/material'
 import type { TransitionProps } from '@mui/material/transitions'
 import { useEffect, useRef, type ReactElement } from 'react'
 import { useReducedMotion } from '../hooks/useReducedMotion'
-
-const POSTER = '/videos/get-started-trees-poster.jpg'
-const VIDEO = '/videos/get-started-trees.mp4'
+import { TREES_POSTER as POSTER, TREES_VIDEO as VIDEO } from './treesVideo'
 
 type GetStartedPanelProps = {
   open: boolean

@@ -156,3 +156,22 @@ New frontend-only data:
 New dependencies: d3-geo, topojson-client and us-atlas. They load in a separate lazy chunk, and the main JS bundle grows by 2.8 kB. No backend, route or database change.
 
 Checks: tsc and oxlint pass; vitest 15 files / 97 tests pass. The map was checked in a browser at 1440 and 390 px against the live API through a read-only proxy. See D30.
+
+## Homepage slide-over scenes — 2026-12-02
+
+Branch feat/scene-transitions, from main at 1affc43; uncommitted.
+
+The hero → cream-panel slide-over is now a shared pattern:
+- `.scene-pinned` and `.scene-cover` in `src/index.css`;
+- `SceneStage`, which pins a section only while it fits on one screen and the window is at least 1024px wide.
+
+The hero's computed styles are unchanged.
+
+The "Find your community" map now stays pinned while a new trees scene ("What matters to you?" with the topic cards) slides over it. The trees scene reuses the Get Started tree video through `BackgroundVideo`:
+- loaded only when near the viewport;
+- paused when off screen;
+- a still poster for reduced motion.
+
+It has white text, a white search button and frosted-glass topic cards. Contrast meets AA against the brightest video frames.
+
+Checks: tsc and oxlint pass; vitest 17 files / 118 tests pass. Checked in a browser at 1440×900, 1280×720, 1366×600, 1024×768, 768 and 390. No backend change.

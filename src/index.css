@@ -27,14 +27,32 @@ body {
   box-sizing: border-box;
 }
 
-/* Sticky hero: stays put while .home-panel scrolls up and covers it.
+/* Slide-over scenes: a .scene-pinned element stays put while the next .scene-cover element slides
+   up over it with a rounded top and an edge shadow. Used for hero -> panel and map -> trees scene.
+   A pinned element must fit in one screen; SceneStage only pins the map when it does. */
+:root {
+  --scene-radius: 20px;
+  --scene-shadow: 0 -12px 40px rgba(0, 0, 0, 0.25);
+}
+
+.scene-pinned {
+  position: sticky;
+  z-index: 0;
+  top: 0;
+}
+
+.scene-cover {
+  position: relative;
+  z-index: 1;
+  border-radius: var(--scene-radius) var(--scene-radius) 0 0;
+  box-shadow: var(--scene-shadow);
+}
+
+/* Hero (a .scene-pinned element): stays put while .home-panel (.scene-cover) scrolls up and covers it.
    The negative margin cancels #root's navbar padding on this page only. */
 .home-hero {
   /* Grey tint over the background video. Adjust color and opacity here. */
   --hero-overlay: rgba(40, 40, 40, 0.1);
-  position: sticky;
-  z-index: 0;
-  top: 0;
   height: 100vh;
   height: 100svh;
   margin-top: -80px;
@@ -189,13 +207,10 @@ body {
   outline-offset: 2px;
 }
 
+/* The cream panel is the .scene-cover that slides over the hero. */
 .home-panel {
-  position: relative;
-  z-index: 1;
   min-height: 100vh;
-  border-radius: 20px 20px 0 0;
   background: #f5f1ea;
-  box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.25);
 }
 
 .home-panel-lead {
@@ -206,6 +221,90 @@ body {
   display: flex;
   flex-direction: column;
   justify-content: center;
+}
+
+/* Trees scene: the "What matters to you?" section as a .scene-cover with the moving-trees video
+   behind it. Tall enough to cover the pinned map section completely as it slides over. */
+.trees-scene {
+  /* Dark layer over the video so white text stays readable. Adjust here. */
+  --trees-section-overlay: rgba(20, 24, 18, 0.5);
+  display: flex;
+  align-items: center;
+  min-height: max(80vh, var(--scene-pinned-height, 0px));
+  overflow: hidden;
+  background: #1d221b;
+  color: #fff;
+}
+
+.background-video,
+.trees-scene-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.background-video-media {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.trees-scene-overlay {
+  background: var(--trees-section-overlay);
+}
+
+.trees-scene .home-panel-lead {
+  position: relative;
+  z-index: 1;
+}
+
+.trees-scene .home-panel-lead h2,
+.trees-scene .topic-search label {
+  color: #fff;
+}
+
+.trees-scene .topics-subheading {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.trees-scene .home-search input {
+  background: #fff;
+  color: #1a1714;
+}
+
+/* High-contrast button on the dark video. */
+.trees-scene .primary-button {
+  background: #fff;
+  color: #1a1714;
+}
+
+.trees-scene .primary-button:hover {
+  background: #f5f1ea;
+}
+
+.trees-scene :focus-visible {
+  /* !important: workspace.css sets a brown :focus-visible ring with !important, too faint on the video. */
+  outline-color: #fff !important;
+}
+
+/* Topic cards as frosted glass over the video. */
+.trees-scene .topic-card {
+  border-color: rgba(255, 255, 255, 0.5);
+  background: rgba(245, 241, 234, 0.8);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.trees-scene .topic-card:hover,
+.trees-scene .topic-card:focus-visible {
+  border-color: #fff;
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .trees-scene .topic-card {
+    background: rgba(245, 241, 234, 0.97);
+  }
 }
 
 .home-panel-lead h2 {
@@ -748,6 +847,12 @@ body {
 .site-footer button:hover {
   text-decoration: underline;
   text-underline-offset: 4px;
+}
+
+@media (max-width: 760px) {
+  .trees-scene {
+    min-height: auto;
+  }
 }
 
 @media (max-width: 760px) {

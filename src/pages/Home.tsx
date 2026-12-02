@@ -4,8 +4,11 @@ import SearchIcon from '@mui/icons-material/Search'
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useAuth } from '../auth/AuthContext'
+import { BackgroundVideo } from '../components/BackgroundVideo'
 import HomeHero from '../components/HomeHero'
+import { SceneStage } from '../components/SceneStage'
 import SiteFooter from '../components/SiteFooter'
+import { TREES_POSTER, TREES_VIDEO } from '../components/treesVideo'
 import { IssueSearchInput } from '../features/IssueDiscovery'
 import { LatestIssues } from '../features/LatestIssues'
 import { FindCommunity } from '../features/map/FindCommunity'
@@ -40,20 +43,25 @@ export default function Home({ onOpenAuth }: { onOpenAuth: (mode: 'login' | 'sig
   return (
     <main id="main-content" className="home-page">
       <HomeHero />
-      <div className="home-panel">
-        <FindCommunity onOpenAuth={onOpenAuth} />
-
-        <section className="home-panel-lead" aria-labelledby="topics-title">
-          <h2 id="topics-title">What matters to you?</h2>
-          <p className="topics-subheading">Real numbers from public data. Pick a topic to see the issues behind them.</p>
-          <TopicCards />
-          <form className="home-search topic-search" action="/issues">
-            <div>
-              <IssueSearchInput value={search} onChange={setSearch} label="Or search issues" quiet />
-              <button className="primary-button" type="submit">Find an issue</button>
+      <div className="home-panel scene-cover">
+        {/* The map stays pinned (on screens where it fits) while the trees scene slides up over it. */}
+        <SceneStage pinned={<FindCommunity onOpenAuth={onOpenAuth} />}>
+          <section className="trees-scene scene-cover" aria-labelledby="topics-title">
+            <BackgroundVideo className="trees-scene-video" src={TREES_VIDEO} poster={TREES_POSTER} />
+            <div className="trees-scene-overlay" aria-hidden="true" />
+            <div className="home-panel-lead">
+              <h2 id="topics-title">What matters to you?</h2>
+              <p className="topics-subheading">Real numbers from public data. Pick a topic to see the issues behind them.</p>
+              <TopicCards />
+              <form className="home-search topic-search" action="/issues">
+                <div>
+                  <IssueSearchInput value={search} onChange={setSearch} label="Or search issues" quiet />
+                  <button className="primary-button" type="submit">Find an issue</button>
+                </div>
+              </form>
             </div>
-          </form>
-        </section>
+          </section>
+        </SceneStage>
 
         <LatestIssues />
 
