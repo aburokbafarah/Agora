@@ -2,6 +2,19 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Topic accents for the homepage topic cards. Each accent is at least 4.5:1 on its own tint (WCAG AA). */
+:root {
+  --topic-housing: #a64d1c;
+  --topic-housing-tint: #f9f1ea;
+  --topic-housing-border: #d9b8a2;
+  --topic-health: #0f766e;
+  --topic-health-tint: #eef4ef;
+  --topic-health-border: #a4c6bf;
+  --topic-road-safety: #c0392b;
+  --topic-road-safety-tint: #fbefeb;
+  --topic-road-safety-border: #e2b1a7;
+}
+
 body {
   margin: 0;
   min-width: 320px;
@@ -192,9 +205,169 @@ body {
   padding: 80px 0;
   display: flex;
   flex-direction: column;
-  align-items: center;
   justify-content: center;
-  text-align: center;
+}
+
+.home-panel-lead h2 {
+  margin: 0;
+  font-size: 2rem;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.topics-subheading {
+  margin: 8px 0 0;
+  color: #514c44;
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+/* Number-led topic cards. Equal height: the grid stretches each item, and the footer sits at the bottom. */
+.topic-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.topic-cards li {
+  display: flex;
+}
+
+.topic-card {
+  --accent: var(--topic-housing);
+  --accent-tint: var(--topic-housing-tint);
+  --accent-border: var(--topic-housing-border);
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  padding: 24px;
+  border: 1px solid var(--accent-border);
+  border-radius: 18px;
+  background: var(--accent-tint);
+  color: #1a1714;
+  text-decoration: none;
+}
+
+.topic-card[data-topic='health'] {
+  --accent: var(--topic-health);
+  --accent-tint: var(--topic-health-tint);
+  --accent-border: var(--topic-health-border);
+}
+
+.topic-card[data-topic='road_safety'] {
+  --accent: var(--topic-road-safety);
+  --accent-tint: var(--topic-road-safety-tint);
+  --accent-border: var(--topic-road-safety-border);
+}
+
+.topic-card:hover,
+.topic-card:focus-visible {
+  border-color: var(--accent);
+}
+
+.topic-card-icon {
+  color: var(--accent);
+}
+
+.topic-card-number {
+  color: var(--accent);
+  font-size: clamp(2.75rem, 5vw, 3.5rem);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.topic-card-line {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.topic-card-source {
+  color: #514c44;
+  font-size: 0.85rem;
+}
+
+.topic-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--accent-border);
+  font-weight: 700;
+}
+
+.topic-card-arrow {
+  flex-shrink: 0;
+  color: var(--accent);
+}
+
+/* Motion only for people who have not asked for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .topic-cards.will-animate:not(.is-visible) .topic-card {
+    opacity: 0;
+  }
+
+  .topic-cards.will-animate.is-visible .topic-card {
+    /* backwards: hold the start frame during the stagger delay, then hand back to the hover styles. */
+    animation: topic-card-in 600ms cubic-bezier(0.2, 0.7, 0.3, 1) var(--topic-delay, 0ms) backwards;
+  }
+
+  .topic-card {
+    transition: transform 200ms ease-out, border-color 200ms ease-out;
+  }
+
+  .topic-card:hover,
+  .topic-card:focus-visible {
+    transform: translateY(-4px);
+  }
+
+  .topic-card-arrow {
+    transition: transform 200ms ease-out;
+  }
+
+  .topic-card:hover .topic-card-arrow,
+  .topic-card:focus-visible .topic-card-arrow {
+    transform: translateX(4px);
+  }
+}
+
+@keyframes topic-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+/* Compact search row under the cards: label, field and button on one line. */
+.home-search.topic-search {
+  width: min(100%, 760px);
+  margin: 32px 0 0;
+}
+
+.home-search.topic-search > div {
+  align-items: center;
+}
+
+.topic-search .issue-search-field {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.topic-search label {
+  margin: 0;
+  white-space: nowrap;
+}
+
+.topic-search button.primary-button {
+  margin-top: 0;
 }
 
 .primary-button {
@@ -217,15 +390,6 @@ body {
 /* Home sections below the search panel. Every section uses the same vertical padding. */
 .home-panel {
   --home-section-space: 64px;
-}
-
-.topic-browser.is-compact {
-  width: min(100%, 650px);
-}
-
-.topic-browser.is-compact .topic-links {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  text-align: left;
 }
 
 .home-section,
@@ -412,11 +576,23 @@ body {
 
   .latest-issues,
   .how-it-works,
-  .topic-browser.is-compact .topic-links {
+  .topic-cards {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .home-panel-lead {
+    padding: var(--home-section-space) 0;
+  }
+
+  .home-search.topic-search > div,
+  .topic-search .issue-search-field {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
   .home-section h2,
+  .home-panel-lead h2,
   .home-cta h2 {
     font-size: 1.6rem;
   }

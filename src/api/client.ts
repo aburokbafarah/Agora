@@ -56,8 +56,8 @@ export class ApiClient {
   }
   indicators(signal?: AbortSignal) { return this.list<Indicator>('/indicators', { limit: 100 }, { signal }) }
   geographies(query: Record<string, string | number | undefined>, signal?: AbortSignal) { return this.list<Geography>('/geographies', query, { signal }) }
-  async evidence(geography: string, indicator: string, after: string, signal?: AbortSignal) {
-    const result = await this.list<Evidence>('/evidence', { geography, indicator, after, limit: 20 }, { signal })
+  async evidence(geography: string, indicator: string, after: string, signal?: AbortSignal, limit = 20) {
+    const result = await this.list<Evidence>('/evidence', { geography, indicator, after, limit }, { signal })
     for (const row of result.items) for (const key of ['value', 'censor_threshold', 'moe', 'ci_low', 'ci_high'] as const) {
       const value = row[key]
       if (value !== null && (typeof value !== 'string' || !/^-?\d+(?:\.\d+)?$/.test(value))) throw new ApiError(502, 'malformed_response')
@@ -67,6 +67,16 @@ export class ApiClient {
   fars(county: string, signal?: AbortSignal) { return this.request<{ items: CrashSummary[] }>(`/fars?${new URLSearchParams({ county })}`, { signal }) }
   provenance(id: string, signal?: AbortSignal) { return this.request<Provenance>(`/evidence/${encodeURIComponent(id)}/provenance`, { signal }) }
   issues(q: string, after: string, signal?: AbortSignal) { return this.list<Issue>('/issues', { q, after, limit: 20 }, { signal }) }
+  // Number of published issues tagged with a category, read page by page (100 per page).
+  async issueCount(category: string, signal?: AbortSignal) {
+    let count = 0; let after = ''
+    for (;;) {
+      const page = await this.list<Issue>('/issues', { category, after, limit: 100 }, { signal })
+      count += page.items.length
+      if (!page.next) return count
+      after = page.next
+    }
+  }
   issue(id: string, signal?: AbortSignal) { return this.request<IssueDetail>(`/issues/${encodeURIComponent(id)}`, { signal }) }
   citations(id: string, after: string, signal?: AbortSignal) { return this.list<Citation>(`/issues/${encodeURIComponent(id)}/citations`, { after, limit: 100 }, { signal }) }
   comments(id: string, after: string, access: Access) { return this.list<Comment>(`/issues/${encodeURIComponent(id)}/comments`, { after, limit: 20 }, access) }

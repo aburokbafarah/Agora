@@ -6,8 +6,9 @@ import { Link } from 'react-router-dom'
 import { useAuth } from '../auth/AuthContext'
 import HomeHero from '../components/HomeHero'
 import SiteFooter from '../components/SiteFooter'
-import { IssueSearchInput, TopicLinks } from '../features/IssueDiscovery'
+import { IssueSearchInput } from '../features/IssueDiscovery'
 import { LatestIssues } from '../features/LatestIssues'
+import { TopicCards } from '../features/TopicCards'
 
 export default function Home({ onOpenAuth }: { onOpenAuth: (mode: 'login' | 'signup') => void }) {
   const signedIn = !!useAuth().session
@@ -39,10 +40,17 @@ export default function Home({ onOpenAuth }: { onOpenAuth: (mode: 'login' | 'sig
     <main id="main-content" className="home-page">
       <HomeHero />
       <div className="home-panel">
-        <div className="home-panel-lead">
-          <form className="home-search" action="/issues"><div><IssueSearchInput value={search} onChange={setSearch} label="What matters to you?" /><button className="primary-button" type="submit">Find an issue</button></div></form>
-          <TopicLinks compact />
-        </div>
+        <section className="home-panel-lead" aria-labelledby="topics-title">
+          <h2 id="topics-title">What matters to you?</h2>
+          <p className="topics-subheading">Real numbers from public data. Pick a topic to see the issues behind them.</p>
+          <TopicCards />
+          <form className="home-search topic-search" action="/issues">
+            <div>
+              <IssueSearchInput value={search} onChange={setSearch} label="Or search issues" quiet />
+              <button className="primary-button" type="submit">Find an issue</button>
+            </div>
+          </form>
+        </section>
 
         <LatestIssues />
 
