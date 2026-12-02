@@ -161,7 +161,22 @@ body{font:16px/1.55 system-ui,sans-serif;color:#182b39;margin:0;background:#f5f7
 <p class="bullet">• paused when off screen;</p>
 <p class="bullet">• a still poster for reduced motion.</p>
 <p>It has white text, a white search button and frosted-glass topic cards. Contrast meets AA against the brightest video frames.</p>
-<p>Checks: tsc and oxlint pass; vitest 17 files / 118 tests pass. Checked in a browser at 1440×900, 1280×720, 1366×600, 1024×768, 768 and 390. No backend change.</p></article><article id="doc-02_PROGRESS_AND_DECISIONS-CONTRIBUTION_SCOPE-md"><div class="path">02_PROGRESS_AND_DECISIONS/CONTRIBUTION_SCOPE.md</div><h1>Contribution scope through frontend review</h1>
+<p>Checks: tsc and oxlint pass; vitest 17 files / 118 tests pass. Checked in a browser at 1440×900, 1280×720, 1366×600, 1024×768, 768 and 390. No backend change.</p>
+<h2>My Agora account dashboard — 2026-12-02</h2>
+<p>Branch feat/my-agora, from main at 121f70d; uncommitted.</p>
+<p>The signed-in account page is now a dashboard:</p>
+<p class="bullet">• header: &quot;Hi, [first name]&quot;, initials, @handle, member since, saved-area tag;</p>
+<p class="bullet">• setup checklist for area and topics, hidden once both are done;</p>
+<p class="bullet">• My area: compact priority meters from <code>ProfileInsights</code>, or a ZIP lookup that saves through <code>/me/preferences</code>;</p>
+<p class="bullet">• topic chips that save immediately;</p>
+<p class="bullet">• top 3 issues from <code>/me/recommendations</code>, with why each matches;</p>
+<p class="bullet">• My activity placeholder;</p>
+<p class="bullet">• settings: email, change password (the existing reset email), sign out, and the privacy line;</p>
+<p class="bullet">• an admin-only &quot;Publish an issue&quot; card linking to <code>/issues</code>.</p>
+<p>The existing profile-setup and password-recovery flows are kept. Not built, because no endpoint exists:</p>
+<p class="bullet">• profile editing (<code>PUT /me</code> only creates a profile);</p>
+<p class="bullet">• a member&#x27;s own comments and their count (needs a new <code>GET /me/comments</code>).</p>
+<p>Checks: tsc and oxlint pass; vitest 18 files / 126 tests pass. Checked in a browser at 1440 and 390 with mocked <code>/me</code> responses, because sign-in is unavailable locally. No backend change.</p></article><article id="doc-02_PROGRESS_AND_DECISIONS-CONTRIBUTION_SCOPE-md"><div class="path">02_PROGRESS_AND_DECISIONS/CONTRIBUTION_SCOPE.md</div><h1>Contribution scope through frontend review</h1>
 <p>Includes local React/Vite integration while preserving original theme/proposal, public evidence and county-FARS browsing, published issues, configuration-gated SDK/profile and owner-controlled root-comment interfaces. Actual verification this stage: 30 frontend tests, three real public-browser tests, 44 actual-login backend tests; Auth frontend/provider contracts are isolated mocks. Six screenshots captured/inspected. Actual source fields/counts remain intact and no fixtures remain. No real Auth/account/admin, hosted frontend, shared DB, deployment, commit or push.</p>
 <h1>Historical boundary through backend-v2</h1>
 <p>Through backend review this contribution includes source acquisition/curation/design review, local PostgreSQL source foundation, public/owned backend routes, JWT verification boundary, separate actual restricted runtime login, measured local SQL/API tests and living handoff. Original team requirements/design/proposal/frontend remain preserved. No contributor attribution, hours, team consent, merge or hosted acceptance is invented.</p>
