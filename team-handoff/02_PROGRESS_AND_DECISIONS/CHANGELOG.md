@@ -131,3 +131,28 @@ Migration 0015 and 552 CDC PLACES 2025 county observations loaded on Supabase; C
 ## Four real issues published — 2026-11-29
 
 Health (two tracts), road safety (St. Joseph County) and housing (Marion County) issues published on Supabase via the admin publish function; five public issues across three categories. [CURRENT_STATE](CURRENT_STATE.md).
+
+## Homepage topic cards — 2026-12-02
+
+Branch frontend/home-redesign (on 561fc71, uncommitted). The homepage "What matters to you?" section now shows three number-led topic cards, with a compact issue search under them. Each figure comes live from the existing API for St. Joseph County (18141); no number is hardcoded:
+- Housing: CDC PLACES HOUSINSECU, county row, 12.0%.
+- Health: CDC PLACES ACCESS2, county row, 9.0%.
+- Road safety: NHTSA FARS fatalities, latest year (31 in 2023).
+
+Issue counts come from `/issues?category=`. No backend, route or database change. The Road safety topic now searches "crash" (it was "traffic", which found none of the published issues); see D29. Checks: tsc and oxlint pass, vitest 15 files / 87 tests pass, and the cards were checked in a browser against the live API through a read-only proxy at 1440 and 390 px. The Playwright spec was updated but not run. [CURRENT_STATE](CURRENT_STATE.md).
+
+## Homepage US map and area card — 2026-12-02
+
+Branch frontend/us-map, from main at 199092b; uncommitted. The homepage now has a "Find your community" US map under the hero:
+- Indiana is live and every other state shows as coming soon.
+- Clicking Indiana opens a card where you find your county by ZIP code or by browser location. Both lookups run in the browser.
+- The card shows the county's priority scores, its top issues (from `/for-you` with `area_match`, topic tags from the issue details), and a comparison with other Indiana counties (`/relates`).
+- Comment counts and "Save as my area" (`/me/preferences`) need an account; signed-out visitors see a locked preview with placeholders only.
+
+New frontend-only data:
+- an Indiana ZIP→county lookup from the Census 2020 ZCTA file;
+- Indiana county shapes from us-atlas.
+
+New dependencies: d3-geo, topojson-client and us-atlas. They load in a separate lazy chunk, and the main JS bundle grows by 2.8 kB. No backend, route or database change.
+
+Checks: tsc and oxlint pass; vitest 15 files / 97 tests pass. The map was checked in a browser at 1440 and 390 px against the live API through a read-only proxy. See D30.

@@ -18,17 +18,23 @@ beforeEach(() => {
   auth.session = null
   // Sections that do not test Latest issues keep it hidden instead of calling the network.
   vi.spyOn(api, 'issues').mockRejectedValue(new ApiError(503, 'service_unavailable'))
+  // Topic cards: no figures or counts unless a test provides them (cards still render without them).
+  vi.spyOn(api, 'evidence').mockRejectedValue(new ApiError(503, 'service_unavailable'))
+  vi.spyOn(api, 'fars').mockRejectedValue(new ApiError(503, 'service_unavailable'))
+  vi.spyOn(api, 'issueCount').mockRejectedValue(new ApiError(503, 'service_unavailable'))
 })
 
 it('keeps the search panel right after the hero, then the sections and footer in order', () => {
   const { container } = renderHome()
   const panel = container.querySelector('.home-panel') as HTMLElement
   expect(container.querySelector('.home-hero')?.nextElementSibling).toBe(panel)
-  expect(screen.getByLabelText('What matters to you?')).toHaveAttribute('name', 'q')
+  expect(screen.getByRole('heading', { level: 2, name: 'What matters to you?' })).toBeInTheDocument()
+  expect(screen.getByText('Real numbers from public data. Pick a topic to see the issues behind them.')).toBeInTheDocument()
+  expect(screen.getByLabelText('Or search issues')).toHaveAttribute('name', 'q')
   expect(screen.getByRole('button', { name: 'Find an issue' })).toHaveAttribute('type', 'submit')
   expect(panel.querySelector('form')).toHaveAttribute('action', '/issues')
   const text = panel.textContent ?? ''
-  const order = ['What matters to you?', 'Find an issue', 'Not sure what to search for?', 'How it works', 'See what matters most in your area.', 'About Agora', 'Data sources', 'Development Plan'].map(label => text.indexOf(label))
+  const order = ['What matters to you?', 'Road safety', 'Or search issues', 'Find an issue', 'How it works', 'See what matters most in your area.', 'About Agora', 'Data sources', 'Development Plan'].map(label => text.indexOf(label))
   expect(order.every(index => index >= 0)).toBe(true)
   expect(order).toEqual([...order].sort((a, b) => a - b))
 })
@@ -42,7 +48,23 @@ it('removes the old About button, quick links, browse-all card, starting-points 
   expect(screen.queryByRole('link', { name: /Browse all issues/ })).toBeNull()
   expect(screen.queryByText(/These are starting points/)).toBeNull()
   expect(screen.queryByText('Start in St. Joseph County')).toBeNull()
-  expect(screen.getByRole('link', { name: /^Housing/ })).toHaveAttribute('href', '/issues?q=housing')
+  expect(screen.queryByText('Not sure what to search for?')).toBeNull()
+  expect(screen.queryByText(/or browse a topic below/)).toBeNull()
+  expect(screen.getByRole('link', { name: /Housing/ })).toHaveAttribute('href', '/issues?q=housing')
+})
+
+it('still searches issues from the row under the topic cards', async () => {
+  vi.mocked(api.issues).mockReset().mockResolvedValue({ items: [listItem('x', '2026-11-01T00:00:00Z')], next: null })
+  renderHome()
+  const input = screen.getByLabelText('Or search issues')
+  await userEvent.type(input, 'h')
+  expect(api.issues).not.toHaveBeenCalledWith('h', '', expect.anything())
+  await userEvent.type(input, 'o')
+  await waitFor(() => expect(api.issues).toHaveBeenCalledWith('ho', '', expect.any(AbortSignal)))
+  await waitFor(() => expect(document.querySelector('datalist option')).toHaveAttribute('value', 'Issue x'))
+  const form = input.closest('form') as HTMLFormElement
+  expect(form).toHaveAttribute('action', '/issues')
+  expect(within(form).getByRole('button', { name: 'Find an issue' })).toHaveAttribute('type', 'submit')
 })
 
 describe('How it works', () => {

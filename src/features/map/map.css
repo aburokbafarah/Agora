@@ -1,0 +1,597 @@
+/* US map section (loaded with the lazy map chunk). Live = the site's amber accent; other states neutral. */
+.find-community {
+  /* Hint note and arrow: the heading color at 85% on cream, 4.9:1 contrast (WCAG AA). */
+  --note-script: #9a563d;
+  --map-live: #d97706;
+  --map-live-hover: #f59e0b;
+  --map-live-edge: #92400e;
+  --map-muted: #ddd5c8;
+  --map-muted-hover: #ebe5db;
+}
+
+.us-map-frame {
+  position: relative;
+}
+
+/* Centered, at the width from --map-width (index.css) so the whole map fits on screen uncropped. */
+.us-map {
+  position: relative;
+  width: var(--map-width, 100%);
+  margin-inline: auto;
+}
+
+.us-map svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Hand-drawn hint: positioned in the map's own proportions (over the Gulf of Mexico, clear of the
+   states) and sized from the map's width, so it scales with the map. Never blocks clicks. */
+.us-map {
+  container-type: inline-size;
+}
+
+.map-note-layer,
+.map-note-inline {
+  pointer-events: none;
+}
+
+.map-note {
+  position: absolute;
+  top: 89%;
+  left: 57%;
+  margin: 0;
+  color: var(--note-script);
+  font-family: 'Caveat Brush', cursive;
+  font-size: 2.5cqi;
+  line-height: 1;
+  white-space: nowrap;
+  transform: rotate(-4deg);
+  transform-origin: left top;
+}
+
+.map-note span {
+  display: block;
+}
+
+.map-note span + span {
+  padding-left: 1.1em;
+}
+
+.us-map svg.map-note-arrow {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  overflow: visible;
+}
+
+.map-note-arrow path {
+  fill: none;
+  stroke: var(--note-script);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.map-note-inline {
+  display: none;
+  margin: 0 0 8px;
+  color: var(--note-script);
+  font-family: 'Caveat Brush', cursive;
+  font-size: 1.4rem;
+  line-height: 1.1;
+}
+
+/* Tablet and phone: no arrow; a one-line note above the map instead. */
+@media (max-width: 1023px) {
+  .map-note-layer {
+    display: none;
+  }
+
+  .map-note-inline {
+    display: block;
+  }
+}
+
+/* The note fades in, the arrow draws itself, then nudges toward the states. */
+@media (prefers-reduced-motion: no-preference) {
+  .map-note,
+  .map-note-inline {
+    animation: map-note-in 400ms ease-out both;
+  }
+
+  .map-note-arrow-line {
+    stroke-dasharray: 1;
+    animation: map-arrow-draw 800ms ease-out 400ms both;
+  }
+
+  .map-note-arrow-head {
+    stroke-dasharray: 1;
+    animation: map-arrow-draw 200ms ease-out 1150ms both;
+  }
+
+  .map-note-arrow-nudge {
+    animation: map-arrow-nudge 1.5s ease-in-out 1.4s infinite;
+  }
+}
+
+@keyframes map-note-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes map-arrow-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* About 6px along the arrow's direction (up and to the left) and back. */
+@keyframes map-arrow-nudge {
+  50% {
+    transform: translate(-6px, -2px);
+  }
+}
+
+.map-state {
+  fill: var(--map-muted);
+  stroke: #fffdf9;
+  stroke-width: 1;
+  cursor: pointer;
+  outline: none;
+  transition: fill 150ms ease-out;
+}
+
+.map-state.is-live {
+  fill: var(--map-live);
+  stroke: var(--map-live-edge);
+}
+
+.map-state:hover,
+.map-state:focus-visible {
+  fill: var(--map-muted-hover);
+}
+
+.map-state.is-live:hover,
+.map-state.is-live:focus-visible,
+.map-state.is-live.is-open {
+  fill: var(--map-live-hover);
+}
+
+.map-state-highlight {
+  fill: none;
+  stroke: #1a1714;
+  stroke-width: 2;
+  pointer-events: none;
+}
+
+.map-tooltip {
+  position: absolute;
+  z-index: 2;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #1a1714;
+  color: #fff;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translate(-50%, calc(-100% - 12px));
+}
+
+.map-tooltip span {
+  color: #e8e1d6;
+}
+
+.map-legend {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 16px;
+  margin: 0;
+  color: #6b645b;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.map-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.map-key {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--map-muted);
+}
+
+.map-key.is-live {
+  background: var(--map-live);
+}
+
+/* State picker: same padding, border and radius as the ZIP field; fills its slot in the side column. */
+.map-select {
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #897e71;
+  border-radius: 10px;
+  background: #fff;
+  color: #201d19;
+  font: inherit;
+}
+
+@media (min-width: 1024px) {
+  .map-legend {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+}
+
+/* Info card. Wide screens: covers the whole right column (heading, picker and legend), as tall as
+   the map, scrolling inside itself. Under 1024px: a bottom sheet. Frosted glass: what is behind it
+   shows through, blurred past reading. Adjust --card-glass-bg and --card-glass-blur here. */
+.state-card {
+  --card-glass-bg: rgba(245, 241, 234, 0.65);
+  --card-glass-blur: 14px;
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  max-height: 100%;
+  overflow-y: auto;
+  padding: 16px 24px 24px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 18px;
+  background: var(--card-glass-bg);
+  -webkit-backdrop-filter: blur(var(--card-glass-blur)) saturate(140%);
+  backdrop-filter: blur(var(--card-glass-blur)) saturate(140%);
+  box-shadow: 0 16px 40px rgba(26, 23, 20, 0.18), 0 0 0 1px rgba(26, 23, 20, 0.06);
+  text-align: left;
+}
+
+/* Links on the glass use a darker brown than the page's, so they keep WCAG AA contrast even when
+   the bottom sheet sits over the dark call-to-action band. */
+.state-card a,
+.state-card .link-button {
+  color: #4a2a0b;
+}
+
+/* Without backdrop-filter the page behind would be sharp, so use a nearly solid card instead. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .state-card {
+    background: rgba(245, 241, 234, 0.95);
+  }
+}
+
+.state-card:focus {
+  outline: none;
+}
+
+.state-card:focus-visible {
+  outline: 3px solid #885014;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .state-card {
+    animation: state-card-in 250ms ease-out;
+  }
+}
+
+@keyframes state-card-in {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+}
+
+.state-card-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.state-card-head h3 {
+  margin: 0;
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+}
+
+.state-card-meta {
+  color: #514c44;
+  font-weight: 400;
+}
+
+.state-card-close {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid #d7cec0;
+  border-radius: 50%;
+  background: #fffdf9;
+  color: #1a1714;
+  cursor: pointer;
+}
+
+.state-card-close:hover {
+  background: #f3eadc;
+}
+
+.state-card-body p {
+  margin: 8px 0;
+  line-height: 1.5;
+}
+
+.map-button,
+.map-button-secondary {
+  min-height: 44px;
+  padding: 10px 20px;
+  border: 1px solid #1f2937;
+  border-radius: 999px;
+  background: #1f2937;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.map-button:hover:not(:disabled) {
+  background: #111827;
+}
+
+.map-button:disabled {
+  border-color: #c9c3b8;
+  background: #c9c3b8;
+  color: #4a453d;
+  cursor: not-allowed;
+}
+
+.map-button-secondary {
+  background: #fffdf9;
+  color: #1f2937;
+}
+
+.map-button-secondary:hover {
+  background: #f3eadc;
+}
+
+.zip-form {
+  margin-top: 16px;
+}
+
+.zip-form label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+.zip-row {
+  display: flex;
+  gap: 8px;
+}
+
+.zip-row input {
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #897e71;
+  border-radius: 10px;
+  background: #fff;
+  font: inherit;
+  letter-spacing: 0.08em;
+}
+
+.zip-row input[aria-invalid='true'] {
+  border-color: #b42318;
+}
+
+.zip-error {
+  color: #b42318;
+  font-size: 0.9rem;
+}
+
+.locate-link {
+  margin-top: 12px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font: inherit;
+  text-decoration: underline;
+}
+
+.area-note,
+.area-also {
+  color: #514c44;
+  font-size: 0.85rem;
+}
+
+.area-results-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.area-results-title:focus {
+  outline: none;
+}
+
+.area-results-title {
+  margin: 8px 0 0;
+  font-size: 1.15rem;
+}
+
+.area-skeleton {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.area-block {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid #e6ded2;
+}
+
+.area-block h4 {
+  margin: 0 0 8px;
+  font-size: 0.95rem;
+}
+
+.area-scores {
+  display: flex;
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.area-scores li {
+  display: flex;
+  flex-direction: column;
+}
+
+.area-score {
+  color: #92400e;
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.area-issues,
+.area-compare,
+.area-activity {
+  display: grid;
+  gap: 10px;
+  margin: 8px 0;
+  padding-left: 20px;
+  line-height: 1.45;
+}
+
+.area-compare,
+.area-activity {
+  padding-left: 0;
+  list-style: none;
+  font-size: 0.92rem;
+}
+
+.area-topic {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 8px;
+  border: 1px solid #806031;
+  border-radius: 999px;
+  background: #f3eadc;
+  color: #59513f;
+  font-size: 0.72rem;
+  font-weight: 700;
+  vertical-align: middle;
+}
+
+.area-error {
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid #b42318;
+  border-radius: 10px;
+  background: #fff4f1;
+  color: #84211b;
+}
+
+.area-error p {
+  margin: 0 0 8px;
+}
+
+.area-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.area-save {
+  margin-top: 16px;
+}
+
+/* Locked discussion preview: placeholder bars only, never real content. */
+.area-locked {
+  position: relative;
+}
+
+.area-locked-rows {
+  display: grid;
+  gap: 12px;
+  filter: blur(2px);
+  opacity: 0.6;
+}
+
+.area-locked-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.area-locked-row span {
+  height: 12px;
+  border-radius: 6px;
+  background: #d7cec0;
+}
+
+.area-locked-message {
+  margin-top: 12px;
+  padding: 16px;
+  border: 1px solid #d7cec0;
+  border-radius: 14px;
+  background: #f5f1ea;
+}
+
+.area-locked-message p {
+  margin: 4px 0 0;
+}
+
+.area-lock-icon {
+  color: #59513f;
+}
+
+@media (max-width: 1023px) {
+  .state-card {
+    position: fixed;
+    z-index: 1050;
+    top: auto;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: auto;
+    max-height: 85vh;
+    border-radius: 18px 18px 0 0;
+  }
+
+  @keyframes state-card-in {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+  }
+
+}
+
+@media (max-width: 760px) {
+  .map-tooltip {
+    display: none;
+  }
+}

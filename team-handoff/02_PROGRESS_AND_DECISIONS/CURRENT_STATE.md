@@ -152,3 +152,27 @@ Actual checks: personalization SQL suite 11/11 (9 existing + 2 new) on scratch P
 ## Release check prepared — 2026-11-29
 
 Added [live_smoke.py](../../scripts/testing/live_smoke.py), a read-only, credential-free smoke test of the deployed site (health/ready/no-store, indicators, counties, tract and county evidence with provenance, FARS, the five published issues, archived test issue hidden, search, priority scores, For You ranking old/new, anonymous refusal of private/write routes, SPA routes). Actual run against production 1b95ebb with `--ranking old`: 14/14 pass. GO / NO GO sign-off sheet is section 4 of [todo.md](../../todo.md). finish/final-release is not committed or merged; origin/main unchanged at 1b95ebb with no open PRs.
+
+
+## Homepage topic cards — 2026-12-02 local
+
+Uncommitted on frontend/home-redesign (HEAD 561fc71). The homepage discovery section is now three number-led cards (Housing, Health, Road safety). Each card links to its topic's issue search, and a compact search row sits underneath.
+
+How the figures load:
+- Housing and Health use `api.evidence(..., limit 100)` and keep only the county row (geoid 18141); the API also returns that county's tracts.
+- Road safety uses `api.fars` and takes the latest crash year.
+- Issue counts use the new `api.issueCount(category)`.
+
+If a figure fails to load or doesn't exist, its card shows a plain description instead, never an error. Motion runs only when the user hasn't asked for reduced motion. The county is set once, in `FIGURE_AREA` in [TopicCards.tsx](../../src/features/TopicCards.tsx).
+
+Evidence: tsc, oxlint and vitest (87/87) pass locally. Not deployed.
+
+## Homepage US map — 2026-12-02 local
+
+frontend/us-map (uncommitted, from 199092b) adds the "Find your community" map and an area card for Indiana counties, using only existing public endpoints plus `/me/preferences` for saving.
+
+ZIP and location lookups run in the browser:
+- ZIPs use the static Census 2020 ZCTA file in `src/data/`.
+- Location uses the us-atlas county shapes.
+
+The lock covers discussion activity and saving, not data. Comment counts are shown only to signed-in users, and names and comment text are never shown in this section. Not deployed.

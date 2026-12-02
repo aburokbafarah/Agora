@@ -2,18 +2,13 @@ import { useEffect, useId, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { api } from '../api/client'
 import type { Issue } from '../api/types'
+import { topics, topicSearchPath } from './topics'
 
-// Navigation topics are application configuration, not imported issues or service claims.
-export const topics = [
-  { name: 'Housing', search: 'housing', indicator: 'HOUSINSECU', detail: 'Housing insecurity and rent' },
-  { name: 'Health', search: 'health', indicator: 'DIABETES', detail: 'Health and access to care' },
-  { name: 'Road safety', search: 'traffic', indicator: '', detail: 'Fatal traffic crashes' },
-]
-// compact: topic shortcuts only, without the explanation line and the "Browse all issues" card (used on Home).
-export function TopicLinks({ compact = false }: { compact?: boolean }) {
-  return <section className={`topic-browser${compact ? ' is-compact' : ''}`} aria-label="Browse by topic"><h2>Not sure what to search for?</h2>{!compact && <p>Choose a topic. These are starting points, not a list of published issues.</p>}<div className="topic-links">{topics.map(t => <Link key={t.name} to={`/issues?q=${encodeURIComponent(t.search)}`}>{t.name}<span>{t.detail}</span></Link>)}{!compact && <Link to="/issues">Browse all issues<span>No search words needed</span></Link>}</div></section>
+export function TopicLinks() {
+  return <section className="topic-browser" aria-label="Browse by topic"><h2>Not sure what to search for?</h2><p>Choose a topic. These are starting points, not a list of published issues.</p><div className="topic-links">{topics.map(t => <Link key={t.name} to={topicSearchPath(t)}>{t.name}<span>{t.detail}</span></Link>)}<Link to="/issues">Browse all issues<span>No search words needed</span></Link></div></section>
 }
-export function IssueSearchInput({ value, onChange, label, helpId }: { value: string; onChange: (value: string) => void; label: string; helpId?: string }) {
+// quiet: no visible helper line (the status is still announced to screen readers).
+export function IssueSearchInput({ value, onChange, label, helpId, quiet = false }: { value: string; onChange: (value: string) => void; label: string; helpId?: string; quiet?: boolean }) {
   const id = useId(); const [result, setResult] = useState<{ query: string; items: Issue[]; failed: boolean } | null>(null)
   const query = value.trim()
   useEffect(() => {
@@ -27,5 +22,5 @@ export function IssueSearchInput({ value, onChange, label, helpId }: { value: st
     return () => { window.clearTimeout(timer); controller.abort() }
   }, [query])
   const current = result?.query === query ? result : null
-  return <div className="issue-search-field"><label htmlFor={id}>{label}</label><input id={id} name="q" type="search" maxLength={120} value={value} onChange={e => onChange(e.target.value)} list={`${id}-suggestions`} autoComplete="off" placeholder="Try housing, health or road safety" aria-describedby={[helpId, `${id}-help`].filter(Boolean).join(' ')} /><datalist id={`${id}-suggestions`}>{current?.items.map(issue => <option key={issue.issue_id} value={issue.title} />)}</datalist><p id={`${id}-help`} className="fine-print" role="status">{query.length < 2 ? 'Type at least two letters for matching published issue titles, or browse a topic below.' : !current ? 'Looking for matching issues…' : current.failed ? 'Suggestions are unavailable. You can still submit your search.' : current.items.length ? 'Choose a suggested title or keep typing and search.' : 'No matching published titles yet. You can still search or browse community facts.'}</p></div>
+  return <div className="issue-search-field"><label htmlFor={id}>{label}</label><input id={id} name="q" type="search" maxLength={120} value={value} onChange={e => onChange(e.target.value)} list={`${id}-suggestions`} autoComplete="off" placeholder="Try housing, health or road safety" aria-describedby={[helpId, `${id}-help`].filter(Boolean).join(' ')} /><datalist id={`${id}-suggestions`}>{current?.items.map(issue => <option key={issue.issue_id} value={issue.title} />)}</datalist><p id={`${id}-help`} className={quiet ? 'visually-hidden' : 'fine-print'} role="status">{query.length < 2 ? (quiet ? 'Type at least two letters for matching published issue titles.' : 'Type at least two letters for matching published issue titles, or browse a topic below.') : !current ? 'Looking for matching issues…' : current.failed ? 'Suggestions are unavailable. You can still submit your search.' : current.items.length ? 'Choose a suggested title or keep typing and search.' : 'No matching published titles yet. You can still search or browse community facts.'}</p></div>
 }
