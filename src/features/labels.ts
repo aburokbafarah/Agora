@@ -21,6 +21,13 @@ export function areaPickerLabel(geoid: string) {
   return 'Area ' + Number(geoid.slice(-6, -2)) + '.' + geoid.slice(-2)
 }
 
+// Readable name for a county or tract GEOID, e.g. "Census tract 2.00, St. Joseph County".
+export function areaName(geoid: string) {
+  const county = indianaCounties[geoid.slice(0, 5)]
+  if (/^\d{11}$/.test(geoid)) return `Census tract ${Number(geoid.slice(5, 9))}.${geoid.slice(9)}${county ? `, ${county}` : ''}`
+  return county ?? geoid
+}
+
 export function focusAreaLabel(geoid: string) {
   if (/^18141[0-9]{6}$/.test(geoid)) return 'the part of St. Joseph County you selected'
   if (geoid === '18141') return 'St. Joseph County'

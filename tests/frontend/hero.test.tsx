@@ -1,25 +1,64 @@
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import { expect, it, vi } from 'vitest'
 import HomeHero from '../../src/components/HomeHero'
-import Home from '../../src/pages/Home'
 
 const motionPreference = (reduce: boolean) => vi.stubGlobal('matchMedia', () => ({ matches: reduce, addEventListener: vi.fn(), removeEventListener: vi.fn() }))
+const renderHero = () => render(<MemoryRouter><HomeHero /></MemoryRouter>)
 
-it('plays a muted video once with its poster, keeping the headline for screen readers only', () => {
-  const { container } = render(<HomeHero />)
-  expect(screen.getByRole('heading', { level: 1, name: 'Be the change you want to see.' })).toHaveClass('visually-hidden')
-  expect(screen.queryByText(/connects local problems across the United States/)).toBeNull()
+it('shows the coded headline, supporting line and both call-to-action links', () => {
+  renderHero()
+  const headline = screen.getByRole('heading', { level: 1, name: "What's happening where you live." })
+  expect(headline).not.toHaveClass('visually-hidden')
+  expect(screen.getByText('See the health, safety and housing issues in your neighborhood, backed by public data you can check.')).toBeInTheDocument()
+  expect(screen.getByRole('link', { name: 'Find your area' })).toHaveAttribute('href', '/for-you')
+  expect(screen.getByRole('link', { name: 'Browse issues' })).toHaveAttribute('href', '/issues')
+  expect(screen.queryByRole('heading', { name: 'Be the change you want to see.' })).toBeNull()
+})
+
+it('keeps the text and links above the overlays and below the pause button', () => {
+  motionPreference(false)
+  const { container } = renderHero()
+  const layers = [...(container.querySelector('.home-hero') as HTMLElement).children].map(child => child.className)
+  expect(layers.indexOf('home-hero-content')).toBeGreaterThan(layers.indexOf('home-hero-overlay'))
+  expect(layers.indexOf('home-hero-content')).toBeLessThan(layers.indexOf('home-hero-toggle'))
+})
+
+it('loops a muted, control-free video with its poster', () => {
+  const { container } = renderHero()
   const video = container.querySelector('video') as HTMLVideoElement
-  expect(video.muted).toBe(true); expect(video).not.toHaveAttribute('loop'); expect(video).toHaveAttribute('playsinline')
+  expect(video.muted).toBe(true); expect(video.autoplay).toBe(true); expect(video).toHaveAttribute('loop'); expect(video).toHaveAttribute('playsinline')
+  expect(video).not.toHaveAttribute('controls')
+  expect(video).toHaveAttribute('preload', 'auto')
   expect(video).toHaveAttribute('poster', '/videos/hero-poster.jpg')
-  expect(video.querySelector('source')).toHaveAttribute('src', '/videos/hero.mp4')
+  expect(video.querySelector('source')).toHaveAttribute('src', '/videos/hero-background.mp4')
+  expect(container.innerHTML).not.toContain('/videos/hero.mp4')
+})
+
+it('uses the same poster image as the hero background, so nothing else shows behind the video', () => {
+  const css = readFileSync(resolve(__dirname, '../../src/index.css'), 'utf8')
+  const heroRule = css.match(/\.home-hero \{[^}]*\}/)?.[0] ?? ''
+  expect(heroRule).toContain("url('/videos/hero-poster.jpg')")
+  expect(css).not.toContain('hero.mp4')
+})
+
+it('layers the grey tint above the video and below the pause button', () => {
+  motionPreference(false)
+  const { container } = renderHero()
+  const hero = container.querySelector('.home-hero') as HTMLElement
+  const layers = [...hero.children].map(child => child.className)
+  const tint = layers.indexOf('home-hero-tint')
+  expect(tint).toBeGreaterThan(layers.indexOf('home-hero-media'))
+  expect(tint).toBeLessThan(layers.indexOf('home-hero-toggle'))
+  expect(hero.querySelector('.home-hero-tint')).toHaveAttribute('aria-hidden', 'true')
 })
 
 it('shows only the poster, with no video or pause button, for reduced motion', () => {
   motionPreference(true)
-  const { container } = render(<HomeHero />)
+  const { container } = renderHero()
   expect(container.querySelector('video')).toBeNull()
   expect(container.querySelector('img')).toHaveAttribute('src', '/videos/hero-poster.jpg')
   expect(screen.queryByRole('button')).toBeNull()
@@ -27,7 +66,7 @@ it('shows only the poster, with no video or pause button, for reduced motion', (
 
 it('pauses and resumes the video from the corner button', async () => {
   motionPreference(false)
-  const { container } = render(<HomeHero />)
+  const { container } = renderHero()
   const video = container.querySelector('video') as HTMLVideoElement
   let paused = false
   vi.spyOn(video, 'paused', 'get').mockImplementation(() => paused)
@@ -40,61 +79,21 @@ it('pauses and resumes the video from the corner button', async () => {
   expect(await screen.findByRole('button', { name: 'Pause background video' })).toBeInTheDocument()
 })
 
-const endedVideo = (duration: number) => {
-  motionPreference(false)
-  const { container } = render(<HomeHero />)
-  const video = container.querySelector('video') as HTMLVideoElement
-  vi.spyOn(video, 'duration', 'get').mockReturnValue(duration)
-  vi.spyOn(video, 'play').mockResolvedValue()
-  return video
-}
-
-it('jumps back to the final two seconds when the video ends', () => {
-  const video = endedVideo(5)
-  video.dispatchEvent(new Event('ended'))
-  expect(video.currentTime).toBe(3); expect(video.play).toHaveBeenCalledOnce()
-})
-
-it.each([[1.5], [2], [Number.NaN]])('restarts from zero when duration is %s', duration => {
-  const video = endedVideo(duration)
-  video.currentTime = 1
-  video.dispatchEvent(new Event('ended'))
-  expect(video.currentTime).toBe(0); expect(video.play).toHaveBeenCalledOnce()
-})
-
-it('does not flash Play at the loop point, when browsers fire pause just before ended', async () => {
-  const video = endedVideo(5)
-  vi.spyOn(video, 'ended', 'get').mockReturnValue(true)
-  video.dispatchEvent(new Event('pause'))
-  await new Promise(resolve => setTimeout(resolve))
-  expect(screen.getByRole('button', { name: 'Pause background video' })).toBeInTheDocument()
-})
-
 it('shows Play when the browser blocks autoplay', async () => {
   motionPreference(false)
-  const { container } = render(<HomeHero />)
+  const { container } = renderHero()
   const video = container.querySelector('video') as HTMLVideoElement
   vi.spyOn(video, 'paused', 'get').mockReturnValue(true)
   video.dispatchEvent(new Event('canplay'))
   expect(await screen.findByRole('button', { name: 'Play background video' })).toBeInTheDocument()
 })
 
-it('takes the pause button out of the tab order once the panel covers the hero', async () => {
+it('takes the pause button and hero links out of the tab order once the panel covers the hero', async () => {
   motionPreference(false); vi.stubGlobal('scrollY', 0)
-  render(<HomeHero />)
-  expect(screen.getByRole('button')).not.toHaveAttribute('tabindex')
+  renderHero()
+  const focusable = () => [screen.getByRole('button'), screen.getByRole('link', { name: 'Find your area' }), screen.getByRole('link', { name: 'Browse issues' })]
+  for (const element of focusable()) expect(element).not.toHaveAttribute('tabindex')
   vi.stubGlobal('scrollY', window.innerHeight)
   window.dispatchEvent(new Event('scroll'))
-  await vi.waitFor(() => expect(screen.getByRole('button')).toHaveAttribute('tabindex', '-1'))
-})
-
-it('keeps the search, about button and links in the panel, in order, after the hero', () => {
-  const { container } = render(<MemoryRouter><Home /></MemoryRouter>)
-  const panel = container.querySelector('.home-panel') as HTMLElement
-  expect(container.querySelector('.home-hero')?.nextElementSibling).toBe(panel)
-  const text = panel.textContent ?? ''
-  const order = ['What matters to you?', 'Find an issue', 'About Agora', 'Explore community facts', 'Find community issues', 'Not sure what to search for?', 'How Agora helps you take part', 'Start in St. Joseph County'].map(label => text.indexOf(label))
-  expect(order.every(index => index >= 0)).toBe(true)
-  expect(order).toEqual([...order].sort((a, b) => a - b))
-  expect(panel.querySelector('form')).toHaveAttribute('action', '/issues')
+  await vi.waitFor(() => { for (const element of focusable()) expect(element).toHaveAttribute('tabindex', '-1') })
 })

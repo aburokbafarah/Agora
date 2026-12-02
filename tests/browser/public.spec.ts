@@ -43,7 +43,7 @@ test('mobile evidence and keyboard accessible unavailable authentication', async
 
  test('home explains the journey and sends a plain-language search to issues', async ({ page }) => {
   await page.setViewportSize({ width: 1365, height: 900 }); await page.goto('/')
-  await expect(page.getByRole('heading', { name: 'How Agora helps you take part' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'How it works' })).toBeVisible()
   await page.screenshot({ path: `${shots}/desktop-home.png`, fullPage: true })
   await page.getByLabel('What matters to you?').fill('housing')
   await page.getByRole('button', { name: 'Find an issue', exact: true }).click()

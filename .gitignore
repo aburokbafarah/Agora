@@ -20,3 +20,7 @@ data/curated/
 data/rejected/
 *.dump
 /mg.zip
+
+# Local video sources; only public/videos/hero-background.mp4 and hero-poster.jpg ship
+/videos/
+/public/videos/hero.mp4

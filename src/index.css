@@ -17,6 +17,8 @@ body {
 /* Sticky hero: stays put while .home-panel scrolls up and covers it.
    The negative margin cancels #root's navbar padding on this page only. */
 .home-hero {
+  /* Grey tint over the background video. Adjust color and opacity here. */
+  --hero-overlay: rgba(40, 40, 40, 0.1);
   position: sticky;
   z-index: 0;
   top: 0;
@@ -24,11 +26,14 @@ body {
   height: 100svh;
   margin-top: -80px;
   overflow: hidden;
-  background: #1a1714;
+  /* Same image as the video's poster (the new video's first frame), so nothing else shows
+     behind the video while it loads. The color only shows if the image itself fails. */
+  background: #1a1714 url('/videos/hero-poster.jpg') center / cover no-repeat;
   color: #fff;
 }
 
 .home-hero-media,
+.home-hero-tint,
 .home-hero-overlay {
   position: absolute;
   inset: 0;
@@ -40,8 +45,99 @@ body {
   object-fit: cover;
 }
 
+.home-hero-tint {
+  background: var(--hero-overlay);
+  pointer-events: none;
+}
+
 .home-hero-overlay {
   background: linear-gradient(to bottom, rgba(0, 0, 0, 0.45) 0, rgba(0, 0, 0, 0) 160px);
+}
+
+/* Coded hero text. Left padding matches the navbar logo (12px offset + 20px inner padding).
+   Top and bottom padding keep it clear of the navbar and the pause button. */
+.home-hero-content {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 96px 32px 88px;
+}
+
+.home-hero-content > * {
+  max-width: 640px;
+}
+
+.home-hero-content h1 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(2.25rem, 1.5rem + 3.5vw, 4.5rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 2px 16px rgba(0, 0, 0, 0.25);
+}
+
+.home-hero-content p {
+  margin: 20px 0 0;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: clamp(1.125rem, 1rem + 0.35vw, 1.25rem);
+  line-height: 1.5;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 2px 12px rgba(0, 0, 0, 0.25);
+}
+
+.home-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+/* Same look as the navbar's "Get started" button (.nav-cta), at the Get started panel's 48px height. */
+.home-hero-primary,
+.home-hero-secondary {
+  display: inline-flex;
+  box-sizing: border-box;
+  height: 48px;
+  min-width: 160px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 18px;
+  border-radius: 0;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.home-hero-primary {
+  border: 1px solid #fff;
+  background: #fff;
+  color: #1a1714;
+}
+
+.home-hero-primary:hover {
+  border-color: #f5f1ea;
+  background: #f5f1ea;
+}
+
+.home-hero-secondary {
+  border: 1px solid #fff;
+  background: transparent;
+  color: #fff;
+}
+
+.home-hero-secondary:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.home-hero-content a:focus-visible {
+  /* !important: workspace.css sets a brown :focus-visible ring with !important, too faint over video. */
+  outline: 2px solid #fff !important;
+  outline-offset: 3px !important;
 }
 
 .visually-hidden {
@@ -56,6 +152,7 @@ body {
 
 .home-hero-toggle {
   position: absolute;
+  z-index: 1;
   right: 24px;
   bottom: 24px;
   display: grid;
@@ -115,6 +212,219 @@ body {
 
 .primary-button:hover {
   background: #111827;
+}
+
+/* Home sections below the search panel. Every section uses the same vertical padding. */
+.home-panel {
+  --home-section-space: 64px;
+}
+
+.topic-browser.is-compact {
+  width: min(100%, 650px);
+}
+
+.topic-browser.is-compact .topic-links {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  text-align: left;
+}
+
+.home-section,
+.site-footer {
+  width: min(100% - 48px, 1200px);
+  margin: 0 auto;
+}
+
+.home-section {
+  padding: var(--home-section-space) 0;
+}
+
+.home-section h2,
+.home-cta h2 {
+  margin: 0;
+  font-size: 2rem;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.home-section a,
+.link-button {
+  color: #6f4215;
+  text-underline-offset: 4px;
+}
+
+.home-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-bottom: 24px;
+}
+
+.latest-issues {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.home-section .latest-issue-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 24px;
+  border: 1px solid #d7cec0;
+  border-radius: 18px;
+  background: #fffdf9;
+  color: inherit;
+  text-decoration: none;
+}
+
+.home-section a.latest-issue-card:hover {
+  border-color: #897e71;
+}
+
+.latest-issue-card h3 {
+  margin: 0 0 4px;
+  font-size: 1.2rem;
+  line-height: 1.4;
+}
+
+.latest-issue-card p {
+  margin: 0;
+  color: #514c44;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.evidence-tag {
+  align-self: flex-start;
+  margin-top: 8px;
+  padding: 2px 10px;
+  border: 1px solid #806031;
+  border-radius: 999px;
+  background: #f3eadc;
+  color: #59513f;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.how-it-works {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.how-it-works-icon {
+  color: #6f4215;
+}
+
+.how-it-works h3 {
+  margin: 12px 0 8px;
+  font-size: 1.2rem;
+}
+
+.how-it-works p {
+  margin: 0 0 12px;
+  line-height: 1.6;
+}
+
+.link-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font: inherit;
+  text-decoration: underline;
+}
+
+.home-cta {
+  padding: var(--home-section-space) 24px;
+  background: #1a1714;
+  color: #fff;
+  text-align: center;
+}
+
+.home-cta h2 {
+  margin-bottom: 28px;
+}
+
+.home-cta p {
+  margin: 20px 0 0;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.95rem;
+}
+
+.home-cta a:focus-visible {
+  /* !important: workspace.css sets a brown :focus-visible ring with !important, too faint on the dark band. */
+  outline: 2px solid #fff !important;
+  outline-offset: 3px !important;
+}
+
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+  padding: 32px 0;
+  color: #514c44;
+  font-size: 0.9rem;
+}
+
+.site-footer-brand {
+  margin: 0;
+  color: #1a1714;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+.site-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+}
+
+.site-footer a,
+.site-footer button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  text-decoration: none;
+}
+
+.site-footer a:hover,
+.site-footer button:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 760px) {
+  .home-panel {
+    --home-section-space: 48px;
+  }
+
+  .latest-issues,
+  .how-it-works,
+  .topic-browser.is-compact .topic-links {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-section h2,
+  .home-cta h2 {
+    font-size: 1.6rem;
+  }
+
+  .site-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
 
 .about-overlay {
@@ -206,6 +516,30 @@ body {
 
 .about-copy p {
   margin: 0;
+}
+
+/* Back button bar (every page except Home). Width and side padding match .workspace
+   (1200px, 24px; 18px on phones) so the button lines up with the page headings.
+   .is-narrow matches the Development Plan's 900px column inside 24px padding. */
+.back-bar {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px 24px 0;
+}
+
+.back-bar.is-narrow {
+  max-width: 948px;
+}
+
+@media (max-width: 760px) {
+  .back-bar {
+    padding: 12px 18px 0;
+  }
+
+  .back-bar.is-narrow {
+    padding-right: 24px;
+    padding-left: 24px;
+  }
 }
 
 .development-plan {
@@ -422,6 +756,21 @@ body {
   .home-hero-toggle {
     right: 20px;
     bottom: 20px;
+  }
+
+  /* Matches the navbar logo on phones (8px offset + 14px inner padding). */
+  .home-hero-content {
+    padding: 88px 22px 84px;
+  }
+
+  .home-hero-actions {
+    flex-direction: column;
+    align-self: stretch;
+  }
+
+  .home-hero-primary,
+  .home-hero-secondary {
+    width: 100%;
   }
 
   .plan-title {
