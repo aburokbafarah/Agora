@@ -197,6 +197,22 @@ Date 2026-10-31. User authorized after personal usability feedback. Alternative:
 
 Date 2026-10-31. User authorized guided browsing and Stage 3 audit. Alternatives: require exact title knowledge or invent issue examples as content. Chosen: topic navigation labelled as configuration plus existing published-only API datalist, no new endpoint/schema. Status locally implemented/verified; broader usability not established. Six options, 250ms debounce, abort/stale guards; failure keeps explicit search usable. Affects IssueDiscovery/Home/Issues/CSS/tests. Supersedes typed-search-only entry, not publication/Auth/compatibility contracts. No global Stage 3 completion approval inferred.
 
+## D29 — Number-led topic cards use county figures; Road safety search is "crash"
+
+Date 2026-12-02. Authorized by the user (data check reported first, then "go with recommendations").
+
+Alternatives considered:
+- Diabetes (the old topic indicator) or mental distress for the Health figure.
+- An ACS rent figure for Housing. Not possible: ACS is only loaded at tract level.
+- Keeping "traffic" as the Road safety search word. It finds none of the published issues, so the card would show "1 issue" but lead to an empty list.
+
+Chosen:
+- CDC PLACES uninsured adults (ACCESS2) for Health, because it matches a published Health issue.
+- HOUSINSECU for Housing, and FARS fatalities for Road safety.
+- "crash" as the Road safety search word.
+
+Status: implemented and verified locally; not deployed. Supersedes D28's "traffic" search word only.
+
 ## D30 — Homepage map: county lookup in the browser; lock on discussion, not data
 
 Date 2026-12-02. User-authorized after a read-only endpoint check.

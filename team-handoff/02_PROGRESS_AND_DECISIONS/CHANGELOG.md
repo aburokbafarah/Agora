@@ -132,6 +132,15 @@ Migration 0015 and 552 CDC PLACES 2025 county observations loaded on Supabase; C
 
 Health (two tracts), road safety (St. Joseph County) and housing (Marion County) issues published on Supabase via the admin publish function; five public issues across three categories. [CURRENT_STATE](CURRENT_STATE.md).
 
+## Homepage topic cards — 2026-12-02
+
+Branch frontend/home-redesign (on 561fc71, uncommitted). The homepage "What matters to you?" section now shows three number-led topic cards, with a compact issue search under them. Each figure comes live from the existing API for St. Joseph County (18141); no number is hardcoded:
+- Housing: CDC PLACES HOUSINSECU, county row, 12.0%.
+- Health: CDC PLACES ACCESS2, county row, 9.0%.
+- Road safety: NHTSA FARS fatalities, latest year (31 in 2023).
+
+Issue counts come from `/issues?category=`. No backend, route or database change. The Road safety topic now searches "crash" (it was "traffic", which found none of the published issues); see D29. Checks: tsc and oxlint pass, vitest 15 files / 87 tests pass, and the cards were checked in a browser against the live API through a read-only proxy at 1440 and 390 px. The Playwright spec was updated but not run. [CURRENT_STATE](CURRENT_STATE.md).
+
 ## Homepage US map and area card — 2026-12-02
 
 Branch frontend/us-map, from main at 199092b; uncommitted. The homepage now has a "Find your community" US map under the hero:

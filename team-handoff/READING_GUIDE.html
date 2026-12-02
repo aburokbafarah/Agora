@@ -133,6 +133,12 @@ body{font:16px/1.55 system-ui,sans-serif;color:#182b39;margin:0;background:#f5f7
 <p>Migration 0015 and 552 CDC PLACES 2025 county observations loaded on Supabase; Community Priority Score now works for whole counties (compared with all 92 Indiana counties). Details: <a href="#doc-02_PROGRESS_AND_DECISIONS-CURRENT_STATE-md">CURRENT_STATE</a>, <a href="#doc-03_DATA_SOURCES-CATALOGUE-md">catalogue</a>.</p>
 <h2>Four real issues published — 2026-11-29</h2>
 <p>Health (two tracts), road safety (St. Joseph County) and housing (Marion County) issues published on Supabase via the admin publish function; five public issues across three categories. <a href="#doc-02_PROGRESS_AND_DECISIONS-CURRENT_STATE-md">CURRENT_STATE</a>.</p>
+<h2>Homepage topic cards — 2026-12-02</h2>
+<p>Branch frontend/home-redesign (on 561fc71, uncommitted). The homepage &quot;What matters to you?&quot; section now shows three number-led topic cards, with a compact issue search under them. Each figure comes live from the existing API for St. Joseph County (18141); no number is hardcoded:</p>
+<p class="bullet">• Housing: CDC PLACES HOUSINSECU, county row, 12.0%.</p>
+<p class="bullet">• Health: CDC PLACES ACCESS2, county row, 9.0%.</p>
+<p class="bullet">• Road safety: NHTSA FARS fatalities, latest year (31 in 2023).</p>
+<p>Issue counts come from <code>/issues?category=</code>. No backend, route or database change. The Road safety topic now searches &quot;crash&quot; (it was &quot;traffic&quot;, which found none of the published issues); see D29. Checks: tsc and oxlint pass, vitest 15 files / 87 tests pass, and the cards were checked in a browser against the live API through a read-only proxy at 1440 and 390 px. The Playwright spec was updated but not run. <a href="#doc-02_PROGRESS_AND_DECISIONS-CURRENT_STATE-md">CURRENT_STATE</a>.</p>
 <h2>Homepage US map and area card — 2026-12-02</h2>
 <p>Branch frontend/us-map, from main at 199092b; uncommitted. The homepage now has a &quot;Find your community&quot; US map under the hero:</p>
 <p class="bullet">• Indiana is live and every other state shows as coming soon.</p>
@@ -223,6 +229,14 @@ body{font:16px/1.55 system-ui,sans-serif;color:#182b39;margin:0;background:#f5f7
 <p><strong>Update 2026-11-29:</strong> 0016 applied on Supabase after Zelalem&#x27;s approval and recorded in agora_meta.schema_migration (sha256 00a2aa3adfca4ab9e9bf7c99c9692c7f6372c773bb931f521428e43e337d7a6a). Verified: agora_backend SELECT on api_crash_record (848 rows) and EXECUTE on backend_publish_issue; anon/authenticated neither. Live ready/issues/for-you/insights 200 with the currently deployed code. New ranking deploys on merge.</p>
 <h2>Release check prepared — 2026-11-29</h2>
 <p>Added <a href="../scripts/testing/live_smoke.py">live_smoke.py</a>, a read-only, credential-free smoke test of the deployed site (health/ready/no-store, indicators, counties, tract and county evidence with provenance, FARS, the five published issues, archived test issue hidden, search, priority scores, For You ranking old/new, anonymous refusal of private/write routes, SPA routes). Actual run against production 1b95ebb with <code>--ranking old</code>: 14/14 pass. GO / NO GO sign-off sheet is section 4 of <a href="../todo.md">todo.md</a>. finish/final-release is not committed or merged; origin/main unchanged at 1b95ebb with no open PRs.</p>
+<h2>Homepage topic cards — 2026-12-02 local</h2>
+<p>Uncommitted on frontend/home-redesign (HEAD 561fc71). The homepage discovery section is now three number-led cards (Housing, Health, Road safety). Each card links to its topic&#x27;s issue search, and a compact search row sits underneath.</p>
+<p>How the figures load:</p>
+<p class="bullet">• Housing and Health use <code>api.evidence(..., limit 100)</code> and keep only the county row (geoid 18141); the API also returns that county&#x27;s tracts.</p>
+<p class="bullet">• Road safety uses <code>api.fars</code> and takes the latest crash year.</p>
+<p class="bullet">• Issue counts use the new <code>api.issueCount(category)</code>.</p>
+<p>If a figure fails to load or doesn&#x27;t exist, its card shows a plain description instead, never an error. Motion runs only when the user hasn&#x27;t asked for reduced motion. The county is set once, in <code>FIGURE_AREA</code> in <a href="../src/features/TopicCards.tsx">TopicCards.tsx</a>.</p>
+<p>Evidence: tsc, oxlint and vitest (87/87) pass locally. Not deployed.</p>
 <h2>Homepage US map — 2026-12-02 local</h2>
 <p>frontend/us-map (uncommitted, from 199092b) adds the &quot;Find your community&quot; map and an area card for Indiana counties, using only existing public endpoints plus <code>/me/preferences</code> for saving.</p>
 <p>ZIP and location lookups run in the browser:</p>
@@ -366,6 +380,17 @@ body{font:16px/1.55 system-ui,sans-serif;color:#182b39;margin:0;background:#f5f7
 <p>Date 2026-10-31. User authorized after personal usability feedback. Alternative: lead with technical evidence controls. Rationale: start from a person&#x27;s concern, explain the journey, keep accurate source detail secondary. Status: locally implemented/verified, no claim of general usability or team-wide approval. Affected: Home/Issues/Evidence/Navbar/common/labels/IssueDetail/CountyCrashes and focused tests. Supersedes previous evidence-first presentation, not underlying model, source semantics or approval boundaries.</p>
 <h2>D28 — Guided topics and bounded real-title suggestions</h2>
 <p>Date 2026-10-31. User authorized guided browsing and Stage 3 audit. Alternatives: require exact title knowledge or invent issue examples as content. Chosen: topic navigation labelled as configuration plus existing published-only API datalist, no new endpoint/schema. Status locally implemented/verified; broader usability not established. Six options, 250ms debounce, abort/stale guards; failure keeps explicit search usable. Affects IssueDiscovery/Home/Issues/CSS/tests. Supersedes typed-search-only entry, not publication/Auth/compatibility contracts. No global Stage 3 completion approval inferred.</p>
+<h2>D29 — Number-led topic cards use county figures; Road safety search is &quot;crash&quot;</h2>
+<p>Date 2026-12-02. Authorized by the user (data check reported first, then &quot;go with recommendations&quot;).</p>
+<p>Alternatives considered:</p>
+<p class="bullet">• Diabetes (the old topic indicator) or mental distress for the Health figure.</p>
+<p class="bullet">• An ACS rent figure for Housing. Not possible: ACS is only loaded at tract level.</p>
+<p class="bullet">• Keeping &quot;traffic&quot; as the Road safety search word. It finds none of the published issues, so the card would show &quot;1 issue&quot; but lead to an empty list.</p>
+<p>Chosen:</p>
+<p class="bullet">• CDC PLACES uninsured adults (ACCESS2) for Health, because it matches a published Health issue.</p>
+<p class="bullet">• HOUSINSECU for Housing, and FARS fatalities for Road safety.</p>
+<p class="bullet">• &quot;crash&quot; as the Road safety search word.</p>
+<p>Status: implemented and verified locally; not deployed. Supersedes D28&#x27;s &quot;traffic&quot; search word only.</p>
 <h2>D30 — Homepage map: county lookup in the browser; lock on discussion, not data</h2>
 <p>Date 2026-12-02. User-authorized after a read-only endpoint check.</p>
 <p>Facts found:</p>

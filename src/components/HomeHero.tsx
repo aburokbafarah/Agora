@@ -2,18 +2,10 @@ import PauseIcon from '@mui/icons-material/Pause'
 import PlayArrowIcon from '@mui/icons-material/PlayArrow'
 import { useRef, useState, useSyncExternalStore } from 'react'
 import { Link as RouterLink } from 'react-router-dom'
+import { useReducedMotion } from '../hooks/useReducedMotion'
 
 const POSTER = '/videos/hero-poster.jpg'
 const VIDEO = '/videos/hero-background.mp4'
-const REDUCED_MOTION = '(prefers-reduced-motion: reduce)'
-
-function subscribeToMotion(onChange: () => void) {
-  const query = window.matchMedia?.(REDUCED_MOTION)
-  query?.addEventListener('change', onChange)
-  return () => query?.removeEventListener('change', onChange)
-}
-const prefersReducedMotion = () => window.matchMedia?.(REDUCED_MOTION).matches ?? false
-
 function subscribeToScroll(onChange: () => void) {
   window.addEventListener('scroll', onChange, { passive: true })
   window.addEventListener('resize', onChange)
@@ -25,7 +17,7 @@ function subscribeToScroll(onChange: () => void) {
 const isCovered = () => window.scrollY >= window.innerHeight
 
 export default function HomeHero() {
-  const reducedMotion = useSyncExternalStore(subscribeToMotion, prefersReducedMotion)
+  const reducedMotion = useReducedMotion()
   // Once the panel covers the hero, keyboard focus must not land on a hidden button or link.
   const covered = useSyncExternalStore(subscribeToScroll, isCovered)
   const video = useRef<HTMLVideoElement>(null)
