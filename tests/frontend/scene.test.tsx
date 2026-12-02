@@ -1,48 +1,15 @@
 import { act, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
-import { afterEach, beforeEach, expect, it, vi } from 'vitest'
+import { beforeEach, expect, it, vi } from 'vitest'
 import { api, ApiError } from '../../src/api/client'
 import { BackgroundVideo } from '../../src/components/BackgroundVideo'
-import { SceneStage } from '../../src/components/SceneStage'
+import { Reveal } from '../../src/components/Reveal'
 import Home from '../../src/pages/Home'
 
 vi.mock('../../src/auth/AuthContext', () => ({ useAuth: () => ({ session: null }) }))
 
 const motion = (reduce: boolean) => vi.stubGlobal('matchMedia', (query: string) => ({ matches: reduce && query.includes('reduce'), addEventListener: vi.fn(), removeEventListener: vi.fn() }))
-let height = 0
-const screenSize = (width: number, tall: number) => { vi.stubGlobal('innerWidth', width); vi.stubGlobal('innerHeight', tall) }
-beforeEach(() => {
-  motion(false)
-  vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockImplementation(() => height)
-})
-afterEach(() => { height = 0 })
-
-const stage = () => render(<SceneStage pinned={<section>Map</section>}><section className="scene-cover">Cover</section></SceneStage>)
-
-it.each([
-  ['a desktop screen the map fits on', 1440, 900, 622, true],
-  ['a desktop screen exactly as tall as the map', 1280, 600, 600, true],
-  ['a desktop screen shorter than the map', 1100, 420, 442, false],
-  ['a tablet, where the card is a bottom sheet', 768, 1024, 858, false],
-  ['a phone', 390, 844, 603, false],
-])('pins the map on %s: %s', (_label, width, tall, sectionHeight, pinned) => {
-  screenSize(width, tall); height = sectionHeight
-  const { container } = stage()
-  const wrapper = container.querySelector('.scene-stage-pinned') as HTMLElement
-  expect(wrapper).toHaveTextContent('Map')
-  expect(wrapper.classList.contains('scene-pinned')).toBe(pinned)
-  expect(container.querySelector('.scene-stage')?.classList.contains('is-pinned')).toBe(pinned)
-  // The cover is at least as tall as the pinned part, so it hides it completely.
-  expect((container.querySelector('.scene-stage') as HTMLElement).style.getPropertyValue('--scene-pinned-height')).toBe(`${sectionHeight}px`)
-})
-
-it('turns pinning off when the window becomes too short', () => {
-  screenSize(1440, 900); height = 622
-  const { container } = stage()
-  expect(container.querySelector('.scene-stage-pinned')).toHaveClass('scene-pinned')
-  act(() => { screenSize(1440, 500); window.dispatchEvent(new Event('resize')) })
-  expect(container.querySelector('.scene-stage-pinned')).not.toHaveClass('scene-pinned')
-})
+beforeEach(() => motion(false))
 
 it('shows a still poster and no video for reduced motion', () => {
   motion(true)
@@ -75,7 +42,7 @@ it('waits until the section is near before requesting the video, then plays only
   expect(pause).toHaveBeenCalled()
 })
 
-it('uses the shared slide-over classes for the hero and for the map -> trees scene', () => {
+it('keeps the slide-over only for the hero, and puts everything below the map on one trees background', () => {
   vi.spyOn(api, 'issues').mockRejectedValue(new ApiError(503, 'service_unavailable'))
   vi.spyOn(api, 'evidence').mockRejectedValue(new ApiError(503, 'service_unavailable'))
   vi.spyOn(api, 'fars').mockRejectedValue(new ApiError(503, 'service_unavailable'))
@@ -83,11 +50,35 @@ it('uses the shared slide-over classes for the hero and for the map -> trees sce
   const { container } = render(<MemoryRouter><Home onOpenAuth={vi.fn()} /></MemoryRouter>)
   expect(container.querySelector('.home-hero')).toHaveClass('scene-pinned')
   expect(container.querySelector('.home-panel')).toHaveClass('scene-cover')
-  const stageElement = container.querySelector('.scene-stage') as HTMLElement
-  expect(stageElement.querySelector('.scene-stage-pinned .find-community')).toBeInTheDocument()
-  const trees = screen.getByRole('region', { name: 'What matters to you?' })
-  expect(trees).toHaveClass('trees-scene', 'scene-cover')
-  expect(stageElement).toContainElement(trees)
-  expect(trees.querySelector('.trees-scene-overlay')).toHaveAttribute('aria-hidden', 'true')
-  expect(trees.querySelector('.background-video source')).toHaveAttribute('src', '/videos/get-started-trees.mp4')
+  // Only the hero is pinned; the map section scrolls normally.
+  expect(container.querySelectorAll('.scene-pinned')).toHaveLength(1)
+  expect(container.querySelectorAll('.scene-cover')).toHaveLength(1)
+  const map = container.querySelector('.find-community') as HTMLElement
+  const backdrop = container.querySelector('.trees-backdrop') as HTMLElement
+  expect(map.nextElementSibling).toBe(backdrop)
+
+  // One video for the whole backdrop, in the layer that stays put, with one overlay and the top fade.
+  expect(container.querySelectorAll('source[src="/videos/get-started-trees.mp4"]')).toHaveLength(1)
+  expect(backdrop.querySelector('.trees-backdrop-layer .background-video source')).toHaveAttribute('src', '/videos/get-started-trees.mp4')
+  expect(backdrop.querySelectorAll('.trees-backdrop-overlay')).toHaveLength(1)
+  expect(backdrop.querySelector('.trees-backdrop-fade')).toHaveAttribute('aria-hidden', 'true')
+
+  // Every section after the map sits on it: topic cards, How it works, call to action and footer.
+  const content = backdrop.querySelector('.trees-backdrop-content') as HTMLElement
+  expect(content).toContainElement(screen.getByRole('region', { name: 'What matters to you?' }))
+  expect(content).toContainElement(screen.getByRole('region', { name: 'How it works' }))
+  expect(content).toContainElement(screen.getByRole('region', { name: 'See what matters most in your area.' }))
+  expect(content).toContainElement(screen.getByRole('contentinfo'))
+})
+
+it('fades a section up only once, the first time it enters the viewport', () => {
+  const observers: ((entries: { isIntersecting: boolean }[]) => void)[] = []
+  vi.stubGlobal('IntersectionObserver', class { constructor(callback: (entries: { isIntersecting: boolean }[]) => void) { observers.push(callback) } observe() {} disconnect() {} })
+  const { container } = render(<Reveal><p>Section</p></Reveal>)
+  const reveal = container.querySelector('.reveal') as HTMLElement
+  expect(reveal).not.toHaveClass('is-revealed')
+  act(() => observers[0]([{ isIntersecting: true }]))
+  expect(reveal).toHaveClass('is-revealed')
+  act(() => observers[0]?.([{ isIntersecting: false }]))
+  expect(reveal).toHaveClass('is-revealed')
 })
