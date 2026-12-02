@@ -26,6 +26,34 @@ it.each([['SIGN UP', 'signup'], ['Sign up', 'signup'], ['LOG IN', 'login'], ['Lo
   expect(open).toHaveBeenCalledOnce(); expect(open).toHaveBeenCalledWith(mode)
 })
 
+it('renders and plays the background video only while the panel is open, and pauses it on close', async () => {
+  const pause = vi.spyOn(HTMLMediaElement.prototype, 'pause').mockImplementation(() => {})
+  show()
+  expect(document.querySelector('video')).toBeNull()
+  expect(document.querySelector('source[src="/videos/get-started-trees.mp4"]')).toBeNull()
+  const panel = await openPanel()
+  const video = panel.querySelector('video') as HTMLVideoElement
+  expect(video.querySelector('source')).toHaveAttribute('src', '/videos/get-started-trees.mp4')
+  expect(video).toHaveAttribute('poster', '/videos/get-started-trees-poster.jpg')
+  expect(video.autoplay).toBe(true); expect(video.muted).toBe(true); expect(video).toHaveAttribute('loop'); expect(video).toHaveAttribute('playsinline')
+  expect(video).not.toHaveAttribute('controls')
+  // Video, then the overlay, then the panel content on top.
+  const layers = [...(video.parentElement as HTMLElement).children].map(child => child.className)
+  expect(layers.slice(0, 4)).toEqual(['get-started-media', 'get-started-overlay', 'get-started-bar', 'get-started-body'])
+  await userEvent.keyboard('{Escape}')
+  expect(pause).toHaveBeenCalled()
+  await waitFor(() => expect(document.querySelector('video')).toBeNull())
+})
+
+it('shows the still poster instead of the video for reduced motion', async () => {
+  vi.stubGlobal('matchMedia', () => ({ matches: true, addEventListener: vi.fn(), removeEventListener: vi.fn() }))
+  show()
+  const panel = await openPanel()
+  expect(panel.querySelector('video')).toBeNull()
+  expect(panel.querySelector('img.get-started-media')).toHaveAttribute('src', '/videos/get-started-trees-poster.jpg')
+  expect(within(panel).getByRole('heading', { name: 'Ready to help your community?' })).toBeInTheDocument()
+})
+
 it('closes the panel with the X button and with Escape', async () => {
   show()
   await userEvent.click(within(await openPanel()).getByRole('button', { name: 'Close' }))
