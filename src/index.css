@@ -225,21 +225,31 @@ body {
   justify-content: center;
 }
 
-/* Trees scene: the "What matters to you?" section as a .scene-cover with the moving-trees video
-   behind it. Tall enough to cover the pinned map section completely as it slides over. */
-.trees-scene {
+/* One trees background for everything below the map: a single video in a full-screen layer that
+   stays put (sticky, not background-attachment: fixed, which iOS ignores) while the sections
+   scroll over it. The top fades in from the map section's cream. */
+.trees-backdrop {
   /* Dark layer over the video so white text stays readable. Adjust here. */
   --trees-section-overlay: rgba(20, 24, 18, 0.5);
-  display: flex;
-  align-items: center;
-  min-height: max(80vh, var(--scene-pinned-height, 0px));
-  overflow: hidden;
+  --on-dark-secondary: rgba(255, 255, 255, 0.85);
+  --on-dark-link: #f2dfc0;
+  position: relative;
   background: #1d221b;
   color: #fff;
 }
 
+.trees-backdrop-layer {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100lvh;
+  margin-bottom: -100vh;
+  margin-bottom: -100lvh;
+  overflow: hidden;
+}
+
 .background-video,
-.trees-scene-overlay {
+.trees-backdrop-overlay {
   position: absolute;
   inset: 0;
   pointer-events: none;
@@ -252,61 +262,149 @@ body {
   object-fit: cover;
 }
 
-.trees-scene-overlay {
+.trees-backdrop-overlay {
   background: var(--trees-section-overlay);
 }
 
-.trees-scene .home-panel-lead {
-  position: relative;
+.trees-backdrop-fade {
+  position: absolute;
   z-index: 1;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 160px;
+  background: linear-gradient(#f5f1ea, rgba(245, 241, 234, 0));
+  pointer-events: none;
 }
 
-.trees-scene .home-panel-lead h2,
-.trees-scene .topic-search label {
+/* Content starts below the fade, so white text never sits on the cream part of it. */
+.trees-backdrop-content {
+  position: relative;
+  z-index: 2;
+  padding-top: 160px;
+}
+
+/* Each section fades up once as it first enters the viewport (Reveal). */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    transition: opacity 500ms ease-out, transform 500ms ease-out;
+  }
+
+  .reveal:not(.is-revealed) {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+/* Text on the dark background. */
+.trees-backdrop-content h2,
+.trees-backdrop-content .topic-search label {
   color: #fff;
 }
 
-.trees-scene .topics-subheading {
-  color: rgba(255, 255, 255, 0.85);
+.trees-backdrop-content .topics-subheading,
+.trees-backdrop-content .home-cta p {
+  color: var(--on-dark-secondary);
 }
 
-.trees-scene .home-search input {
+.trees-backdrop-content a:not(.home-hero-primary, .topic-card, .latest-issue-card),
+.trees-backdrop-content .link-button {
+  color: var(--on-dark-link);
+}
+
+.trees-backdrop-content :focus-visible {
+  /* !important: workspace.css sets a brown :focus-visible ring with !important, too faint on the video. */
+  outline-color: #fff !important;
+}
+
+.trees-backdrop-content .home-search input {
   background: #fff;
   color: #1a1714;
 }
 
 /* High-contrast button on the dark video. */
-.trees-scene .primary-button {
+.trees-backdrop-content .primary-button {
   background: #fff;
   color: #1a1714;
 }
 
-.trees-scene .primary-button:hover {
+.trees-backdrop-content .primary-button:hover {
   background: #f5f1ea;
 }
 
-.trees-scene :focus-visible {
-  /* !important: workspace.css sets a brown :focus-visible ring with !important, too faint on the video. */
-  outline-color: #fff !important;
-}
-
-/* Topic cards as frosted glass over the video. */
-.trees-scene .topic-card {
-  border-color: rgba(255, 255, 255, 0.5);
+/* Cards as frosted glass: topic cards, latest issue cards and How it works steps. */
+.trees-backdrop-content .topic-card,
+.trees-backdrop-content .home-section .latest-issue-card,
+.trees-backdrop-content .how-it-works li {
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 18px;
   background: rgba(245, 241, 234, 0.8);
+  color: #1a1714;
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
 }
 
-.trees-scene .topic-card:hover,
-.trees-scene .topic-card:focus-visible {
+.trees-backdrop-content .how-it-works li {
+  padding: 24px;
+}
+
+.trees-backdrop-content .how-it-works li h3 {
+  color: #1a1714;
+}
+
+/* Links inside the glass cards go back to the dark brown, and keep the brown focus ring. */
+.trees-backdrop-content .how-it-works a,
+.trees-backdrop-content .how-it-works .link-button {
+  color: #4a2a0b;
+}
+
+.trees-backdrop-content .how-it-works :focus-visible {
+  outline-color: #885014 !important;
+}
+
+.trees-backdrop-content .topic-card:hover,
+.trees-backdrop-content .topic-card:focus-visible,
+.trees-backdrop-content a.latest-issue-card:hover,
+.trees-backdrop-content a.latest-issue-card:focus-visible,
+.trees-backdrop-content .how-it-works li:hover,
+.trees-backdrop-content .how-it-works li:focus-within {
   border-color: #fff;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .trees-backdrop-content .latest-issue-card,
+  .trees-backdrop-content .how-it-works li {
+    transition: transform 200ms ease-out, border-color 200ms ease-out;
+  }
+
+  .trees-backdrop-content a.latest-issue-card:hover,
+  .trees-backdrop-content a.latest-issue-card:focus-visible,
+  .trees-backdrop-content .how-it-works li:hover,
+  .trees-backdrop-content .how-it-works li:focus-within {
+    transform: translateY(-4px);
+  }
+}
+
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .trees-scene .topic-card {
+  .trees-backdrop-content .topic-card,
+  .trees-backdrop-content .home-section .latest-issue-card,
+  .trees-backdrop-content .how-it-works li {
     background: rgba(245, 241, 234, 0.97);
   }
+}
+
+/* Closing call to action: a slightly darker translucent band; footer: transparent, light text. */
+.trees-backdrop-content .home-cta {
+  background: rgba(10, 12, 9, 0.45);
+}
+
+.trees-backdrop-content .site-footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+  color: var(--on-dark-secondary);
+}
+
+.trees-backdrop-content .site-footer-brand {
+  color: #fff;
 }
 
 .home-panel-lead h2 {
@@ -849,12 +947,6 @@ body {
 .site-footer button:hover {
   text-decoration: underline;
   text-underline-offset: 4px;
-}
-
-@media (max-width: 760px) {
-  .trees-scene {
-    min-height: auto;
-  }
 }
 
 @media (max-width: 760px) {

@@ -195,3 +195,17 @@ The existing profile-setup and password-recovery flows are kept. Not built, beca
 - a member's own comments and their count (needs a new `GET /me/comments`).
 
 Checks: tsc and oxlint pass; vitest 18 files / 126 tests pass. Checked in a browser at 1440 and 390 with mocked `/me` responses, because sign-in is unavailable locally. No backend change.
+## One trees background below the map — 2026-12-02
+
+Branch feat/trees-background, from main at 121f70d; uncommitted.
+
+The map → topic-section slide-over is removed. The map scrolls normally again, and `SceneStage` is deleted; the shared `.scene-pinned` / `.scene-cover` classes are now used only by the hero → panel transition, which is unchanged.
+
+Everything below the map (topic cards, Latest issues, How it works, call to action, footer) now sits on one `.trees-backdrop`:
+- a single trees video in a sticky full-viewport layer, using `BackgroundVideo` (lazy, paused off screen, poster for reduced motion);
+- one overlay, `--trees-section-overlay`;
+- a 160px cream-to-transparent fade from the map section.
+
+Section content fades up once on entry (`Reveal`). Cards are frosted glass, and text is white or light, at AA against the brightest frames.
+
+Checks: tsc and oxlint pass; vitest 17 files / 113 tests pass. Checked in a browser at 1440×900, 1280×720, 768 and 390.
