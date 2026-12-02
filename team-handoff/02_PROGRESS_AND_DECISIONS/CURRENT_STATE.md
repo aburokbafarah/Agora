@@ -152,3 +152,14 @@ Actual checks: personalization SQL suite 11/11 (9 existing + 2 new) on scratch P
 ## Release check prepared — 2026-11-29
 
 Added [live_smoke.py](../../scripts/testing/live_smoke.py), a read-only, credential-free smoke test of the deployed site (health/ready/no-store, indicators, counties, tract and county evidence with provenance, FARS, the five published issues, archived test issue hidden, search, priority scores, For You ranking old/new, anonymous refusal of private/write routes, SPA routes). Actual run against production 1b95ebb with `--ranking old`: 14/14 pass. GO / NO GO sign-off sheet is section 4 of [todo.md](../../todo.md). finish/final-release is not committed or merged; origin/main unchanged at 1b95ebb with no open PRs.
+
+
+## Homepage US map — 2026-12-02 local
+
+frontend/us-map (uncommitted, from 199092b) adds the "Find your community" map and an area card for Indiana counties, using only existing public endpoints plus `/me/preferences` for saving.
+
+ZIP and location lookups run in the browser:
+- ZIPs use the static Census 2020 ZCTA file in `src/data/`.
+- Location uses the us-atlas county shapes.
+
+The lock covers discussion activity and saving, not data. Comment counts are shown only to signed-in users, and names and comment text are never shown in this section. Not deployed.

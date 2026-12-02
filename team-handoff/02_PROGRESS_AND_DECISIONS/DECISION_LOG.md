@@ -196,3 +196,22 @@ Date 2026-10-31. User authorized after personal usability feedback. Alternative:
 ## D28 — Guided topics and bounded real-title suggestions
 
 Date 2026-10-31. User authorized guided browsing and Stage 3 audit. Alternatives: require exact title knowledge or invent issue examples as content. Chosen: topic navigation labelled as configuration plus existing published-only API datalist, no new endpoint/schema. Status locally implemented/verified; broader usability not established. Six options, 250ms debounce, abort/stale guards; failure keeps explicit search usable. Affects IssueDiscovery/Home/Issues/CSS/tests. Supersedes typed-search-only entry, not publication/Auth/compatibility contracts. No global Stage 3 completion approval inferred.
+
+## D30 — Homepage map: county lookup in the browser; lock on discussion, not data
+
+Date 2026-12-02. User-authorized after a read-only endpoint check.
+
+Facts found:
+- No ZIP lookup existed.
+- No "persistence" measure exists.
+- Priority scores are per topic.
+- All area data endpoints are public.
+
+Chosen:
+- A static Indiana ZIP→county file from the Census 2020 ZCTA relationship file, by largest land share. ZCTAs are included when Indiana holds the largest share; others in the ZIP are listed as "Also in".
+- In-browser point-in-polygon on us-atlas county shapes; no external geocoding.
+- "Top issues in your area" means the `/for-you` ranking filtered to `area_match`.
+- Housing and mental-health priority scores shown side by side.
+- The account lock covers what people are discussing (comment activity) and saving an area, not the data itself, per the user.
+
+Alternatives considered: a new backend ZIP endpoint (not authorized), and external geocoding (rejected for privacy). Status: implemented and verified locally; not deployed.

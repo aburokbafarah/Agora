@@ -238,6 +238,187 @@ body {
   padding: var(--home-section-space) 0;
 }
 
+/* "Find your community": map on the left, heading/picker/legend on the right (stacked under 1024px).
+   --navbar-offset is the fixed navbar's top gap plus its height. */
+.home-section.find-community {
+  --navbar-offset: 76px;
+  --find-pad-top: calc(var(--navbar-offset) + 16px);
+  --find-pad-bottom: 24px;
+  /* Hand-lettered heading color: 6.8:1 on the cream background (WCAG AA). */
+  --heading-script: #8a3b1f;
+  --script-rotate: -2deg;
+  /* Largest width that keeps the map's 975:610 shape while its whole height fits on screen. */
+  --map-width: min(100%, calc((100svh - var(--find-pad-top) - var(--find-pad-bottom)) * 975 / 610));
+  padding: var(--find-pad-top) 0 var(--find-pad-bottom);
+  scroll-margin-top: var(--navbar-offset);
+}
+
+.find-community-layout {
+  display: grid;
+  grid-template-areas: 'side' 'map';
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+
+.find-community-map {
+  grid-area: map;
+  min-width: 0;
+}
+
+.find-community-side {
+  position: relative;
+  grid-area: side;
+  /* Lets the heading size itself to the column (cqi units) so it never overflows. */
+  container-type: inline-size;
+}
+
+/* Hand-lettered heading (Caveat Brush, self-hosted via @fontsource): two staggered lines, slightly rotated. */
+.find-community .script-heading {
+  margin: 0;
+  /* Rotating from the top-left corner keeps the text inside the column on the left; the top padding
+     (a share of the column width) makes room for the right end rising as it tilts. */
+  padding: 4cqi 0 0.15em;
+  color: var(--heading-script);
+  font-family: 'Caveat Brush', cursive;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 0.95;
+  transform: rotate(var(--script-rotate));
+  transform-origin: left top;
+}
+
+.script-line {
+  display: block;
+  font-size: min(clamp(2.25rem, 9vw, 3rem), 13cqi);
+}
+
+.script-line-indent {
+  padding-left: 10%;
+  font-size: min(clamp(2.75rem, 12vw, 3.75rem), 16cqi);
+}
+
+.find-community-intro {
+  margin: 12px 0 0;
+  color: #514c44;
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+/* Stacked layout: legend and picker share one row under the subtitle. */
+.find-community-tools {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-height: 46px;
+  margin-top: 16px;
+}
+
+.find-community-legend {
+  order: -1;
+}
+
+.find-community-picker {
+  flex: 0 1 220px;
+  min-width: 0;
+}
+
+.us-map-placeholder {
+  width: var(--map-width);
+  margin-inline: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .find-community:not(.is-in-view) .script-heading {
+    opacity: 0;
+  }
+
+  .find-community.is-in-view .script-heading {
+    animation: script-settle 600ms ease-out both;
+  }
+}
+
+@keyframes script-settle {
+  from {
+    opacity: 0;
+    transform: rotate(-6deg);
+  }
+
+  to {
+    opacity: 1;
+    transform: rotate(var(--script-rotate));
+  }
+}
+
+@media (min-width: 1024px) {
+  .home-section.find-community {
+    --script-rotate: -3deg;
+  }
+
+  .find-community-layout {
+    grid-template-areas: 'map side';
+    grid-template-columns: minmax(0, 1fr) clamp(280px, 30%, 360px);
+    gap: 32px;
+  }
+
+  /* The column is as tall as the map: heading at the top, then subtitle and picker; legend at the bottom. */
+  .find-community-side-content {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .find-community-tools {
+    display: contents;
+  }
+
+  /* Heading, then the picker, then the subtitle under it; the legend sits at the bottom. */
+  .find-community-picker {
+    flex: none;
+    order: 1;
+    margin-top: 24px;
+  }
+
+  .find-community-side-content .find-community-intro {
+    order: 2;
+  }
+
+  .find-community-legend {
+    order: 3;
+    margin-top: auto;
+    padding-top: 24px;
+  }
+
+  .script-line {
+    font-size: min(clamp(2.5rem, 4vw, 3.75rem), 17cqi);
+  }
+
+  .script-line-indent {
+    padding-left: 17%;
+    font-size: min(clamp(3.25rem, 5.5vw, 5rem), 20cqi);
+  }
+
+  .find-community .script-heading {
+    padding-top: 6cqi;
+  }
+
+  /* Covers the column so the card can fill it, but lets clicks through while it is empty. */
+  .find-community-card-slot {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .find-community-card-slot > * {
+    pointer-events: auto;
+  }
+}
+
+@media (max-width: 599px) {
+  .home-section.find-community {
+    --navbar-offset: 72px;
+  }
+}
+
 .home-section h2,
 .home-cta h2 {
   margin: 0;

@@ -131,3 +131,19 @@ Migration 0015 and 552 CDC PLACES 2025 county observations loaded on Supabase; C
 ## Four real issues published — 2026-11-29
 
 Health (two tracts), road safety (St. Joseph County) and housing (Marion County) issues published on Supabase via the admin publish function; five public issues across three categories. [CURRENT_STATE](CURRENT_STATE.md).
+
+## Homepage US map and area card — 2026-12-02
+
+Branch frontend/us-map, from main at 199092b; uncommitted. The homepage now has a "Find your community" US map under the hero:
+- Indiana is live and every other state shows as coming soon.
+- Clicking Indiana opens a card where you find your county by ZIP code or by browser location. Both lookups run in the browser.
+- The card shows the county's priority scores, its top issues (from `/for-you` with `area_match`, topic tags from the issue details), and a comparison with other Indiana counties (`/relates`).
+- Comment counts and "Save as my area" (`/me/preferences`) need an account; signed-out visitors see a locked preview with placeholders only.
+
+New frontend-only data:
+- an Indiana ZIP→county lookup from the Census 2020 ZCTA file;
+- Indiana county shapes from us-atlas.
+
+New dependencies: d3-geo, topojson-client and us-atlas. They load in a separate lazy chunk, and the main JS bundle grows by 2.8 kB. No backend, route or database change.
+
+Checks: tsc and oxlint pass; vitest 15 files / 97 tests pass. The map was checked in a browser at 1440 and 390 px against the live API through a read-only proxy. See D30.
