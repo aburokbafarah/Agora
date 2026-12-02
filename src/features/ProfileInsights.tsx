@@ -24,13 +24,45 @@ type Insight = {
   score?: number
 }
 
-export function ProfileInsights({ area, topics, token }: { area: string | null; topics: string[]; token?: string }) {
+// compact: small score meters with one explanatory line (used on the My Agora dashboard).
+export function ProfileInsights({ area, topics, token, compact = false }: { area: string | null; topics: string[]; token?: string; compact?: boolean }) {
   const query = new URLSearchParams({ area: area ?? '' })
   for (const topic of topics) query.append('topic', topic)
   const path = token ? '/me/insights' : '/insights?' + query
-  if (!area || !topics.length) return <section className="definition-panel"><h2>Community priorities</h2>
-    <p>Choose a focus area and at least one interest to rank local insights.</p></section>
-  return <InsightResults key={path} area={area} path={path} token={token} />
+  if (!area || !topics.length) return compact
+    ? <p className="dash-muted">Pick at least one topic to see priority scores for your area.</p>
+    : <section className="definition-panel"><h2>Community priorities</h2>
+      <p>Choose a focus area and at least one interest to rank local insights.</p></section>
+  // The key includes the saved choices so the scores reload when the area or topics change.
+  return compact
+    ? <CompactInsights key={`${path}|${area}|${topics.join()}`} path={path} token={token} />
+    : <InsightResults key={path} area={area} path={path} token={token} />
+}
+
+function CompactInsights({ path, token }: { path: string; token?: string }) {
+  const [state, setState] = useState<{ items?: Insight[]; error?: string }>({})
+  const [attempt, setAttempt] = useState(0)
+  useEffect(() => {
+    const controller = new AbortController()
+    api.request<{ items: Insight[] }>(path, { token, signal: controller.signal })
+      .then(result => { if (!controller.signal.aborted) setState({ items: result.items }) })
+      .catch(error => { if (!controller.signal.aborted) setState({ error: errorMessage(error) }) })
+    return () => controller.abort()
+  }, [path, token, attempt])
+  if (state.error) return <div className="dash-error" role="alert"><p>{state.error}</p><button type="button" onClick={() => { setState({}); setAttempt(value => value + 1) }}>Retry</button></div>
+  if (!state.items) return <div className="dash-skeleton" aria-label="Loading priority scores"><span /><span /></div>
+  const scored = state.items.filter(item => item.score != null)
+  if (!scored.length) return <p className="dash-muted">{state.items.find(item => item.reason)?.reason ?? 'No priority score is available for this area yet.'}</p>
+  return <>
+    <ul className="dash-meters">
+      {scored.map(item => <li key={item.topic}>
+        <span className="dash-meter-label">{topicLabels[item.topic]}</span>
+        <meter min={0} max={100} value={item.score} aria-label={`${topicLabels[item.topic]} priority score`} />
+        <span className="dash-meter-value">{Math.round(item.score as number)}</span>
+      </li>)}
+    </ul>
+    <p className="dash-muted">Priority score out of 100: how much each topic stands out in your area compared with similar areas, allowing for uncertainty.</p>
+  </>
 }
 
 function InsightResults({ area, path, token }: { area: string; path: string; token?: string }) {

@@ -48,7 +48,7 @@ describe('SDK session and profile isolation (mock provider, real React context)'
     vi.spyOn(api, 'me').mockRejectedValueOnce(new ApiError(403, 'forbidden')).mockResolvedValue(profile('New user')); const provision = vi.spyOn(api, 'provision').mockResolvedValue(profile('New user'))
     render(<AuthProvider><MemoryRouter><AccountPage /></MemoryRouter></AuthProvider>); await act(async () => driver.listener?.('SIGNED_IN', session('A', 'token-A')))
     await userEvent.type(await screen.findByLabelText('Username'), 'new_user'); await userEvent.type(screen.getByLabelText('Public display name'), 'New user'); await userEvent.click(screen.getByRole('button', { name: 'Create my profile' }))
-    await screen.findByRole('heading', { name: 'New user' }); expect(provision).toHaveBeenCalledWith('new_user', 'New user', expect.objectContaining({ token: 'token-A' }))
+    await screen.findByRole('heading', { name: 'Hi, New' }); expect(provision).toHaveBeenCalledWith('new_user', 'New user', expect.objectContaining({ token: 'token-A' }))
   })
   it('saves multiple account interests and isolates analytics and choices when switching accounts', async () => {
     vi.spyOn(api, 'me').mockResolvedValue(profile('Test account'))

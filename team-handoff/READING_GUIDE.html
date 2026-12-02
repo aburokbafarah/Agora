@@ -162,6 +162,21 @@ body{font:16px/1.55 system-ui,sans-serif;color:#182b39;margin:0;background:#f5f7
 <p class="bullet">• a still poster for reduced motion.</p>
 <p>It has white text, a white search button and frosted-glass topic cards. Contrast meets AA against the brightest video frames.</p>
 <p>Checks: tsc and oxlint pass; vitest 17 files / 118 tests pass. Checked in a browser at 1440×900, 1280×720, 1366×600, 1024×768, 768 and 390. No backend change.</p>
+<h2>My Agora account dashboard — 2026-12-02</h2>
+<p>Branch feat/my-agora, from main at 121f70d; uncommitted.</p>
+<p>The signed-in account page is now a dashboard:</p>
+<p class="bullet">• header: &quot;Hi, [first name]&quot;, initials, @handle, member since, saved-area tag;</p>
+<p class="bullet">• setup checklist for area and topics, hidden once both are done;</p>
+<p class="bullet">• My area: compact priority meters from <code>ProfileInsights</code>, or a ZIP lookup that saves through <code>/me/preferences</code>;</p>
+<p class="bullet">• topic chips that save immediately;</p>
+<p class="bullet">• top 3 issues from <code>/me/recommendations</code>, with why each matches;</p>
+<p class="bullet">• My activity placeholder;</p>
+<p class="bullet">• settings: email, change password (the existing reset email), sign out, and the privacy line;</p>
+<p class="bullet">• an admin-only &quot;Publish an issue&quot; card linking to <code>/issues</code>.</p>
+<p>The existing profile-setup and password-recovery flows are kept. Not built, because no endpoint exists:</p>
+<p class="bullet">• profile editing (<code>PUT /me</code> only creates a profile);</p>
+<p class="bullet">• a member&#x27;s own comments and their count (needs a new <code>GET /me/comments</code>).</p>
+<p>Checks: tsc and oxlint pass; vitest 18 files / 126 tests pass. Checked in a browser at 1440 and 390 with mocked <code>/me</code> responses, because sign-in is unavailable locally. No backend change.</p></article><article id="doc-02_PROGRESS_AND_DECISIONS-CONTRIBUTION_SCOPE-md"><div class="path">02_PROGRESS_AND_DECISIONS/CONTRIBUTION_SCOPE.md</div><h1>Contribution scope through frontend review</h1>
 <h2>One trees background below the map — 2026-12-02</h2>
 <p>Branch feat/trees-background, from main at 121f70d; uncommitted.</p>
 <p>The map → topic-section slide-over is removed. The map scrolls normally again, and <code>SceneStage</code> is deleted; the shared <code>.scene-pinned</code> / <code>.scene-cover</code> classes are now used only by the hero → panel transition, which is unchanged.</p>

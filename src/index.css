@@ -31,6 +31,8 @@ body {
    up over it with a rounded top and an edge shadow. Used for hero -> panel and map -> trees scene.
    A pinned element must fit in one screen; SceneStage only pins the map when it does. */
 :root {
+  /* Hand-lettered heading color (also set on the map section): 6.8:1 on cream (WCAG AA). */
+  --heading-script: #8a3b1f;
   --scene-radius: 20px;
   --scene-shadow: 0 -12px 40px rgba(0, 0, 0, 0.25);
 }

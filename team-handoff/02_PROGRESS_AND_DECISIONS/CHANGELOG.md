@@ -176,6 +176,25 @@ It has white text, a white search button and frosted-glass topic cards. Contrast
 
 Checks: tsc and oxlint pass; vitest 17 files / 118 tests pass. Checked in a browser at 1440×900, 1280×720, 1366×600, 1024×768, 768 and 390. No backend change.
 
+## My Agora account dashboard — 2026-12-02
+
+Branch feat/my-agora, from main at 121f70d; uncommitted.
+
+The signed-in account page is now a dashboard:
+- header: "Hi, [first name]", initials, @handle, member since, saved-area tag;
+- setup checklist for area and topics, hidden once both are done;
+- My area: compact priority meters from `ProfileInsights`, or a ZIP lookup that saves through `/me/preferences`;
+- topic chips that save immediately;
+- top 3 issues from `/me/recommendations`, with why each matches;
+- My activity placeholder;
+- settings: email, change password (the existing reset email), sign out, and the privacy line;
+- an admin-only "Publish an issue" card linking to `/issues`.
+
+The existing profile-setup and password-recovery flows are kept. Not built, because no endpoint exists:
+- profile editing (`PUT /me` only creates a profile);
+- a member's own comments and their count (needs a new `GET /me/comments`).
+
+Checks: tsc and oxlint pass; vitest 18 files / 126 tests pass. Checked in a browser at 1440 and 390 with mocked `/me` responses, because sign-in is unavailable locally. No backend change.
 ## One trees background below the map — 2026-12-02
 
 Branch feat/trees-background, from main at 121f70d; uncommitted.
