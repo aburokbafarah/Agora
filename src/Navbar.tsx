@@ -1,10 +1,13 @@
 import { useAuth } from './auth/AuthContext'
+import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome'
 import MenuIcon from '@mui/icons-material/Menu'
+import PersonIcon from '@mui/icons-material/Person'
 import SearchIcon from '@mui/icons-material/Search'
-import { Drawer } from '@mui/material'
+import { Drawer, Tooltip } from '@mui/material'
 import { useState, useSyncExternalStore } from 'react'
 import { Link as RouterLink, useLocation } from 'react-router-dom'
 import GetStartedPanel from './components/GetStartedPanel'
+import { profileInitials } from './features/account/profileInitials'
 
 type NavbarProps = {
   onOpenAuth: (mode: 'login' | 'signup') => void
@@ -58,6 +61,8 @@ export default function Navbar({ onOpenAuth }: NavbarProps) {
   if (panelOpen && (auth.session || panelPath !== pathname)) setPanelOpen(false)
 
   const closeMobile = () => setMobileOpen(false)
+  const onForYou = pathname.startsWith('/for-you')
+  const onAccount = pathname.startsWith('/account')
 
   return (
     <>
@@ -66,10 +71,20 @@ export default function Navbar({ onOpenAuth }: NavbarProps) {
           <RouterLink className="brand" to="/">Agora</RouterLink>
 
           <div className="nav-actions">
+            {/* For everyone: signed-out visitors get the anonymous preview, members their own page. */}
+            <Tooltip title="For you">
+              <RouterLink className={`nav-icon-button${onForYou ? ' is-active' : ''}`} to="/for-you" aria-label="For you" aria-current={onForYou ? 'page' : undefined}><AutoAwesomeIcon fontSize="small" /></RouterLink>
+            </Tooltip>
+            <Tooltip title="Search issues">
+              <RouterLink className="nav-icon-button" to="/issues" aria-label="Issue search"><SearchIcon fontSize="small" /></RouterLink>
+            </Tooltip>
             {auth.session
-              ? <RouterLink className="nav-cta" to="/account">My account</RouterLink>
+              ? <Tooltip title="My account">
+                  <RouterLink className={`nav-avatar${onAccount ? ' is-active' : ''}`} to="/account" aria-label="My account" aria-current={onAccount ? 'page' : undefined}>
+                    {auth.profile ? <span aria-hidden="true">{profileInitials(auth.profile)}</span> : <PersonIcon fontSize="small" aria-hidden="true" />}
+                  </RouterLink>
+                </Tooltip>
               : <button className="nav-cta" type="button" onClick={() => setPanelOpen(true)}>Get started</button>}
-            <RouterLink className="nav-icon-button" to="/issues" aria-label="Issue search"><SearchIcon fontSize="small" /></RouterLink>
             <button className="nav-icon-button" type="button" aria-label="Open navigation" onClick={() => setMobileOpen(true)}><MenuIcon fontSize="small" /></button>
           </div>
         </div>

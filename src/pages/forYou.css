@@ -1,0 +1,428 @@
+/* Signed-in For You page: cream background, site card style and topic colors. One primary (dark)
+   button style; secondary actions are outline buttons or text links. */
+.for-you-page {
+  max-width: 1200px;
+}
+
+.fy-header h1 {
+  margin: 8px 0 16px;
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+}
+
+.fy-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.fy-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 12px;
+  border: 1px solid #806031;
+  border-radius: 999px;
+  background: #f3eadc;
+  color: #59513f;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.fy-topic-tag {
+  border-color: var(--chip);
+  background: #fffdf9;
+  color: var(--chip);
+}
+
+.fy-status:empty {
+  display: none;
+}
+
+.fy-status {
+  color: #0f766e;
+  font-weight: 700;
+}
+
+.fy-section {
+  margin-top: 48px;
+}
+
+.fy-section > h2,
+.fy-about summary h2 {
+  margin: 0 0 16px;
+  font-size: 1.6rem;
+  letter-spacing: -0.03em;
+}
+
+.fy-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.fy-card {
+  padding: 22px;
+  border: 1px solid #d7cec0;
+  border-radius: 18px;
+  background: #fffdf9;
+}
+
+.fy-panel {
+  margin-top: 20px;
+}
+
+.fy-drawer {
+  max-height: 88vh;
+  padding: 20px;
+  border-radius: 18px 18px 0 0;
+  background: #fffdf9;
+}
+
+.fy-form {
+  display: grid;
+  gap: 14px;
+  max-width: 640px;
+}
+
+.fy-form h2 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.fy-field {
+  display: grid;
+  gap: 6px;
+  font-weight: 700;
+}
+
+.fy-field select {
+  padding: 12px;
+  border: 1px solid #897e71;
+  border-radius: 10px;
+  background: #fff;
+  color: #201d19;
+  font: inherit;
+  font-weight: 400;
+}
+
+.fy-fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.fy-fieldset legend {
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+.fy-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.fy-note {
+  margin: 4px 0;
+  color: #514c44;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.fy-empty {
+  color: #514c44;
+}
+
+/* Buttons. .workspace prefix: beats workspace.css's global button style. */
+.workspace .fy-button,
+.fy-button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 19px;
+  border: 1px solid #1f2937;
+  border-radius: 24px;
+  background: #1f2937;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.workspace .fy-button-secondary,
+.fy-button-secondary {
+  min-height: 40px;
+  padding: 8px 17px;
+  border: 1px solid #1f2937;
+  border-radius: 24px;
+  background: #fffdf9;
+  color: #1f2937;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 650;
+}
+
+.workspace .fy-button-secondary:hover:not(:disabled) {
+  background: #f3eadc;
+}
+
+.workspace .fy-link-button,
+.fy-link-button {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #6f4215;
+  cursor: pointer;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.workspace .fy-link-button:hover:not(:disabled) {
+  background: none;
+}
+
+.fy-clear {
+  justify-self: start;
+  font-size: 0.9rem;
+}
+
+.fy-link {
+  color: #6f4215;
+  font-size: 0.9rem;
+}
+
+/* At a glance */
+.fy-topic-card {
+  border-top: 4px solid var(--chip);
+}
+
+.fy-card-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.fy-card-head h3 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.fy-topic-icon {
+  color: var(--chip);
+}
+
+.fy-priority {
+  margin-left: auto;
+  border-color: var(--chip);
+  background: var(--chip);
+  color: #fff;
+}
+
+.fy-measure {
+  margin: 6px 0 0;
+  color: #514c44;
+  font-size: 0.9rem;
+}
+
+.fy-big {
+  margin: 8px 0 4px;
+  color: var(--chip);
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.fy-bar-chart {
+  position: relative;
+  height: 10px;
+  margin: 12px 0 6px;
+  border-radius: 999px;
+  background: #ece5d9;
+}
+
+.fy-bar-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: inherit;
+  background: var(--chip);
+}
+
+.fy-bar-median {
+  position: absolute;
+  top: -4px;
+  width: 2px;
+  height: 18px;
+  background: #1a1714;
+}
+
+.fy-details {
+  margin-top: 12px;
+}
+
+.fy-details summary {
+  color: #6f4215;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.fy-section-controls {
+  display: grid;
+  gap: 4px;
+  margin-top: 16px;
+}
+
+.fy-compare {
+  display: grid;
+  gap: 8px;
+  padding-left: 18px;
+}
+
+/* Issues */
+.fy-issue-group + .fy-issue-group {
+  margin-top: 28px;
+}
+
+.fy-issue-group > h3,
+.fy-provider-group > h3,
+.fy-section > h3 {
+  margin: 0 0 12px;
+  font-size: 1.15rem;
+}
+
+.fy-issue-group > .fy-button-secondary {
+  margin-top: 14px;
+}
+
+.fy-issue {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fy-issue h4,
+.fy-provider h4 {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.4;
+}
+
+.fy-issue h4 a {
+  color: #1a1714;
+}
+
+.fy-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+}
+
+.fy-tags:empty {
+  display: none;
+}
+
+.fy-why-tag {
+  border-color: #0f766e;
+  background: #eef4ef;
+  color: #0b5c55;
+}
+
+.fy-issue-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: auto;
+}
+
+/* What you can do */
+.fy-provider-group {
+  margin-bottom: 24px;
+}
+
+.fy-provider {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.fy-resources {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 24px;
+  padding-left: 18px;
+}
+
+.fy-resources a,
+.fy-card a:not(.fy-button) {
+  color: #6f4215;
+  text-underline-offset: 4px;
+}
+
+.fy-join {
+  max-width: 560px;
+}
+
+.fy-join h3 {
+  margin-top: 0;
+}
+
+.fy-about summary {
+  list-style: none;
+}
+
+.fy-about summary h2 {
+  display: inline;
+}
+
+.fy-about summary::after {
+  content: ' +';
+  color: #6f4215;
+  font-size: 1.4rem;
+}
+
+.fy-about[open] summary::after {
+  content: ' −';
+}
+
+/* States */
+.fy-error {
+  padding: 14px;
+  border: 1px solid #b42318;
+  border-radius: 12px;
+  background: #fff4f1;
+  color: #84211b;
+}
+
+.fy-error p {
+  margin: 0 0 8px;
+}
+
+.fy-error-text,
+.fy-confirm {
+  color: #84211b;
+}
+
+.fy-skeleton {
+  display: grid;
+  gap: 10px;
+}
+
+.fy-skeleton span {
+  height: 14px;
+  border-radius: 7px;
+  background: #ece5d9;
+}
+
+.fy-skeleton span:nth-child(2) {
+  width: 70%;
+}

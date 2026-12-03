@@ -209,3 +209,20 @@ That section has a single trees video through `BackgroundVideo` (lazy, paused of
 
 Checks: tsc and oxlint pass; vitest 17 files / 113 tests pass. Checked in a browser at 1440×900, 1280×720, 768 and 390.
 
+
+## For You page reorganised and navbar icons — 2026-12-02
+
+Branch feat/for-you-redesign, from main at b6be990. Same API calls, ranking and preference saving; layout, wording and deduplication only.
+
+The signed-in For You page now reads, top to bottom:
+1. a heading ("Here's what matters in [area]") and a preference bar, with an Edit panel (a bottom drawer on phones) holding the existing county and tract picker, shared topic chips, Save, and Clear with a confirmation;
+2. "Your area at a glance": one card per followed topic from `/me/insights`, plus a road-safety card from `/me/road-safety`, with "Compare with another county" (the existing `/me/comparison` scenario);
+3. "Issues for you": `/me/recommendations` split by `area_match`, with topic, area and source tags from `/issues/{id}`;
+4. a single "What you can do";
+5. a collapsed "About this data".
+
+No raw area codes and no ISO dates appear on the page. Shared pieces added: `TopicChips` / `topicChoices` (also used by My Agora) and `profileInitials`.
+
+Navbar: a For You sparkle icon for everyone; for signed-in members an initials avatar (a person icon while the profile loads) linking to My Agora; tooltips; `aria-current` on the active icon. Order: For You, Search, Profile or Get started, Menu.
+
+Checks: tsc and oxlint pass; vitest 19 files / 130 tests pass. Checked in a browser at 1440 and 390, and the navbar at 360, with mocked `/me` responses built from live public data. No backend change.

@@ -133,7 +133,7 @@ function InsightCard({ item, area, rank, scoredCount }: { item: Insight; area: s
   </article>
 }
 
-function CommunityBenchmark({ value, median, topic }: { value: number; median: number; topic: Topic }) {
+export function CommunityBenchmark({ value, median, topic }: { value: number; median: number; topic: Topic }) {
   const [chosen, setChosen] = useState('')
   const goal = chosen === '' ? median : Number(chosen)
   const valid = Number.isFinite(goal) && goal >= 0 && goal <= 100

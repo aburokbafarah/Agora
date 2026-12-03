@@ -11,19 +11,13 @@ import { indianaCounties } from '../indianaCounties'
 import { areaName } from '../labels'
 import { lookupZip, type CountyMatch } from '../map/areaLookup'
 import { ProfileInsights } from '../ProfileInsights'
+import { TopicChips } from '../../components/TopicChips'
+import { profileInitials } from './profileInitials'
 
 type Preferences = { area: string | null; topics: string[] }
 type PrefsState = { value?: Preferences; error?: string }
 
-// Topic chips use the site's topic colors (the --topic-* variables in index.css).
-const TOPICS = [
-  { id: 'housing', label: 'Housing', color: 'var(--topic-housing)' },
-  { id: 'health', label: 'Health', color: 'var(--topic-health)' },
-  { id: 'road_safety', label: 'Road safety', color: 'var(--topic-road-safety)' },
-] as const
-
 const firstName = (profile: Profile) => profile.display_name.trim().split(/\s+/)[0] || profile.username
-const initials = (profile: Profile) => profile.display_name.trim().split(/\s+/).slice(0, 2).map(part => part[0]?.toUpperCase() ?? '').join('') || profile.username.slice(0, 2).toUpperCase()
 const memberSince = (joined: string) => {
   const date = new Date(joined)
   return Number.isNaN(date.getTime()) ? null : date.toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' })
@@ -78,7 +72,7 @@ export function MyAgora({ profile, token, recoveryForm }: { profile: Profile; to
     <div className="dash">
       <div className="dash-column dash-left">
         <header className="dash-card dash-header" style={{ '--dash-i': 0 } as CSSProperties}>
-          <span className="dash-avatar" aria-hidden="true">{initials(profile)}</span>
+          <span className="dash-avatar" aria-hidden="true">{profileInitials(profile)}</span>
           <div>
             <h1 className="dash-hello">Hi, {firstName(profile)}</h1>
             <p className="dash-handle">@{profile.username}</p>
@@ -119,7 +113,7 @@ export function MyAgora({ profile, token, recoveryForm }: { profile: Profile; to
         <Card index={5} label="My topics">
           {!value && !prefs.error && <Skeleton label="Loading your topics" rows={1} />}
           {prefs.error && <InlineError message={prefs.error} onRetry={retryPrefs} />}
-          {value && <TopicChips prefs={value} onSave={savePrefs} />}
+          {value && <TopicPreferences prefs={value} onSave={savePrefs} />}
         </Card>
 
         <Card index={6} label="Ranked for you">
@@ -192,7 +186,7 @@ function ZipArea({ onSave }: { onSave: (county: string) => Promise<Preferences> 
   )
 }
 
-function TopicChips({ prefs, onSave }: { prefs: Preferences; onSave: (next: Preferences) => Promise<Preferences> }) {
+function TopicPreferences({ prefs, onSave }: { prefs: Preferences; onSave: (next: Preferences) => Promise<Preferences> }) {
   const [status, setStatus] = useState<{ saved?: boolean; error?: string; pending?: string }>({})
   async function toggle(topic: string) {
     const topics = prefs.topics.includes(topic) ? prefs.topics.filter(t => t !== topic) : [...prefs.topics, topic]
@@ -202,15 +196,7 @@ function TopicChips({ prefs, onSave }: { prefs: Preferences; onSave: (next: Pref
   }
   return (
     <>
-      <div className="dash-chips" role="group" aria-label="Topics you follow">
-        {TOPICS.map(topic => {
-          const on = prefs.topics.includes(topic.id)
-          return <button key={topic.id} type="button" className={`dash-chip${on ? ' is-on' : ''}`} style={{ '--chip': topic.color } as CSSProperties}
-            aria-pressed={on} disabled={!!status.pending} onClick={() => void toggle(topic.id)}>
-            {on && <CheckIcon fontSize="inherit" aria-hidden="true" />}{topic.label}
-          </button>
-        })}
-      </div>
+      <TopicChips value={prefs.topics} disabled={!!status.pending} onToggle={topic => void toggle(topic)} />
       <p className="dash-status" role="status">{status.saved ? 'Saved' : status.pending ? 'Saving…' : ''}</p>
       {status.error && <p className="dash-error-text" role="alert">{status.error}</p>}
     </>

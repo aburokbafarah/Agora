@@ -4,7 +4,8 @@ import { topicLabels } from './labels'
 import type { Topic } from './labels'
 import { findLocalActions } from './localActions'
 
-const resources = {
+// Statewide starting points per topic (also listed on the For You page).
+export const statewideResources = {
   housing: {
     description: 'Search for rent, utility or shelter assistance by ZIP code. Ask what documents you need before applying.',
     label: 'Find Indiana 211 housing resources',
@@ -24,7 +25,7 @@ const resources = {
 
 export function NextSteps({ topics, areas = [] }: { topics: string[]; areas?: string[] }) {
   const local = findLocalActions(topics, areas)
-  const relevant = (Object.keys(resources) as Topic[]).filter(topic => topics.includes(topic))
+  const relevant = (Object.keys(statewideResources) as Topic[]).filter(topic => topics.includes(topic))
   return <section id="next-steps" aria-labelledby="next-steps-title">
     <h2 id="next-steps-title">What you can do</h2>
     <div className="record-grid">
@@ -38,8 +39,8 @@ export function NextSteps({ topics, areas = [] }: { topics: string[]; areas?: st
       </article>)}
       {relevant.map(topic => <article className="definition-panel" key={topic}>
         <h3>{topicLabels[topic]}</h3>
-        <p>{resources[topic].description}</p>
-        <a href={resources[topic].href} referrerPolicy="no-referrer">{resources[topic].label}</a>
+        <p>{statewideResources[topic].description}</p>
+        <a href={statewideResources[topic].href} referrerPolicy="no-referrer">{statewideResources[topic].label}</a>
       </article>)}
       <article className="definition-panel">
         <h3>Bring the evidence to a local discussion</h3>
