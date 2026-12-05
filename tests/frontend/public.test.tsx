@@ -37,9 +37,10 @@ describe('Public interface fixtures', () => {
     render(<EvidencePage />); await screen.findByRole('alert'); await userEvent.click(screen.getByRole('button', { name: 'Try again' })); await screen.findByText(/No information is available for this topic/)
   })
   it('shows real empty issue contract without generated content', async () => {
-    vi.spyOn(api, 'issues').mockResolvedValue({ items: [], next: null }); render(<MemoryRouter><IssuesPage /></MemoryRouter>)
-    expect(await screen.findByText('No community issues to show yet.')).toBeInTheDocument(); expect(screen.getByText(/The first local issues are still being prepared/)).toBeInTheDocument()
-    await userEvent.type(screen.getByLabelText('Search community issues'), 'housing'); await userEvent.click(screen.getByRole('button', { name: 'Search issues' })); await waitFor(() => expect(api.issues).toHaveBeenLastCalledWith('housing', '', expect.any(AbortSignal)))
+    vi.spyOn(api, 'issues').mockResolvedValue({ items: [], next: null }); vi.spyOn(api, 'issueCount').mockResolvedValue(0); render(<MemoryRouter><IssuesPage /></MemoryRouter>)
+    expect(await screen.findByText(/No community issues have been published yet\./)).toBeInTheDocument(); expect(screen.getByRole('link', { name: 'Explore community facts →' })).toHaveAttribute('href', '/evidence')
+    await userEvent.type(screen.getByLabelText('Search community issues'), 'housing'); await waitFor(() => expect(api.issues).toHaveBeenLastCalledWith('housing', '', expect.any(AbortSignal), undefined))
+    expect(await screen.findByText('No issues match “housing”. Try another topic or clear the search.')).toBeInTheDocument()
   })
   it('displays published scope/categories/citations as text, never untrusted HTML', async () => {
     vi.spyOn(api, 'issue').mockResolvedValue(issue); vi.spyOn(api, 'comments').mockResolvedValue({ items: [], next: null })
@@ -62,9 +63,9 @@ describe('Public interface fixtures', () => {
 })
 
 it('starts issue search from the home-page query without inventing results', async () => {
-  vi.spyOn(api, 'issues').mockResolvedValue({ items: [], next: null })
+  vi.spyOn(api, 'issues').mockResolvedValue({ items: [], next: null }); vi.spyOn(api, 'issueCount').mockResolvedValue(0)
   render(<MemoryRouter initialEntries={['/issues?q=housing']}><IssuesPage /></MemoryRouter>)
   expect(screen.getByLabelText('Search community issues')).toHaveValue('housing')
-  await waitFor(() => expect(api.issues).toHaveBeenCalledWith('housing', '', expect.any(AbortSignal)))
-  expect(await screen.findByText('No community issues to show yet.')).toBeInTheDocument()
+  await waitFor(() => expect(api.issues).toHaveBeenCalledWith('housing', '', expect.any(AbortSignal), undefined))
+  expect(await screen.findByText('No issues match “housing”. Try another topic or clear the search.')).toBeInTheDocument()
 })

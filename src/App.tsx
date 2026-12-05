@@ -40,7 +40,7 @@ function App() {
           <Route path="/evidence" element={<EvidencePage />} />
           <Route path="/for-you" element={<PersonalizedForYou />} />
           <Route path="/conversation" element={<ConversationPage onOpenAuth={openAuthDrawer} />} />
-          <Route path="/issues" element={<IssuesPage />} />
+          <Route path="/issues" element={<IssuesPage onOpenAuth={openAuthDrawer} />} />
           <Route path="/issues/:issueId" element={<IssueDetailPage />} />
           <Route path="/account" element={<AccountPage />} />
           <Route path="/auth/callback" element={<AccountPage />} />

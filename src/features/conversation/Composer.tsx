@@ -8,6 +8,8 @@ type Access = 'signed-out' | 'unavailable' | 'no-profile' | 'checking' | 'ready'
 
 type Props = {
   access: Access
+  // Preselected issue (from ?issue=); ignored unless it is one of this area's issues.
+  initialIssue?: string | null
   issues: AreaIssue[] | null
   issuesError: boolean
   // False until the feed has loaded, so a new comment always has a thread to appear in.
@@ -18,8 +20,12 @@ type Props = {
 }
 
 /** "Start a conversation". Posting goes through the existing create-comment route with an idempotency key. */
-export function Composer({ access, issues, issuesError, feedReady, highlighted, onPost, onOpenAuth }: Props) {
-  const [issueId, setIssueId] = useState('')
+export function Composer({ access, initialIssue, issues, issuesError, feedReady, highlighted, onPost, onOpenAuth }: Props) {
+  const [chosen, setIssueId] = useState(initialIssue ?? '')
+  // A new ?issue= link while this page is open selects that issue (state adjusted during render, as React recommends).
+  const [linked, setLinked] = useState(initialIssue)
+  if (initialIssue !== linked) { setLinked(initialIssue); if (initialIssue) setIssueId(initialIssue) }
+  const issueId = issues?.some(issue => issue.issue_id === chosen) ? chosen : ''
   const [body, setBody] = useState('')
   const [pending, setPending] = useState(false)
   const [error, setError] = useState('')

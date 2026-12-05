@@ -136,6 +136,11 @@
   border-top: 4px solid var(--chip, #d7cec0);
 }
 
+.cv-thread.is-focused {
+  box-shadow: 0 0 0 2px var(--chip, #1f2937), 0 12px 32px rgba(26, 23, 20, 0.12);
+  scroll-margin-top: 96px;
+}
+
 .cv-thread-head {
   display: grid;
   gap: 8px;

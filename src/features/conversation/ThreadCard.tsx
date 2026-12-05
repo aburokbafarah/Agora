@@ -11,6 +11,7 @@ export const PREVIEW_COUNT = 3
 type Props = {
   issue: AreaIssue
   comments: LocalComment[]
+  focused?: boolean
   token?: string
   onSaved: (row: Comment) => void
   onDeleted: (id: string) => void
@@ -19,14 +20,14 @@ type Props = {
 }
 
 /** One issue's discussion: title, topic, count and the latest comments (newest first). */
-export function ThreadCard({ issue, comments, token, onSaved, onDeleted, onReload, onExpire }: Props) {
+export function ThreadCard({ issue, comments, focused = false, token, onSaved, onDeleted, onReload, onExpire }: Props) {
   const [expanded, setExpanded] = useState(false)
   const topic = issue.topic ? topicChoice(issue.topic) : undefined
   const shown = expanded ? comments : comments.slice(0, PREVIEW_COUNT)
   const href = `/issues/${encodeURIComponent(issue.issue_id)}`
   const titleId = `thread-${issue.issue_id}`
   return (
-    <article className="fy-card cv-thread" aria-labelledby={titleId} style={topic ? { '--chip': topic.color } as CSSProperties : undefined}>
+    <article className={`fy-card cv-thread${focused ? ' is-focused' : ''}`} aria-labelledby={titleId} style={topic ? { '--chip': topic.color } as CSSProperties : undefined}>
       <header className="cv-thread-head">
         <h3 id={titleId}><Link to={href}>{issue.title}</Link></h3>
         <p className="fy-tags">
