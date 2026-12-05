@@ -42,11 +42,8 @@ it('waits until the section is near before requesting the video, then plays only
   expect(pause).toHaveBeenCalled()
 })
 
-it('keeps the slide-over only for the hero and puts only the topic section on the trees video', () => {
+it('keeps the slide-over only for the hero and puts only the two new sections on the trees video', () => {
   vi.spyOn(api, 'issues').mockRejectedValue(new ApiError(503, 'service_unavailable'))
-  vi.spyOn(api, 'evidence').mockRejectedValue(new ApiError(503, 'service_unavailable'))
-  vi.spyOn(api, 'fars').mockRejectedValue(new ApiError(503, 'service_unavailable'))
-  vi.spyOn(api, 'issueCount').mockRejectedValue(new ApiError(503, 'service_unavailable'))
   const { container } = render(<MemoryRouter><Home onOpenAuth={vi.fn()} /></MemoryRouter>)
   expect(container.querySelector('.home-hero')).toHaveClass('scene-pinned')
   expect(container.querySelector('.home-panel')).toHaveClass('scene-cover')
@@ -58,11 +55,12 @@ it('keeps the slide-over only for the hero and puts only the topic section on th
   // No gradient fade between the map and the trees any more.
   expect(container.querySelector('.trees-backdrop-fade')).toBeNull()
 
-  // One video, one overlay, and only "What matters to you?" on it.
+  // One video, one overlay, and only "The bigger picture" and "How Agora works" on it.
   expect(container.querySelectorAll('source[src="/videos/get-started-trees.mp4"]')).toHaveLength(1)
   expect(backdrop.querySelector('.trees-backdrop-layer .background-video source')).toHaveAttribute('src', '/videos/get-started-trees.mp4')
   expect(backdrop.querySelectorAll('.trees-backdrop-overlay')).toHaveLength(1)
-  expect(backdrop).toContainElement(screen.getByRole('region', { name: 'What matters to you?' }))
+  expect(backdrop).toContainElement(screen.getByRole('region', { name: "These aren't just local problems." }))
+  expect(backdrop).toContainElement(screen.getByRole('region', { name: 'From your street to the public square' }))
   // The sections after it are back on the cream panel.
   for (const region of [screen.getByRole('region', { name: 'How it works' }), screen.getByRole('region', { name: 'See what matters most in your area.' }), screen.getByRole('contentinfo')]) {
     expect(backdrop).not.toContainElement(region)

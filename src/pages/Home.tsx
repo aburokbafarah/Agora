@@ -9,16 +9,15 @@ import HomeHero from '../components/HomeHero'
 import { Reveal } from '../components/Reveal'
 import SiteFooter from '../components/SiteFooter'
 import { TREES_POSTER, TREES_VIDEO } from '../components/treesVideo'
-import { IssueSearchInput } from '../features/IssueDiscovery'
+import { AgoraSteps } from '../features/home/AgoraSteps'
+import { NationalStats } from '../features/home/NationalStats'
 import { LatestIssues } from '../features/LatestIssues'
 import { FindCommunity } from '../features/map/FindCommunity'
-import { TopicCards } from '../features/TopicCards'
 
 export default function Home({ onOpenAuth }: { onOpenAuth: (mode: 'login' | 'signup') => void }) {
   const signedIn = !!useAuth().session
   const closeButton = useRef<HTMLButtonElement>(null)
   const [aboutOpen, setAboutOpen] = useState(false)
-  const [search, setSearch] = useState('')
 
   useEffect(() => {
     if (!aboutOpen) return
@@ -46,7 +45,7 @@ export default function Home({ onOpenAuth }: { onOpenAuth: (mode: 'login' | 'sig
       <div className="home-panel scene-cover">
         <FindCommunity onOpenAuth={onOpenAuth} />
 
-        {/* "What matters to you?" sits on the moving-trees video; the sections after it are back on cream. */}
+        {/* "The bigger picture" and "How Agora works" sit on the moving-trees video; the sections after them are back on cream. */}
         <div className="trees-backdrop">
           <div className="trees-backdrop-layer" aria-hidden="true">
             <BackgroundVideo src={TREES_VIDEO} poster={TREES_POSTER} />
@@ -54,17 +53,10 @@ export default function Home({ onOpenAuth }: { onOpenAuth: (mode: 'login' | 'sig
           </div>
           <div className="trees-backdrop-content">
             <Reveal>
-              <section className="home-panel-lead" aria-labelledby="topics-title">
-                <h2 id="topics-title">What matters to you?</h2>
-                <p className="topics-subheading">Real numbers from public data. Pick a topic to see the issues behind them.</p>
-                <TopicCards />
-                <form className="home-search topic-search" action="/issues">
-                  <div>
-                    <IssueSearchInput value={search} onChange={setSearch} label="Or search issues" quiet />
-                    <button className="primary-button" type="submit">Find an issue</button>
-                  </div>
-                </form>
-              </section>
+              <NationalStats />
+            </Reveal>
+            <Reveal>
+              <AgoraSteps signedIn={signedIn} onOpenAuth={onOpenAuth} />
             </Reveal>
           </div>
         </div>
