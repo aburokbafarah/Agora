@@ -25,6 +25,8 @@ export default function ConversationPage({ onOpenAuth }: { onOpenAuth: OpenAuth 
   const [params, setParams] = useSearchParams()
   const requested = params.get('area') ?? ''
   const fromUrl = AREA.test(requested) ? requested : null
+  // ?issue=<id> (from an issue card): preselect it and scroll to its discussion.
+  const focusIssue = (params.get('issue') ?? '').slice(0, 250) || null
   const token = auth.session?.access_token ?? null
   const writable = !!token && auth.profileStatus === 'ready'
   const [saved, setSaved] = useState<{ identity: string; area: string | null; failed?: boolean } | null>(null)
@@ -39,9 +41,27 @@ export default function ConversationPage({ onOpenAuth }: { onOpenAuth: OpenAuth 
     return () => controller.abort()
   }, [fromUrl, writable, token, auth.identity])
 
+  // An issue link without an area: use the county the issue covers.
+  const [issueArea, setIssueArea] = useState<{ issue: string; county: string | null } | null>(null)
+  useEffect(() => {
+    if (fromUrl || !focusIssue) return
+    const controller = new AbortController()
+    api.issue(focusIssue, controller.signal)
+      .then(detail => {
+        if (controller.signal.aborted) return
+        const geoid = detail.scope[0]?.geography_id.split(':').pop() ?? ''
+        const county = AREA.test(geoid) ? geoid.slice(0, 5) : null
+        if (county) setParams({ area: county, issue: focusIssue }, { replace: true })
+        else setIssueArea({ issue: focusIssue, county: null })
+      })
+      .catch(() => { if (!controller.signal.aborted) setIssueArea({ issue: focusIssue, county: null }) })
+    return () => controller.abort()
+  }, [fromUrl, focusIssue, setParams])
+
   const choose = (value: string | null) => { if (value) setParams({ area: value }) }
   const savedArea = saved?.identity === auth.identity ? saved : null
-  const waiting = !fromUrl && (auth.loading || (!!token && auth.profileStatus === 'loading') || (writable && !savedArea))
+  const resolvingIssue = !fromUrl && !!focusIssue && issueArea?.issue !== focusIssue
+  const waiting = resolvingIssue || !fromUrl && (auth.loading || (!!token && auth.profileStatus === 'loading') || (writable && !savedArea))
   const area = fromUrl ?? savedArea?.area ?? null
 
   if (waiting) return <main id="main-content" className="workspace conversation-page"><div className="fy-card fy-skeleton" aria-label="Loading your area" aria-busy="true"><span /><span /></div></main>
@@ -52,10 +72,10 @@ export default function ConversationPage({ onOpenAuth }: { onOpenAuth: OpenAuth 
       <div className="fy-card cv-picker"><AreaPicker area={null} onChange={choose} disabled={false} countyOnly label="County" /></div>
     </main>
   )
-  return <AreaConversation key={`${area}:${auth.identity}:${writable}`} area={area} token={writable ? token : null} onChooseArea={choose} onOpenAuth={onOpenAuth} />
+  return <AreaConversation key={`${area}:${auth.identity}:${writable}`} area={area} focusIssue={focusIssue} token={writable ? token : null} onChooseArea={choose} onOpenAuth={onOpenAuth} />
 }
 
-function AreaConversation({ area, token, onChooseArea, onOpenAuth }: { area: string; token: string | null; onChooseArea: (area: string | null) => void; onOpenAuth: OpenAuth }) {
+function AreaConversation({ area, focusIssue, token, onChooseArea, onOpenAuth }: { area: string; focusIssue: string | null; token: string | null; onChooseArea: (area: string | null) => void; onOpenAuth: OpenAuth }) {
   const auth = useAuth()
   const [issues, setIssues] = useState<{ items?: AreaIssue[]; error?: string }>({})
   const [issueAttempt, setIssueAttempt] = useState(0)
@@ -120,6 +140,16 @@ function AreaConversation({ area, token, onChooseArea, onOpenAuth }: { area: str
     const latest = (id: string) => Date.parse(threads.byIssue?.[id]?.[0]?.created_at ?? '') || 0
     return issueList.filter(issue => (threads.byIssue?.[issue.issue_id]?.length ?? 0) > 0).sort((a, b) => latest(b.issue_id) - latest(a.issue_id))
   }, [issueList, threads.byIssue])
+  // Once the feed is in, bring the linked issue's discussion (or the composer, if it has none) into view.
+  const scrolledTo = useRef<string | null>(null)
+  useEffect(() => {
+    if (!focusIssue || !active || scrolledTo.current === focusIssue) return
+    scrolledTo.current = focusIssue
+    const target = document.getElementById(`thread-${focusIssue}`)?.closest('article') ?? document.getElementById('cv-compose-title')
+    const smooth = window.matchMedia?.('(prefers-reduced-motion: no-preference)').matches
+    target?.scrollIntoView?.({ behavior: smooth ? 'smooth' : 'auto', block: 'start' })
+  }, [focusIssue, active])
+
   const shown = active?.filter(issue => topic === ALL || issue.topic === topic) ?? null
   const noIssues = issueList?.length === 0
   const empty = active !== null && active.length === 0 && !noIssues
@@ -143,7 +173,7 @@ function AreaConversation({ area, token, onChooseArea, onOpenAuth }: { area: str
       <div className="cv-layout">
         <div className="cv-main">
           <Reveal>
-            <Composer access={access} issues={issues.items ?? null} issuesError={!!issues.error} feedReady={!!threads.byIssue} highlighted={empty} onPost={post} onOpenAuth={onOpenAuth} />
+            <Composer access={access} initialIssue={focusIssue} issues={issues.items ?? null} issuesError={!!issues.error} feedReady={!!threads.byIssue} highlighted={empty} onPost={post} onOpenAuth={onOpenAuth} />
           </Reveal>
 
           <section className="cv-feed" aria-labelledby="cv-feed-title" aria-busy={!active && !threads.error && !issues.error}>
@@ -156,7 +186,7 @@ function AreaConversation({ area, token, onChooseArea, onOpenAuth }: { area: str
             {shown && !empty && !noIssues && shown.length === 0 && <p className="cv-empty">No conversations about {topicChoice(topic)?.label.toLowerCase()} here yet.</p>}
             {shown?.map(issue => (
               <Reveal key={issue.issue_id}>
-                <ThreadCard issue={issue} comments={threads.byIssue?.[issue.issue_id] ?? []} token={token ?? undefined}
+                <ThreadCard issue={issue} focused={issue.issue_id === focusIssue} comments={threads.byIssue?.[issue.issue_id] ?? []} token={token ?? undefined}
                   onSaved={saved} onDeleted={deleted} onReload={reloadThreads} onExpire={auth.expire} />
               </Reveal>
             ))}
