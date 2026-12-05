@@ -34,3 +34,7 @@ Actual public interface is integrated and visually/browser tested (three real sm
 ## Real Auth preparation — 2026-10-30 local
 
 Presentation refinements locally implemented: Source point estimate explanation, friendly estimate labels with original codes, full selected indicator. Current recorded tests: **33 frontend + 44 backend + three actual public-browser tests pass**, typecheck/build pass; authenticated provider flows remain fixture-only. Exact factual housing proposal verified with actual local public reads, but **not inserted or published**; administrator unassigned. Missing real project configuration, consenting identity and explicit administrator/content approval block genuine Auth/comment E2E. No migration/source/evidence changes or remote actions. See [acceptance](../../docs/implementation/REAL_AUTH_E2E_ACCEPTANCE.md) and [exact proposal](../../docs/implementation/LOCAL_HOUSING_DEMO_PROPOSAL.md). Prior frontend-stage 30-test evidence remains historical; current frontend total is 33. No Stage 3/production completion claimed.
+
+## Conversation page — 2026-12-04
+
+The `/conversation` page (branch feat/conversation) uses only existing comment routes. Backend work needed before these can ship: replies (parent reference plus reviewed tombstoning, as the 0010 note requires), reporting/flagging (a report table, a `POST /comments/{id}/report` route and an operator review workflow), an "edited" marker (an updated-at column) and, if areas grow past a few issues, an area-wide comments endpoint. No rate limit exists on comment creation.
