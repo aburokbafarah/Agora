@@ -1,12 +1,7 @@
 import { useEffect, useId, useState } from 'react'
-import { Link } from 'react-router-dom'
 import { api } from '../api/client'
 import type { Issue } from '../api/types'
-import { topics, topicSearchPath } from './topics'
 
-export function TopicLinks() {
-  return <section className="topic-browser" aria-label="Browse by topic"><h2>Not sure what to search for?</h2><p>Choose a topic. These are starting points, not a list of published issues.</p><div className="topic-links">{topics.map(t => <Link key={t.name} to={topicSearchPath(t)}>{t.name}<span>{t.detail}</span></Link>)}<Link to="/issues">Browse all issues<span>No search words needed</span></Link></div></section>
-}
 // quiet: no visible helper line (the status is still announced to screen readers).
 export function IssueSearchInput({ value, onChange, label, helpId, quiet = false }: { value: string; onChange: (value: string) => void; label: string; helpId?: string; quiet?: boolean }) {
   const id = useId(); const [result, setResult] = useState<{ query: string; items: Issue[]; failed: boolean } | null>(null)

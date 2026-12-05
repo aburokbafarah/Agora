@@ -1,0 +1,530 @@
+/* Community issues page. Cream page, topic colors from index.css (--topic-*), one dark primary.
+   All motion is transform/opacity only and sits inside prefers-reduced-motion: no-preference. */
+.issues-page {
+  max-width: 1200px;
+}
+
+/* Header: hand-lettered like "Find your community" (Caveat Brush, two staggered lines, slight tilt). */
+.iss-header {
+  container-type: inline-size;
+  margin-bottom: 24px;
+}
+
+.iss-script {
+  margin: 0;
+  padding: 0.3em 0 0.15em;
+  color: var(--heading-script);
+  font-family: 'Caveat Brush', cursive;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 0.95;
+  transform: rotate(-2deg);
+  transform-origin: left top;
+}
+
+.iss-script .script-line {
+  font-size: clamp(2.4rem, 8vw, 3.6rem);
+}
+
+.iss-script .script-line-indent {
+  padding-left: 0;
+  font-size: clamp(2.8rem, 10vw, 4.4rem);
+}
+
+@media (min-width: 760px) {
+  .iss-script .script-line-indent {
+    padding-left: 8%;
+  }
+}
+
+.iss-intro {
+  margin: 14px 0 0;
+  color: #514c44;
+  font-size: 1.1rem;
+  line-height: 1.5;
+}
+
+/* Find an issue panel */
+.iss-panel {
+  display: grid;
+  gap: 16px;
+  padding: 22px;
+  border: 1px solid #d7cec0;
+  border-radius: 22px;
+  background: #fffdf9;
+  box-shadow: 0 12px 32px rgba(26, 23, 20, 0.08);
+}
+
+.iss-tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 600px) {
+  .iss-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.workspace .iss-tile,
+.iss-tile {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+  min-height: 0;
+  padding: 14px 16px;
+  border: 2px solid var(--chip-border);
+  border-radius: 16px;
+  background: var(--chip-tint);
+  color: #1a1714;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+}
+
+.workspace .iss-tile:hover:not(.is-on),
+.iss-tile:hover:not(.is-on) {
+  border-color: var(--chip);
+  background: var(--chip-tint);
+}
+
+.iss-tile-icon {
+  color: var(--chip);
+}
+
+.iss-tile-name {
+  font-size: 1.05rem;
+  font-weight: 750;
+}
+
+.iss-tile-count {
+  color: #514c44;
+  font-size: 0.85rem;
+  white-space: pre;
+}
+
+.workspace .iss-tile.is-on,
+.iss-tile.is-on {
+  border-color: var(--chip);
+  background: var(--chip);
+  color: #fff;
+}
+
+.iss-tile.is-on {
+  transform: scale(1.04);
+}
+
+.iss-tile.is-on .iss-tile-icon,
+.iss-tile.is-on .iss-tile-count {
+  color: #fff;
+}
+
+.iss-tile:focus-visible,
+.iss-matched:focus-visible,
+.iss-card a:focus-visible {
+  outline: 3px solid #1f2937;
+  outline-offset: 2px;
+}
+
+/* Slimmer search bar with the icon inside and a clear button. */
+.iss-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.iss-search-icon {
+  position: absolute;
+  left: 14px;
+  color: #514c44;
+  pointer-events: none;
+}
+
+.workspace .iss-search input,
+.iss-search input {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 44px;
+  border: 1px solid #897e71;
+  border-radius: 999px;
+  background: #fff;
+  color: #201d19;
+  font: inherit;
+}
+
+.workspace .iss-search-clear,
+.iss-search-clear {
+  position: absolute;
+  right: 6px;
+  display: inline-flex;
+  min-height: 0;
+  padding: 6px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: #514c44;
+  cursor: pointer;
+}
+
+.workspace .iss-search-clear:hover:not(:disabled) {
+  background: #f3eadc;
+}
+
+.iss-search input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.iss-panel-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.workspace .iss-matched,
+.iss-matched {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid #1f2937;
+  border-radius: 999px;
+  background: #fffdf9;
+  color: #1f2937;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+}
+
+.workspace .iss-matched:hover:not(.is-on) {
+  background: #f3eadc;
+}
+
+.workspace .iss-matched.is-on,
+.iss-matched.is-on {
+  background: #1f2937;
+  color: #fff;
+}
+
+/* Results */
+.iss-results {
+  margin-top: 20px;
+}
+
+.iss-results-line,
+.iss-note {
+  margin: 0 0 16px;
+  color: #514c44;
+}
+
+.workspace .iss-link,
+.iss-link {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #6f4215;
+  cursor: pointer;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.workspace .iss-link:hover:not(:disabled) {
+  background: none;
+}
+
+.iss-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+
+@media (min-width: 760px) {
+  .iss-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Issue card. The deeper hover shadow is a pseudo-element faded in with opacity. */
+.iss-card {
+  --chip: #59513f;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #d7cec0;
+  border-radius: 18px;
+  background: #fffdf9;
+  box-shadow: 0 2px 8px rgba(26, 23, 20, 0.06);
+}
+
+.iss-card::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 18px 40px rgba(26, 23, 20, 0.16);
+  content: '';
+  opacity: 0;
+}
+
+.iss-card:hover::after,
+.iss-card:focus-within::after {
+  opacity: 1;
+}
+
+.iss-band {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 10px 18px;
+  border-radius: 17px 17px 0 0;
+  background: var(--chip);
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 750;
+}
+
+.iss-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px;
+}
+
+.iss-title {
+  margin: 0;
+  font-size: 1.2rem;
+  line-height: 1.35;
+}
+
+.workspace .iss-title a,
+.iss-title a {
+  color: #1a1714;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.workspace .iss-title a:hover,
+.iss-title a:hover {
+  color: #6f4215;
+}
+
+.iss-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: 0;
+  padding: 0;
+  color: #514c44;
+  font-size: 0.9rem;
+  list-style: none;
+}
+
+.iss-meta li {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.iss-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+.iss-join,
+.iss-read {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.workspace .iss-join,
+.iss-join {
+  border: 1px solid var(--chip);
+  background: var(--chip);
+  color: #fff;
+}
+
+.workspace .iss-read,
+.iss-read {
+  border: 1px solid #1f2937;
+  background: #fffdf9;
+  color: #1f2937;
+}
+
+.iss-read:hover {
+  background: #f3eadc;
+}
+
+@media (max-width: 600px) {
+  .iss-actions {
+    flex-direction: column;
+  }
+
+  .iss-join,
+  .iss-read {
+    width: 100%;
+  }
+}
+
+/* States */
+.iss-skeleton {
+  display: grid;
+  gap: 12px;
+  min-height: 180px;
+  padding: 18px;
+}
+
+.iss-skeleton span {
+  height: 14px;
+  border-radius: 7px;
+  background: #ece5d9;
+}
+
+.iss-skeleton span:first-child {
+  height: 22px;
+  width: 40%;
+}
+
+.iss-skeleton span:nth-child(2) {
+  width: 85%;
+}
+
+.iss-empty {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 28px 22px;
+  border: 1px dashed #c5baaa;
+  border-radius: 18px;
+  color: #514c44;
+  text-align: center;
+}
+
+.iss-empty p {
+  margin: 0;
+  font-weight: 650;
+}
+
+.iss-error {
+  padding: 14px;
+  border: 1px solid #b42318;
+  border-radius: 12px;
+  background: #fff4f1;
+  color: #84211b;
+}
+
+.iss-error p {
+  margin: 0 0 8px;
+}
+
+.workspace .iss-button-secondary,
+.iss-button-secondary {
+  min-height: 40px;
+  padding: 8px 17px;
+  border: 1px solid #1f2937;
+  border-radius: 24px;
+  background: #fffdf9;
+  color: #1f2937;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 650;
+}
+
+.workspace .iss-button-secondary:hover:not(:disabled) {
+  background: #f3eadc;
+}
+
+.iss-more {
+  margin-top: 20px;
+}
+
+.iss-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Motion */
+@media (prefers-reduced-motion: no-preference) {
+  .iss-header,
+  .iss-panel {
+    animation: iss-fade-up 450ms ease-out both;
+  }
+
+  .iss-panel {
+    animation-delay: 80ms;
+  }
+
+  .iss-tile {
+    transition: transform 180ms ease-out;
+    animation: iss-fade-up 420ms ease-out both;
+    animation-delay: calc(120ms + var(--i, 0) * 60ms);
+  }
+
+  .iss-grid {
+    animation: iss-fade 200ms ease-out both;
+  }
+
+  .iss-grid.is-first {
+    animation: none;
+  }
+
+  .iss-grid.is-first > .iss-card {
+    animation: iss-fade-up 450ms ease-out both;
+    animation-delay: calc(var(--i, 0) * 70ms);
+  }
+
+  .iss-card {
+    transition: transform 200ms ease-out;
+  }
+
+  .iss-card::after {
+    transition: opacity 200ms ease-out;
+  }
+
+  .iss-card:hover,
+  .iss-card:focus-within {
+    transform: translateY(-4px);
+  }
+}
+
+/* Uses the translate property, not transform, so the fill doesn't override the tile scale or card lift. */
+@keyframes iss-fade-up {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes iss-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}

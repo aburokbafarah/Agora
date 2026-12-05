@@ -66,7 +66,8 @@ export class ApiClient {
   }
   fars(county: string, signal?: AbortSignal) { return this.request<{ items: CrashSummary[] }>(`/fars?${new URLSearchParams({ county })}`, { signal }) }
   provenance(id: string, signal?: AbortSignal) { return this.request<Provenance>(`/evidence/${encodeURIComponent(id)}/provenance`, { signal }) }
-  issues(q: string, after: string, signal?: AbortSignal) { return this.list<Issue>('/issues', { q, after, limit: 20 }, { signal }) }
+  // category narrows to one topic (the issue's category id); the backend combines it with q.
+  issues(q: string, after: string, signal?: AbortSignal, category?: string) { return this.list<Issue>('/issues', category ? { q, after, limit: 20, category } : { q, after, limit: 20 }, { signal }) }
   // Number of published issues tagged with a category, read page by page (100 per page).
   async issueCount(category: string, signal?: AbortSignal) {
     let count = 0; let after = ''
