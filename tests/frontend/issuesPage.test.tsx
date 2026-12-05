@@ -35,14 +35,18 @@ beforeEach(() => {
     ...issueFixture, ...ISSUES[id].issue, categories: [{ category_id: ISSUES[id].topic, name: ISSUES[id].topic }], scope: [{ geography_id: ISSUES[id].scope }],
     citations: Array.from({ length: ISSUES[id].citations }, (_, i) => ({ ...issueFixture.citations[0], evidence_id: `e${i}` })), citations_next: null,
   }) as IssueDetail)
-  vi.spyOn(api, 'list').mockImplementation(async path => {
+  vi.spyOn(api, 'list').mockImplementation(async (path, query, access) => {
+    if (path === '/issues') return api.issues('', String(query.after ?? ''), access?.signal, query.category as string | undefined) as never
     const id = path.split('/')[2]
     const items: Comment[] = Array.from({ length: ISSUES[id]?.comments ?? 0 }, (_, i) => ({ comment_id: `${id}-${i}`, issue_id: id, body: 'Hi', created_at: '2026-12-01T00:00:00Z', revision: 1, author_display_name: 'Pat', is_owner: false }))
     return { items, next: null } as never
   })
   vi.spyOn(api, 'request').mockImplementation(async path => {
     if (path === '/me/recommendations') return ranking
-    if (path.startsWith('/for-you?')) return { items: ids.map(id => ({ issue_id: id, title: ISSUES[id].issue.title, score: 3, topic_match: false, area_match: ISSUES[id].scope.includes('18141'), evidence_match: false, support: [] })) }
+    if (path.startsWith('/for-you?')) {
+      const area = new URLSearchParams(path.split('?')[1]).get('area') ?? ''
+      return { items: ids.map(id => ({ issue_id: id, title: ISSUES[id].issue.title, score: 3, topic_match: false, area_match: ISSUES[id].scope.includes(area), evidence_match: false, support: [] })) }
+    }
     if (path === '/me/preferences') return { area: null, topics: [] }
     throw new Error(`unexpected ${path}`)
   })
@@ -225,10 +229,13 @@ it('empty state names the topic and query, and Clear filters resets everything',
 })
 
 it('shows loading skeletons, then an inline error with Retry', async () => {
-  vi.mocked(api.issues).mockRejectedValueOnce(new ApiError(503, 'service_unavailable', true))
+  const original = vi.mocked(api.issues).getMockImplementation()!
+  // Tile counts read the same route, so fail every call until Retry.
+  vi.mocked(api.issues).mockRejectedValue(new ApiError(503, 'service_unavailable', true))
   renderPage()
   expect(screen.getByLabelText('Loading issues')).toBeInTheDocument()
   const alert = await screen.findByRole('alert')
+  vi.mocked(api.issues).mockImplementation(original)
   await userEvent.click(within(alert).getByRole('button', { name: 'Retry' }))
   await waitFor(() => expect(titles()).toHaveLength(4))
 })
@@ -255,4 +262,90 @@ it('a shared ?matched=1 link says it is checking the account while the session l
   renderPage('/issues?matched=1')
   expect(screen.getByText('Checking your account…')).toBeInTheDocument()
   expect(screen.queryByText(/Set up your profile/)).toBeNull()
+})
+
+it('area filter: picking a county shows its issues (including its census tracts), updates the URL and the tile counts', async () => {
+  renderPage()
+  await waitFor(() => expect(titles()).toHaveLength(4))
+  const select = screen.getByLabelText('Filter by area')
+  expect(select).toHaveValue('')
+  expect(within(select).getByRole('option', { name: 'All areas' })).toBeInTheDocument()
+  await userEvent.selectOptions(select, '18141')
+  expect(where()).toBe('/issues?area=18141')
+  expect(api.request).toHaveBeenCalledWith('/for-you?area=18141', expect.anything())
+  await waitFor(() => expect(titles()).toEqual(['Rising rent in Census Tract 1.00', 'Frequent mental distress', 'Fatal crashes in 2023']))
+  expect(screen.getByText(/Showing 3 issues in St. Joseph County/)).toBeInTheDocument()
+  await waitFor(() => expect(within(tile(/^All/)).getByText('3 issues')).toBeInTheDocument())
+  expect(within(tile(/^Housing/)).getByText('1 issue')).toBeInTheDocument()
+
+  await userEvent.click(tile(/^Housing/))
+  expect(where()).toBe('/issues?area=18141&topic=housing')
+  await waitFor(() => expect(titles()).toEqual(['Rising rent in Census Tract 1.00']))
+  expect(screen.getByText(/Showing 1 housing issue in St. Joseph County/)).toBeInTheDocument()
+})
+
+it('area filter works from a shared link, names the area in the empty state, and Clear filters resets it', async () => {
+  renderPage('/issues?area=18097&topic=health')
+  expect(screen.getByLabelText('Filter by area')).toHaveValue('18097')
+  expect(await screen.findByText('No health issues in Marion County yet. Try another topic or area.')).toBeInTheDocument()
+  await userEvent.click(screen.getAllByRole('button', { name: 'Clear filters' }).at(-1)!)
+  expect(where()).toBe('/issues')
+  expect(screen.getByLabelText('Filter by area')).toHaveValue('')
+  await waitFor(() => expect(titles()).toHaveLength(4))
+})
+
+it('area filter also narrows the matched-to-your-interests list', async () => {
+  renderPage('/issues?matched=1&area=18141')
+  await waitFor(() => expect(titles()).toEqual(['Frequent mental distress', 'Rising rent in Census Tract 1.00']))
+  await userEvent.selectOptions(screen.getByLabelText('Filter by area'), '18097')
+  expect(await screen.findByText(/No issues in Marion County matched to your interests yet/)).toBeInTheDocument()
+})
+
+it('an unknown or malformed ?area= is ignored and dropped from the URL', async () => {
+  renderPage('/issues?area=99999&topic=housing')
+  await waitFor(() => expect(where()).toBe('/issues?topic=housing'))
+  await waitFor(() => expect(titles()).toHaveLength(2))
+  expect(screen.getByLabelText('Filter by area')).toHaveValue('')
+})
+
+it('area lookup failure shows an error with Retry', async () => {
+  const original = vi.mocked(api.request).getMockImplementation()!
+  vi.mocked(api.request).mockImplementation(async (path, ...rest) => {
+    if (path.startsWith('/for-you?')) throw new ApiError(503, 'service_unavailable', true)
+    return original(path, ...rest)
+  })
+  renderPage('/issues?area=18141')
+  expect(screen.getByLabelText('Loading issues')).toBeInTheDocument()
+  const alert = await screen.findByRole('alert')
+  vi.mocked(api.request).mockImplementation(original)
+  await userEvent.click(within(alert).getByRole('button', { name: 'Retry' }))
+  await waitFor(() => expect(titles()).toHaveLength(3))
+})
+
+it('with an area chosen, every page is read before filtering (matches on later pages are found)', async () => {
+  const many = Array.from({ length: 25 }, (_, i) => row(`x${i}`, `Other issue ${i}`))
+  const pages = [[...many.slice(0, 20)], [...many.slice(20), ISSUES.marion.issue]]
+  vi.mocked(api.issues).mockImplementation(async (_q, after) => ({ items: pages[after ? 1 : 0], next: after ? null : 'page-2' }))
+  renderPage('/issues?area=18097')
+  await waitFor(() => expect(titles()).toEqual(['Housing insecurity in Marion County']))
+  expect(screen.getByText(/Showing 1 issue in Marion County/)).not.toHaveTextContent('+')
+  expect(screen.queryByText(/No issues in Marion County/)).toBeNull()
+  expect(screen.queryByRole('button', { name: 'Load more issues' })).toBeNull()
+})
+
+it('with an area chosen, a failing later page shows Retry once instead of retrying in a loop', async () => {
+  const many = Array.from({ length: 20 }, (_, i) => row(`x${i}`, `Other issue ${i}`))
+  let fail = true
+  vi.mocked(api.issues).mockImplementation(async (_q, after) => {
+    if (after && fail) throw new ApiError(503, 'service_unavailable', true)
+    return after ? { items: [ISSUES.marion.issue], next: null } : { items: many, next: 'page-2' }
+  })
+  renderPage('/issues?area=18097')
+  const alert = await screen.findByRole('alert')
+  await new Promise(resolve => setTimeout(resolve, 200))
+  const laterPageCalls = vi.mocked(api.issues).mock.calls.filter(call => call[1] === 'page-2' && call[3] === undefined)
+  expect(laterPageCalls.length).toBeLessThanOrEqual(2) // results + the All tile count, not a loop
+  fail = false
+  await userEvent.click(within(alert).getByRole('button', { name: 'Retry' }))
+  await waitFor(() => expect(titles()).toEqual(['Housing insecurity in Marion County']))
 })

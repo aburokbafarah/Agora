@@ -4,10 +4,11 @@
   max-width: 1200px;
 }
 
-/* Header: hand-lettered like "Find your community" (Caveat Brush, two staggered lines, slight tilt). */
+/* Header: hand-lettered like "Find your community" (Caveat Brush, two staggered lines, slight tilt), centered. */
 .iss-header {
   container-type: inline-size;
   margin-bottom: 24px;
+  text-align: center;
 }
 
 .iss-script {
@@ -19,7 +20,7 @@
   letter-spacing: 0;
   line-height: 0.95;
   transform: rotate(-2deg);
-  transform-origin: left top;
+  transform-origin: center top;
 }
 
 .iss-script .script-line {
@@ -31,14 +32,20 @@
   font-size: clamp(2.8rem, 10vw, 4.4rem);
 }
 
+/* Desktop stagger around the center: first line nudged left, second nudged right. */
 @media (min-width: 760px) {
+  .iss-script .script-line:first-child {
+    padding-right: 12%;
+  }
+
   .iss-script .script-line-indent {
-    padding-left: 8%;
+    padding-left: 12%;
   }
 }
 
 .iss-intro {
-  margin: 14px 0 0;
+  max-width: 640px;
+  margin: 14px auto 0;
   color: #514c44;
   font-size: 1.1rem;
   line-height: 1.5;
@@ -179,6 +186,39 @@
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
+}
+
+/* Area filter: a pill select beside the interests chip. */
+.iss-area {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.workspace .iss-area {
+  flex-direction: row;
+  gap: 0;
+}
+
+.iss-area > svg {
+  position: absolute;
+  left: 14px;
+  color: #1f2937;
+  pointer-events: none;
+}
+
+.workspace .iss-area select,
+.iss-area select {
+  width: auto;
+  min-height: 40px;
+  padding: 0 34px 0 40px;
+  border: 1px solid #1f2937;
+  border-radius: 999px;
+  background: #fffdf9;
+  color: #1f2937;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
 }
 
 .workspace .iss-matched,

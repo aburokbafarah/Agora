@@ -1,11 +1,13 @@
 import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome'
 import CloseIcon from '@mui/icons-material/Close'
+import PlaceOutlinedIcon from '@mui/icons-material/PlaceOutlined'
 import SearchIcon from '@mui/icons-material/Search'
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { api, ApiError, errorMessage } from '../api/client'
 import type { Issue, IssueDetail } from '../api/types'
 import { useAuth } from '../auth/AuthContext'
+import { indianaCounties } from '../features/indianaCounties'
 import { IssueCard } from '../features/issues/IssueCard'
 import { ALL, isTopic, TOPIC_TILES, topicStyle, topicTile } from '../features/issues/topicMeta'
 import { PublishIssue } from '../features/PublishIssue'
@@ -16,8 +18,28 @@ import './issues.css'
 type OpenAuth = (mode: 'login' | 'signup') => void
 const MIN_QUERY = 2
 const DEBOUNCE_MS = 300
+const COUNTY = /^18\d{3}$/
+const COUNTIES = Object.entries(indianaCounties).sort(([, a], [, b]) => a.localeCompare(b))
 
-/** Community issues: topic tiles, live keyword search and an interests toggle, all kept in the URL. */
+// Issues about a county or a place inside it (its census tracts), from the same ranking the map card
+// and Conversation page use. /issues?geography= only matches the exact place, so it would miss tract issues.
+// undefined while loading; null when no area is chosen.
+function useAreaIssueIds(area: string | null) {
+  const [state, setState] = useState<{ area: string; ids?: Set<string>; error?: string } | null>(null)
+  const [attempt, setAttempt] = useState(0)
+  useEffect(() => {
+    if (!area) return
+    const controller = new AbortController()
+    api.request<{ items: Ranked[] }>(`/for-you?${new URLSearchParams({ area })}`, { signal: controller.signal })
+      .then(r => { if (!controller.signal.aborted) setState({ area, ids: new Set(r.items.filter(i => i.area_match).map(i => i.issue_id)) }) })
+      .catch(e => { if (!controller.signal.aborted) setState({ area, error: errorMessage(e) }) })
+    return () => controller.abort()
+  }, [area, attempt])
+  const current = area && state?.area === area ? state : null
+  return { ids: area ? current?.ids : null, error: current?.error, retry: () => { setState(null); setAttempt(n => n + 1) } }
+}
+
+/** Community issues: topic tiles, live keyword search, an area filter and an interests toggle, all kept in the URL. */
 export default function IssuesPage({ onOpenAuth = () => {} }: { onOpenAuth?: OpenAuth }) {
   const auth = useAuth()
   const [params, setParams] = useSearchParams()
@@ -25,17 +47,21 @@ export default function IssuesPage({ onOpenAuth = () => {} }: { onOpenAuth?: Ope
   const topic = isTopic(topicParam) ? topicParam : ALL
   const q = (params.get('q') ?? '').slice(0, 120)
   const matched = params.get('matched') === '1'
+  const areaParam = params.get('area') ?? ''
+  const area = COUNTY.test(areaParam) && indianaCounties[areaParam] ? areaParam : null
+  const areaIssues = useAreaIssueIds(area)
   // Same rule as before: fewer than two letters is not a search.
   const query = q.trim().length >= MIN_QUERY ? q.trim() : ''
   const token = auth.session?.access_token && auth.profileStatus === 'ready' ? auth.session.access_token : null
 
-  const set = useCallback((change: { topic?: string; q?: string; matched?: boolean }, replace = false) => {
+  const set = useCallback((change: { topic?: string; q?: string; matched?: boolean; area?: string | null }, replace = false) => {
     setParams(old => {
       const next = new URLSearchParams(old)
       const put = (key: string, value: string | null) => { if (value) next.set(key, value); else next.delete(key) }
       if (change.topic !== undefined) put('topic', change.topic === ALL ? null : change.topic)
       if (change.q !== undefined) put('q', change.q)
       if (change.matched !== undefined) put('matched', change.matched ? '1' : null)
+      if (change.area !== undefined) put('area', change.area)
       return next
     }, { replace })
   }, [setParams])
@@ -51,7 +77,11 @@ export default function IssuesPage({ onOpenAuth = () => {} }: { onOpenAuth?: Ope
     return () => window.clearTimeout(timer)
   }, [draft, set])
 
-  const active = topic !== ALL || !!q || matched
+  // An unknown ?area= is ignored and removed from the URL.
+  useEffect(() => { if (areaParam && !area) set({ area: null }, true) }, [areaParam, area, set])
+
+  const active = topic !== ALL || !!q || matched || !!area
+  const filters = { topic, query, area, areaIds: areaIssues.ids }
   const clear = () => { pushed.current = ''; setDraft(''); setParams({}) }
   // Signed out it only opens the sign-in drawer; the filter turns on once they click again signed in.
   const toggleMatched = () => { if (auth.loading) return; if (!auth.session) onOpenAuth('login'); else set({ matched: !matched }) }
@@ -65,7 +95,7 @@ export default function IssuesPage({ onOpenAuth = () => {} }: { onOpenAuth?: Ope
 
       <section className="iss-panel" aria-labelledby="iss-panel-title">
         <h2 id="iss-panel-title" className="iss-sr-only">Find an issue</h2>
-        <TopicTiles value={topic} onChange={id => set({ topic: id })} />
+        <TopicTiles value={topic} areaIds={areaIssues.ids} onChange={id => set({ topic: id })} />
         <form className="iss-search" role="search" onSubmit={e => { e.preventDefault(); const refining = !!pushed.current.trim(); pushed.current = draft; set({ q: draft }, refining) }}>
           <label htmlFor="iss-q" className="iss-sr-only">Search community issues</label>
           <SearchIcon className="iss-search-icon" aria-hidden="true" />
@@ -73,37 +103,60 @@ export default function IssuesPage({ onOpenAuth = () => {} }: { onOpenAuth?: Ope
           {draft && <button type="button" className="iss-search-clear" aria-label="Clear search" onClick={() => { pushed.current = ''; setDraft(''); set({ q: '' }, true) }}><CloseIcon fontSize="small" /></button>}
         </form>
         <div className="iss-panel-foot">
+          <label className="iss-area">
+            <PlaceOutlinedIcon fontSize="small" aria-hidden="true" />
+            <span className="iss-sr-only">Filter by area</span>
+            <select value={area ?? ''} onChange={e => set({ area: e.target.value || null })}>
+              <option value="">All areas</option>
+              {COUNTIES.map(([geoid, name]) => <option key={geoid} value={geoid}>{name}</option>)}
+            </select>
+          </label>
           <button type="button" className={`iss-matched${matched && auth.session ? ' is-on' : ''}`} aria-pressed={matched && !!auth.session} onClick={toggleMatched}>
             <AutoAwesomeIcon fontSize="small" aria-hidden="true" />Matched to your interests
           </button>
         </div>
       </section>
 
-      {matched && !auth.session && !auth.loading
-        ? <><p className="iss-note">Log in to see issues matched to your interests. <button type="button" className="iss-link" onClick={() => onOpenAuth('login')}>Log in</button></p><BrowseResults topic={topic} query={query} active={active} onClear={clear} /></>
+      {areaIssues.error && <ErrorBox message={areaIssues.error} onRetry={areaIssues.retry} />}
+      {!areaIssues.error && (matched && !auth.session && !auth.loading
+        ? <><p className="iss-note">Log in to see issues matched to your interests. <button type="button" className="iss-link" onClick={() => onOpenAuth('login')}>Log in</button></p><BrowseResults {...filters} active={active} onClear={clear} /></>
         : matched && !token
           ? <p className="iss-note">{auth.loading || auth.profileStatus === 'loading' ? 'Checking your account…' : <>Set up your profile to see matched issues. <Link className="iss-link" to="/account">Go to your account</Link></>}</p>
           : matched && token
-            ? <MatchedResults token={token} topic={topic} query={query} onClear={clear} onExpire={auth.expire} />
-            : <BrowseResults topic={topic} query={query} active={active} onClear={clear} />}
+            ? <MatchedResults {...filters} token={token} onClear={clear} onExpire={auth.expire} />
+            : <BrowseResults {...filters} active={active} onClear={clear} />)}
 
       <PublishIssue />
     </main>
   )
 }
 
-/** One row of topic tiles (2×2 on phones) with the number of published issues in each. */
-function TopicTiles({ value, onChange }: { value: string; onChange: (topic: string) => void }) {
-  const [counts, setCounts] = useState<Record<string, number>>({})
+/** Ids of every published issue in a topic (all topics for ALL), read page by page. */
+async function topicIssueIds(topic: string, signal: AbortSignal) {
+  const ids: string[] = []
+  let after = ''
+  do {
+    const page = await api.list<Issue>('/issues', { category: topic === ALL ? undefined : topic, after, limit: 100 }, { signal })
+    ids.push(...page.items.map(issue => issue.issue_id))
+    after = page.next ?? ''
+  } while (after)
+  return ids
+}
+
+/** One row of topic tiles (2×2 on phones) with the number of published issues in each (within the area, if one is chosen). */
+function TopicTiles({ value, areaIds, onChange }: { value: string; areaIds: Set<string> | null | undefined; onChange: (topic: string) => void }) {
+  const [ids, setIds] = useState<Record<string, string[]>>({})
   useEffect(() => {
     const controller = new AbortController()
     for (const tile of TOPIC_TILES) {
-      api.issueCount(tile.id === ALL ? '' : tile.id, controller.signal)
-        .then(count => { if (!controller.signal.aborted) setCounts(old => ({ ...old, [tile.id]: count })) })
+      topicIssueIds(tile.id, controller.signal)
+        .then(list => { if (!controller.signal.aborted) setIds(old => ({ ...old, [tile.id]: list })) })
         .catch(() => {})
     }
     return () => controller.abort()
   }, [])
+  const counts = Object.fromEntries(Object.entries(ids).flatMap(([id, list]) =>
+    areaIds === undefined ? [] : [[id, areaIds ? list.filter(issue => areaIds.has(issue)).length : list.length]]))
   return (
     <div className="iss-tiles" role="group" aria-label="Filter by topic">
       {TOPIC_TILES.map(({ Icon, ...tile }, index) => {
@@ -124,23 +177,26 @@ function TopicTiles({ value, onChange }: { value: string; onChange: (topic: stri
 
 const topicWord = (topic: string) => topicTile(topic)?.label.toLowerCase()
 
-function ResultsLine({ count, more, topic, query, matched, active, onClear }: { count: number; more: boolean; topic: string; query: string; matched?: boolean; active: boolean; onClear: () => void }) {
+const inArea = (area: string | null) => area ? ` in ${indianaCounties[area]}` : ''
+
+function ResultsLine({ count, more, topic, query, area, matched, active, onClear }: { count: number; more: boolean; topic: string; query: string; area: string | null; matched?: boolean; active: boolean; onClear: () => void }) {
   const word = topicWord(topic)
   const noun = count === 1 ? 'issue' : 'issues'
   return (
     <p className="iss-results-line" role="status">
-      Showing {count}{more ? '+' : ''} {word ? `${word} ` : ''}{noun}{query ? ` matching “${query}”` : ''}{matched ? ' matched to your interests' : ''}
+      Showing {count}{more ? '+' : ''} {word ? `${word} ` : ''}{noun}{inArea(area)}{query ? ` matching “${query}”` : ''}{matched ? ' matched to your interests' : ''}
       {active && <> · <button type="button" className="iss-link" onClick={onClear}>Clear filters</button></>}
     </p>
   )
 }
 
-function Empty({ topic, query, matched, onClear }: { topic: string; query: string; matched?: boolean; onClear: () => void }) {
+function Empty({ topic, query, area, matched, onClear }: { topic: string; query: string; area: string | null; matched?: boolean; onClear: () => void }) {
   const word = topicWord(topic)
-  const what = `No ${word ? `${word} ` : ''}issues${matched ? ' matched to your interests' : ''}`
+  const what = `No ${word ? `${word} ` : ''}issues${inArea(area)}${matched ? ' matched to your interests' : ''}`
+  const other = area ? 'another topic or area' : 'another topic'
   return (
     <div className="iss-empty">
-      <p>{query ? <>{what} match “{query}”. Try another topic or clear the search.</> : <>{what} yet. Try another topic.</>}</p>
+      <p>{query ? <>{what} match “{query}”. Try {other} or clear the search.</> : <>{what} yet. Try {other}.</>}</p>
       <button type="button" className="iss-button-secondary" onClick={onClear}>Clear filters</button>
     </div>
   )
@@ -166,23 +222,30 @@ const ErrorBox = ({ message, onRetry }: { message: string; onRetry: () => void }
 )
 
 /** Published issues from /issues, narrowed by category (topic) and q, 20 per page. */
-function BrowseResults({ topic, query, active, onClear }: { topic: string; query: string; active: boolean; onClear: () => void }) {
+type Filters = { topic: string; query: string; area: string | null; areaIds: Set<string> | null | undefined }
+
+function BrowseResults({ topic, query, area, areaIds, active, onClear }: Filters & { active: boolean; onClear: () => void }) {
   const category = topic === ALL ? undefined : topic
   const load = useCallback((after: string, signal: AbortSignal) => api.issues(query, after, signal, category), [query, category])
-  const key = `${topic}|${query}`
-  const rows = usePaged(key, load)
+  const rows = usePaged(`${topic}|${query}`, load)
+  const key = `${topic}|${query}|${area ?? ''}`
   const [firstKey] = useState(key)
-  const first = rows.loading && rows.items.length === 0
+  // With an area chosen, read every page before filtering, so the count and empty state are complete.
+  // A failed page stops here (no automatic retry loop); Retry starts again from the first page.
+  const { next, loading, error, more } = rows
+  useEffect(() => { if (areaIds && next && !loading && !error) more() }, [areaIds, next, loading, error]) // eslint-disable-line react-hooks/exhaustive-deps
+  const items = areaIds ? rows.items.filter(issue => areaIds.has(issue.issue_id)) : rows.items
+  const first = !rows.error && ((rows.loading && rows.items.length === 0) || areaIds === undefined || (!!areaIds && !!rows.next))
   return (
     <section className="iss-results" aria-label="Published issues" aria-busy={rows.loading}>
       {first && <Skeleton />}
       {rows.error && <ErrorBox message={rows.error} onRetry={rows.retry} />}
       {!first && !rows.error && <>
-        {rows.items.length > 0 && <ResultsLine count={rows.items.length} more={!!rows.next} topic={topic} query={query} active={active} onClear={onClear} />}
-        {rows.items.length === 0 && (active
-          ? <Empty topic={topic} query={query} onClear={onClear} />
+        {items.length > 0 && <ResultsLine count={items.length} more={!!rows.next} topic={topic} query={query} area={area} active={active} onClear={onClear} />}
+        {items.length === 0 && (active
+          ? <Empty topic={topic} query={query} area={area} onClear={onClear} />
           : <div className="iss-empty"><p>No community issues have been published yet. <Link className="iss-link" to="/evidence">Explore community facts →</Link></p></div>)}
-        <Grid items={rows.items} topic={topic} filterKey={key} first={key === firstKey} />
+        <Grid items={items} topic={topic} filterKey={key} first={key === firstKey} />
         {rows.next && <button type="button" className="iss-button-secondary iss-more" onClick={rows.more} disabled={rows.loading}>Load more issues</button>}
       </>}
     </section>
@@ -192,7 +255,7 @@ function BrowseResults({ topic, query, active, onClear }: { topic: string; query
 type Matched = { items: Issue[]; details: Record<string, IssueDetail>; noInterests: boolean }
 
 /** The For You ranking (/me/recommendations): issues scoring above 0, in rank order, filtered here by topic and keyword. */
-function MatchedResults({ token, topic, query, onClear, onExpire }: { token: string; topic: string; query: string; onClear: () => void; onExpire: () => void }) {
+function MatchedResults({ token, topic, query, area, areaIds, onClear, onExpire }: Filters & { token: string; onClear: () => void; onExpire: () => void }) {
   const [state, setState] = useState<{ value?: Matched; error?: string }>({})
   const [attempt, setAttempt] = useState(0)
   useEffect(() => {
@@ -218,11 +281,12 @@ function MatchedResults({ token, topic, query, onClear, onExpire }: { token: str
     return () => controller.abort()
   }, [token, attempt]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  const key = `${topic}|${query}`
+  const key = `${topic}|${query}|${area ?? ''}`
   const [firstKey] = useState(key)
-  const value = state.value
+  const value = areaIds === undefined ? undefined : state.value
   const needle = query.toLowerCase()
   const shown = value?.items.filter(item =>
+    (!areaIds || areaIds.has(item.issue_id)) &&
     (topic === ALL || value.details[item.issue_id]?.categories.some(c => c.category_id === topic)) &&
     (!needle || `${item.title} ${item.description ?? ''}`.toLowerCase().includes(needle))) ?? []
   return (
@@ -231,8 +295,8 @@ function MatchedResults({ token, topic, query, onClear, onExpire }: { token: str
       {state.error && <ErrorBox message={state.error} onRetry={() => { setState({}); setAttempt(n => n + 1) }} />}
       {value?.noInterests && <p className="iss-note">You haven&apos;t chosen any interests yet. <Link className="iss-link" to="/for-you">Choose them on For You</Link></p>}
       {value && !value.noInterests && <>
-        {shown.length > 0 && <ResultsLine count={shown.length} more={false} topic={topic} query={query} matched active onClear={onClear} />}
-        {shown.length === 0 && <Empty topic={topic} query={query} matched onClear={onClear} />}
+        {shown.length > 0 && <ResultsLine count={shown.length} more={false} topic={topic} query={query} area={area} matched active onClear={onClear} />}
+        {shown.length === 0 && <Empty topic={topic} query={query} area={area} matched onClear={onClear} />}
         <Grid items={shown} details={value.details} topic={topic} filterKey={key} first={key === firstKey} />
       </>}
     </section>
