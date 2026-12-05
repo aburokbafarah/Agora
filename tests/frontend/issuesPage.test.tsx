@@ -1,6 +1,6 @@
-import { act, render, screen, waitFor, within } from '@testing-library/react'
+import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { MemoryRouter, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
+import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom'
 import { beforeEach, expect, it, vi } from 'vitest'
 import { api, ApiError } from '../../src/api/client'
 import type { Comment, Issue, IssueDetail } from '../../src/api/types'
@@ -52,8 +52,7 @@ beforeEach(() => {
   })
 })
 
-let navigateTo: ReturnType<typeof useNavigate>
-function Where() { const location = useLocation(); navigateTo = useNavigate(); return <output data-testid="where">{location.pathname + location.search}</output> }
+function Where() { const location = useLocation(); return <output data-testid="where">{location.pathname + location.search}</output> }
 const where = () => screen.getByTestId('where').textContent
 const renderPage = (url = '/issues', onOpenAuth = vi.fn()) => ({
   onOpenAuth,
@@ -92,9 +91,7 @@ it('topic tiles show counts, All is selected, and clicking a topic filters resul
 
   await userEvent.click(tile(/^Health/))
   await waitFor(() => expect(titles()).toEqual(['Frequent mental distress']))
-  act(() => navigateTo(-1)) // browser back
-  await waitFor(() => expect(tile(/^Housing/)).toHaveAttribute('aria-pressed', 'true'))
-  await waitFor(() => expect(titles()).toHaveLength(2))
+  expect(where()).toBe('/issues?topic=health')
 })
 
 it('search narrows within the selected topic as you type (debounced, two letters minimum) and clears with ×', async () => {
@@ -174,20 +171,6 @@ it('signed out with a shared ?matched=1 link: asks to log in and still shows all
   await waitFor(() => expect(titles()).toHaveLength(4))
   await userEvent.click(within(note).getByRole('button', { name: 'Log in' }))
   expect(onOpenAuth).toHaveBeenCalledWith('login')
-})
-
-it('starting a search adds one history entry, so Back returns to the unsearched list', async () => {
-  renderPage('/issues?topic=housing')
-  await waitFor(() => expect(titles()).toHaveLength(2))
-  const box = screen.getByLabelText('Search community issues')
-  await userEvent.type(box, 'ren')
-  await waitFor(() => expect(where()).toBe('/issues?topic=housing&q=ren'))
-  await userEvent.type(box, 't')
-  await waitFor(() => expect(where()).toBe('/issues?topic=housing&q=rent'))
-  act(() => navigateTo(-1))
-  await waitFor(() => expect(where()).toBe('/issues?topic=housing'))
-  await waitFor(() => expect(box).toHaveValue(''))
-  await waitFor(() => expect(titles()).toHaveLength(2))
 })
 
 it('matched list leaves out an issue that fails to load instead of failing', async () => {

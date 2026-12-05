@@ -54,7 +54,9 @@ export default function IssuesPage({ onOpenAuth = () => {} }: { onOpenAuth?: Ope
   const query = q.trim().length >= MIN_QUERY ? q.trim() : ''
   const token = auth.session?.access_token && auth.profileStatus === 'ready' ? auth.session.access_token : null
 
-  const set = useCallback((change: { topic?: string; q?: string; matched?: boolean; area?: string | null }, replace = false) => {
+  // Filters always REPLACE the current history entry: one Back leaves the page, however many filters
+  // were changed. The URL still holds them, so shared links and refreshes restore the same view.
+  const set = useCallback((change: { topic?: string; q?: string; matched?: boolean; area?: string | null }) => {
     setParams(old => {
       const next = new URLSearchParams(old)
       const put = (key: string, value: string | null) => { if (value) next.set(key, value); else next.delete(key) }
@@ -63,26 +65,25 @@ export default function IssuesPage({ onOpenAuth = () => {} }: { onOpenAuth?: Ope
       if (change.matched !== undefined) put('matched', change.matched ? '1' : null)
       if (change.area !== undefined) put('area', change.area)
       return next
-    }, { replace })
+    }, { replace: true })
   }, [setParams])
 
   // The input is local so typing stays instant; the URL follows 300ms after the last keystroke.
   const [draft, setDraft] = useState(q)
   const pushed = useRef(q)
-  useEffect(() => { if (q !== pushed.current) { pushed.current = q; setDraft(q) } }, [q]) // back/forward or Clear
+  useEffect(() => { if (q !== pushed.current) { pushed.current = q; setDraft(q) } }, [q]) // Clear, or a new URL
   useEffect(() => {
     if (draft === pushed.current) return
-    // Starting a search adds a history entry; refining the same search updates it in place.
-    const timer = window.setTimeout(() => { const refining = !!pushed.current.trim(); pushed.current = draft; set({ q: draft }, refining) }, DEBOUNCE_MS)
+    const timer = window.setTimeout(() => { pushed.current = draft; set({ q: draft }) }, DEBOUNCE_MS)
     return () => window.clearTimeout(timer)
   }, [draft, set])
 
   // An unknown ?area= is ignored and removed from the URL.
-  useEffect(() => { if (areaParam && !area) set({ area: null }, true) }, [areaParam, area, set])
+  useEffect(() => { if (areaParam && !area) set({ area: null }) }, [areaParam, area, set])
 
   const active = topic !== ALL || !!q || matched || !!area
   const filters = { topic, query, area, areaIds: areaIssues.ids }
-  const clear = () => { pushed.current = ''; setDraft(''); setParams({}) }
+  const clear = () => { pushed.current = ''; setDraft(''); setParams({}, { replace: true }) }
   // Signed out it only opens the sign-in drawer; the filter turns on once they click again signed in.
   const toggleMatched = () => { if (auth.loading) return; if (!auth.session) onOpenAuth('login'); else set({ matched: !matched }) }
 
@@ -96,11 +97,11 @@ export default function IssuesPage({ onOpenAuth = () => {} }: { onOpenAuth?: Ope
       <section className="iss-panel" aria-labelledby="iss-panel-title">
         <h2 id="iss-panel-title" className="iss-sr-only">Find an issue</h2>
         <TopicTiles value={topic} areaIds={areaIssues.ids} onChange={id => set({ topic: id })} />
-        <form className="iss-search" role="search" onSubmit={e => { e.preventDefault(); const refining = !!pushed.current.trim(); pushed.current = draft; set({ q: draft }, refining) }}>
+        <form className="iss-search" role="search" onSubmit={e => { e.preventDefault(); pushed.current = draft; set({ q: draft }) }}>
           <label htmlFor="iss-q" className="iss-sr-only">Search community issues</label>
           <SearchIcon className="iss-search-icon" aria-hidden="true" />
           <input id="iss-q" type="search" maxLength={120} autoComplete="off" placeholder="Or search by keyword…" value={draft} onChange={e => setDraft(e.target.value)} />
-          {draft && <button type="button" className="iss-search-clear" aria-label="Clear search" onClick={() => { pushed.current = ''; setDraft(''); set({ q: '' }, true) }}><CloseIcon fontSize="small" /></button>}
+          {draft && <button type="button" className="iss-search-clear" aria-label="Clear search" onClick={() => { pushed.current = ''; setDraft(''); set({ q: '' }) }}><CloseIcon fontSize="small" /></button>}
         </form>
         <div className="iss-panel-foot">
           <label className="iss-area">
