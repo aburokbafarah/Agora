@@ -240,7 +240,7 @@ Checks: `npx tsc -b` passes; `npx oxlint` exits 0 (11 warnings, all in files thi
 
 ## Community issues page redesign — 2026-12-04
 
-Branch feat/issues-redesign, from main at ace4882 (which already includes the Conversation page). Not merged, not deployed. No backend, route or database change.
+Branch feat/issues-redesign, from main at ace4882 (which already includes the Conversation page). Merged to main as 702cbd2 (#17); Vercel production deploy succeeded. Live check on https://agora-seven-livid.vercel.app/issues at 1440 and 390: the five published issues show with topic bands, areas, source and comment counts; the Road safety tile filters to the crash issue; "Join the conversation" opens /conversation for the issue's county with the issue preselected; no page errors. No backend, route or database change.
 
 - [Issues.tsx](../../src/pages/Issues.tsx) rewritten: hand-lettered heading (Caveat Brush, as "Find your community"), one "Find an issue" panel with topic tiles (All, Housing, Health, Road safety, each with its published-issue count from `api.issueCount`), a live keyword search (300 ms debounce, two-letter minimum as before) and a "Matched to your interests" toggle. Topic, keyword and toggle live in the URL (`?topic=housing&q=rent&matched=1`).
 - Topics now filter on the real issue category (`/issues?category=`, already supported by the backend) instead of a keyword; the client's `api.issues()` gained an optional `category` argument.
