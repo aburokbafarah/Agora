@@ -258,17 +258,15 @@ body {
   background: #f5f1ea;
 }
 
-.home-panel-lead {
+/* The two sections on the trees video ("The bigger picture", "How Agora works"): same width and
+   vertical padding. */
+.trees-section {
   width: min(100% - 48px, 1200px);
-  min-height: 80vh;
   margin: 0 auto;
   padding: 80px 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
 }
 
-/* "What matters to you?" on the moving-trees video. Cream space after the map section, then the
+/* "The bigger picture" and "How Agora works" on the moving-trees video. Cream space after the map section, then the
    scene with rounded corners (no gradient fade); the sections after it are back on cream. */
 .trees-backdrop {
   /* Dark layer over the video so white text stays readable. Adjust here. */
@@ -323,9 +321,9 @@ body {
   }
 }
 
-/* Text on the dark background. */
-.trees-backdrop-content h2,
-.trees-backdrop-content .topic-search label {
+/* Text on the dark background. Measured over the brightest video and poster spots with this overlay:
+   white 8.7:1 or more, 85% white 6.8:1 or more (WCAG AA). */
+.trees-backdrop-content h2 {
   color: #fff;
 }
 
@@ -333,7 +331,7 @@ body {
   color: var(--on-dark-secondary);
 }
 
-.trees-backdrop-content a:not(.home-hero-primary, .topic-card, .latest-issue-card),
+.trees-backdrop-content a:not(.home-hero-primary, .topic-card, .latest-issue-card, .trees-outline-button),
 .trees-backdrop-content .link-button {
   color: var(--on-dark-link);
 }
@@ -341,11 +339,6 @@ body {
 .trees-backdrop-content :focus-visible {
   /* !important: workspace.css sets a brown :focus-visible ring with !important, too faint on the video. */
   outline-color: #fff !important;
-}
-
-.trees-backdrop-content .home-search input {
-  background: #fff;
-  color: #1a1714;
 }
 
 /* High-contrast button on the dark video. */
@@ -369,8 +362,282 @@ body {
 }
 
 .trees-backdrop-content .topic-card:hover,
-.trees-backdrop-content .topic-card:focus-visible {
+.trees-backdrop-content .topic-card:focus-visible,
+.trees-backdrop-content .topic-card:focus-within {
   border-color: #fff;
+}
+
+/* National cards: an article holding two links (source and footer), dark on the frosted card. */
+.trees-backdrop-content .topic-card .topic-card-source {
+  color: #514c44;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.trees-backdrop-content .topic-card .topic-card-footer {
+  color: #1a1714;
+  text-decoration: none;
+}
+
+.trees-backdrop-content .topic-card :focus-visible {
+  outline-color: #1a1714 !important;
+}
+
+.national-card p {
+  margin: 0;
+}
+
+/* The whole card opens the topic's issues (the footer link stretches over it); the source link sits above. */
+.national-card {
+  position: relative;
+}
+
+.national-card .topic-card-footer::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  content: '';
+}
+
+.national-card .topic-card-source {
+  position: relative;
+  z-index: 1;
+}
+
+.national-card .topic-card-line {
+  margin-top: 8px;
+}
+
+.national-card-words {
+  font-size: 0.55em;
+  font-weight: 750;
+  letter-spacing: -0.01em;
+}
+
+/* Buttons under the sections: centered; outline buttons are light on the dark video. */
+.trees-section-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 40px;
+}
+
+.trees-section-actions .primary-button {
+  margin-top: 0;
+}
+
+.trees-outline-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 28px;
+  border: 2px solid #fff;
+  border-radius: 999px;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.trees-outline-button:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+/* "How Agora works" */
+.agora-how {
+  text-align: center;
+}
+
+.trees-backdrop-content .agora-script {
+  display: inline-block;
+  margin: 0;
+  color: #f3e3c7;
+  font-family: 'Caveat Brush', cursive;
+  font-size: clamp(2.4rem, 6vw, 3.6rem);
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.05;
+  transform: rotate(-2deg);
+}
+
+.agora-intro {
+  max-width: 680px;
+  margin: 18px auto 0;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+.agora-steps-wrap {
+  position: relative;
+  margin-top: 48px;
+}
+
+.agora-line {
+  position: absolute;
+  inset: 0 auto auto 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.agora-line-dash {
+  fill: none;
+  stroke: #f3e3c7;
+  stroke-dasharray: 2 10;
+  stroke-linecap: round;
+  stroke-width: 2.5;
+}
+
+.agora-line-reveal {
+  fill: none;
+  stroke: #fff;
+  stroke-linecap: round;
+  stroke-width: 24;
+}
+
+.agora-steps {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.agora-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.agora-step-circle {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 104px;
+  height: 104px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  background: rgba(245, 241, 234, 0.16);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .agora-step-circle {
+    background: rgba(29, 34, 27, 0.9);
+  }
+}
+
+.agora-step-icon.MuiSvgIcon-root {
+  color: #f3e3c7;
+  font-size: 44px;
+}
+
+.agora-step-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #f3e3c7;
+  color: #1a1714;
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.agora-step-text h3 {
+  margin: 0;
+  color: #fff;
+  font-size: 1.15rem;
+}
+
+.agora-step-text p {
+  max-width: 240px;
+  margin: 6px auto 0;
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.5;
+}
+
+/* Tablet: 2×2. Phone: a vertical list, circle on the left. The line follows (it is measured). */
+@media (max-width: 1023px) {
+  .agora-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 48px 24px;
+  }
+}
+
+@media (max-width: 600px) {
+  .agora-steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .agora-step {
+    flex-direction: row;
+    align-items: center;
+    gap: 18px;
+    text-align: left;
+  }
+
+  .agora-step-circle {
+    width: 80px;
+    height: 80px;
+  }
+
+  .agora-step-icon.MuiSvgIcon-root {
+    font-size: 34px;
+  }
+
+  .agora-step-text p {
+    margin-left: 0;
+  }
+}
+
+/* The line draws left to right in --draw-ms; each step pops in as it arrives. Static for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .agora-steps-wrap.will-animate .agora-line-reveal {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+
+  .agora-steps-wrap.will-animate.is-visible .agora-line-reveal {
+    animation: agora-draw var(--draw-ms, 1200ms) linear forwards;
+  }
+
+  .agora-steps-wrap.will-animate:not(.is-visible) .agora-step {
+    opacity: 0;
+  }
+
+  .agora-steps-wrap.will-animate.is-visible .agora-step {
+    animation: agora-pop 450ms cubic-bezier(0.2, 0.8, 0.3, 1.2) var(--step-delay, 0ms) backwards;
+  }
+}
+
+@keyframes agora-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes agora-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
 }
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
@@ -380,7 +647,7 @@ body {
 }
 
 
-.home-panel-lead h2 {
+.trees-section h2 {
   margin: 0;
   font-size: 2rem;
   letter-spacing: -0.03em;
@@ -437,7 +704,8 @@ body {
 }
 
 .topic-card:hover,
-.topic-card:focus-visible {
+.topic-card:focus-visible,
+.topic-card:focus-within {
   border-color: var(--accent);
 }
 
@@ -496,7 +764,8 @@ body {
   }
 
   .topic-card:hover,
-  .topic-card:focus-visible {
+  .topic-card:focus-visible,
+  .topic-card:focus-within {
     transform: translateY(-4px);
   }
 
@@ -505,7 +774,8 @@ body {
   }
 
   .topic-card:hover .topic-card-arrow,
-  .topic-card:focus-visible .topic-card-arrow {
+  .topic-card:focus-visible .topic-card-arrow,
+  .topic-card:focus-within .topic-card-arrow {
     transform: translateX(4px);
   }
 }
@@ -515,31 +785,6 @@ body {
     opacity: 0;
     transform: translateY(16px);
   }
-}
-
-/* Compact search row under the cards: label, field and button on one line. */
-.home-search.topic-search {
-  width: min(100%, 760px);
-  margin: 32px 0 0;
-}
-
-.home-search.topic-search > div {
-  align-items: center;
-}
-
-.topic-search .issue-search-field {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-
-.topic-search label {
-  margin: 0;
-  white-space: nowrap;
-}
-
-.topic-search button.primary-button {
-  margin-top: 0;
 }
 
 .primary-button {
@@ -933,19 +1178,12 @@ body {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .home-panel-lead {
+  .trees-section {
     padding: var(--home-section-space) 0;
   }
 
-  .home-search.topic-search > div,
-  .topic-search .issue-search-field {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 10px;
-  }
-
   .home-section h2,
-  .home-panel-lead h2,
+  .trees-section h2:not(.agora-script),
   .home-cta h2 {
     font-size: 1.6rem;
   }
