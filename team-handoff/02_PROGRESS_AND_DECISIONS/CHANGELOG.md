@@ -261,3 +261,14 @@ Branch feat/issues-area-filter, from main at ed73bae. No backend, route or datab
 - Known limits of using the ranking for areas: it returns at most 50 issues and only issues with a traceable citation, and a county also matches issues scoped to its parent (the whole state). Fine for the five live issues; a backend area filter that includes child tracts would remove these limits.
 
 Checks: `npx tsc -b` passes; `npx oxlint` exits 0 (11 warnings, none in changed files); `npx vitest run --reporter=default` 21 files / 171 tests pass (7 new area-filter tests, including later-page matches, a failing later page and the area-lookup error); no tracked file under docs/ or dist/ changed. Screenshots at 1440 and 390 with stubbed API responses shaped like the five live issues.
+
+## Filters no longer add browser history entries — 2026-12-05
+
+Branch fix/filter-back-navigation, from main at 2c5d5e2. Decided by Farah: one Back (the page's Back button or the browser's) leaves a page however many filters were changed. This replaces the earlier rule that starting a search added one history entry.
+
+- [Issues.tsx](../../src/pages/Issues.tsx): every filter URL update (topic tile, keyword search, county select, interests toggle, clearing the search, Clear filters, dropping an invalid `?area=`) uses `setSearchParams(..., { replace: true })`.
+- [Conversation.tsx](../../src/pages/Conversation.tsx): the area picker now replaces too (finding the area from `?issue=` already did).
+- Checked and unchanged: For You, My Agora/preferences and the map section keep their choices in component state or save them through the API and never write the URL. Links that open a different view (e.g. "How this relates to you →", issue pages, `/devplan.html` redirect) stay real navigation.
+- The BackButton is unchanged: React Router's history index (`idx`) survives a replace, so a direct landing followed by filter changes still uses the fallback (Home).
+
+Checks: `npx tsc -b` passes; `npx oxlint` exits 0 (10 warnings, none in changed files); `npx vitest run --reporter=default` 22 files / 177 tests pass (7 new in [filterHistory.test.tsx](../../tests/frontend/filterHistory.test.tsx) using BrowserRouter over the real `window.history`; with the old push behavior 5 of them fail); no tracked file under docs/ or dist/ changed. Real browser (Playwright, local dev server): Home → Issues → 3 topics + a search keeps history length 3 → 3, and both the Back button and browser Back return to `/`; a direct landing on `/issues?topic=housing` → Health → Back returns to `/`.

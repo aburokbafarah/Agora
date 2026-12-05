@@ -58,7 +58,8 @@ export default function ConversationPage({ onOpenAuth }: { onOpenAuth: OpenAuth 
     return () => controller.abort()
   }, [fromUrl, focusIssue, setParams])
 
-  const choose = (value: string | null) => { if (value) setParams({ area: value }) }
+  // Picking an area replaces the history entry, so one Back leaves the page.
+  const choose = (value: string | null) => { if (value) setParams({ area: value }, { replace: true }) }
   const savedArea = saved?.identity === auth.identity ? saved : null
   const resolvingIssue = !fromUrl && !!focusIssue && issueArea?.issue !== focusIssue
   const waiting = resolvingIssue || !fromUrl && (auth.loading || (!!token && auth.profileStatus === 'loading') || (writable && !savedArea))
