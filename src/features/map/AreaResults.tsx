@@ -120,8 +120,8 @@ export function AreaResults({ county, onChange, onOpenAuth }: { county: string; 
         </section>
 
         {token
-          ? <><CommentActivity issues={current.data.issues} /><SaveArea county={county} token={token} /></>
-          : <LockedPreview onOpenAuth={onOpenAuth} />}
+          ? <><CommentActivity county={county} issues={current.data.issues} /><SaveArea county={county} token={token} /></>
+          : <LockedPreview county={county} onOpenAuth={onOpenAuth} />}
       </>}
     </div>
   )
@@ -136,7 +136,7 @@ function comparisonLine({ result, reason }: Comparison) {
 }
 
 /** Signed-out view of the discussion area. Placeholders only: no real data sits behind the blur. */
-function LockedPreview({ onOpenAuth }: { onOpenAuth: (mode: 'login' | 'signup') => void }) {
+function LockedPreview({ county, onOpenAuth }: { county: string; onOpenAuth: (mode: 'login' | 'signup') => void }) {
   return (
     <section className="area-block area-locked" aria-labelledby="area-locked-title">
       <h4 id="area-locked-title">Conversation</h4>
@@ -150,6 +150,7 @@ function LockedPreview({ onOpenAuth }: { onOpenAuth: (mode: 'login' | 'signup') 
           <button className="map-button" type="button" onClick={() => onOpenAuth('login')}>Log in</button>
           <button className="map-button-secondary" type="button" onClick={() => onOpenAuth('signup')}>Sign up</button>
         </div>
+        <JoinConversation county={county} secondary />
       </div>
     </section>
   )
@@ -158,7 +159,7 @@ function LockedPreview({ onOpenAuth }: { onOpenAuth: (mode: 'login' | 'signup') 
 type Activity = { issue_id: string; title: string; total: number; recent: number }
 
 /** Comment counts for the area's issues. Only counts are shown, never names or comment text. */
-function CommentActivity({ issues }: { issues: Ranked[] }) {
+function CommentActivity({ county, issues }: { county: string; issues: Ranked[] }) {
   const [activity, setActivity] = useState<{ items?: Activity[]; error?: string } | null>(null)
   const [attempt, setAttempt] = useState(0)
   useEffect(() => {
@@ -198,8 +199,14 @@ function CommentActivity({ issues }: { issues: Ranked[] }) {
               ))}
             </ul>
           </>)}
+      {activity?.items && <JoinConversation county={county} />}
     </section>
   )
+}
+
+/** Link to the area's Conversation page. Secondary under Log in / Sign up, so the card keeps one primary button. */
+function JoinConversation({ county, secondary = false }: { county: string; secondary?: boolean }) {
+  return <div className="area-actions"><Link className={`${secondary ? 'map-button-secondary' : 'map-button'} area-join`} to={`/conversation?${new URLSearchParams({ area: county })}`}>Join the conversation</Link></div>
 }
 
 /** "Save as my area" through the existing saved-preferences routes, keeping the topics already saved. */
