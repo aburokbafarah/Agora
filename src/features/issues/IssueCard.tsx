@@ -11,6 +11,7 @@ import { loadIssueComments } from '../conversation/data'
 import { placeFromGeographyId } from '../foryou/format'
 import { displayTitle, publishedDate } from './format'
 import { topicTile, topicStyle } from './topicMeta'
+import './issueCard.css'
 
 type Meta = { topic?: string; area?: string; county?: string; sources?: number; moreSources?: boolean; comments?: number }
 
@@ -40,7 +41,8 @@ function useIssueMeta(issueId: string, known?: IssueDetail) {
   return meta.id === issueId ? meta.value : {}
 }
 
-export function IssueCard({ issue, detail, topicHint, index }: { issue: Issue; detail?: IssueDetail; topicHint?: string; index: number }) {
+// headingLevel: 2 on the Issues page (under its h1), 3 on the homepage (under the "Latest issues" h2).
+export function IssueCard({ issue, detail, topicHint, index, headingLevel = 2 }: { issue: Issue; detail?: IssueDetail; topicHint?: string; index: number; headingLevel?: 2 | 3 }) {
   const meta = useIssueMeta(issue.issue_id, detail)
   const tile = topicTile(meta.topic ?? topicHint)
   const title = displayTitle(issue.title)
@@ -49,11 +51,12 @@ export function IssueCard({ issue, detail, topicHint, index }: { issue: Issue; d
   const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`
   const style = { ...(tile ? topicStyle(tile) : {}), '--i': index } as CSSProperties
   const Icon = tile?.Icon
+  const Heading = headingLevel === 3 ? 'h3' : 'h2'
   return (
     <article className={`iss-card${tile ? '' : ' is-untopiced'}`} style={style} aria-labelledby={`iss-${issue.issue_id}`}>
       <p className="iss-band">{Icon && <Icon fontSize="small" aria-hidden="true" />}<span>{tile?.label ?? 'Community issue'}</span></p>
       <div className="iss-body">
-        <h2 id={`iss-${issue.issue_id}`} className="iss-title"><Link to={href}>{title}</Link></h2>
+        <Heading id={`iss-${issue.issue_id}`} className="iss-title"><Link to={href}>{title}</Link></Heading>
         <ul className="iss-meta">
           {meta.area && <li><PlaceOutlinedIcon fontSize="inherit" aria-hidden="true" />{meta.area}</li>}
           {publishedDate(issue.published_at) && <li><CalendarTodayOutlinedIcon fontSize="inherit" aria-hidden="true" />Published {publishedDate(issue.published_at)}</li>}

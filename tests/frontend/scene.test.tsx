@@ -42,7 +42,7 @@ it('waits until the section is near before requesting the video, then plays only
   expect(pause).toHaveBeenCalled()
 })
 
-it('keeps the slide-over only for the hero and puts only the two new sections on the trees video', () => {
+it('keeps the slide-over only for the hero and puts every section below the map on the trees video', () => {
   vi.spyOn(api, 'issues').mockRejectedValue(new ApiError(503, 'service_unavailable'))
   const { container } = render(<MemoryRouter><Home onOpenAuth={vi.fn()} /></MemoryRouter>)
   expect(container.querySelector('.home-hero')).toHaveClass('scene-pinned')
@@ -61,10 +61,8 @@ it('keeps the slide-over only for the hero and puts only the two new sections on
   expect(backdrop.querySelectorAll('.trees-backdrop-overlay')).toHaveLength(1)
   expect(backdrop).toContainElement(screen.getByRole('region', { name: "These aren't just local problems." }))
   expect(backdrop).toContainElement(screen.getByRole('region', { name: 'From your street to the public square' }))
-  // The sections after it are back on the cream panel.
-  for (const region of [screen.getByRole('region', { name: 'How it works' }), screen.getByRole('region', { name: 'See what matters most in your area.' }), screen.getByRole('contentinfo')]) {
-    expect(backdrop).not.toContainElement(region)
-  }
+  // Only the footer is back on the cream panel.
+  expect(backdrop).not.toContainElement(screen.getByRole('contentinfo'))
 })
 
 it('fades a section up only once, the first time it enters the viewport', () => {

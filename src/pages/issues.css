@@ -1,4 +1,5 @@
 /* Community issues page. Cream page, topic colors from index.css (--topic-*), one dark primary.
+   The issue card itself is styled in src/features/issues/issueCard.css (shared with the homepage).
    All motion is transform/opacity only and sits inside prefers-reduced-motion: no-preference. */
 .issues-page {
   max-width: 1200px;
@@ -128,8 +129,7 @@
 }
 
 .iss-tile:focus-visible,
-.iss-matched:focus-visible,
-.iss-card a:focus-visible {
+.iss-matched:focus-visible {
   outline: 3px solid #1f2937;
   outline-offset: 2px;
 }
@@ -287,163 +287,7 @@
   }
 }
 
-/* Issue card. The deeper hover shadow is a pseudo-element faded in with opacity. */
-.iss-card {
-  --chip: #59513f;
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  flex-direction: column;
-  border: 1px solid #d7cec0;
-  border-radius: 18px;
-  background: #fffdf9;
-  box-shadow: 0 2px 8px rgba(26, 23, 20, 0.06);
-}
-
-.iss-card::after {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  border-radius: inherit;
-  box-shadow: 0 18px 40px rgba(26, 23, 20, 0.16);
-  content: '';
-  opacity: 0;
-}
-
-.iss-card:hover::after,
-.iss-card:focus-within::after {
-  opacity: 1;
-}
-
-.iss-band {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 0;
-  padding: 10px 18px;
-  border-radius: 17px 17px 0 0;
-  background: var(--chip);
-  color: #fff;
-  font-size: 0.9rem;
-  font-weight: 750;
-}
-
-.iss-body {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 12px;
-  padding: 18px;
-}
-
-.iss-title {
-  margin: 0;
-  font-size: 1.2rem;
-  line-height: 1.35;
-}
-
-.workspace .iss-title a,
-.iss-title a {
-  color: #1a1714;
-  font-weight: 750;
-  text-decoration: none;
-}
-
-.workspace .iss-title a:hover,
-.iss-title a:hover {
-  color: #6f4215;
-}
-
-.iss-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 16px;
-  margin: 0;
-  padding: 0;
-  color: #514c44;
-  font-size: 0.9rem;
-  list-style: none;
-}
-
-.iss-meta li {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-}
-
-.iss-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: auto;
-  padding-top: 4px;
-}
-
-.iss-join,
-.iss-read {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 10px 18px;
-  border-radius: 999px;
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.workspace .iss-join,
-.iss-join {
-  border: 1px solid var(--chip);
-  background: var(--chip);
-  color: #fff;
-}
-
-.workspace .iss-read,
-.iss-read {
-  border: 1px solid #1f2937;
-  background: #fffdf9;
-  color: #1f2937;
-}
-
-.iss-read:hover {
-  background: #f3eadc;
-}
-
-@media (max-width: 600px) {
-  .iss-actions {
-    flex-direction: column;
-  }
-
-  .iss-join,
-  .iss-read {
-    width: 100%;
-  }
-}
-
 /* States */
-.iss-skeleton {
-  display: grid;
-  gap: 12px;
-  min-height: 180px;
-  padding: 18px;
-}
-
-.iss-skeleton span {
-  height: 14px;
-  border-radius: 7px;
-  background: #ece5d9;
-}
-
-.iss-skeleton span:first-child {
-  height: 22px;
-  width: 40%;
-}
-
-.iss-skeleton span:nth-child(2) {
-  width: 85%;
-}
-
 .iss-empty {
   display: grid;
   justify-items: center;
@@ -530,19 +374,6 @@
   .iss-grid.is-first > .iss-card {
     animation: iss-fade-up 450ms ease-out both;
     animation-delay: calc(var(--i, 0) * 70ms);
-  }
-
-  .iss-card {
-    transition: transform 200ms ease-out;
-  }
-
-  .iss-card::after {
-    transition: opacity 200ms ease-out;
-  }
-
-  .iss-card:hover,
-  .iss-card:focus-within {
-    transform: translateY(-4px);
   }
 }
 

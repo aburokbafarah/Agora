@@ -1,8 +1,4 @@
-import FactCheckOutlinedIcon from '@mui/icons-material/FactCheckOutlined'
-import ForumOutlinedIcon from '@mui/icons-material/ForumOutlined'
-import SearchIcon from '@mui/icons-material/Search'
 import { useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
 import { useAuth } from '../auth/AuthContext'
 import { BackgroundVideo } from '../components/BackgroundVideo'
 import HomeHero from '../components/HomeHero'
@@ -45,7 +41,8 @@ export default function Home({ onOpenAuth }: { onOpenAuth: (mode: 'login' | 'sig
       <div className="home-panel scene-cover">
         <FindCommunity onOpenAuth={onOpenAuth} />
 
-        {/* "The bigger picture" and "How Agora works" sit on the moving-trees video; the sections after them are back on cream. */}
+        {/* Everything below the map sits on one moving-trees video: The bigger picture, Latest issues, then
+            How Agora works as the closing call to action. Only the footer is back on cream. */}
         <div className="trees-backdrop">
           <div className="trees-backdrop-layer" aria-hidden="true">
             <BackgroundVideo src={TREES_VIDEO} poster={TREES_POSTER} />
@@ -56,50 +53,13 @@ export default function Home({ onOpenAuth }: { onOpenAuth: (mode: 'login' | 'sig
               <NationalStats />
             </Reveal>
             <Reveal>
+              <LatestIssues />
+            </Reveal>
+            <Reveal>
               <AgoraSteps signedIn={signedIn} onOpenAuth={onOpenAuth} />
             </Reveal>
           </div>
         </div>
-
-        <Reveal>
-          <LatestIssues />
-        </Reveal>
-
-        <Reveal>
-          <section className="home-section" aria-labelledby="how-it-works-title">
-            <h2 id="how-it-works-title">How it works</h2>
-            <ol className="how-it-works">
-              <li>
-                <SearchIcon className="how-it-works-icon" aria-hidden="true" />
-                <h3>Find an issue</h3>
-                <p>Search or browse what&apos;s affecting your area.</p>
-                <Link to="/issues">Browse issues →</Link>
-              </li>
-              <li>
-                <FactCheckOutlinedIcon className="how-it-works-icon" aria-hidden="true" />
-                <h3>Check the facts</h3>
-                <p>Every number shows where it came from.</p>
-                <Link to="/evidence">Explore the facts →</Link>
-              </li>
-              <li>
-                <ForumOutlinedIcon className="how-it-works-icon" aria-hidden="true" />
-                <h3>Speak up</h3>
-                <p>Sign in to comment and save what you care about.</p>
-                {signedIn
-                  ? <Link to="/for-you">Go to For You →</Link>
-                  : <button className="link-button" type="button" onClick={() => onOpenAuth('signup')}>Sign up →</button>}
-              </li>
-            </ol>
-          </section>
-        </Reveal>
-
-        <Reveal>
-          <section className="home-cta" aria-labelledby="home-cta-title">
-            <h2 id="home-cta-title">See what matters most in your area.</h2>
-            <Link className="home-hero-primary" to="/for-you">Find your area</Link>
-            <p>Now covering Indiana, starting with St. Joseph County.</p>
-          </section>
-        </Reveal>
 
         <Reveal>
           <SiteFooter onAbout={() => setAboutOpen(true)} />

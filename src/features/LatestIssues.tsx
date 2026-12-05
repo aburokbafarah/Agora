@@ -1,9 +1,8 @@
-import { Skeleton } from '@mui/material'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { api } from '../api/client'
 import type { Issue, IssueDetail } from '../api/types'
-import { areaName } from './labels'
+import { IssueCard } from './issues/IssueCard'
 
 const COUNT = 3
 // The issues API pages in issue-ID order with no date sort, so read the pages and sort here.
@@ -30,6 +29,7 @@ async function latestIssues(signal: AbortSignal): Promise<Card[]> {
   })
 }
 
+/** The three most recently published issues, as the same cards the Issues page uses, on the trees backdrop. */
 export function LatestIssues() {
   const [state, setState] = useState<State>({ status: 'loading' })
   useEffect(() => {
@@ -41,29 +41,16 @@ export function LatestIssues() {
   }, [])
 
   if (state.status === 'hidden') return null
-  return <section className="home-section" aria-labelledby="latest-issues-title" aria-busy={state.status === 'loading'}>
-    <div className="home-section-head">
+  return <section className="trees-section latest-issues-section" aria-labelledby="latest-issues-title" aria-busy={state.status === 'loading'}>
+    <div className="trees-section-head">
       <h2 id="latest-issues-title">Latest issues</h2>
-      <Link to="/issues">See all issues →</Link>
+      <Link className="trees-outline-button trees-outline-button-small" to="/issues">See all issues →</Link>
     </div>
     <div className="latest-issues">
       {state.status === 'loading'
-        ? Array.from({ length: COUNT }, (_, index) => <div className="latest-issue-card" key={index} aria-hidden="true">
-          <Skeleton variant="text" width="85%" height={32} /><Skeleton variant="text" width="60%" /><Skeleton variant="text" width="40%" />
-        </div>)
-        : state.cards.map(({ issue, detail }) => <IssueCard key={issue.issue_id} issue={issue} detail={detail} />)}
+        ? Array.from({ length: COUNT }, (_, index) => <div className="iss-card iss-skeleton" key={index} aria-hidden="true"><span /><span /><span /></div>)
+        : state.cards.map(({ issue, detail }, index) => <IssueCard key={issue.issue_id} issue={issue} detail={detail} index={index} headingLevel={3} />)}
     </div>
     {state.status === 'loading' && <p className="visually-hidden" role="status">Loading latest issues…</p>}
   </section>
-}
-
-function IssueCard({ issue, detail }: Card) {
-  const topic = detail?.categories.map(category => category.name).join(' · ')
-  const area = detail?.scope.map(scope => areaName(scope.geography_id.replace(/^geo:\d{4}:(?:tract|county):/, ''))).join(', ')
-  return <Link className="latest-issue-card" to={`/issues/${encodeURIComponent(issue.issue_id)}`}>
-    <h3>{issue.title}</h3>
-    {topic && <p><span className="visually-hidden">Topic: </span>{topic}</p>}
-    {area && <p><span className="visually-hidden">Area: </span>{area}</p>}
-    {detail && detail.citations.length > 0 && <span className="evidence-tag">Evidence</span>}
-  </Link>
 }

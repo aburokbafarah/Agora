@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { api, ApiError } from '../../src/api/client'
 import type { Issue, IssueDetail } from '../../src/api/types'
 import Home from '../../src/pages/Home'
-import { deferred, issue as issueFixture, session } from './fixtures'
+import { deferred, issue as issueFixture } from './fixtures'
 
 const auth = vi.hoisted(() => ({ session: null as unknown }))
 vi.mock('../../src/auth/AuthContext', () => ({ useAuth: () => ({ session: auth.session }) }))
@@ -20,14 +20,34 @@ beforeEach(() => {
   vi.spyOn(api, 'issues').mockRejectedValue(new ApiError(503, 'service_unavailable'))
 })
 
-it('keeps the two trees sections right after the map, then the sections and footer in order', () => {
+it('orders the page below the map: The bigger picture → Latest issues → How Agora works (all on the trees video) → footer', async () => {
+  vi.mocked(api.issues).mockReset().mockResolvedValue({ items: [listItem('a', '2026-11-01T00:00:00Z')], next: null })
+  vi.spyOn(api, 'issue').mockImplementation(async id => detail(listItem(id, '2026-11-01T00:00:00Z')))
+  vi.spyOn(api, 'list').mockResolvedValue({ items: [], next: null } as never)
   const { container } = renderHome()
+  await screen.findByRole('region', { name: 'Latest issues' })
   const panel = container.querySelector('.home-panel') as HTMLElement
   expect(container.querySelector('.home-hero')?.nextElementSibling).toBe(panel)
-  const text = panel.textContent ?? ''
-  const order = ["These aren't just local problems.", 'Explore all issues', 'From your street to the public square', 'Take action', 'How it works', 'See what matters most in your area.', 'About Agora', 'Data sources', 'Development Plan'].map(label => text.indexOf(label))
-  expect(order.every(index => index >= 0)).toBe(true)
-  expect(order).toEqual([...order].sort((a, b) => a - b))
+  const backdrop = container.querySelector('.trees-backdrop') as HTMLElement
+  const sections = [...backdrop.querySelectorAll('section')].filter(section => section.parentElement?.closest('section') === null).map(section => section.querySelector('h2')?.textContent)
+  expect(sections).toEqual(["These aren't just local problems.", 'Latest issues', 'From your street to the public square'])
+  const footer = screen.getByRole('contentinfo')
+  expect(backdrop).not.toContainElement(footer)
+  expect(backdrop.compareDocumentPosition(footer) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+})
+
+it('no longer renders the old "How it works" section or the dark closing band', () => {
+  const { container } = renderHome()
+  expect(screen.queryByRole('region', { name: 'How it works' })).toBeNull()
+  expect(screen.queryByRole('heading', { name: 'How it works' })).toBeNull()
+  expect(screen.queryByText(/Check the facts|Speak up/)).toBeNull()
+  expect(screen.queryByRole('region', { name: 'See what matters most in your area.' })).toBeNull()
+  expect(screen.queryByText(/Now covering Indiana/)).toBeNull()
+  expect(container.querySelector('.home-cta, .how-it-works')).toBeNull()
+  // "How Agora works" is the closing call to action, right before the footer.
+  const closing = screen.getByRole('region', { name: 'From your street to the public square' })
+  expect(within(closing).getByRole('button', { name: 'Find your community' })).toBeInTheDocument()
+  expect(within(closing).getByRole('button', { name: 'Join Agora' })).toBeInTheDocument()
 })
 
 it('removes the old "What matters to you?" cards, county figures and keyword search', () => {
@@ -43,31 +63,8 @@ it('removes the old "What matters to you?" cards, county figures and keyword sea
   expect(screen.queryByRole('link', { name: /Browse all issues/ })).toBeNull()
 })
 
-describe('How it works', () => {
-  it('links to issues and facts, and opens the sign-up drawer when signed out', async () => {
-    const { onOpenAuth } = renderHome()
-    const section = screen.getByRole('region', { name: 'How it works' })
-    expect(within(section).getAllByRole('heading', { level: 3 }).map(h => h.textContent)).toEqual(['Find an issue', 'Check the facts', 'Speak up'])
-    expect(within(section).getByRole('link', { name: 'Browse issues →' })).toHaveAttribute('href', '/issues')
-    expect(within(section).getByRole('link', { name: 'Explore the facts →' })).toHaveAttribute('href', '/evidence')
-    await userEvent.click(within(section).getByRole('button', { name: 'Sign up →' }))
-    expect(onOpenAuth).toHaveBeenCalledWith('signup')
-  })
-
-  it('links to For You instead when signed in', () => {
-    auth.session = session()
-    renderHome()
-    const section = screen.getByRole('region', { name: 'How it works' })
-    expect(within(section).getByRole('link', { name: 'Go to For You →' })).toHaveAttribute('href', '/for-you')
-    expect(within(section).queryByRole('button', { name: 'Sign up →' })).toBeNull()
-  })
-})
-
-it('ends with the call to action and a footer whose About link opens the overlay', async () => {
+it('ends with a footer whose About link opens the overlay', async () => {
   const { container } = renderHome()
-  const cta = screen.getByRole('region', { name: 'See what matters most in your area.' })
-  expect(within(cta).getByRole('link', { name: 'Find your area' })).toHaveAttribute('href', '/for-you')
-  expect(within(cta).getByText('Now covering Indiana, starting with St. Joseph County.')).toBeInTheDocument()
   const footer = screen.getByRole('contentinfo')
   expect(within(footer).getByRole('link', { name: 'Data sources' })).toHaveAttribute('href', '/evidence')
   expect(within(footer).getByRole('link', { name: 'Development Plan' })).toHaveAttribute('href', '/devplan')
@@ -79,7 +76,7 @@ it('ends with the call to action and a footer whose About link opens the overlay
 })
 
 describe('Latest issues', () => {
-  it('shows a skeleton, then the three most recent issues as cards linking to their pages', async () => {
+  it('shows skeleton cards, then the three most recent issues as the shared issue cards with both buttons', async () => {
     const items = [listItem('a', '2026-11-01T00:00:00Z'), listItem('b', '2026-11-29T00:00:00Z'), listItem('c', '2026-11-20T00:00:00Z'), listItem('d', '2026-11-25T00:00:00Z')]
     const page = deferred<{ items: Issue[]; next: string | null }>()
     vi.mocked(api.issues).mockReset().mockReturnValueOnce(page.promise)
@@ -89,21 +86,38 @@ describe('Latest issues', () => {
       if (id === 'd') return detail(item, { categories: [{ category_id: 'health', name: 'Health' }], scope: [{ geography_id: 'geo:2020:tract:18141000200' }] })
       return detail(item, { categories: [{ category_id: 'housing', name: 'Housing' }], scope: [{ geography_id: 'geo:2020:county:18097' }], citations: [] })
     })
+    vi.spyOn(api, 'list').mockImplementation(async path => ({ items: path.includes('/issues/b/') ? [{ comment_id: 'x', issue_id: 'b', body: 'Hi', created_at: '2026-12-01T00:00:00Z', revision: 1, author_display_name: 'Pat' }] : [], next: null }) as never)
     const { container } = renderHome()
 
     const section = screen.getByRole('region', { name: 'Latest issues' })
     expect(section).toHaveAttribute('aria-busy', 'true')
-    expect(container.querySelectorAll('.MuiSkeleton-root').length).toBeGreaterThan(0)
+    expect(section.querySelectorAll('.iss-card.iss-skeleton')).toHaveLength(3)
+    expect(container.querySelector('.trees-backdrop')).toContainElement(section)
     page.resolve({ items, next: null })
 
-    const cards = await within(section).findAllByRole('link', { name: /^Issue / })
-    expect(cards.map(card => card.getAttribute('href'))).toEqual(['/issues/b', '/issues/d', '/issues/c'])
-    expect(cards[0]).toHaveTextContent('Road safety'); expect(cards[0]).toHaveTextContent('St. Joseph County'); expect(cards[0]).toHaveTextContent('Evidence')
-    expect(cards[1]).toHaveTextContent('Health'); expect(cards[1]).toHaveTextContent('Census tract 2.00, St. Joseph County')
-    expect(cards[2]).toHaveTextContent('Marion County'); expect(cards[2]).not.toHaveTextContent('Evidence')
+    const cards = await within(section).findAllByRole('article')
+    expect(cards.map(card => within(card).getByRole('heading', { level: 3 }).textContent)).toEqual(['Issue b', 'Issue d', 'Issue c'])
+    expect(cards.every(card => card.classList.contains('iss-card'))).toBe(true)
+    // Topic band, area, date and counts from the shared card.
+    expect(cards[0].querySelector('.iss-band')).toHaveTextContent('Road safety')
+    expect(cards[0]).toHaveTextContent('St. Joseph County')
+    expect(cards[0]).toHaveTextContent(/Published \w{3} \d{1,2}, 2026/)
+    expect(cards[0]).toHaveTextContent('1 source')
+    expect(await within(cards[0]).findByText('1 comment')).toBeInTheDocument()
+    expect(cards[1].querySelector('.iss-band')).toHaveTextContent('Health')
+    expect(cards[1]).toHaveTextContent('Census tract 2.00, St. Joseph County')
+    expect(cards[2]).toHaveTextContent('Marion County')
+    expect(cards[2]).toHaveTextContent('0 sources')
+    expect(section).not.toHaveTextContent(/Evidence/)
+    // Both buttons on every card.
+    expect(within(cards[0]).getByRole('link', { name: /^Read more/ })).toHaveAttribute('href', '/issues/b')
+    await waitFor(() => expect(within(cards[0]).getByRole('link', { name: /^Join the conversation/ })).toHaveAttribute('href', '/conversation?area=18141&issue=b'))
+    expect(within(cards[2]).getByRole('link', { name: /^Read more/ })).toHaveAttribute('href', '/issues/c')
+    await waitFor(() => expect(within(cards[2]).getByRole('link', { name: /^Join the conversation/ })).toHaveAttribute('href', '/conversation?area=18097&issue=c'))
     expect(within(section).queryByRole('link', { name: /Issue a/ })).toBeNull()
     expect(section).toHaveAttribute('aria-busy', 'false')
     expect(within(section).getByRole('link', { name: 'See all issues →' })).toHaveAttribute('href', '/issues')
+    expect(within(section).getByRole('link', { name: 'See all issues →' })).toHaveClass('trees-outline-button')
   })
 
   it('hides the section when the issues request fails', async () => {
