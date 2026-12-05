@@ -14,6 +14,7 @@ import IssueDetailPage from './pages/IssueDetail'
 import AccountPage from './pages/Account'
 import './workspace.css'
 import PersonalizedForYou from './pages/PersonalizedForYou'
+import ConversationPage from './pages/Conversation'
 
 function App() {
   const requestedMode = new URLSearchParams(window.location.search).get('auth')
@@ -38,6 +39,7 @@ function App() {
           <Route path="/" element={<Home onOpenAuth={openAuthDrawer} />} />
           <Route path="/evidence" element={<EvidencePage />} />
           <Route path="/for-you" element={<PersonalizedForYou />} />
+          <Route path="/conversation" element={<ConversationPage onOpenAuth={openAuthDrawer} />} />
           <Route path="/issues" element={<IssuesPage />} />
           <Route path="/issues/:issueId" element={<IssueDetailPage />} />
           <Route path="/account" element={<AccountPage />} />
