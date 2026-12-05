@@ -251,3 +251,13 @@ Branch feat/issues-redesign, from main at ace4882 (which already includes the Co
 - White text on each topic color passes WCAG AA (housing 5.7:1, health 5.5:1, road safety 5.4:1); no color changed.
 
 Checks: `npx tsc -b` passes; `npx oxlint` exits 0 (11 warnings, none in changed files); `npx vitest run --reporter=default` 21 files / 164 tests pass (17 new in [issuesPage.test.tsx](../../tests/frontend/issuesPage.test.tsx); discovery and public tests updated for the removed UI); no tracked file under docs/ or dist/ changed. Screenshots at 1440 and 390 against the local dev server with stubbed API responses shaped like the five live issues. Known cost: each card makes its own detail and comment-count requests (about 2 per card); fine for the five live issues, worth an aggregated endpoint if the list grows.
+
+## Issues page: centered heading and area filter — 2026-12-05
+
+Branch feat/issues-area-filter, from main at ed73bae. No backend, route or database change.
+
+- The hand-lettered heading and its intro line are centered; the two lines still stagger on desktop (first nudged left, second right).
+- New area filter in the "Find an issue" panel: a pill select with "All areas" and the 92 Indiana counties by name, kept in the URL as `?area=<county geoid>` (invalid values are ignored) and reset by Clear filters. It uses `/for-you?area=` (`area_match`), the same rule as the map card and Conversation page, so a county includes issues about its census tracts; `/issues?geography=` matches only the exact place (St. Joseph County: 1 of its 4 issues). The filter applies to the results, the topic tile counts (tiles now count via `api.issues` pages per topic) and the matched-to-your-interests list. The results line and empty state name the area. With an area chosen, every page of `/issues` is read before filtering.
+- Known limits of using the ranking for areas: it returns at most 50 issues and only issues with a traceable citation, and a county also matches issues scoped to its parent (the whole state). Fine for the five live issues; a backend area filter that includes child tracts would remove these limits.
+
+Checks: `npx tsc -b` passes; `npx oxlint` exits 0 (11 warnings, none in changed files); `npx vitest run --reporter=default` 21 files / 171 tests pass (7 new area-filter tests, including later-page matches, a failing later page and the area-lookup error); no tracked file under docs/ or dist/ changed. Screenshots at 1440 and 390 with stubbed API responses shaped like the five live issues.
