@@ -209,3 +209,31 @@ That section has a single trees video through `BackgroundVideo` (lazy, paused of
 
 Checks: tsc and oxlint pass; vitest 17 files / 113 tests pass. Checked in a browser at 1440×900, 1280×720, 768 and 390.
 
+
+## For You page reorganised and navbar icons — 2026-12-02
+
+Branch feat/for-you-redesign, from main at b6be990. Same API calls, ranking and preference saving; layout, wording and deduplication only.
+
+The signed-in For You page now reads, top to bottom:
+1. a heading ("Here's what matters in [area]") and a preference bar, with an Edit panel (a bottom drawer on phones) holding the existing county and tract picker, shared topic chips, Save, and Clear with a confirmation;
+2. "Your area at a glance": one card per followed topic from `/me/insights`, plus a road-safety card from `/me/road-safety`, with "Compare with another county" (the existing `/me/comparison` scenario);
+3. "Issues for you": `/me/recommendations` split by `area_match`, with topic, area and source tags from `/issues/{id}`;
+4. a single "What you can do";
+5. a collapsed "About this data".
+
+No raw area codes and no ISO dates appear on the page. Shared pieces added: `TopicChips` / `topicChoices` (also used by My Agora) and `profileInitials`.
+
+Navbar: a For You sparkle icon for everyone; for signed-in members an initials avatar (a person icon while the profile loads) linking to My Agora; tooltips; `aria-current` on the active icon. Order: For You, Search, Profile or Get started, Menu.
+
+Checks: tsc and oxlint pass; vitest 19 files / 130 tests pass. Checked in a browser at 1440 and 390, and the navbar at 360, with mocked `/me` responses built from live public data. No backend change.
+
+## Conversation page and "Join the conversation" — 2026-12-04
+
+Branch feat/conversation, from feat/for-you-redesign at 6395f5f (PR #15, not yet merged; chosen by Farah so the page reuses the redesign's AreaPicker, topic chips and card styles). Not merged, not deployed. No backend, migration or route change.
+
+- Map card: the Conversation section has a "Join the conversation" link to `/conversation?area=<county>` in the empty and has-comments states (primary button) and under Log in / Sign up in the signed-out locked preview (secondary, decided by Farah). The signed-out card still loads no comments.
+- New route `/conversation` ([Conversation.tsx](../../src/pages/Conversation.tsx), [features/conversation](../../src/features/conversation/)). Area from `?area=`, else the saved area from `/me/preferences`, else the existing county picker. Heading by name, never by code. Topic filter (All, Housing, Health, Road safety). Composer: required issue select, 2,000-character counter (the existing API and database limit), Post through the existing create-comment route with an `Idempotency-Key`; the comment shows at once and is confirmed by the server, and a failed post keeps the text and retries with the same key. Signed out: composer disabled with Log in / Sign up opening the existing auth drawer (password sign-in happens in place, so the visitor stays on the page). Feed: one card per issue with comments, newest activity first, 3 latest comments (display name, relative time, plain text), Show all, Open issue. Edit/Delete only on own comments (`is_owner`), through the existing `If-Match` revision check, with a delete confirmation. Side column: community guidelines and the area's issues.
+- Data: `/for-you?area=` (area_match) + `/issues/{id}` for topics + every page of `/issues/{id}/comments` per issue (comments come back in id order, so they are sorted by time in the browser).
+- Not built, because the backend has no support: replies, reporting/flagging, an "edited" marker (no updated-at column), an area-wide comments endpoint.
+
+Checks: `npx tsc -b` passes; `npx oxlint` exits 0 (11 warnings, all in files this change does not touch); `npx vitest run --reporter=default` 20 files / 147 tests pass (17 new in [conversation.test.tsx](../../tests/frontend/conversation.test.tsx)); no tracked file under docs/ or dist/ changed. Screenshots at 1440 and 390 against the local dev server with stubbed API responses (sample comments, not real data); the local server has no auth configuration, so the signed-out locked composer and signed-in posting were verified by tests only. Independent reviewer agent: PASS on all 14 request criteria after two fix rounds (a post made before the feed loaded could vanish and be re-posted; one new color; misleading issue-load and no-issue states; counter live region; silent saved-area failure).

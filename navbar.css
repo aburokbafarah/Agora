@@ -88,6 +88,37 @@
   background: rgba(255, 255, 255, 0.12);
 }
 
+/* Active page (For You, My account): filled background. */
+.nav-icon-button.is-active {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: #fff;
+}
+
+/* Signed-in profile button: a circle with the member's initials (same color as the My Agora header). */
+.nav-avatar {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  place-items: center;
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  border-radius: 50%;
+  background: var(--heading-script);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.nav-avatar:hover {
+  border-color: #fff;
+}
+
+.nav-avatar.is-active {
+  border-color: #fff;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.35);
+}
+
 .site-navbar a:focus-visible,
 .site-navbar button:focus-visible {
   /* !important: workspace.css sets a brown :focus-visible ring with !important, too faint on the dark bar. */

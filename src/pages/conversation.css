@@ -1,0 +1,271 @@
+/* Conversation page. Builds on forYou.css (fy-card, fy-button, fy-tag, fy-error, fy-skeleton)
+   and the topic chips in index.css. No new colors: cream page, dark primary, topic accents. */
+.conversation-page {
+  max-width: 1200px;
+}
+
+.cv-header h1 {
+  margin: 8px 0 8px;
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+}
+
+.cv-header .fy-note {
+  margin-bottom: 16px;
+}
+
+.cv-picker {
+  display: grid;
+  gap: 12px;
+  max-width: 420px;
+  margin: 0 0 16px;
+}
+
+.cv-filter {
+  margin-bottom: 8px;
+}
+
+.cv-layout {
+  display: grid;
+  gap: 24px;
+  margin-top: 24px;
+}
+
+@media (min-width: 960px) {
+  .cv-layout {
+    grid-template-columns: minmax(0, 1fr) 320px;
+    align-items: start;
+    gap: 32px;
+  }
+
+  .cv-side {
+    position: sticky;
+    top: 96px;
+  }
+}
+
+.cv-main,
+.cv-side,
+.cv-feed,
+.cv-feed-skeleton {
+  display: grid;
+  gap: 20px;
+}
+
+/* Composer */
+.cv-composer h2,
+.cv-side-card h2 {
+  margin: 0 0 14px;
+  font-size: 1.3rem;
+  letter-spacing: -0.02em;
+}
+
+.cv-composer.is-highlighted {
+  border: 2px solid #1f2937;
+  box-shadow: 0 12px 32px rgba(26, 23, 20, 0.12);
+}
+
+.cv-form {
+  display: grid;
+  gap: 14px;
+}
+
+.cv-form textarea,
+.cv-edit textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #897e71;
+  border-radius: 10px;
+  background: #fff;
+  color: #201d19;
+  font: inherit;
+  font-weight: 400;
+  resize: vertical;
+}
+
+.cv-composer.is-locked select,
+.cv-composer.is-locked textarea {
+  background: #f3eadc;
+  cursor: not-allowed;
+}
+
+.cv-form-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: -8px;
+}
+
+.cv-form-foot .fy-note {
+  margin: 0;
+}
+
+.cv-counter {
+  margin: 0;
+  color: #514c44;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.cv-locked {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 18px;
+  border-radius: 14px;
+  background: #f3eadc;
+  text-align: center;
+}
+
+.cv-locked p {
+  margin: 0;
+  font-weight: 700;
+}
+
+.cv-lock-icon {
+  color: #59513f;
+}
+
+/* Feed */
+.cv-thread {
+  display: grid;
+  gap: 12px;
+  border-top: 4px solid var(--chip, #d7cec0);
+}
+
+.cv-thread-head {
+  display: grid;
+  gap: 8px;
+}
+
+.cv-thread-head h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  line-height: 1.35;
+}
+
+.cv-thread-head h3 a {
+  color: #1a1714;
+  text-underline-offset: 4px;
+}
+
+.cv-comments {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cv-comment {
+  padding: 12px 0;
+  border-top: 1px solid #ece5d9;
+}
+
+.cv-comment.is-pending {
+  opacity: 0.6;
+}
+
+.cv-comment-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin: 0 0 4px;
+  color: #514c44;
+  font-size: 0.88rem;
+}
+
+.cv-comment-meta strong {
+  color: #1a1714;
+}
+
+.cv-you {
+  margin-left: 6px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #eef4ef;
+  color: #0b5c55;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+/* Plain text only; keep the writer's line breaks and break very long words. */
+.cv-comment-body {
+  margin: 0;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.cv-comment-actions {
+  display: flex;
+  gap: 16px;
+  margin-top: 6px;
+  font-size: 0.88rem;
+}
+
+.cv-edit {
+  display: grid;
+  gap: 8px;
+}
+
+.cv-confirm {
+  margin-top: 8px;
+  padding: 12px;
+  border-radius: 12px;
+  background: #fff4f1;
+}
+
+.cv-confirm p {
+  margin: 0 0 8px;
+  color: #84211b;
+  font-weight: 700;
+}
+
+.cv-comment .fy-error {
+  margin-top: 8px;
+}
+
+.cv-thread-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.cv-empty {
+  margin: 0;
+  padding: 22px;
+  border: 1px dashed #c5baaa;
+  border-radius: 18px;
+  color: #514c44;
+  font-weight: 650;
+  text-align: center;
+}
+
+/* Side column */
+.cv-side-card ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding-left: 18px;
+  line-height: 1.45;
+}
+
+.cv-issue-links a {
+  color: #6f4215;
+  text-underline-offset: 4px;
+}
+
+.cv-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

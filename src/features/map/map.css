@@ -361,6 +361,12 @@
   cursor: not-allowed;
 }
 
+.area-join {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
 .map-button-secondary {
   background: #fffdf9;
   color: #1f2937;
