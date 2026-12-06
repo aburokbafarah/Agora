@@ -266,8 +266,9 @@ body {
   padding: 80px 0;
 }
 
-/* "The bigger picture" and "How Agora works" on the moving-trees video. Cream space after the map section, then the
-   scene with rounded corners (no gradient fade); the sections after it are back on cream. */
+/* Everything below the map on one moving-trees video: The bigger picture, Latest issues and How Agora works.
+   Cream space after the map section, then the scene with rounded corners (no gradient fade); only the
+   footer is back on cream. */
 .trees-backdrop {
   /* Dark layer over the video so white text stays readable. Adjust here. */
   --trees-section-overlay: rgba(20, 24, 18, 0.5);
@@ -331,7 +332,7 @@ body {
   color: var(--on-dark-secondary);
 }
 
-.trees-backdrop-content a:not(.home-hero-primary, .topic-card, .latest-issue-card, .trees-outline-button),
+.trees-backdrop-content a:not(.home-hero-primary, .topic-card, .trees-outline-button, .iss-card a),
 .trees-backdrop-content .link-button {
   color: var(--on-dark-link);
 }
@@ -379,7 +380,8 @@ body {
   text-decoration: none;
 }
 
-.trees-backdrop-content .topic-card :focus-visible {
+.trees-backdrop-content .topic-card :focus-visible,
+.trees-backdrop-content .iss-card :focus-visible {
   outline-color: #1a1714 !important;
 }
 
@@ -448,8 +450,83 @@ body {
   background: rgba(255, 255, 255, 0.14);
 }
 
-/* "How Agora works" */
+/* "Latest issues": heading with "See all issues →" on the right, then the shared issue cards
+   (src/features/issues/IssueCard.tsx) as frosted glass, three in a row. */
+.trees-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-bottom: 28px;
+}
+
+.trees-outline-button-small {
+  min-height: 40px;
+  padding: 8px 20px;
+  font-size: 0.95rem;
+}
+
+.latest-issues {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.trees-backdrop-content .iss-card {
+  border-color: rgba(255, 255, 255, 0.5);
+  background: rgba(245, 241, 234, 0.85);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+/* Three cards per row leave no room for the two buttons side by side, so they stack full width.
+   Below 1024px the cards go one per row and the buttons sit side by side again (stacked on phones,
+   by the shared card's own rule). */
+.latest-issues .iss-actions {
+  flex-direction: column;
+}
+
+.latest-issues .iss-join,
+.latest-issues .iss-read {
+  width: 100%;
+}
+
+@media (max-width: 1023px) {
+  .latest-issues {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .latest-issues .iss-actions {
+    flex-direction: row;
+  }
+
+  .latest-issues .iss-join,
+  .latest-issues .iss-read {
+    width: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .latest-issues .iss-actions {
+    flex-direction: column;
+  }
+
+  .latest-issues .iss-join,
+  .latest-issues .iss-read {
+    width: 100%;
+  }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .trees-backdrop-content .iss-card {
+    background: rgba(245, 241, 234, 0.97);
+  }
+}
+
+/* "How Agora works": the page's closing call to action, with extra room before the footer. */
 .agora-how {
+  padding-bottom: 120px;
   text-align: center;
 }
 
@@ -1000,8 +1077,7 @@ body {
   }
 }
 
-.home-section h2,
-.home-cta h2 {
+.home-section h2 {
   margin: 0;
   font-size: 2rem;
   letter-spacing: -0.03em;
@@ -1014,86 +1090,6 @@ body {
   text-underline-offset: 4px;
 }
 
-.home-section-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px 24px;
-  margin-bottom: 24px;
-}
-
-.latest-issues {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
-}
-
-.home-section .latest-issue-card {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 24px;
-  border: 1px solid #d7cec0;
-  border-radius: 18px;
-  background: #fffdf9;
-  color: inherit;
-  text-decoration: none;
-}
-
-.home-section a.latest-issue-card:hover {
-  border-color: #897e71;
-}
-
-.latest-issue-card h3 {
-  margin: 0 0 4px;
-  font-size: 1.2rem;
-  line-height: 1.4;
-}
-
-.latest-issue-card p {
-  margin: 0;
-  color: #514c44;
-  font-size: 0.95rem;
-  line-height: 1.5;
-}
-
-.evidence-tag {
-  align-self: flex-start;
-  margin-top: 8px;
-  padding: 2px 10px;
-  border: 1px solid #806031;
-  border-radius: 999px;
-  background: #f3eadc;
-  color: #59513f;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-}
-
-.how-it-works {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 32px;
-  margin: 24px 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.how-it-works-icon {
-  color: #6f4215;
-}
-
-.how-it-works h3 {
-  margin: 12px 0 8px;
-  font-size: 1.2rem;
-}
-
-.how-it-works p {
-  margin: 0 0 12px;
-  line-height: 1.6;
-}
-
 .link-button {
   padding: 0;
   border: 0;
@@ -1101,29 +1097,6 @@ body {
   cursor: pointer;
   font: inherit;
   text-decoration: underline;
-}
-
-.home-cta {
-  padding: var(--home-section-space) 24px;
-  background: #1a1714;
-  color: #fff;
-  text-align: center;
-}
-
-.home-cta h2 {
-  margin-bottom: 28px;
-}
-
-.home-cta p {
-  margin: 20px 0 0;
-  color: rgba(255, 255, 255, 0.85);
-  font-size: 0.95rem;
-}
-
-.home-cta a:focus-visible {
-  /* !important: workspace.css sets a brown :focus-visible ring with !important, too faint on the dark band. */
-  outline: 2px solid #fff !important;
-  outline-offset: 3px !important;
 }
 
 .site-footer {
@@ -1172,8 +1145,6 @@ body {
     --home-section-space: 48px;
   }
 
-  .latest-issues,
-  .how-it-works,
   .topic-cards {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1182,9 +1153,12 @@ body {
     padding: var(--home-section-space) 0;
   }
 
+  .agora-how {
+    padding-bottom: 72px;
+  }
+
   .home-section h2,
-  .trees-section h2:not(.agora-script),
-  .home-cta h2 {
+  .trees-section h2:not(.agora-script) {
     font-size: 1.6rem;
   }
 
