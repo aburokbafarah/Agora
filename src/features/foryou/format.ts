@@ -1,11 +1,13 @@
 import { indianaCounties } from '../indianaCounties'
 import { areaName } from '../labels'
+import { formatNumber, formatPercent } from '../numbers'
 
-// Shared wording for the For You page: names instead of codes, "X in 100 adults", years not dates.
+// Shared wording for the For You page: names instead of codes, percentages ("12%"), years not dates.
 
-/** 12 -> "12", 18.6 -> "18.6" (at most one decimal, no trailing ".0"). */
-export const num = (value: number | string) => String(Number(Number(value).toFixed(1)))
-export const per100 = (value: number | string) => `${num(value)} in 100 adults`
+/** 12 -> "12", 18.6 -> "18.6" (the site-wide format in ../numbers). */
+export const num = formatNumber
+/** 12 -> "12%", 18.6 -> "18.6%". */
+export const pct = formatPercent
 
 /** "St. Joseph County", or "Census tract 1.00, St. Joseph County" for a smaller area. */
 export const placeName = (geoid: string) => areaName(geoid)

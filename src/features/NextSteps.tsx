@@ -1,4 +1,4 @@
-import { topicLabels } from './labels'
+import { topicChoice } from '../components/topicChoices'
 import type { Topic } from './labels'
 import { findLocalActions } from './localActions'
 
@@ -36,7 +36,7 @@ export function NextSteps({ topics, areas = [] }: { topics: string[]; areas?: st
         <p className="fine-print">Provider information checked <time dateTime={action.checkedOn}>{new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(action.checkedOn))}</time></p>
       </article>)}
       {relevant.map(topic => <article className="definition-panel" key={topic}>
-        <h3>{topicLabels[topic]}</h3>
+        <h3>{topicChoice(topic)?.label}</h3>
         <p>{statewideResources[topic].description}</p>
         <a target="_blank" rel="noopener noreferrer" href={statewideResources[topic].href} referrerPolicy="no-referrer">{statewideResources[topic].label}</a>
       </article>)}

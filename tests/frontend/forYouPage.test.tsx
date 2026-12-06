@@ -77,21 +77,22 @@ it('opens the panel by default and hides the area sections when nothing is saved
 
 it('merges the area summary into one card per topic, in priority order', async () => {
   renderPage()
-  await screen.findByText('12 in 100 adults')
+  await screen.findByText('12%')
   const cards = [...document.querySelectorAll('.fy-topic-card')] as HTMLElement[]
   expect(cards.map(card => card.querySelector('h3')?.textContent)).toEqual(['Housing', 'Health'])
-  expect(cards[0]).toHaveTextContent('12 in 100 adults')
+  expect(cards[0]).toHaveTextContent('12%')
   expect(cards[0]).toHaveTextContent('Higher than 72 of 91 Indiana counties')
   expect(within(cards[0]).getByText('Your #1 priority')).toBeInTheDocument()
   expect(within(cards[1]).queryByText('Your #1 priority')).toBeNull()
-  expect(cards[0]).toHaveTextContent('Likely between 9.9 and 14.3 in 100 adults')
+  expect(cards[0]).toHaveTextContent('Likely between 9.9% and 14.3%')
+  expect(cards[0]).not.toHaveTextContent('in 100 adults')
   expect(screen.queryByText('How does your area compare?')).toBeNull()
   expect(screen.queryByLabelText('Community measure')).toBeNull()
 })
 
 it('each area card links to Ask the data with its topic and the saved area', async () => {
   renderPage()
-  await screen.findByText('12 in 100 adults')
+  await screen.findByText('12%')
   const cards = [...document.querySelectorAll('.fy-topic-card')] as HTMLElement[]
   expect(within(cards[0]).getByRole('link', { name: 'Explore this data →' })).toHaveAttribute('href', '/explore?topic=housing&area=18141')
   expect(within(cards[1]).getByRole('link', { name: 'Explore this data →' })).toHaveAttribute('href', '/explore?topic=health&area=18141')
@@ -111,7 +112,10 @@ it('splits issues into "In your area" and "Related across Indiana", four at a ti
   for (const tag of ['Your topic', 'Your area', 'Has evidence']) expect(within(first).getByText(tag)).toBeInTheDocument()
   expect(await within(first).findByText('Census tract 1.00, St. Joseph County')).toBeInTheDocument()
   expect(within(first).getByText('2 sources')).toBeInTheDocument()
-  expect(within(first).getByRole('link', { name: 'Read & discuss →' })).toHaveAttribute('href', '/issues/a')
+  // The shared issue card (same as Issues and the homepage).
+  expect(first).toHaveClass('iss-card')
+  expect(within(first).getByRole('link', { name: 'Read more about Issue a' })).toHaveAttribute('href', '/issues/a')
+  expect(within(first).getByRole('link', { name: /^Join the conversation/ })).toBeInTheDocument()
   expect(within(related).getByText('Marion County')).toBeInTheDocument()
 })
 

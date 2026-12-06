@@ -3,6 +3,7 @@ import PlayArrowIcon from '@mui/icons-material/PlayArrow'
 import { useRef, useState, useSyncExternalStore } from 'react'
 import { Link as RouterLink } from 'react-router-dom'
 import { useReducedMotion } from '../hooks/useReducedMotion'
+import { scrollToMap } from '../features/home/scrollToMap'
 
 const POSTER = '/videos/hero-poster.jpg'
 const VIDEO = '/videos/hero-background.mp4'
@@ -41,7 +42,7 @@ export default function HomeHero() {
         <h1 id="home-hero-title">What&apos;s happening where you live.</h1>
         <p>See the health, safety and housing issues in your neighborhood, backed by public data you can check.</p>
         <div className="home-hero-actions">
-          <RouterLink className="home-hero-primary" to="/for-you" tabIndex={covered ? -1 : undefined}>Find your area</RouterLink>
+          <button type="button" className="home-hero-primary" tabIndex={covered ? -1 : undefined} onClick={() => scrollToMap(reducedMotion)}>Find your area</button>
           <RouterLink className="home-hero-secondary" to="/issues" tabIndex={covered ? -1 : undefined}>Browse issues</RouterLink>
         </div>
       </div>

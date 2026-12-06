@@ -190,6 +190,8 @@ body {
 }
 
 .home-hero-primary {
+  cursor: pointer;
+  font-family: inherit;
   border: 1px solid #fff;
   background: #fff;
   color: #1a1714;
@@ -1241,8 +1243,8 @@ body {
 .about-eyebrow {
   margin: 0;
   color: #4b5563;
-  font-size: 0.75rem;
-  letter-spacing: 0.18em;
+  font-size: 0.9rem;
+  font-weight: 600;
 }
 
 .about-heading h2 {

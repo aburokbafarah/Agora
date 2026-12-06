@@ -3,7 +3,7 @@ import CalendarTodayOutlinedIcon from '@mui/icons-material/CalendarTodayOutlined
 import ChatOutlinedIcon from '@mui/icons-material/ChatOutlined'
 import DescriptionOutlinedIcon from '@mui/icons-material/DescriptionOutlined'
 import PlaceOutlinedIcon from '@mui/icons-material/PlaceOutlined'
-import { useEffect, useState, type CSSProperties } from 'react'
+import { useEffect, useState, type CSSProperties, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { api } from '../../api/client'
 import type { Issue, IssueDetail } from '../../api/types'
@@ -41,8 +41,9 @@ function useIssueMeta(issueId: string, known?: IssueDetail) {
   return meta.id === issueId ? meta.value : {}
 }
 
-// headingLevel: 2 on the Issues page (under its h1), 3 on the homepage (under the "Latest issues" h2).
-export function IssueCard({ issue, detail, topicHint, index, headingLevel = 2 }: { issue: Issue; detail?: IssueDetail; topicHint?: string; index: number; headingLevel?: 2 | 3 }) {
+// headingLevel: 2 on the Issues page (under its h1), 3 under a section h2, 4 under a group h3 (For you).
+// extra: optional content under the info row, e.g. For you's "Your topic / Your area" tags.
+export function IssueCard({ issue, detail, topicHint, index, headingLevel = 2, extra }: { issue: Issue; detail?: IssueDetail; topicHint?: string; index: number; headingLevel?: 2 | 3 | 4; extra?: ReactNode }) {
   const meta = useIssueMeta(issue.issue_id, detail)
   const tile = topicTile(meta.topic ?? topicHint)
   const title = displayTitle(issue.title)
@@ -51,7 +52,7 @@ export function IssueCard({ issue, detail, topicHint, index, headingLevel = 2 }:
   const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`
   const style = { ...(tile ? topicStyle(tile) : {}), '--i': index } as CSSProperties
   const Icon = tile?.Icon
-  const Heading = headingLevel === 3 ? 'h3' : 'h2'
+  const Heading = (['h2', 'h3', 'h4'] as const)[headingLevel - 2]
   return (
     <article className={`iss-card${tile ? '' : ' is-untopiced'}`} style={style} aria-labelledby={`iss-${issue.issue_id}`}>
       <p className="iss-band">{Icon && <Icon fontSize="small" aria-hidden="true" />}<span>{tile?.label ?? 'Community issue'}</span></p>
@@ -63,6 +64,7 @@ export function IssueCard({ issue, detail, topicHint, index, headingLevel = 2 }:
           {meta.sources !== undefined && <li><DescriptionOutlinedIcon fontSize="inherit" aria-hidden="true" />{meta.moreSources ? `${meta.sources}+ sources` : plural(meta.sources, 'source')}</li>}
           {meta.comments !== undefined && <li><ChatOutlinedIcon fontSize="inherit" aria-hidden="true" />{plural(meta.comments, 'comment')}</li>}
         </ul>
+        {extra}
         <div className="iss-actions">
           <Link className="iss-join" to={talk} aria-label={`Join the conversation about ${title}`}><ChatOutlinedIcon fontSize="small" aria-hidden="true" />Join the conversation</Link>
           <Link className="iss-read" to={href} aria-label={`Read more about ${title}`}>Read more<ArrowForwardIcon fontSize="small" aria-hidden="true" /></Link>

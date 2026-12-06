@@ -79,13 +79,13 @@ export default function Home({ onOpenAuth }: { onOpenAuth: (mode: 'login' | 'sig
             </button>
           </div>
           <div className="about-heading">
-            <p className="about-eyebrow">ABOUT AGORA</p>
+            <p className="about-eyebrow">About Agora</p>
             <h2 id="about-title">A civic platform built for public participation.</h2>
           </div>
           <div className="about-copy">
             <p>Discover civic issues, follow the evidence, and find local ways to act.</p>
             <p>The goal is to provide a shared civic space where people can learn, discuss, and act on issues that affect their communities and the wider world.</p>
-            <p>Our Indiana coverage starts with St. Joseph County. Every published issue links to evidence you can check, and local resources link back to their providers.</p>
+            <p>Indiana-wide data, with local issues starting in St. Joseph and Marion counties. Every published issue links to evidence you can check, and local resources link back to their providers.</p>
           </div>
         </div>
       </section>

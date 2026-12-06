@@ -12,14 +12,14 @@ it('uses the signed-in route and explains a ranked community score', async () =>
   }] })
   try {
     render(<ProfileInsights area="18141000100" topics={['housing']} token="fixture-token" />)
-    expect(await screen.findByText('About 25 in 100 adults')).toBeVisible()
+    expect(await screen.findByText('About 24.7% of adults')).toBeVisible()
     expect(screen.getByText('68 had a lower estimate')).toBeVisible()
     expect(screen.getByRole('link', { name: 'See your selected area on a map' })).toHaveAttribute('href', 'https://censusreporter.org/profiles/14000US18141000100/')
     expect(screen.getByRole('link', { name: /apply at REAL Services/ })).toBeVisible()
     await userEvent.click(screen.getByText('Set a community target'))
-    expect(screen.getByText('10.7 per 100 above')).toBeVisible()
-    await userEvent.type(screen.getByRole('spinbutton', { name: 'Target per 100 adults' }), '20')
-    expect(screen.getByText('4.7 per 100 above')).toBeVisible()
+    expect(screen.getByText('10.7 percentage points above')).toBeVisible()
+    await userEvent.type(screen.getByRole('spinbutton', { name: 'Target (% of adults)' }), '20')
+    expect(screen.getByText('4.7 percentage points above')).toBeVisible()
     expect(query).toHaveBeenCalledWith('/me/insights', expect.objectContaining({ token: 'fixture-token' }))
   } finally { query.mockRestore() }
 })

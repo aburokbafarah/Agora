@@ -54,3 +54,5 @@
 .workspace .evidence-source-link:hover:not(:disabled) { background: none; }
 .notice p { margin: 0 0 6px; }
 .notice p:last-child { margin-bottom: 0; }
+
+.admin-label { margin: 0 0 8px; color: #59513f; font-size: .9rem; font-weight: 700; }

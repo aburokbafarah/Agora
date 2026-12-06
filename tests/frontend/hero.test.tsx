@@ -9,12 +9,14 @@ import HomeHero from '../../src/components/HomeHero'
 const motionPreference = (reduce: boolean) => vi.stubGlobal('matchMedia', () => ({ matches: reduce, addEventListener: vi.fn(), removeEventListener: vi.fn() }))
 const renderHero = () => render(<MemoryRouter><HomeHero /></MemoryRouter>)
 
-it('shows the coded headline, supporting line and both call-to-action links', () => {
+it('shows the coded headline, supporting line and both calls to action', () => {
   renderHero()
   const headline = screen.getByRole('heading', { level: 1, name: "What's happening where you live." })
   expect(headline).not.toHaveClass('visually-hidden')
   expect(screen.getByText('See the health, safety and housing issues in your neighborhood, backed by public data you can check.')).toBeInTheDocument()
-  expect(screen.getByRole('link', { name: 'Find your area' })).toHaveAttribute('href', '/for-you')
+  // "Find your area" scrolls to the map (like "Find your community"); it no longer opens For You.
+  expect(screen.getByRole('button', { name: 'Find your area' })).toBeInTheDocument()
+  expect(screen.queryByRole('link', { name: 'Find your area' })).toBeNull()
   expect(screen.getByRole('link', { name: 'Browse issues' })).toHaveAttribute('href', '/issues')
   expect(screen.queryByRole('heading', { name: 'Be the change you want to see.' })).toBeNull()
 })
@@ -61,7 +63,20 @@ it('shows only the poster, with no video or pause button, for reduced motion', (
   const { container } = renderHero()
   expect(container.querySelector('video')).toBeNull()
   expect(container.querySelector('img')).toHaveAttribute('src', '/videos/hero-poster.jpg')
-  expect(screen.queryByRole('button')).toBeNull()
+  expect(screen.queryByRole('button', { name: /background video/ })).toBeNull()
+})
+
+it.each([[false, 'smooth'], [true, 'auto']] as const)('"Find your area" scrolls to the map section and focuses its heading (reduced motion: %s)', async (reduce, behavior) => {
+  motionPreference(reduce)
+  renderHero()
+  const section = document.createElement('section')
+  const heading = document.createElement('h2'); heading.id = 'find-community-title'; heading.textContent = 'Find your community'
+  section.append(heading); document.body.append(section)
+  const scroll = vi.fn(); section.scrollIntoView = scroll
+  await userEvent.click(screen.getByRole('button', { name: 'Find your area' }))
+  expect(scroll).toHaveBeenCalledWith({ behavior, block: 'start' })
+  expect(heading).toHaveFocus()
+  section.remove()
 })
 
 it('pauses and resumes the video from the corner button', async () => {
@@ -91,7 +106,7 @@ it('shows Play when the browser blocks autoplay', async () => {
 it('takes the pause button and hero links out of the tab order once the panel covers the hero', async () => {
   motionPreference(false); vi.stubGlobal('scrollY', 0)
   renderHero()
-  const focusable = () => [screen.getByRole('button'), screen.getByRole('link', { name: 'Find your area' }), screen.getByRole('link', { name: 'Browse issues' })]
+  const focusable = () => [screen.getByRole('button', { name: /background video/ }), screen.getByRole('button', { name: 'Find your area' }), screen.getByRole('link', { name: 'Browse issues' })]
   for (const element of focusable()) expect(element).not.toHaveAttribute('tabindex')
   vi.stubGlobal('scrollY', window.innerHeight)
   window.dispatchEvent(new Event('scroll'))

@@ -36,7 +36,7 @@ export default function LoginSignupDrawer({ open, onClose, initialMode = 'login'
     finally { busy.current = false; setPending(false) }
   }
   return <Drawer anchor="right" open={open} onClose={pending ? undefined : onClose} slotProps={{ paper: { sx: { width: { xs: '100%', sm: 460 }, p: 3 } } }}>
-    <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}><Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}><IconButton aria-label="Close auth drawer" onClick={onClose} disabled={pending}><CloseIcon /></IconButton><Typography variant="overline">{mode === 'signup' ? 'SIGN UP' : 'ACCOUNT ACCESS'}</Typography></Box>
+    <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}><Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}><IconButton aria-label="Close auth drawer" onClick={onClose} disabled={pending}><CloseIcon /></IconButton><Typography variant="subtitle2">{mode === 'signup' ? 'Sign up' : 'Account access'}</Typography></Box>
       <Typography variant="h4">{mode === 'login' ? 'Welcome back' : mode === 'signup' ? 'Create account' : 'Reset password'}</Typography>
       {!auth.available ? <Alert severity="info">Sign-in is unavailable right now. You can browse public evidence and published issues without an account.</Alert> : auth.session ? <><Alert severity="success">You are signed in.</Alert><Button component={Link} to="/account" onClick={onClose}>Continue to your profile</Button></> : <Box component="form" onSubmit={e => { e.preventDefault(); void submit() }}><Stack spacing={2.5}>
         <TextField label="Email" type="email" autoComplete="email" required value={email} onChange={e => setEmail(e.target.value)} disabled={pending} />
