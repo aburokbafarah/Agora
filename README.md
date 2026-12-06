@@ -2,6 +2,8 @@
 
 Agora is a civic participation site built as one React app with client-side routing.
 
+Ray's locally implemented statistics and plain-language question module: [code map, API examples, tests and integration limits](docs/analytics/RAY_ANALYTICS.md). It adds backend capabilities; question/chart UI and current hosted-data verification remain pending.
+
 ## Structure
 
 ```text

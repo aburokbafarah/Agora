@@ -44,6 +44,15 @@ class PreferencesBody(Body):
     area:str|None=Field(pattern=r'^18[0-9]{3}([0-9]{6})?$')
     topics:list[Literal['housing','health','road_safety']]=Field(max_length=3)
 
+class AnalyticsBody(Body):
+    question:str=Field(min_length=1,max_length=500)
+    area:str|None=Field(default=None,pattern=r'^18[0-9]{3}([0-9]{6})?$')
+    @field_validator('question')
+    @classmethod
+    def printable(cls,v):
+        if not v.strip() or any(ord(ch)<32 for ch in v):raise ValueError('Printable question required')
+        return v
+
 class CitationBody(Body):
     evidence_id:str=Field(min_length=1,max_length=250)
     rationale:str=Field(min_length=1,max_length=500)
@@ -122,6 +131,21 @@ def create_app(settings=None,database=None,verifier=None):
         if not value.startswith('Bearer ') or not value[7:]:raise HTTPException(401,'bearer_required')
         try:return verifier.verify(value[7:])
         except AuthError as e:raise HTTPException(503 if e.unavailable else 401,'auth_unavailable' if e.unavailable else 'invalid_token') from None
+
+    @app.get('/api/v1/analytics/capabilities')
+    def analytics_capabilities():
+        return response(P.question_capabilities())
+
+    @app.post('/api/v1/analytics/interpret')
+    def analytics_interpret(body:AnalyticsBody):
+        return response(P.interpret_question(body.question,body.area))
+
+    @app.post('/api/v1/analytics/query')
+    def analytics_query(body:AnalyticsBody):
+        parsed=P.interpret_question(body.question,body.area)
+        if parsed['status']!='ready':return response({**parsed,'result':None})
+        with database.transaction(read_only=True) as c:
+            return response(P.answer_question(c,body.question,body.area))
 
     @app.get('/api/v1/for-you')
     def for_you(topic:str=Query('',pattern='^([a-z0-9_]{2,40})?$'),area:str=Query('',pattern='^(18[0-9]{3}([0-9]{6})?)?$')):
