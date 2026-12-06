@@ -1,0 +1,472 @@
+/* "Ask the data" (/explore). Cream page, site card style, topic colors from index.css via --chip,
+   one dark primary button. Charts are plain HTML/SVG; no chart library. */
+.explore-page {
+  max-width: 1100px;
+}
+
+.ex-header {
+  margin-bottom: 24px;
+}
+
+.ex-script {
+  display: inline-block;
+  margin: 0;
+  padding-top: 0.2em;
+  color: var(--heading-script);
+  font-family: 'Caveat Brush', cursive;
+  font-size: clamp(2.8rem, 8vw, 4.2rem);
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1;
+  transform: rotate(-2deg);
+  transform-origin: left top;
+}
+
+.ex-intro {
+  max-width: 640px;
+  margin: 14px 0 0;
+  color: #514c44;
+  font-size: 1.1rem;
+  line-height: 1.5;
+}
+
+/* Question box: the main element. */
+.ex-ask {
+  display: grid;
+  gap: 14px;
+  padding: 22px;
+  border: 1px solid #d7cec0;
+  border-radius: 22px;
+  background: #fffdf9;
+  box-shadow: 0 12px 32px rgba(26, 23, 20, 0.08);
+}
+
+.ex-form {
+  display: flex;
+  gap: 10px;
+}
+
+.workspace .ex-form textarea,
+.ex-form textarea {
+  flex: 1;
+  min-width: 0;
+  min-height: 56px;
+  padding: 14px 20px;
+  border: 1px solid #897e71;
+  border-radius: 20px;
+  line-height: 1.4;
+  resize: none;
+  background: #fff;
+  color: #201d19;
+  font: inherit;
+  font-size: 1.1rem;
+}
+
+.workspace .ex-submit,
+.ex-submit {
+  min-height: 56px;
+  padding: 0 28px;
+  border: 1px solid #1f2937;
+  border-radius: 999px;
+  background: #1f2937;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.ex-area-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  justify-self: start;
+  margin: 0;
+  padding: 4px 6px 4px 14px;
+  border: 1px solid #806031;
+  border-radius: 999px;
+  background: #f3eadc;
+  color: #59513f;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.workspace .ex-area-chip button,
+.ex-area-chip button {
+  display: inline-flex;
+  min-height: 0;
+  padding: 4px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.ex-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.workspace .ex-chip,
+.ex-chip {
+  min-height: 0;
+  padding: 8px 14px;
+  border: 1px solid #c5baaa;
+  border-radius: 999px;
+  background: #f5f1ea;
+  color: #1a1714;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: left;
+}
+
+.workspace .ex-chip:hover:not(:disabled),
+.ex-chip:hover {
+  border-color: #1f2937;
+  background: #f3eadc;
+}
+
+/* Results and history */
+.ex-layout {
+  display: grid;
+  gap: 24px;
+  margin-top: 28px;
+}
+
+@media (min-width: 960px) {
+  .ex-layout {
+    grid-template-columns: minmax(0, 1fr) 280px;
+    align-items: start;
+  }
+}
+
+.ex-results {
+  display: grid;
+  gap: 16px;
+}
+
+.ex-question {
+  margin: 0;
+  color: #514c44;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.ex-empty {
+  margin: 0;
+  padding: 22px;
+  border: 1px dashed #c5baaa;
+  border-radius: 18px;
+  color: #514c44;
+}
+
+.ex-card {
+  padding: 22px;
+  border: 1px solid #d7cec0;
+  border-radius: 18px;
+  background: #fffdf9;
+}
+
+.ex-result.has-topic {
+  border-top: 4px solid var(--chip);
+}
+
+.ex-card-title {
+  margin: 0 0 8px;
+  font-size: 1.1rem;
+}
+
+.ex-answer {
+  margin: 0;
+  color: #1a1714;
+  font-size: 1.15rem;
+  line-height: 1.55;
+}
+
+.ex-answer strong {
+  color: var(--chip, #1a1714);
+}
+
+.ex-place {
+  color: #6f4215;
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+
+.ex-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin: 12px 0 0;
+  color: #514c44;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.ex-causation {
+  margin: 12px 0 0;
+  color: #514c44;
+  font-style: italic;
+}
+
+/* Horizontal bars */
+.ex-bars {
+  display: grid;
+  gap: 10px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ex-bars li {
+  display: grid;
+  grid-template-columns: minmax(120px, 30%) 1fr auto;
+  align-items: center;
+  gap: 12px;
+}
+
+.ex-bar-label {
+  overflow: hidden;
+  font-size: 0.95rem;
+  text-overflow: ellipsis;
+}
+
+.ex-bar-track {
+  height: 14px;
+  border-radius: 999px;
+  background: #ece5d9;
+}
+
+.ex-bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--chip, #1f2937);
+}
+
+.ex-bars li.is-muted .ex-bar-fill {
+  background: #897e71;
+}
+
+.ex-bar-value {
+  min-width: 64px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  text-align: right;
+}
+
+/* Scatter */
+.ex-scatter {
+  margin: 16px 0 0;
+}
+
+.ex-scatter svg {
+  width: 100%;
+  max-width: 480px;
+  height: auto;
+}
+
+.ex-axis {
+  stroke: #897e71;
+  stroke-width: 1;
+}
+
+.ex-axis-label {
+  fill: #514c44;
+  font-size: 11px;
+}
+
+.ex-dot {
+  fill: var(--chip, #1f2937);
+  fill-opacity: 0.75;
+}
+
+.ex-sources {
+  margin: 16px 0 0;
+  color: #514c44;
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.ex-sources > span:first-child {
+  font-weight: 700;
+}
+
+.ex-sources a {
+  color: #6f4215;
+  text-underline-offset: 3px;
+}
+
+.ex-details {
+  margin-top: 12px;
+  color: #514c44;
+  font-size: 0.9rem;
+}
+
+.ex-details summary {
+  color: #6f4215;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.ex-details ul {
+  padding-left: 18px;
+  line-height: 1.5;
+}
+
+/* Info (trend unavailable / no data), not an error. */
+.ex-info {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  border-color: #a4c6bf;
+  background: #eef4ef;
+  color: #0b5c55;
+}
+
+.ex-info p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.ex-unmatched {
+  display: grid;
+  gap: 12px;
+}
+
+.ex-hint {
+  margin: 0;
+  color: #514c44;
+  font-size: 0.9rem;
+}
+
+.ex-error {
+  padding: 14px;
+  border: 1px solid #b42318;
+  border-radius: 12px;
+  background: #fff4f1;
+  color: #84211b;
+}
+
+.ex-error p {
+  margin: 0 0 8px;
+}
+
+.workspace .ex-button-secondary,
+.ex-button-secondary {
+  min-height: 40px;
+  padding: 8px 17px;
+  border: 1px solid #1f2937;
+  border-radius: 24px;
+  background: #fffdf9;
+  color: #1f2937;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 650;
+}
+
+.ex-skeleton {
+  display: grid;
+  gap: 12px;
+}
+
+.ex-skeleton span {
+  height: 14px;
+  border-radius: 7px;
+  background: #ece5d9;
+}
+
+.ex-skeleton span:first-child {
+  height: 22px;
+  width: 80%;
+}
+
+.ex-skeleton span:nth-child(3) {
+  width: 60%;
+}
+
+.ex-history {
+  padding: 18px;
+  border: 1px solid #d7cec0;
+  border-radius: 18px;
+  background: #fffdf9;
+}
+
+.ex-history h2 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 10px;
+  font-size: 1rem;
+}
+
+.ex-history ul {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.workspace .ex-history button,
+.ex-history button {
+  width: 100%;
+  min-height: 0;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: #1a1714;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-align: left;
+}
+
+.workspace .ex-history button:hover:not(:disabled),
+.workspace .ex-history button.is-current {
+  background: #f3eadc;
+}
+
+.ex-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .ex-form {
+    flex-direction: column;
+  }
+
+  .ex-bars li {
+    grid-template-columns: minmax(90px, 35%) 1fr auto;
+  }
+}
+
+/* Answers fade in; nothing moves for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .ex-results > .ex-card {
+    animation: ex-fade-up 300ms ease-out both;
+  }
+}
+
+@keyframes ex-fade-up {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}

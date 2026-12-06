@@ -9,7 +9,7 @@ import { useSeenOnce } from '../../hooks/useSeenOnce'
 
 const STEPS = [
   { Icon: PlaceOutlinedIcon, title: 'Find your community', text: 'Pick your state or enter your ZIP code.' },
-  { Icon: InsightsOutlinedIcon, title: 'See the facts', text: 'Public data, with every number linked to its source.' },
+  { Icon: InsightsOutlinedIcon, title: 'See the facts', text: 'Public data, with every number linked to its source.', link: { to: '/explore', label: 'Ask the data →' } },
   { Icon: ForumOutlinedIcon, title: 'Join the conversation', text: 'Talk through local issues with your neighbors.' },
   { Icon: VolunteerActivismOutlinedIcon, title: 'Take action', text: 'Find local resources and next steps.' },
 ]
@@ -93,7 +93,7 @@ export function AgoraSteps({ signedIn, onOpenAuth }: { signedIn: boolean; onOpen
           </svg>
         )}
         <ol ref={list} className="agora-steps">
-          {STEPS.map(({ Icon, title, text }, index) => (
+          {STEPS.map(({ Icon, title, text, link }, index) => (
             <li key={title} className="agora-step" style={{ '--step-delay': `${Math.round((index / (STEPS.length - 1)) * DRAW_MS * 0.85)}ms` } as CSSProperties}>
               <span className="agora-step-circle" aria-hidden="true">
                 <Icon className="agora-step-icon" />
@@ -102,6 +102,7 @@ export function AgoraSteps({ signedIn, onOpenAuth }: { signedIn: boolean; onOpen
               <div className="agora-step-text">
                 <h3>{title}</h3>
                 <p>{text}</p>
+                {link && <Link className="agora-step-link" to={link.to}>{link.label}</Link>}
               </div>
             </li>
           ))}

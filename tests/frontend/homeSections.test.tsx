@@ -83,6 +83,7 @@ it('"How Agora works" renders the heading, intro and four numbered steps in orde
   expect(steps.map(step => within(step).getByRole('heading', { level: 3 }).textContent)).toEqual(['Find your community', 'See the facts', 'Join the conversation', 'Take action'])
   expect(steps.map(step => step.querySelector('.agora-step-badge')?.textContent)).toEqual(['1', '2', '3', '4'])
   expect(within(steps[1]).getByText('Public data, with every number linked to its source.')).toBeInTheDocument()
+  expect(within(steps[1]).getByRole('link', { name: 'Ask the data →' })).toHaveAttribute('href', '/explore')
   expect(steps.every(step => step.querySelector('.agora-step-circle svg'))).toBe(true)
 })
 

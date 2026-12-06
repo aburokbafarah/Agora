@@ -642,6 +642,14 @@ body {
   font-size: 1.15rem;
 }
 
+.trees-backdrop-content .agora-step-link {
+  display: inline-block;
+  margin-top: 8px;
+  color: #f3e3c7;
+  font-weight: 700;
+  text-underline-offset: 4px;
+}
+
 .agora-step-text p {
   max-width: 240px;
   margin: 6px auto 0;

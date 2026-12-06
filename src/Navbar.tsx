@@ -2,6 +2,7 @@ import { useAuth } from './auth/AuthContext'
 import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome'
 import MenuIcon from '@mui/icons-material/Menu'
 import PersonIcon from '@mui/icons-material/Person'
+import QueryStatsIcon from '@mui/icons-material/QueryStats'
 import SearchIcon from '@mui/icons-material/Search'
 import { Drawer, Tooltip } from '@mui/material'
 import { useState, useSyncExternalStore } from 'react'
@@ -17,6 +18,7 @@ const navItems = [
   { label: 'Home', path: '/' },
   { label: 'Community issues', path: '/issues' },
   { label: 'For you', path: '/for-you' },
+  { label: 'Explore data', path: '/explore' },
   { label: 'Community facts', path: '/evidence' },
   { label: 'Development Plan', path: '/devplan' },
 ]
@@ -62,6 +64,7 @@ export default function Navbar({ onOpenAuth }: NavbarProps) {
 
   const closeMobile = () => setMobileOpen(false)
   const onForYou = pathname.startsWith('/for-you')
+  const onExplore = pathname.startsWith('/explore')
   const onAccount = pathname.startsWith('/account')
 
   return (
@@ -74,6 +77,9 @@ export default function Navbar({ onOpenAuth }: NavbarProps) {
             {/* For everyone: signed-out visitors get the anonymous preview, members their own page. */}
             <Tooltip title="For you">
               <RouterLink className={`nav-icon-button${onForYou ? ' is-active' : ''}`} to="/for-you" aria-label="For you" aria-current={onForYou ? 'page' : undefined}><AutoAwesomeIcon fontSize="small" /></RouterLink>
+            </Tooltip>
+            <Tooltip title="Explore data">
+              <RouterLink className={`nav-icon-button${onExplore ? ' is-active' : ''}`} to="/explore" aria-label="Explore data" aria-current={onExplore ? 'page' : undefined}><QueryStatsIcon fontSize="small" /></RouterLink>
             </Tooltip>
             <Tooltip title="Search issues">
               <RouterLink className="nav-icon-button" to="/issues" aria-label="Issue search"><SearchIcon fontSize="small" /></RouterLink>

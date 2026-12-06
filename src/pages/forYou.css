@@ -426,3 +426,9 @@
 .fy-skeleton span:nth-child(2) {
   width: 70%;
 }
+
+.fy-explore-link {
+  display: inline-block;
+  margin-top: 12px;
+  font-weight: 700;
+}
