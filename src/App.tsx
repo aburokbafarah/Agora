@@ -45,8 +45,8 @@ function App() {
           <Route path="/explore" element={<ExplorePage />} />
           <Route path="/issues" element={<IssuesPage onOpenAuth={openAuthDrawer} />} />
           <Route path="/issues/:issueId" element={<IssueDetailPage onOpenAuth={openAuthDrawer} />} />
-          <Route path="/account" element={<AccountPage />} />
-          <Route path="/auth/callback" element={<AccountPage />} />
+          <Route path="/account" element={<AccountPage onOpenAuth={openAuthDrawer} />} />
+          <Route path="/auth/callback" element={<AccountPage onOpenAuth={openAuthDrawer} />} />
           <Route path="/devplan" element={<DevPlan />} />
           <Route path="/devplan.html" element={<Navigate to="/devplan" replace />} />
           <Route path="*" element={<NotFoundPage />} />

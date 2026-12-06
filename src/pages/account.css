@@ -338,3 +338,27 @@
     order: 2;
   }
 }
+
+/* Signed out: what My Agora offers, and the way in. */
+.account-locked {
+  max-width: 560px;
+  padding: 24px;
+  border: 1px solid #d7cec0;
+  border-radius: 18px;
+  background: #fffdf9;
+}
+
+.account-locked h2 {
+  margin: 8px 0 12px;
+  font-size: 1.4rem;
+}
+
+.account-locked ul {
+  margin: 0 0 20px;
+  padding-left: 20px;
+  line-height: 1.7;
+}
+
+.account-locked-icon {
+  color: #59513f;
+}
