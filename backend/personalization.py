@@ -1,5 +1,7 @@
 """Ranking and area analytics over public data, plus private preference access."""
 from pathlib import Path
+from backend import peer_stats
+from backend import queries as Q
 SQL=Path(__file__).parent/'sql'
 # Configurable reviewed defaults; no engagement input without real activity.
 WEIGHTS={'topic':6,'area':3,'evidence':2}
@@ -23,10 +25,10 @@ def rank_topics(c,topics,area):
             supports[issue_id].append(witness)
     for r in rows:r['support']=supports[r['issue_id']]
     return {'items':rows,'weights':WEIGHTS,'limit':50,'fallback':not topics and not area}
-def comparison(c,area,measure,issue):
-    row=c.execute((SQL/'comparison.sql').read_text(),(measure,area,issue,issue)).fetchone()
+def comparison(c,area,measure,issue,*,series_id=None):
+    row=peer_stats.comparison_row(c,area,measure,issue,series_id=series_id)
     if row is None:return {'result':None,'reason':'No compatible observation linked to this issue and area. Try another area or measure.'}
-    row['source']=c.execute('SELECT * FROM agora.trace_fact(%s)',(row['evidence_id'],)).fetchone()
+    row['source']=Q.provenance(c,row['evidence_id'])
     return {'result':row,'reason':None if row['midrank_percentile'] is not None else 'Comparison unavailable: need five usable, unique observations and an unsuppressed selected value.'}
 
 
@@ -61,3 +63,33 @@ def insights(c, area, topics):
             card['score'] = round(0.7 * card['percentile'] + 0.3 * separation, 1)
         cards.append(card)
     return {'items': sorted(cards, key=lambda card: (-card.get('score', -1), card['topic']))}
+
+
+# Add question analytics to the existing service boundary. Lazy imports avoid a
+# cycle when the question engine reuses comparison() above. Existing topic and
+# issue score policies remain separate from descriptive question operations.
+def question_capabilities():
+    from backend.analytics.engine import MAX_AREAS, MIN_PEERS
+    from backend.analytics.interpret import EXAMPLES, MEASURES as QUESTION_MEASURES
+    return {'version':'curated-descriptive-v2',
+        'measures':[{'code':code,'label':names[0],
+                     'geographies':['tract'] if code.startswith('B') else ['county','tract']}
+                    for code,names in QUESTION_MEASURES.items()],
+        'operations':['summary','ranking','comparison','total','correlation','trend'],
+        'examples':EXAMPLES,'max_question_characters':500,'max_areas':MAX_AREAS,
+        'minimum_peers_or_pairs':MIN_PEERS,'ranking_limit':[1,20],
+        'scope':'Indiana counties or tracts within one selected Indiana county; 2020 geography.',
+        'limitations':['Supported question patterns only; not arbitrary natural language or text-to-SQL.',
+            'Population is the only summable measure. No causal claims or forecasts.',
+            'Trends require compatible non-overlapping ACS windows; a single loaded window returns unavailable.',
+            'No arbitrary dataset uploads, profiling, sub-question generation or chart UI in this module.']}
+
+
+def interpret_question(question, area=None):
+    from backend.analytics.interpret import interpret
+    return interpret(question,area)
+
+
+def answer_question(c, question, area=None):
+    from backend.analytics.engine import run
+    return run(c,question,area)

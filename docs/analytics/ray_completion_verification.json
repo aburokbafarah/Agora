@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-05", "timezone": "America/Indianapolis", "milestone": "RAY-03",
+  "scope": "Local engine hardening and typed frontend contract; no deployment or remote writes",
+  "snapshot_commit_from_zip": "caa10d229db7b8fc7f52cb38bcaa766aad84ac07",
+  "environment": {
+    "python": "3.12.16", "node": "24.22.3", "typescript": "6.0.2", "pglite": "0.3.14",
+    "vitest": "5.0.5", "vite": "8.3.5", "backend_pins_checked": 23, "backend_pins_match_requirements": true,
+    "fastapi": "0.162.0", "starlette": "1.10.0", "pydantic": "2.14.2", "psycopg": "3.3.6", "httpx": "0.28.1",
+    "installation": "Isolated pinned backend directory; npm ci --ignore-scripts --no-audit --no-fund from unchanged lockfile; test-only PGlite isolated outside repository"
+  },
+  "analytics_backend": {
+    "command": "AGORA_TEST_PGLITE_MODULE=<test-deps>/node_modules/@electric-sql/pglite/dist/index.js PYTHONPATH=<pinned-backend-deps>:. python3 -m unittest discover -s tests/analytics -v",
+    "tests": 63, "passed": 63, "failures": 0, "errors": 0, "skipped": 0, "exit_code": 0,
+    "elapsed_seconds_reported_by_unittest": 4.343,
+    "groups": {"interpretation": 17, "sql_and_statistics": 31, "http_and_transaction_modes": 15},
+    "note": "Supersedes the prior 48-test local subset for current code. Actual SELECTs on synthetic in-memory PostgreSQL, not psycopg TCP/Supabase."
+  },
+  "cross_language_contract": {
+    "export_command": "python3 tests/analytics/export_contract.py --output <fresh-path>/http_contract.json",
+    "test_command": "AGORA_TEST_ANALYTICS_CLIENT=<compiled>/analytics.js AGORA_TEST_ANALYTICS_CONTRACT=<fresh-path>/http_contract.json node --test tests/analytics/client.test.mjs",
+    "tests": 16, "passed": 16, "failed": 0, "skipped": 0, "exit_code": 0, "reported_duration_ms": 104.691196,
+    "scope": "Actual synthetic SQL-backed HTTP payloads for all six result kinds plus ready/clarification/unavailable; malformed numeric/kind/axes/coverage/provenance/legacy version and signal/error forwarding checks"
+  },
+  "frontend": {
+    "command": "vitest run --reporter=default --reporter=json --outputFile=<scratch>/frontend-results.json",
+    "test_files": 22, "tests": 181, "passed": 181, "failed": 0, "exit_code": 0,
+    "reported_duration_seconds": 10.73, "scope": "Existing regression suite plus three additive analytics transport tests; mocked data/provider, not browser/live Auth",
+    "historical_report_preserved": "docs/implementation/frontend_test_results.json was not overwritten"
+  },
+  "existing_auth": {
+    "command": "PYTHONPATH=<pinned-backend-deps>:. python3 -m unittest discover -s tests/backend -p test_auth.py -v",
+    "tests": 6, "passed": 6, "failures": 0, "errors": 0, "skipped": 0, "exit_code": 0,
+    "elapsed_seconds_reported_by_unittest": 0.037, "scope": "Existing fixture-signed JWT/JWKS and mocked network, not live provider"
+  },
+  "static_and_build": {
+    "full_project_typecheck": {"command": "npm run typecheck", "exit_code": 0},
+    "adapter_compile": {"command": "tsc --ignoreConfig --strict --target ES2022 --module ES2022 --moduleResolution bundler --outDir <scratch> src/api/analytics.ts", "exit_code": 0},
+    "targeted_lint": {"command": "oxlint src/api/analytics.ts tests/frontend/analyticsTransport.test.ts", "exit_code": 0},
+    "python_compileall": {"command": "python3 -m compileall -q backend tests/analytics", "exit_code": 0},
+    "production_build": {"command": "vite build --outDir <scratch>/ray_ui_build", "exit_code": 0, "reported_build_ms": 949}
+  },
+  "review_fixes": [
+    "Positive insured/insurance-coverage questions cannot silently rank the uninsured rate; explicit uninsured wording required.",
+    "Current ACS import is tract-only (migration 0015); county ACS requests clarify before DB access. Trend example/fixtures use tracts.",
+    "Explicit reference-year wording cannot hide an invalid ranking limit; controls checked before whitespace normalization.",
+    "Human-readable interpretation, result.kind, unit/universe metadata, explicit correlation axes and reconciled missingness added.",
+    "Baseline fixtures now use persons, exact ACS MOE/no CI, CDC not_provided MOE and bounded prevalence/CI; 101-pair test stays in percentage range.",
+    "Initial standalone TypeScript check needed TS6 --ignoreConfig and caught guard-narrowing errors; corrected guard order, then standalone and full typechecks passed."
+  ],
+  "warnings": [
+    "Pinned Starlette TestClient still emits an httpx deprecation warning.",
+    "Existing jsdom media play/pause methods are unimplemented; frontend tests pass.",
+    "Vite main chunk is 909.17 kB (>500 kB warning); fresh output directory is outside project. Neither warning suppressed.",
+    "npm inherited http-proxy warning; install/test commands complete successfully."
+  ],
+  "remaining": [
+    "User Mac applicability/tests/commit/push/PR and latest-main merge",
+    "Actual restricted psycopg login, current Supabase context/grants/query timeouts",
+    "Farah input/review/chart UI and integrated live/browser acceptance",
+    "Real time-series input: accepted ACS import only 2020-2024; synthetic two-window success is not a production trend",
+    "Original wider uploads/profiling/subquestions and team acceptance"
+  ],
+  "authority": {"github_write": false, "supabase_write": false, "vercel_changes": false,
+    "deployed": false, "committed_or_pushed": false, "note": "Ray local engine continuation and previously requested guided transfer only."}
+}

@@ -34,12 +34,13 @@ class Database:
             c.close();raise RuntimeError('Unexpected runtime identity/target')
         return c
     @contextmanager
-    def transaction(self,subject=None):
+    def transaction(self,subject=None,*,read_only=False):
         try:c=self.slots.get(timeout=2)
         except Empty:raise RuntimeError('Runtime connection pool busy') from None
         try:
             if c is None or c.closed:c=self._connect()
             with c.transaction():
+                if read_only:c.execute('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY')
                 c.execute("SELECT set_config('agora.auth_subject',%s,true)",(str(subject) if subject else '',))
                 yield c
             # Commit happens only if SQL AND route logic succeeded.

@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-05", "timezone": "America/Indianapolis", "milestone": "RAY-04",
+  "scope": "Local shared-engine integration; no external mutations",
+  "snapshot_commit_from_zip": "caa10d229db7b8fc7f52cb38bcaa766aad84ac07",
+  "environment": {"python": "3.12.16", "node": "24.22.3", "pglite": "0.3.14", "typescript": "6.0.2",
+    "fastapi": "0.162.0", "pydantic": "2.14.2", "psycopg": "3.3.6", "vitest": "5.0.5", "vite": "8.3.5",
+    "backend_requirements": "Same isolated exact pinned environment verified in RAY-03; no pin or lockfile changes"},
+  "backend": {
+    "command": "AGORA_TEST_PGLITE_MODULE=<test-deps>/node_modules/@electric-sql/pglite/dist/index.js PYTHONPATH=<pinned-deps>:. python3 -m unittest discover -s tests/analytics -v",
+    "tests": 77, "passed": 77, "failures": 0, "errors": 0, "skipped": 0, "exit_code": 0,
+    "elapsed_seconds_reported_by_unittest": 11.033,
+    "groups": {"existing_engine_integration": 14, "interpretation": 17, "sql_statistics": 31, "http_and_transactions": 15},
+    "conditions": "Synthetic PGlite fixtures; final run concurrent with frontend suite/build. Timing is not production performance evidence.",
+    "initial_integration_run": {"tests": 77, "passed": 77, "elapsed_seconds": 6.979},
+    "followup": "Added no-session-leak and preserved legacy-measure-policy assertions before final 77-test rerun."
+  },
+  "contract": {
+    "payload_generation": "tests/analytics/export_contract.py against the integrated service and synthetic SQL/FastAPI",
+    "command": "AGORA_TEST_ANALYTICS_CLIENT=<fresh-compiled>/analytics.js AGORA_TEST_ANALYTICS_CONTRACT=<fresh>/http_contract_integrated.json node --test tests/analytics/client.test.mjs",
+    "tests": 16, "passed": 16, "failed": 0, "skipped": 0, "exit_code": 0, "reported_duration_ms": 159.411729
+  },
+  "frontend": {
+    "command": "vitest run --reporter=default --reporter=json --outputFile=<scratch>/frontend-integration-results.json",
+    "test_files": 22, "tests": 181, "passed": 181, "failed": 0, "exit_code": 0, "reported_seconds": 11.26,
+    "conditions": "Actual existing frontend unit/component regression, fixture/mocked data/provider; not browser/live Auth"
+  },
+  "existing_auth": {
+    "command": "PYTHONPATH=<pinned-deps>:. python3 -m unittest discover -s tests/backend -p test_auth.py -v",
+    "tests": 6, "passed": 6, "failures": 0, "errors": 0, "skipped": 0, "exit_code": 0,
+    "elapsed_seconds_reported_by_unittest": 0.077, "conditions": "Existing signed fixture JWKS, mocked network"
+  },
+  "static_and_build": {
+    "full_typecheck": {"command": "npm run typecheck", "exit_code": 0},
+    "fresh_adapter_compile": {"command": "tsc --ignoreConfig --strict --target ES2022 --module ES2022 --moduleResolution bundler --outDir <scratch> src/api/analytics.ts", "exit_code": 0},
+    "python_compile": {"command": "python3 -m compileall -q backend tests/analytics", "exit_code": 0},
+    "production_build": {"command": "vite build --outDir <fresh-scratch>/ray_integrated_build", "exit_code": 0, "reported_ms": 695},
+    "default_sql_matches_original_after_comments": true,
+    "frozen_test_oracle_matches_original_after_comments": true,
+    "test_methods_counted_from_ast": 77
+  },
+  "compatibility_checks": [
+    "Default comparison output equals frozen original across ties, missing/duplicate/suppressed selection, citations and incompatible units/population/period/vintage.",
+    "Original four-placeholder comparison SQL is still directly executable; original median type/response fields remain intact.",
+    "Question comparison invokes existing personalization.comparison with a bound explicit series; historical selection does not leak into later latest-default reads.",
+    "Known legacy priority scores 76.5 and 94.2 preserve the original 70/30 formula and order.",
+    "Original 6/3/2 ranking, uncited exclusion, crash provenance and county-to-tract matching remain verified.",
+    "Question routes pass through the original service layer; both old/new comparisons agree on compatible data and lineage uses existing queries.provenance."
+  ],
+  "preservation": {
+    "migration_files_unchanged": 16, "ranking_and_recommendation_sources_sql_unchanged": true,
+    "auth_and_queries_modules_unchanged": true, "existing_client_and_cards_unchanged": true,
+    "dependency_manifests_and_lockfiles_unchanged": true, "historical_frontend_report_unchanged": true,
+    "deleted_file": "backend/sql/analytics_comparison.sql (our earlier duplicate, recoverable from v2/v3 patches)",
+    "production_data_modified": false, "github_write": false, "vercel_or_supabase_changes": false
+  },
+  "warnings": ["Existing TestClient/httpx deprecation", "Existing jsdom media play/pause warnings",
+    "Vite main chunk 909.17 kB exceeds 500 kB; fresh scratch build directory not emptied", "Inherited npm http-proxy warning"],
+  "remaining": ["Mac/latest-main patch applicability and tests; commit/push/PR/team review",
+    "Actual restricted psycopg login, current hosted grants/source contexts/query timing",
+    "New question/review/chart UI and live/browser acceptance",
+    "Approved additional periods for real trends; broader uploads/profiling/subquestions"],
+  "not_claimed": "No production certification, original real-PostgreSQL harness run, live provider sign-in, deployment or final-course completion"
+}

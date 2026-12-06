@@ -1,5 +1,36 @@
 # Decision log
 
+## D33 — Extend existing engine and share canonical peer/provenance logic
+
+- Date/timezone: 2026-12-05, America/Indianapolis.
+- Authority: user explicitly directed building on teammates' engine and then requested writing the integration code. Local code/test/previously requested transfer only; no external writes, new data or deployment authority.
+- Alternatives: retain separate descriptive comparison SQL versus reuse original comparison.sql with backward-compatible optional context. Chosen: shared canonical SQL and existing personalization service functions; reuse queries.provenance().
+- Semantics: old default four placeholders/selected-release ordering/median type/result fields and original 6/3/2 and 70/30 formulas are retained. Optional strict question series is a bound value, not a global/session setting; fixed numeric guards and descriptive numeric aliases preserve newer response types. Existing topic-policy measure set remains two, independent of general analytics catalogue.
+- Artifacts: backend/peer_stats.py, personalization.py, app.py, analytics/engine.py, canonical comparison.sql comment markers; [integration guide](../../docs/analytics/EXISTING_ENGINE_INTEGRATION.md), [verification](../../docs/analytics/ray_integration_verification.json), 14 new regressions and test-only frozen original SQL.
+- Status: locally implemented and fixture verified (77 backend, 16 contract, 181 frontend, 6 Auth; typecheck/build). No actual hosted/browser/UI integration or team approval/deployment implied.
+- Supersedes: the earlier parallel analytics_comparison.sql design and “shared comparison still pending” architecture-review recommendation. Preserves D31/D32 source/grain/alias safeguards and original proposal scope. Deleted file was our prior addition, not an original teammate file, recoverable in v2/v3 patches.
+
+## D32 — Source-grain and measure-direction fidelity; typed adapter boundary
+
+- Date/timezone: 2026-12-05, America/Indianapolis.
+- Alternatives: accept bare positive insurance terms and ambiguous year numbers / assume county ACS, versus clarify before querying; implement Farah's UI now versus supply an additive typed contract.
+- Decision: ACCESS2 requires explicit uninsured wording; current ACS is tract-only per 0015 and county ACS requests clarify. Years need reference-year wording, not an out-of-range ranking limit. Responses include human review text, result.kind, official unit/universe metadata and explicit correlation axes/coverage. Adapter reuses ApiClient.request and checks response shape; it does not implement or replace UI.
+- Rationale: prevent semantically reversed rankings, invented county medians, misleading trends and frontend chart-axis/status mistakes. Source/rule fidelity precedes broader question acceptance.
+- Artifacts: backend/analytics/interpret.py and engine.py; src/api/analytics.ts; tests/analytics and tests/frontend/analyticsTransport.test.ts; [latest verification](../../docs/analytics/ray_completion_verification.json).
+- Status: locally implemented and verified against synthetic SQL/HTTP plus frontend regression/build and exact Python pins; actual hosted runtime/UI/team approval not verified.
+- Authority: user's request to continue Ray's engine work; no new data import, migrations, external writes or scope deletion authorized.
+- Supersedes: D31's original insurance alias and assumed geography examples only; broader curated scope/source acceptance/recommendation scoring unchanged. New approved time-series inputs require separate source/migration review.
+
+## D31 — Curated-data question interpretation and descriptive statistics
+
+- Date/timezone: 2026-12-05, America/Indianapolis.
+- Alternatives: arbitrary text-to-SQL/LLM and uploads now versus bounded supported questions over the existing public observation contract; replace recommendation scoring versus a separate module.
+- Decision/rationale: additive bounded module, parameterized SELECTs, consistent read-only snapshot and explicit compatibility/missingness. SQL calculates summaries/totals/rankings/peer statistics; standard-library Python calculates Pearson r and checks trend windows. No unsupported pooled, causal, forecast or single-period trend claims. No crosswalk, distance, geometry or geography reclassification operation is introduced.
+- Artifacts: [guide/code map](../../docs/analytics/RAY_ANALYTICS.md), [verification](../../docs/analytics/ray_verification.json), backend/analytics, backend/sql/analytics_*.sql, tests/analytics.
+- Status: locally implemented and fixture-verified; not verified through actual runtime/current data, integrated UI, team-approved or deployed.
+- Authority: Ray's request authorizes his implementation, not external writes or removal of teammates' upload/profiling/sub-question obligations. Thresholds and curated scope are reviewable implementation policy, not instructor approval.
+- Supersedes: no accepted source/model/migration decision; refines the local Data Analytics Engine subset only. Recommendation scoring is unchanged.
+
 Dates not present in saved reports are explicitly unrecorded; no team approval is inferred. Status applies only to the stated technical scope. Decisions after this handoff need new entries, not retrospective edits to evidence.
 
 ## D01 — Scope/measure selection
