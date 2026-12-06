@@ -195,7 +195,7 @@ it('the trend card only promises a comparison it shows, and says tracts for trac
   expect(await screen.findByText(/so here's how this compares across tracts instead\./)).toBeInTheDocument()
 })
 
-it('Retry is disabled while an answer is loading', async () => {
+it('Retry asks again, and Ask is disabled while that answer is loading', async () => {
   let fail = true
   let release: () => void = () => {}
   vi.mocked(api.request).mockImplementation(async () => {
@@ -223,4 +223,32 @@ it('opening /explore again from the navbar starts over instead of keeping the ol
   await waitFor(() => expect(screen.queryByText(/with the highest/)).toBeNull())
   expect(box()).toHaveValue('')
   expect(screen.getByText(/Pick an example above/)).toBeInTheDocument()
+})
+
+it('a trend question cancelled during its follow-up leaves no stuck entry in the history', async () => {
+  let releaseFollowUp: () => void = () => {}
+  vi.mocked(api.request).mockImplementation(async (_path, access, _method, body) => {
+    const question = (body as { question: string }).question
+    if (/trend/i.test(question)) return clarification('cdc_trend_not_supported')
+    if (/^Compare housing insecurity in St\. Joseph County/.test(question) && access?.signal) {
+      // The follow-up: hangs until released, and rejects if cancelled.
+      return await new Promise((resolve, reject) => {
+        releaseFollowUp = () => resolve(A.comparison)
+        access.signal?.addEventListener('abort', () => reject(new DOMException('Aborted', 'AbortError')))
+      })
+    }
+    return A.ranking
+  })
+  renderAt()
+  await ask('Which 5 Indiana counties have the highest uninsured rate?')
+  await screen.findByText(/with the highest/)
+  await ask('Show the trend in housing insecurity in St. Joseph County')
+  await waitFor(() => expect(queries()).toHaveLength(3)) // its follow-up is in flight
+  // Go back to the earlier answer, then ask something new: this cancels the trend question mid-follow-up.
+  const history = screen.getByRole('complementary', { name: 'Earlier questions' })
+  await userEvent.click(within(history).getByRole('button', { name: /^Which 5 Indiana counties/ }))
+  await ask('Compare housing insecurity with other Indiana counties')
+  releaseFollowUp()
+  await waitFor(() => expect(within(screen.getByRole('complementary', { name: 'Earlier questions' })).queryByRole('button', { name: /^Show the trend/ })).toBeNull())
+  expect(screen.getByRole('button', { name: 'Ask' })).toBeEnabled()
 })

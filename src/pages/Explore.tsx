@@ -81,7 +81,9 @@ export default function ExplorePage() {
         const instead = trendAlternative(text, askArea, analysis)
         if (instead) alternative = await analytics.query(instead, signal).catch(() => null)
       }
-      if (!signal.aborted) setHistory(old => old.map(e => e.id === id ? { ...e, answer: { analysis, alternative }, error: undefined } : e))
+      // Cancelled at any point (including during the trend follow-up, whose own errors are swallowed).
+      if (signal.aborted) throw new DOMException('Aborted', 'AbortError')
+      setHistory(old => old.map(e => e.id === id ? { ...e, answer: { analysis, alternative }, error: undefined } : e))
     } catch (e) {
       // A question abandoned mid-request (a newer question, or the page starting over) leaves the history.
       if (signal.aborted) setHistory(old => old.filter(entry => entry.id !== id || entry.answer || entry.error))
@@ -124,7 +126,7 @@ export default function ExplorePage() {
           {current?.error && (
             <div className="ex-error" role="alert">
               <p>{current.error}</p>
-              <button type="button" className="ex-button-secondary" disabled={pending} onClick={() => void ask(current.question, current.area, current.id)}>Retry</button>
+              <button type="button" className="ex-button-secondary" onClick={() => void ask(current.question, current.area, current.id)}>Retry</button>
             </div>
           )}
           {current?.answer && <AnswerView answer={current.answer} onPick={pickExample} />}
