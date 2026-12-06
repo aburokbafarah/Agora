@@ -58,7 +58,7 @@ export function AreaPicker({ area, onChange, disabled, countyOnly = false, label
           {options.map(value => <option key={value.geography_id} value={value.geoid}>{tractName(value.geoid)}</option>)}
         </select>
       </label>
-      <p className="fy-note">The Census divides counties into smaller areas called census tracts. Choose the whole county if you&apos;re unsure. <a href="https://geocoding.geo.census.gov/geocoder/geographies/address?form" referrerPolicy="no-referrer">Find your area by address</a> and match the tract number from the result to the area number here. A ZIP code may cover more than one area.</p>
+      <p className="fy-note">The Census divides counties into smaller areas called census tracts. Choose the whole county if you&apos;re unsure. <a target="_blank" rel="noopener noreferrer" href="https://geocoding.geo.census.gov/geocoder/geographies/address?form" referrerPolicy="no-referrer">Find your area by address</a> and match the tract number from the result to the area number here. A ZIP code may cover more than one area.</p>
     </>}
   </>
 }

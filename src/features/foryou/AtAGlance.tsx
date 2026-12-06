@@ -101,7 +101,7 @@ function TopicCard({ item, area, first }: { item: Insight; area: string; first: 
         {item.period && <p>Estimate for {item.period}.</p>}
         {item.low != null && item.high != null && <p>Likely between {num(item.low)} and {num(item.high)} in 100 adults.</p>}
         <p>{peer}: {per100(median)}.</p>
-        {item.source_url && <p><a href={safeSource(item.source_url)}>View the source data</a></p>}
+        {item.source_url && <p><a target="_blank" rel="noopener noreferrer" href={safeSource(item.source_url)}>View the source data</a></p>}
         <CommunityBenchmark value={value} median={median} topic={item.topic as 'housing' | 'health'} />
       </details>
       {exploreLink(item.topic, area) && <Link className="fy-link fy-explore-link" to={exploreLink(item.topic, area) as string}>Explore this data →</Link>}
@@ -122,7 +122,7 @@ function RoadCard({ area, state, onRetry }: { area: string; state: { items?: Cra
           <p>died in traffic crashes in {countyOf(area)} in {latest.crash_year}, in {latest.crashes} fatal {latest.crashes === 1 ? 'crash' : 'crashes'}.</p>
           <details className="fy-details"><summary>See details</summary>
             <p>Fatal crashes only, counted for the whole county. Counts are not adjusted for population or miles driven, so they don&apos;t rank counties.</p>
-            <p><a href="https://www.nhtsa.gov/research-data/fatality-analysis-reporting-system-fars">About the NHTSA FARS source</a></p>
+            <p><a target="_blank" rel="noopener noreferrer" href="https://www.nhtsa.gov/research-data/fatality-analysis-reporting-system-fars">About the NHTSA FARS source</a></p>
           </details>
         </>
       : <p className="fy-empty">No fatal crash records are loaded for {countyOf(area)}.</p>

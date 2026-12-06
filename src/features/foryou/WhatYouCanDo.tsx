@@ -20,7 +20,7 @@ export function WhatYouCanDo({ topics, area }: { topics: string[]; area: string 
               <article key={action.href} className="fy-card fy-provider">
                 <h4>{action.title}</h4>
                 <p className="fy-note">{action.serviceArea}</p>
-                <a className="fy-button" href={action.href} referrerPolicy="no-referrer">{action.linkLabel}</a>
+                <a target="_blank" rel="noopener noreferrer" className="fy-button" href={action.href} referrerPolicy="no-referrer">{action.linkLabel}</a>
                 <details className="fy-details">
                   <summary>More info</summary>
                   <p><strong>Who it&apos;s for.</strong> {action.eligibility}</p>
@@ -36,7 +36,7 @@ export function WhatYouCanDo({ topics, area }: { topics: string[]; area: string 
         <h3>Statewide resources</h3>
         <ul className="fy-resources">
           {statewideTopics.map(topic => <li key={topic}>
-            <a href={statewideResources[topic].href} referrerPolicy="no-referrer">{statewideResources[topic].label}</a>
+            <a target="_blank" rel="noopener noreferrer" href={statewideResources[topic].href} referrerPolicy="no-referrer">{statewideResources[topic].label}</a>
             <span className="fy-note"> · {statewideResources[topic].description}</span>
           </li>)}
         </ul>

@@ -106,7 +106,7 @@ function InsightCard({ item, area, rank, scoredCount }: { item: Insight; area: s
   return <article className="insight-card">
     <h3>{topicLabels[item.topic]}</h3>
     <p>You follow this topic in {areaName}.</p>
-    {map && <p><a href={map} referrerPolicy="no-referrer">See your selected area on a map</a></p>}
+    {map && <p><a target="_blank" rel="noopener noreferrer" href={map} referrerPolicy="no-referrer">See your selected area on a map</a></p>}
     {item.reason ? <p>{item.reason}</p> : <>
       <p className="insight-score"><strong>About {Math.round(item.value ?? 0)} in 100 adults</strong></p>
       <p>Estimated for {item.period}: {item.label?.toLowerCase().replace(/ among adults$/, '')}. The typical area in the comparison was about {Math.round(item.median ?? 0)} in 100.</p>
@@ -123,12 +123,12 @@ function InsightCard({ item, area, rank, scoredCount }: { item: Insight; area: s
         <p>{item.low != null && item.high != null && <>The source’s confidence interval is {item.low}–{item.high}%. </>}
           {item.clearly_lower_peers} of {item.interval_peers} peers with compatible intervals fell entirely below this area’s range.</p>
       </details>
-      {item.source_url && <p><a href={safeSource(item.source_url)}>View original evidence</a></p>}
+      {item.source_url && <p><a target="_blank" rel="noopener noreferrer" href={safeSource(item.source_url)}>View original evidence</a></p>}
       {item.value != null && item.median != null && <CommunityBenchmark value={item.value} median={item.median} topic={item.topic} />}
 
     </>}
     <h4>What you can do next</h4>
-    {action ? <><p>{action.nextStep}</p><a href={action.href} referrerPolicy="no-referrer">{action.linkLabel}</a></> :
+    {action ? <><p>{action.nextStep}</p><a target="_blank" rel="noopener noreferrer" href={action.href} referrerPolicy="no-referrer">{action.linkLabel}</a></> :
       <p><a href="#next-steps">Explore resources for your interests</a></p>}
   </article>
 }

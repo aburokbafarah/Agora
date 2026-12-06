@@ -22,7 +22,7 @@ export default function DevPlan() {
               <a
                 href="https://drive.google.com/drive/folders/0ALFeW3MnlToEUk9PVA"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
               >
                 View relational schema (Google Drive)
               </a>
