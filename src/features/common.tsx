@@ -11,8 +11,14 @@ export function factValue(row: Evidence) {
   if (row.quality_status === 'bottom_coded') return `≤ ${row.censor_threshold ?? 'Unknown threshold'} (bottom-coded)`
   return row.value === null ? 'Unavailable' : row.value
 }
+/** Where a number comes from: the publisher link, with the exact record details folded away. */
 export function SourceTrace({ source }: { source: Provenance }) {
-  return <dl className="facts"><dt>Data download version</dt><dd>{source.version_id}</dd><dt>Source</dt><dd><a href={safeSource(source.source_url)} target="_blank" rel="noreferrer">Publisher source ↗</a></dd><dt>Original record identifier</dt><dd><code>{source.source_key}</code></dd><dt>Source row</dt><dd>{source.row_ordinal}</dd><dt>File fingerprint (SHA-256)</dt><dd><code>{source.asset_sha256}</code></dd></dl>
+  return <div className="source-trace">
+    <p><a href={safeSource(source.source_url)} target="_blank" rel="noopener noreferrer">Publisher source ↗</a></p>
+    <details className="technical-details"><summary>Technical details</summary>
+      <dl className="facts"><dt>Data download version</dt><dd>{source.version_id}</dd><dt>Original record identifier</dt><dd><code>{source.source_key}</code></dd><dt>Source row</dt><dd>{source.row_ordinal}</dd><dt>File fingerprint (SHA-256)</dt><dd><code>{source.asset_sha256}</code></dd></dl>
+    </details>
+  </div>
 }
 export function EvidenceCard({ row, showId = false }: { row: Evidence; showId?: boolean }) {
   const [source, setSource] = useState<Provenance | null>(null); const [error, setError] = useState(''); const [pending, setPending] = useState(false)

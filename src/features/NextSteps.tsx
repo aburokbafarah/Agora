@@ -1,5 +1,3 @@
-import { Link } from 'react-router-dom'
-
 import { topicLabels } from './labels'
 import type { Topic } from './labels'
 import { findLocalActions } from './localActions'
@@ -42,11 +40,6 @@ export function NextSteps({ topics, areas = [] }: { topics: string[]; areas?: st
         <p>{statewideResources[topic].description}</p>
         <a href={statewideResources[topic].href} referrerPolicy="no-referrer">{statewideResources[topic].label}</a>
       </article>)}
-      <article className="definition-panel">
-        <h3>Bring the evidence to a local discussion</h3>
-        <p>Open a published issue, check its source and share the estimate with its year and location. Add a comment if you have local context or a concrete proposal.</p>
-        <Link to="/issues">Explore public issues</Link>
-      </article>
     </div>
   </section>
 }

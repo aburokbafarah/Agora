@@ -10,10 +10,9 @@ export function indicatorLabel(i: { code: string; label: string }) {
 }
 export const unitLabel = (unit: string) => ({ USD_2024: 'USD · 2024', USD_per_month: 'USD/month', renter_occupied_housing_units: 'renter-occupied housing units' })[unit] ?? unit
 export function safeSource(url: string) { try { const u = new URL(url); return u.protocol === 'https:' || u.protocol === 'http:' ? u.href : undefined } catch { return undefined } }
+/** Readable name for any county/tract/state id, with or without the "geo:2020:county:" prefix. Never the raw code. */
 export function geographyLabel(geoid: string) {
-  if (geoid === '18141' || geoid === 'geo:2020:county:18141') return 'St. Joseph County · 18141 (pilot)'
-  if (/^18\d{9}$/.test(geoid)) { const tract = geoid.slice(-6); return `Census tract ${tract.slice(0, 4).replace(/^0+(?=\d)/, '')}.${tract.slice(4)} · ${geoid}` }
-  return geoid
+  return areaName(geoid.replace(/^geo:\d{4}:(?:tract|county|state):/, ''))
 }
 
 export function areaPickerLabel(geoid: string) {
@@ -25,7 +24,8 @@ export function areaPickerLabel(geoid: string) {
 export function areaName(geoid: string) {
   const county = indianaCounties[geoid.slice(0, 5)]
   if (/^\d{11}$/.test(geoid)) return `Census tract ${Number(geoid.slice(5, 9))}.${geoid.slice(9)}${county ? `, ${county}` : ''}`
-  return county ?? geoid
+  if (geoid === '18') return 'Indiana'
+  return county ?? 'this area'
 }
 
 export function focusAreaLabel(geoid: string) {

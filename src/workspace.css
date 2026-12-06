@@ -35,3 +35,15 @@
 .workspace .not-found-primary, .workspace .not-found-secondary { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 22px; border: 1px solid #1f2937; border-radius: 999px; font-weight: 700; text-decoration: none; }
 .workspace .not-found-primary { background: #1f2937; color: #fff; }
 .workspace .not-found-secondary { background: #fffdf9; color: #1f2937; }
+
+/* Issue page: source details folded away; comments heading row with a small Refresh link and a clear Join button. */
+.source-trace p { margin: 8px 0; }
+.technical-details { margin-top: 4px; font-size: .9rem; }
+.technical-details summary { color: #6f4215; cursor: pointer; font-weight: 650; }
+.comment-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; }
+.workspace .comment-refresh { min-height: 0; padding: 0; border: 0; background: none; color: #6f4215; font-weight: 600; }
+.workspace .comment-refresh:hover:not(:disabled) { background: none; }
+.workspace .comment-join { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 22px; border-radius: 999px; background: #1f2937; color: #fff; font-weight: 700; text-decoration: none; }
+.comment-signin p { margin: 0 0 10px; font-weight: 700; }
+.workspace .secondary-button { background: #fffdf9; color: #1f2937; }
+.workspace .secondary-button:hover:not(:disabled) { background: #f3eadc; }
