@@ -85,6 +85,22 @@ it('links logged-in visitors to their account instead', () => {
   expect(within(bar()).queryByRole('button', { name: 'Get started' })).toBeNull()
 })
 
+it('an "Explore data" icon sits next to For You, links to /explore and is marked active there', () => {
+  show('/explore')
+  const icons = [...bar().querySelectorAll('.nav-actions > a')].map(a => a.getAttribute('aria-label'))
+  expect(icons.slice(0, 3)).toEqual(['For you', 'Explore data', 'Issue search'])
+  const explore = within(bar()).getByRole('link', { name: 'Explore data' })
+  expect(explore).toHaveAttribute('href', '/explore')
+  expect(explore).toHaveAttribute('aria-current', 'page')
+  expect(explore).toHaveClass('nav-icon-button', 'is-active')
+  expect(within(bar()).getByRole('link', { name: 'For you' })).not.toHaveAttribute('aria-current')
+})
+
+it('"Explore data" is not marked active on other pages', () => {
+  show('/issues')
+  expect(within(bar()).getByRole('link', { name: 'Explore data' })).not.toHaveAttribute('aria-current')
+})
+
 it('search goes to the existing issues search', () => {
   show()
   expect(within(bar()).getByRole('link', { name: 'Issue search' })).toHaveAttribute('href', '/issues')
@@ -93,7 +109,7 @@ it('search goes to the existing issues search', () => {
 it('the menu holds every page link and the logged-out auth actions', async () => {
   const open = show()
   await userEvent.click(screen.getByRole('button', { name: 'Open navigation' }))
-  const paths = { Home: '/', 'Community issues': '/issues', 'Community facts': '/evidence', 'Development Plan': '/devplan' }
+  const paths = { Home: '/', 'Community issues': '/issues', 'Explore data': '/explore', 'Community facts': '/evidence', 'Development Plan': '/devplan' }
   for (const [name, href] of Object.entries(paths)) expect(screen.getByRole('link', { name })).toHaveAttribute('href', href)
   await userEvent.click(screen.getByRole('button', { name: 'Sign Up' }))
   expect(open).toHaveBeenCalledWith('signup')

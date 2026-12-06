@@ -6,6 +6,7 @@ import { Feedback, SourceTrace } from '../features/common'
 import { geographyLabel } from '../features/labels'
 import { Comments } from '../features/Comments'
 import { NextSteps } from '../features/NextSteps'
+import { exploreLink } from '../features/explore/questions'
 export default function IssueDetailPage() {
   const [params] = useSearchParams()
   const choices = new URLSearchParams()
@@ -23,8 +24,15 @@ export default function IssueDetailPage() {
   return <main className="workspace" id="main-content"><Link to="/issues">← Community issues</Link><Feedback error={current.error} loading={!data && !current.error} retry={() => setRetry(v => v + 1)} />
     {data && <><header className="page-heading"><p className="eyebrow">PUBLISHED · ADMINISTRATOR REVIEWED</p><h1>{data.title}</h1><p className="preserve-text">{data.description}</p></header><section className="definition-panel"><h2>Where this issue applies</h2><p>{data.categories.map(c => c.name).join(' · ') || 'No category available'}</p><p>Area covered: {data.scope.map(g => geographyLabel(g.geography_id.replace(/^geo:2020:(?:tract|county):/, ''))).join(', ') || 'No local reporting scope attached; do not infer scope from citations.'}</p></section>
       <section aria-labelledby="citations-title"><h2 id="citations-title">Facts behind this issue</h2>{data.citations.length === 0 && <p>No citations available.</p>}{data.citations.map(c => <article className="record-card" key={c.evidence_id}><p>{c.rationale}</p><SourceTrace source={c} /></article>)}{data.citations_next && <button type="button" disabled={morePending} onClick={() => void more()}>Load more citations</button>}</section>
-      <p><Link to={`/for-you?view=compare&issue=${encodeURIComponent(issueId)}&${choices}`}>Compare how this issue affects different areas</Link></p><NextSteps topics={data.categories.map(category => category.category_id)}
+      <p><Link to={`/for-you?view=compare&issue=${encodeURIComponent(issueId)}&${choices}`}>Compare how this issue affects different areas</Link></p>
+      <ExploreThisData topics={data.categories.map(c => c.category_id)} area={data.scope[0]?.geography_id.replace(/^geo:\d{4}:(?:tract|county):/, '')} /><NextSteps topics={data.categories.map(category => category.category_id)}
         areas={data.scope.map(scope => scope.geography_id.replace(/^geo:\d{4}:(?:tract|county):/, ''))} />
       <Comments issueId={issueId} /></>}
   </main>
+}
+
+/** Opens Ask the data with this issue's topic and area filled in (the question is not sent until asked). */
+function ExploreThisData({ topics, area }: { topics: string[]; area?: string }) {
+  const href = topics.map(topic => exploreLink(topic, area)).find(Boolean)
+  return href ? <p><Link to={href}>Explore this data →</Link></p> : null
 }

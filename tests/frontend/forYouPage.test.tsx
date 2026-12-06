@@ -89,6 +89,14 @@ it('merges the area summary into one card per topic, in priority order', async (
   expect(screen.queryByLabelText('Community measure')).toBeNull()
 })
 
+it('each area card links to Ask the data with its topic and the saved area', async () => {
+  renderPage()
+  await screen.findByText('12 in 100 adults')
+  const cards = [...document.querySelectorAll('.fy-topic-card')] as HTMLElement[]
+  expect(within(cards[0]).getByRole('link', { name: 'Explore this data →' })).toHaveAttribute('href', '/explore?topic=housing&area=18141')
+  expect(within(cards[1]).getByRole('link', { name: 'Explore this data →' })).toHaveAttribute('href', '/explore?topic=health&area=18141')
+})
+
 it('splits issues into "In your area" and "Related across Indiana", four at a time', async () => {
   renderPage()
   const section = (await screen.findByRole('heading', { name: 'Issues for you' })).closest('section') as HTMLElement
@@ -134,7 +142,7 @@ it('navbar: For You icon for everyone, initials avatar when signed in, and the a
   const first = navbar('/for-you')
   const bar = screen.getByRole('navigation', { name: 'Main navigation' })
   const actions = [...(bar.querySelector('.nav-actions') as HTMLElement).children].map(el => el.getAttribute('aria-label') ?? el.textContent)
-  expect(actions).toEqual(['For you', 'Issue search', 'My account', 'Open navigation'])
+  expect(actions).toEqual(['For you', 'Explore data', 'Issue search', 'My account', 'Open navigation'])
   expect(within(bar).getByRole('link', { name: 'For you' })).toHaveAttribute('aria-current', 'page')
   const avatar = within(bar).getByRole('link', { name: 'My account' })
   expect(avatar).toHaveAttribute('href', '/account'); expect(avatar).toHaveTextContent('FE'); expect(avatar).not.toHaveAttribute('aria-current')

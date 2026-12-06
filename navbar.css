@@ -357,6 +357,24 @@ button.get-started-label:hover {
     padding: 0 10px 0 14px;
   }
 
+  /* Five items (For you, Explore data, Search, Get started or profile, Menu) on narrow phones. */
+  .nav-actions {
+    gap: 6px;
+  }
+
+  .nav-icon-button,
+  .nav-avatar {
+    width: 36px;
+    height: 36px;
+    flex-basis: 36px;
+  }
+
+  .site-navbar .nav-cta {
+    height: 36px;
+    padding: 0 12px;
+    font-size: 13px;
+  }
+
   .get-started-bar {
     padding: 16px;
   }
@@ -372,5 +390,23 @@ button.get-started-label:hover {
 
   .get-started-choices button {
     flex: 1 1 100%;
+  }
+}
+
+/* Smallest phones (320px): a little tighter still, so all five items stay inside the bar. */
+@media (max-width: 359px) {
+  .nav-actions {
+    gap: 4px;
+  }
+
+  .nav-icon-button,
+  .nav-avatar {
+    width: 32px;
+    height: 32px;
+    flex-basis: 32px;
+  }
+
+  .site-navbar .nav-cta {
+    padding: 0 9px;
   }
 }

@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-05",
+  "timezone": "America/Indianapolis",
+  "scope": "Local uploaded snapshot; synthetic embedded SQL and HTTP tests only",
+  "snapshot_commit_from_zip": "caa10d229db7b8fc7f52cb38bcaa766aad84ac07",
+  "git_checkout": false,
+  "remote_head_verified": false,
+  "environment": {
+    "python": "3.12.16", "node": "24.22.3", "pglite": "0.3.14",
+    "fastapi": "0.141.1", "pydantic": "2.13.4", "httpx": "0.28.1", "psycopg": "3.3.6",
+    "production_pinned_dependency_matrix_verified": false,
+    "note": "Preinstalled FastAPI/Pydantic versions differ from repository pins. Test-only PGlite and psycopg were installed in isolated scratch directories. Requirements and lockfiles were not changed."
+  },
+  "analytics": {
+    "command": "AGORA_TEST_PGLITE_MODULE=<test-deps>/node_modules/@electric-sql/pglite/dist/index.js PYTHONPATH=<isolated-psycopg-deps>:. python3 -m unittest discover -s tests/analytics -v",
+    "tests": 48, "passed": 48, "failures": 0, "errors": 0, "skipped": 0, "exit_code": 0,
+    "elapsed_seconds_reported_by_unittest": 4.126,
+    "groups": {"interpretation": 10, "sql_and_statistical_engine": 27, "http_and_transaction_modes": 11},
+    "coverage": [
+      "Six documented examples and 33 unsupported/adversarial question cases",
+      "Actual six project parameterized SQL templates executed on synthetic public-contract tables",
+      "Known min=10, median=20, max=50, tied SQL percentile=40 and gap=0",
+      "Missing, suppressed, duplicate and non-finite exclusions; complete/partial population sums",
+      "Known Pearson r=1; missing pairs, constant measures and incompatible universes",
+      "101-pair correlation uses all pairs despite 100 display points, with full contributing evidence IDs",
+      "Single-period, overlapping-window, changed-unit and missing-point trend rejection; compatible synthetic windows",
+      "Read-only PostgreSQL transaction rejects DELETE with SQLSTATE 25006",
+      "HTTP validation, status semantics, no-store, date/decimal serialization and refusal before DB access",
+      "Real Database wrapper mode ordering and legacy defaults, tested with a stub connection"
+    ],
+    "warning": "Preinstalled Starlette TestClient emits an httpx deprecation warning; no pin was changed to hide it."
+  },
+  "existing_auth_regression": {
+    "command": "PYTHONPATH=<isolated-psycopg-deps>:. python3 -m unittest discover -s tests/backend -p test_auth.py -v",
+    "tests": 6, "passed": 6, "failures": 0, "errors": 0, "skipped": 0, "exit_code": 0,
+    "elapsed_seconds_reported_by_unittest": 0.032,
+    "scope": "Existing fixture-signed JWT/JWKS tests with mocked network; not live Supabase sign-in"
+  },
+  "review_history": [
+    "Initial parser/SQL run: 35/35 passed.",
+    "First HTTP expansion: 45/46 passed; one assertion incorrectly required numeric text '20.0' instead of equivalent '20'.",
+    "Made SQL median explicitly numeric for consistent decimal serialization; assertion now checks string type and numeric equality.",
+    "Added complete-sample/display-cap and bounded-cohort tests; 48/48 passed.",
+    "Moved peer gap/midrank into SQL; final rerun 48/48 passed in 4.126 seconds."
+  ],
+  "preservation": {
+    "migration_files_compared_with_uploaded_zip": 16, "migration_files_changed": 0,
+    "accepted_data_bundles_changed": false, "existing_recommendation_code_changed": false,
+    "frontend_changed": false, "remote_database_accessed": false, "deployed": false, "commit_or_push": false
+  },
+  "final_static_checks": {
+    "python_compileall_backend_and_analytics_tests_exit_code": 0,
+    "new_guide_and_analytics_handoff_links_broken": 0,
+    "test_methods_counted_from_source": 48,
+    "changed_text_credential_pattern_scan": "passed; potential values not printed",
+    "offline_guide": "refreshed from 19 Markdown pages",
+    "sharing_archives_or_exports_created": false
+  },
+  "not_verified": [
+    "Actual restricted psycopg TCP login/view-function grants and current Supabase data",
+    "Production query plans, timeouts, large-data performance and public rate limiting",
+    "Repository-pinned full dependencies, existing full backend SQL/CRUD harness and frontend/browser/build suites",
+    "UI integration, uploads/profiling/subquestions, team approval, deployment or course completion"
+  ]
+}

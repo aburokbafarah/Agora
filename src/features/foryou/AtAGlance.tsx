@@ -2,8 +2,10 @@ import DirectionsCarIcon from '@mui/icons-material/DirectionsCar'
 import FavoriteIcon from '@mui/icons-material/Favorite'
 import HomeIcon from '@mui/icons-material/Home'
 import { useEffect, useState, type CSSProperties } from 'react'
+import { Link } from 'react-router-dom'
 import { api, errorMessage } from '../../api/client'
 import type { CrashSummary } from '../../api/types'
+import { exploreLink } from '../explore/questions'
 import { safeSource } from '../labels'
 import { CommunityBenchmark } from '../ProfileInsights'
 import { topicChoice } from '../../components/topicChoices'
@@ -102,6 +104,7 @@ function TopicCard({ item, area, first }: { item: Insight; area: string; first: 
         {item.source_url && <p><a href={safeSource(item.source_url)}>View the source data</a></p>}
         <CommunityBenchmark value={value} median={median} topic={item.topic as 'housing' | 'health'} />
       </details>
+      {exploreLink(item.topic, area) && <Link className="fy-link fy-explore-link" to={exploreLink(item.topic, area) as string}>Explore this data →</Link>}
     </article>
   )
 }

@@ -3,7 +3,7 @@
 WITH observations AS MATERIALIZED (
  SELECT o.*,g.geo_type,g.definition_vintage
  FROM agora.api_observation o JOIN agora.api_geography g USING(geography_id)
- WHERE o.code=%s
+ WHERE o.code=%s /* optional_analytics_series */
 ), chosen AS (
  SELECT o.*,o.parent_geography_id AS parent FROM observations o
  WHERE o.geoid=%s
@@ -18,6 +18,7 @@ WITH observations AS MATERIALIZED (
  AND o.parent_geography_id IS NOT DISTINCT FROM a.parent
 ), usable AS (
  SELECT * FROM population WHERE quality_status='exact' AND value IS NOT NULL AND duplicates=1
+ /* optional_analytics_numeric_guard */
 ), stats AS (
  SELECT count(*) AS usable_records,count(*) FILTER(WHERE u.value<a.value) AS below,
  count(*) FILTER(WHERE u.value=a.value) AS tied,min(u.value) AS minimum,max(u.value) AS maximum,
