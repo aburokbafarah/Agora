@@ -28,21 +28,41 @@ export default function ExplorePage() {
   const [area, setArea] = useState<string | null>(initialArea && isTract(initialArea) ? initialArea : null)
   const [history, setHistory] = useState<Entry[]>([])
   const [currentId, setCurrentId] = useState<number | null>(null)
-  const [pending, setPending] = useState(false)
   const nextId = useRef(1)
+  // The query string this page last wrote; any other URL change came from outside.
+  const [ownSearch, setOwnSearch] = useState(() => params.toString())
   const controller = useRef<AbortController | null>(null)
   const input = useRef<HTMLTextAreaElement>(null)
   useEffect(() => () => controller.current?.abort(), [])
 
   const current = history.find(entry => entry.id === currentId) ?? null
+  // Loading = the question on screen has neither an answer nor an error yet.
+  const pending = !!current && !current.answer && !current.error
 
   // Question text and area live in the URL, replacing the entry so Back leaves the page in one click.
   const syncUrl = (question: string, nextArea: string | null) => {
     const next = new URLSearchParams()
     if (question) next.set('q', question)
     if (nextArea) next.set('area', nextArea)
+    setOwnSearch(next.toString())
     setParams(next, { replace: true })
   }
+
+  // A URL change the page didn't make (the navbar icon, a new "Explore this data" link) starts over from it.
+  const search = params.toString()
+  const [seenSearch, setSeenSearch] = useState(search)
+  if (search !== seenSearch) {
+    setSeenSearch(search)
+    if (search !== ownSearch) {
+      setOwnSearch(search)
+      const nextArea = areaParam && AREA.test(areaParam) ? areaParam : null
+      setDraft((params.get('q') ?? prefillQuestion(params.get('topic'), nextArea)).slice(0, MAX_QUESTION))
+      setArea(nextArea && isTract(nextArea) ? nextArea : null)
+      setCurrentId(null)
+    }
+  }
+  // Leaving the current question behind: stop its request (in an effect, not during render).
+  useEffect(() => { if (currentId === null) controller.current?.abort() }, [currentId])
 
   async function ask(question: string, askArea: string | null, reuseId?: number) {
     const text = question.trim()
@@ -50,7 +70,6 @@ export default function ExplorePage() {
     controller.current?.abort()
     const signal = (controller.current = new AbortController()).signal
     const id = reuseId ?? nextId.current++
-    setPending(true)
     setCurrentId(id)
     setHistory(old => [{ id, question: text, area: askArea }, ...old.filter(e => e.id !== id)].slice(0, HISTORY_SIZE))
     syncUrl(text, askArea)
@@ -64,9 +83,9 @@ export default function ExplorePage() {
       }
       if (!signal.aborted) setHistory(old => old.map(e => e.id === id ? { ...e, answer: { analysis, alternative }, error: undefined } : e))
     } catch (e) {
-      if (!signal.aborted) setHistory(old => old.map(entry => entry.id === id ? { ...entry, error: errorMessage(e) } : entry))
-    } finally {
-      if (!signal.aborted) setPending(false)
+      // A question abandoned mid-request (a newer question, or the page starting over) leaves the history.
+      if (signal.aborted) setHistory(old => old.filter(entry => entry.id !== id || entry.answer || entry.error))
+      else setHistory(old => old.map(entry => entry.id === id ? { ...entry, error: errorMessage(e) } : entry))
     }
   }
 
@@ -85,7 +104,7 @@ export default function ExplorePage() {
           <label htmlFor="ex-question" className="ex-sr-only">Your question</label>
           <textarea id="ex-question" ref={input} rows={2} maxLength={MAX_QUESTION} autoComplete="off" value={draft}
             placeholder="e.g. Which 5 Indiana counties have the highest uninsured rate?" onChange={e => setDraft(e.target.value)}
-            onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); void ask(draft, area) } }} />
+            onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); void ask(draft, area) } }} />
           <button type="submit" className="ex-submit" disabled={pending || !draft.trim()}>{pending ? 'Asking…' : 'Ask'}</button>
         </form>
         {area && (
@@ -105,7 +124,7 @@ export default function ExplorePage() {
           {current?.error && (
             <div className="ex-error" role="alert">
               <p>{current.error}</p>
-              <button type="button" className="ex-button-secondary" onClick={() => void ask(current.question, current.area, current.id)}>Retry</button>
+              <button type="button" className="ex-button-secondary" disabled={pending} onClick={() => void ask(current.question, current.area, current.id)}>Retry</button>
             </div>
           )}
           {current?.answer && <AnswerView answer={current.answer} onPick={pickExample} />}
@@ -139,12 +158,17 @@ function ExampleChips({ onPick, label }: { onPick: (question: string) => void; l
 function AnswerView({ answer, onPick }: { answer: Answer; onPick: (question: string) => void }) {
   const { analysis, alternative } = answer
   if (isTrendUnavailable(analysis)) {
+    // Only promise a comparison when one is shown, and name what it compares across.
+    const shown = alternative?.status === 'ok' ? alternative : null
+    const across = shown?.plan.geography === 'tract' ? 'tracts' : 'counties'
     return <>
-      <div className="ex-card ex-info" role="status">
+      <div className="ex-card ex-info">
         <InfoOutlinedIcon aria-hidden="true" />
-        <p>Trends need data from more than one year. Agora currently has 2023 data, so here&apos;s how this compares across counties instead.</p>
+        <p>{shown
+          ? <>Trends need data from more than one year. Agora currently has 2023 data, so here&apos;s how this compares across {across} instead.</>
+          : <>Trends need data from more than one year. Agora currently has 2023 data, so a trend can&apos;t be shown yet.</>}</p>
       </div>
-      {alternative?.status === 'ok' && <ResultCard analysis={alternative} title="How this compares" />}
+      {shown && <ResultCard analysis={shown} title="How this compares" />}
     </>
   }
   if (analysis.status === 'needs_clarification') {
@@ -157,11 +181,11 @@ function AnswerView({ answer, onPick }: { answer: Answer; onPick: (question: str
     )
   }
   if (analysis.status === 'unavailable') {
-    return <div className="ex-card ex-info" role="status"><InfoOutlinedIcon aria-hidden="true" /><p>{analysis.message}</p></div>
+    return <div className="ex-card ex-info"><InfoOutlinedIcon aria-hidden="true" /><p>{analysis.message}</p></div>
   }
   return <ResultCard analysis={analysis} />
 }
 
 const AnswerSkeleton = () => (
-  <div className="ex-card ex-skeleton" aria-label="Loading the answer"><span /><span /><span /><span /></div>
+  <div className="ex-card ex-skeleton" role="status" aria-label="Loading the answer"><span /><span /><span /><span /></div>
 )

@@ -180,3 +180,47 @@ it('builds links, prefills, trend fallbacks and strength words', () => {
   expect(strengthWords(-0.45)).toEqual({ strength: 'moderate', direction: 'negative' })
   expect(strengthWords(0.8).strength).toBe('strong')
 })
+
+it('the trend card only promises a comparison it shows, and says tracts for tracts', async () => {
+  answers = question => /trend/i.test(question) ? clarification('cdc_trend_not_supported') : clarification('unknown_measure')
+  const { unmount } = renderAt()
+  await ask('Show the trend in housing insecurity in St. Joseph County')
+  expect(await screen.findByText("Trends need data from more than one year. Agora currently has 2023 data, so a trend can't be shown yet.")).toBeInTheDocument()
+  expect(screen.queryByRole('heading', { name: 'How this compares' })).toBeNull()
+  unmount()
+
+  answers = question => /trend/i.test(question) ? A.unavailable : { ...A.comparison, plan: { ...A.comparison.plan, geography: 'tract' } }
+  renderAt()
+  await ask('Show the trend in median income in tract 18001000100')
+  expect(await screen.findByText(/so here's how this compares across tracts instead\./)).toBeInTheDocument()
+})
+
+it('Retry is disabled while an answer is loading', async () => {
+  let fail = true
+  let release: () => void = () => {}
+  vi.mocked(api.request).mockImplementation(async () => {
+    if (fail) throw new ApiError(503, 'service_unavailable', true)
+    await new Promise<void>(resolve => { release = resolve })
+    return A.ranking
+  })
+  renderAt()
+  await ask('Which 5 Indiana counties have the highest uninsured rate?')
+  const retry = within(await screen.findByRole('alert')).getByRole('button', { name: 'Retry' })
+  fail = false
+  await userEvent.click(retry)
+  expect(screen.getByRole('status', { name: 'Loading the answer' })).toBeInTheDocument()
+  expect(screen.getByRole('button', { name: 'Asking…' })).toBeDisabled()
+  release()
+  expect(await screen.findByText(/with the highest/)).toBeInTheDocument()
+})
+
+it('opening /explore again from the navbar starts over instead of keeping the old answer', async () => {
+  window.history.replaceState(null, '', '/explore')
+  render(<BrowserRouter><Routes><Route path="/explore" element={<><a href="/explore" onClick={e => { e.preventDefault(); window.history.pushState(null, '', '/explore'); window.dispatchEvent(new PopStateEvent('popstate')) }}>Explore data</a><ExplorePage /></>} /></Routes></BrowserRouter>)
+  await ask('Which 5 Indiana counties have the highest uninsured rate?')
+  await screen.findByText(/with the highest/)
+  await userEvent.click(screen.getByRole('link', { name: 'Explore data' }))
+  await waitFor(() => expect(screen.queryByText(/with the highest/)).toBeNull())
+  expect(box()).toHaveValue('')
+  expect(screen.getByText(/Pick an example above/)).toBeInTheDocument()
+})
