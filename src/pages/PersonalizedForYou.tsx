@@ -1,3 +1,4 @@
+import { useDocumentTitle } from '../hooks/useDocumentTitle'
 import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { api, ApiError, errorMessage } from '../api/client'
@@ -12,6 +13,7 @@ import ForYou from './ForYou'
 import './forYou.css'
 
 export default function PersonalizedForYou({ onOpenAuth }: { onOpenAuth?: (mode: 'login' | 'signup') => void }) {
+  useDocumentTitle('For you')
   const auth = useAuth()
   const [params] = useSearchParams()
   const preview = ['explore', 'area', 'topic'].some(name => params.has(name))

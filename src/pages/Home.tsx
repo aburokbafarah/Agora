@@ -1,3 +1,4 @@
+import { useDocumentTitle } from '../hooks/useDocumentTitle'
 import { useEffect, useRef, useState } from 'react'
 import { useAuth } from '../auth/AuthContext'
 import { BackgroundVideo } from '../components/BackgroundVideo'
@@ -11,6 +12,7 @@ import { LatestIssues } from '../features/LatestIssues'
 import { FindCommunity } from '../features/map/FindCommunity'
 
 export default function Home({ onOpenAuth }: { onOpenAuth: (mode: 'login' | 'signup') => void }) {
+  useDocumentTitle(null)
   const signedIn = !!useAuth().session
   const closeButton = useRef<HTMLButtonElement>(null)
   const [aboutOpen, setAboutOpen] = useState(false)

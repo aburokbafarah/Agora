@@ -1,3 +1,4 @@
+import { useDocumentTitle } from '../hooks/useDocumentTitle'
 import { useEffect, useRef, useState } from 'react'
 import { api, ApiError, errorMessage } from '../api/client'
 import { useAuth } from '../auth/AuthContext'
@@ -6,6 +7,7 @@ import { MyAgora } from '../features/account/MyAgora'
 import { Feedback } from '../features/common'
 import './account.css'
 export default function AccountPage() {
+  useDocumentTitle('My Agora')
   const auth = useAuth()
   // Signed in with a profile, the page is the My Agora dashboard (its header holds the page's h1).
   const dashboard = !!(auth.session && auth.profile)

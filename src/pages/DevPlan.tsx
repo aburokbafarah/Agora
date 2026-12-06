@@ -1,4 +1,6 @@
+import { useDocumentTitle } from '../hooks/useDocumentTitle'
 export default function DevPlan() {
+  useDocumentTitle('Development plan')
   return (
     <main className="development-plan">
       <div className="plan-container">

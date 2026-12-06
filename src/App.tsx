@@ -16,6 +16,7 @@ import './workspace.css'
 import PersonalizedForYou from './pages/PersonalizedForYou'
 import ConversationPage from './pages/Conversation'
 import ExplorePage from './pages/Explore'
+import NotFoundPage from './pages/NotFound'
 
 function App() {
   const requestedMode = new URLSearchParams(window.location.search).get('auth')
@@ -48,6 +49,7 @@ function App() {
           <Route path="/auth/callback" element={<AccountPage />} />
           <Route path="/devplan" element={<DevPlan />} />
           <Route path="/devplan.html" element={<Navigate to="/devplan" replace />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
         <LoginSignupDrawer
           open={drawerOpen}

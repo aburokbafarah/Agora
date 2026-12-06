@@ -1,3 +1,4 @@
+import { useDocumentTitle } from '../hooks/useDocumentTitle'
 import { useEffect, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import type { IssueDetail as IssueData } from '../api/types'
@@ -20,6 +21,7 @@ export default function IssueDetailPage() {
     return () => c.abort()
   }, [issueId, retry])
   const current = record.id === issueId ? record : { id: issueId }; const data = current.data
+  useDocumentTitle(data?.title ?? 'Issue')
   const more = async () => { if (!data?.citations_next || morePending) return; setMorePending(true); try { const page = await api.citations(issueId, data.citations_next); setRecord(old => old.id === issueId && old.data ? { ...old, data: { ...old.data, citations: [...old.data.citations, ...page.items], citations_next: page.next } } : old) } catch (e) { setRecord(old => ({ ...old, error: errorMessage(e) })) } finally { setMorePending(false) } }
   return <main className="workspace" id="main-content"><Link to="/issues">← Community issues</Link><Feedback error={current.error} loading={!data && !current.error} retry={() => setRetry(v => v + 1)} />
     {data && <><header className="page-heading"><p className="eyebrow">PUBLISHED · ADMINISTRATOR REVIEWED</p><h1>{data.title}</h1><p className="preserve-text">{data.description}</p></header><section className="definition-panel"><h2>Where this issue applies</h2><p>{data.categories.map(c => c.name).join(' · ') || 'No category available'}</p><p>Area covered: {data.scope.map(g => geographyLabel(g.geography_id.replace(/^geo:2020:(?:tract|county):/, ''))).join(', ') || 'No local reporting scope attached; do not infer scope from citations.'}</p></section>

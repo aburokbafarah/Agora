@@ -1,3 +1,4 @@
+import { useDocumentTitle } from '../hooks/useDocumentTitle'
 import { useCallback, useEffect, useState } from 'react'
 import { api, errorMessage } from '../api/client'
 import type { Geography, Indicator } from '../api/types'
@@ -7,6 +8,7 @@ import { useAuth } from '../auth/AuthContext'
 import { EvidenceCard, Feedback } from '../features/common'
 import { geographyLabel, indicatorLabel, safeSource } from '../features/labels'
 export default function EvidencePage() {
+  useDocumentTitle('Community facts')
   const admin = useAuth().profile?.is_admin === true
   const [indicators, setIndicators] = useState<Indicator[]>([]); const [counties, setCounties] = useState<Geography[]>([])
   const [indicator, setIndicator] = useState('HOUSINSECU'); const [county, setCounty] = useState('18141'); const [tract, setTract] = useState('')

@@ -26,3 +26,12 @@
 .insight-card summary { min-height: 44px; padding: 10px 0; line-height: 1.4; font-weight: 650; cursor: pointer; }
 .insight-card input[type="number"] { max-width: 12rem; }
 .insight-card :is(a, summary, input):focus-visible { outline: 3px solid #28675a; outline-offset: 3px; }
+
+/* Page not found */
+.not-found-page { max-width: 720px; }
+.not-found-page h1 { margin: 24px 0 12px; font-size: clamp(2.2rem, 5vw, 3.2rem); letter-spacing: -0.04em; }
+.not-found-page p { color: #514c44; font-size: 1.1rem; line-height: 1.6; }
+.not-found-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.workspace .not-found-primary, .workspace .not-found-secondary { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 22px; border: 1px solid #1f2937; border-radius: 999px; font-weight: 700; text-decoration: none; }
+.workspace .not-found-primary { background: #1f2937; color: #fff; }
+.workspace .not-found-secondary { background: #fffdf9; color: #1f2937; }

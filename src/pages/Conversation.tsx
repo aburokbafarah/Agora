@@ -1,3 +1,4 @@
+import { useDocumentTitle } from '../hooks/useDocumentTitle'
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { api, ApiError, errorMessage } from '../api/client'
@@ -21,6 +22,7 @@ type OpenAuth = (mode: 'login' | 'signup') => void
 
 /** /conversation?area=<county or tract>. Without ?area= it uses the saved area, otherwise asks for one. */
 export default function ConversationPage({ onOpenAuth }: { onOpenAuth: OpenAuth }) {
+  useDocumentTitle('Conversation')
   const auth = useAuth()
   const [params, setParams] = useSearchParams()
   const requested = params.get('area') ?? ''
