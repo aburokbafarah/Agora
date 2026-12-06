@@ -47,3 +47,10 @@
 .comment-signin p { margin: 0 0 10px; font-weight: 700; }
 .workspace .secondary-button { background: #fffdf9; color: #1f2937; }
 .workspace .secondary-button:hover:not(:disabled) { background: #f3eadc; }
+
+/* Feature-page heading in the hand-lettered style (as Issues, Explore and the map). */
+.workspace .script-page-title { color: var(--heading-script); font-family: 'Caveat Brush', cursive; font-weight: 400; letter-spacing: 0; line-height: 1; transform: rotate(-2deg); transform-origin: left top; font-size: clamp(2.6rem, 7vw, 4rem); }
+.workspace .evidence-source-link { min-height: 0; margin-top: 8px; padding: 0; border: 0; background: none; color: #6f4215; font-weight: 650; }
+.workspace .evidence-source-link:hover:not(:disabled) { background: none; }
+.notice p { margin: 0 0 6px; }
+.notice p:last-child { margin-bottom: 0; }

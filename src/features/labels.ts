@@ -50,3 +50,9 @@ export const topicLabels = {
 }
 
 export type Topic = keyof typeof topicLabels
+
+/** A reference period as years: "2023", or "2020–2024" for multi-year windows. Never ISO dates. */
+export function periodLabel(start: string, end: string) {
+  const from = start.slice(0, 4), to = end.slice(0, 4)
+  return from === to ? to : `${from}–${to}`
+}
