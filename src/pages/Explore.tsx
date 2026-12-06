@@ -1,7 +1,7 @@
 import CloseIcon from '@mui/icons-material/Close'
 import HistoryIcon from '@mui/icons-material/History'
 import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { analyticsClient, type Analysis } from '../api/analytics'
 import { api, errorMessage } from '../api/client'
@@ -33,6 +33,13 @@ export default function ExplorePage() {
   const [ownSearch, setOwnSearch] = useState(() => params.toString())
   const controller = useRef<AbortController | null>(null)
   const input = useRef<HTMLTextAreaElement>(null)
+  // The question box grows with its text (up to the CSS max-height), so long questions are never cut off.
+  useLayoutEffect(() => {
+    const box = input.current
+    if (!box) return
+    box.style.height = 'auto'
+    if (box.scrollHeight) box.style.height = `${box.scrollHeight + 2}px`
+  }, [draft])
   useEffect(() => () => controller.current?.abort(), [])
 
   const current = history.find(entry => entry.id === currentId) ?? null
