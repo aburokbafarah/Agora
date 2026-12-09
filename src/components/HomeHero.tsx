@@ -7,6 +7,10 @@ import { scrollToMap } from '../features/home/scrollToMap'
 
 const POSTER = '/videos/hero-poster.jpg'
 const VIDEO = '/videos/hero-background.mp4'
+// A smaller encode for screens under 768px. Set to '/videos/hero-background-mobile.mp4' once that file
+// exists in public/videos (it doesn't yet, so phones get the full video, loaded lazily via preload="metadata").
+const MOBILE_VIDEO: string | null = null
+const heroVideo = () => MOBILE_VIDEO && window.matchMedia?.('(max-width: 767px)').matches ? MOBILE_VIDEO : VIDEO
 function subscribeToScroll(onChange: () => void) {
   window.addEventListener('scroll', onChange, { passive: true })
   window.addEventListener('resize', onChange)
@@ -35,7 +39,7 @@ export default function HomeHero() {
     <section className="home-hero scene-pinned" id="home" aria-labelledby="home-hero-title">
       {reducedMotion
         ? <img className="home-hero-media" src={POSTER} alt="" />
-        : <video ref={video} className="home-hero-media" autoPlay muted loop playsInline preload="auto" poster={POSTER} aria-hidden="true" onCanPlay={event => setPaused(event.currentTarget.paused)} onPlay={() => setPaused(false)} onPause={() => setPaused(true)}><source src={VIDEO} type="video/mp4" /></video>}
+        : <video ref={video} className="home-hero-media" autoPlay muted loop playsInline preload="metadata" poster={POSTER} aria-hidden="true" onCanPlay={event => setPaused(event.currentTarget.paused)} onPlay={() => setPaused(false)} onPause={() => setPaused(true)}><source src={heroVideo()} type="video/mp4" /></video>}
       <div className="home-hero-tint" aria-hidden="true" />
       <div className="home-hero-overlay" aria-hidden="true" />
       <div className="home-hero-content">

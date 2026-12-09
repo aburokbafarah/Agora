@@ -56,3 +56,9 @@
 .notice p:last-child { margin-bottom: 0; }
 
 .admin-label { margin: 0 0 8px; color: #59513f; font-size: .9rem; font-weight: 700; }
+
+/* Placeholder while a lazily loaded page arrives. */
+.page-skeleton { display: grid; gap: 14px; }
+.page-skeleton span { height: 18px; border-radius: 9px; background: #ece5d9; }
+.page-skeleton span:first-child { height: 44px; width: 50%; }
+.page-skeleton span:nth-child(2) { width: 80%; }

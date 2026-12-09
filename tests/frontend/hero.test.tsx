@@ -34,7 +34,7 @@ it('loops a muted, control-free video with its poster', () => {
   const video = container.querySelector('video') as HTMLVideoElement
   expect(video.muted).toBe(true); expect(video.autoplay).toBe(true); expect(video).toHaveAttribute('loop'); expect(video).toHaveAttribute('playsinline')
   expect(video).not.toHaveAttribute('controls')
-  expect(video).toHaveAttribute('preload', 'auto')
+  expect(video).toHaveAttribute('preload', 'metadata')
   expect(video).toHaveAttribute('poster', '/videos/hero-poster.jpg')
   expect(video.querySelector('source')).toHaveAttribute('src', '/videos/hero-background.mp4')
   expect(container.innerHTML).not.toContain('/videos/hero.mp4')
