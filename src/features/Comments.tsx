@@ -7,12 +7,13 @@ import { Feedback } from './common'
 import { Link } from 'react-router-dom'
 import { publishedDate } from './issues/format'
 
-type CommentProps = { issueId: string; onOpenAuth?: (mode: 'login' | 'signup') => void }
+// onChanged: called after this person posts, edits or deletes a comment (the page refreshes its count).
+type CommentProps = { issueId: string; onOpenAuth?: (mode: 'login' | 'signup') => void; onChanged?: () => void }
 export function Comments(props: CommentProps) {
   const auth = useAuth()
   return <CommentThread key={`${props.issueId}:${auth.identity}`} {...props} />
 }
-function CommentThread({ issueId, onOpenAuth }: CommentProps) {
+function CommentThread({ issueId, onOpenAuth, onChanged }: CommentProps) {
   const auth = useAuth(); const token = auth.session?.access_token; const writable = !!token && auth.profileStatus === 'ready'
   const load = useCallback((after: string, signal: AbortSignal) => api.comments(issueId, after, { token: writable ? token : null, signal }), [issueId, writable, token])
   const rows = usePaged(`${issueId}:${auth.identity}:${writable ? token : 'public'}`, load)
@@ -26,7 +27,7 @@ function CommentThread({ issueId, onOpenAuth }: CommentProps) {
     if (!attempt.current || attempt.current.body !== body) attempt.current = { body, key: crypto.randomUUID() }
     try {
       await api.createComment(issueId, attempt.current.body, attempt.current.key, { token, signal: controller.current.signal })
-      if (mounted.current) { setBody(''); attempt.current = null; setUncertain(false); setSuccess('Comment posted.'); rows.retry() }
+      if (mounted.current) { setBody(''); attempt.current = null; setUncertain(false); setSuccess('Comment posted.'); rows.retry(); onChanged?.() }
     } catch (e) {
       if (mounted.current) {
         setError(errorMessage(e)); setUncertain(e instanceof ApiError && (e.status === 0 || e.status >= 500))
@@ -42,7 +43,7 @@ function CommentThread({ issueId, onOpenAuth }: CommentProps) {
     {writable && <form className="comment-form" onSubmit={e => { e.preventDefault(); void create() }}><label>Your comment<textarea value={body} maxLength={2000} rows={4} required disabled={pending || uncertain} onChange={e => { setBody(e.target.value); setError('') }} aria-describedby="comment-help" /></label><p id="comment-help" className="fine-print">Up to 2,000 characters. Do not post private contact information.</p><button type="submit" disabled={pending || !body.trim()}>{pending ? 'Posting…' : uncertain ? 'Retry same submission' : 'Post comment'}</button>{uncertain && <p className="notice">The result is unknown. Your text and submission key are retained; retry this same comment before starting another.</p>}</form>}
     <Feedback error={error} /><p role="status">{success}</p><Feedback error={rows.error} loading={rows.loading} retry={rows.retry} />
     {!rows.loading && !rows.error && rows.items.length === 0 && <p className="empty-state">No comments yet. Be the first to share what you&apos;ve seen.</p>}
-    {rows.items.map(row => <CommentItem key={`${row.comment_id}:${row.revision}`} row={row} token={writable ? token : undefined} onChange={rows.retry} onExpire={auth.expire} savedDraft={drafts[row.comment_id]} onDraft={value => setDrafts(old => { const next = { ...old }; if (value === undefined) delete next[row.comment_id]; else next[row.comment_id] = value; return next })} />)}
+    {rows.items.map(row => <CommentItem key={`${row.comment_id}:${row.revision}`} row={row} token={writable ? token : undefined} onChange={() => { rows.retry(); onChanged?.() }} onExpire={auth.expire} savedDraft={drafts[row.comment_id]} onDraft={value => setDrafts(old => { const next = { ...old }; if (value === undefined) delete next[row.comment_id]; else next[row.comment_id] = value; return next })} />)}
     {rows.next && <button type="button" disabled={rows.loading} onClick={rows.more}>Load more comments</button>}
   </section>
 }

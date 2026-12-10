@@ -128,3 +128,17 @@ it('shows a page-shaped skeleton while loading, and "Load more facts" for more c
   expect(await screen.findByRole('button', { name: 'Load more facts' })).toBeInTheDocument()
   expect(screen.getByRole('list', { name: 'About this issue' })).toHaveTextContent('1+ sources')
 })
+
+it('uses the first county in the scope for links, even when the state is listed first', async () => {
+  vi.mocked(api.issue).mockResolvedValue({ ...issueFixture, categories: [{ category_id: 'housing', name: 'Housing' }], scope: [{ geography_id: 'geo:2020:state:18' }, { geography_id: 'geo:2020:county:18097' }] } as IssueDetail)
+  renderPage()
+  const panel = await screen.findByRole('complementary', { name: 'Take part' })
+  expect(within(panel).getByRole('link', { name: 'More housing issues in Marion County →' })).toHaveAttribute('href', '/issues?area=18097&topic=housing')
+})
+
+it('a failed load (not a 404) has a heading and Try again', async () => {
+  vi.mocked(api.issue).mockRejectedValueOnce(new ApiError(503, 'unavailable', true))
+  renderPage()
+  expect(await screen.findByRole('heading', { level: 1, name: "We couldn't load this issue" })).toBeInTheDocument()
+  expect(screen.getByRole('button', { name: 'Try again' })).toBeInTheDocument()
+})
