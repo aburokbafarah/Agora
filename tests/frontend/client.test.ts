@@ -3,14 +3,14 @@ import { ApiClient, ApiError } from '../../src/api/client'
 import { evidence } from './fixtures'
 const client = () => new ApiClient('/api/v1', 'http://localhost:5173')
 describe('Typed API contract', () => {
-  it('reads up to 100 evidence rows when asked and counts issues in a category across pages', async () => {
+  it('reads up to 100 evidence rows when asked and filters issues by category', async () => {
     const page = (n: number, next: string | null) => new Response(JSON.stringify({ items: Array.from({ length: n }, (_, i) => ({ issue_id: `i${i}` })), next }))
-    const fetcher = vi.fn().mockResolvedValueOnce(new Response(JSON.stringify({ items: [evidence()], next: null }))).mockResolvedValueOnce(page(100, 'i99')).mockResolvedValueOnce(page(3, null))
+    const fetcher = vi.fn().mockResolvedValueOnce(new Response(JSON.stringify({ items: [evidence()], next: null }))).mockResolvedValueOnce(page(3, null))
     vi.stubGlobal('fetch', fetcher)
     await client().evidence('18141', 'ACCESS2', '', undefined, 100)
     expect(String(fetcher.mock.calls[0][0])).toContain('limit=100')
-    expect(await client().issueCount('road_safety')).toBe(103)
-    expect(String(fetcher.mock.calls[1][0])).toContain('category=road_safety'); expect(String(fetcher.mock.calls[2][0])).toContain('after=i99')
+    expect((await client().issues('', '', undefined, 'road_safety')).items).toHaveLength(3)
+    expect(String(fetcher.mock.calls[1][0])).toContain('category=road_safety')
   })
   it('preserves decimal strings, nulls and structured cursor parameters', async () => {
     const fetcher = vi.fn().mockResolvedValue(new Response(JSON.stringify({ items: [evidence(), { ...evidence('missing'), value: null }], next: 'a:b' })))

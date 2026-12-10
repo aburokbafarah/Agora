@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { topicChoice } from '../../components/topicChoices'
 import { findLocalActions } from '../localActions'
-import { statewideResources } from '../NextSteps'
+import { statewideResources } from '../statewideResources'
 
 const checked = (date: string) => new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(date))
 

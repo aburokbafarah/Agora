@@ -6,6 +6,7 @@
 
 .ex-header {
   margin-bottom: 24px;
+  text-align: center;
 }
 
 .ex-script {
@@ -19,12 +20,12 @@
   letter-spacing: 0;
   line-height: 1;
   transform: rotate(-2deg);
-  transform-origin: left top;
+  transform-origin: center top;
 }
 
 .ex-intro {
   max-width: 640px;
-  margin: 14px 0 0;
+  margin: 14px auto 0;
   color: #514c44;
   font-size: 1.1rem;
   line-height: 1.5;
@@ -279,6 +280,11 @@
 
 .ex-axis-label {
   fill: #514c44;
+  font-size: 13px;
+}
+
+.ex-tick {
+  fill: #6b6358;
   font-size: 11px;
 }
 

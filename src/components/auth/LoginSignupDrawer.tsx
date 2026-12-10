@@ -1,6 +1,6 @@
 import CloseIcon from '@mui/icons-material/Close'
 import { Alert, Box, Button, Drawer, IconButton, Stack, TextField, Typography } from '@mui/material'
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import { useAuth } from '../../auth/AuthContext'
 import { authRedirect, supabase } from '../../auth/provider'
 import { Link } from 'react-router-dom'
@@ -11,9 +11,15 @@ export default function LoginSignupDrawer({ open, onClose, initialMode = 'login'
   const [email, setEmail] = useState(''); const [password, setPassword] = useState(''); const [confirm, setConfirm] = useState('')
   const [error, setError] = useState(''); const [notice, setNotice] = useState(''); const [pending, setPending] = useState(false); const busy = useRef(false)
   const [lastOpen, setLastOpen] = useState(false)
-  useEffect(() => { setEmail(''); setPassword(''); setConfirm(''); setError(''); setNotice('') }, [auth.identity])
-  useEffect(() => { if (!open) { setPassword(''); setConfirm(''); setError(''); setNotice('') } }, [open])
-  if (lastOpen !== open) { setLastOpen(open); if (open) setMode(initialMode) }
+  // Reset during render (React's pattern for state that follows props): a new session clears the form,
+  // and closing the drawer clears the secrets and messages.
+  const [lastIdentity, setLastIdentity] = useState(auth.identity)
+  if (lastIdentity !== auth.identity) { setLastIdentity(auth.identity); setEmail(''); setPassword(''); setConfirm(''); setError(''); setNotice('') }
+  if (lastOpen !== open) {
+    setLastOpen(open)
+    if (open) setMode(initialMode)
+    else { setPassword(''); setConfirm(''); setError(''); setNotice('') }
+  }
   const submit = async () => {
     if (!supabase || busy.current || !auth.available) return
     if (mode === 'signup' && password !== confirm) { setError('Passwords do not match.'); return }

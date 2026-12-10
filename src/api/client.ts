@@ -68,16 +68,6 @@ export class ApiClient {
   provenance(id: string, signal?: AbortSignal) { return this.request<Provenance>(`/evidence/${encodeURIComponent(id)}/provenance`, { signal }) }
   // category narrows to one topic (the issue's category id); the backend combines it with q.
   issues(q: string, after: string, signal?: AbortSignal, category?: string) { return this.list<Issue>('/issues', category ? { q, after, limit: 20, category } : { q, after, limit: 20 }, { signal }) }
-  // Number of published issues tagged with a category, read page by page (100 per page).
-  async issueCount(category: string, signal?: AbortSignal) {
-    let count = 0; let after = ''
-    for (;;) {
-      const page = await this.list<Issue>('/issues', { category, after, limit: 100 }, { signal })
-      count += page.items.length
-      if (!page.next) return count
-      after = page.next
-    }
-  }
   issue(id: string, signal?: AbortSignal) { return this.request<IssueDetail>(`/issues/${encodeURIComponent(id)}`, { signal }) }
   citations(id: string, after: string, signal?: AbortSignal) { return this.list<Citation>(`/issues/${encodeURIComponent(id)}/citations`, { after, limit: 100 }, { signal }) }
   comments(id: string, after: string, access: Access) { return this.list<Comment>(`/issues/${encodeURIComponent(id)}/comments`, { after, limit: 20 }, access) }

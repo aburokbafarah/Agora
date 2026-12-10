@@ -8,7 +8,7 @@ export function Feedback({ error, loading, retry }: { error?: string; loading?: 
   return <>{loading && <p role="status">Loading…</p>}{error && <div role="alert" className="feedback error">{error} {retry && <button type="button" onClick={retry}>Try again</button>}</div>}</>
 }
 /** The value in the site-wide format ("12.3%", "$1,268/month"); censored values keep their threshold. */
-export function factValue(row: Evidence) {
+function factValue(row: Evidence) {
   const show = (value: string | null) => value === null ? 'Unknown threshold' : formatMeasure(value, row.unit)
   if (row.quality_status === 'top_coded') return `${show(row.censor_threshold)}+ (top-coded)`
   if (row.quality_status === 'bottom_coded') return `≤ ${show(row.censor_threshold)} (bottom-coded)`

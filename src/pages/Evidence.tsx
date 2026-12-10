@@ -15,7 +15,7 @@ export default function EvidencePage() {
   const [indicator, setIndicator] = useState('HOUSINSECU'); const [county, setCounty] = useState('18141'); const [tract, setTract] = useState('')
   const [error, setError] = useState(''); const [attempt, setAttempt] = useState(0)
   useEffect(() => {
-    const c = new AbortController(); setError('')
+    const c = new AbortController()
     void Promise.all([api.indicators(c.signal), api.geographies({ kind: 'county', limit: 100 }, c.signal)]).then(([i, g]) => { if (!c.signal.aborted) { setIndicators(i.items); setCounties(g.items) } }).catch(e => { if (!c.signal.aborted) setError(errorMessage(e)) })
     return () => c.abort()
   }, [attempt])
@@ -32,7 +32,7 @@ export default function EvidencePage() {
       <label>Choose a smaller area (optional)<select value={tract} onChange={e => setTract(e.target.value)}><option value="">Show all small areas in this county</option>{tracts.items.map(g => <option key={g.geography_id} value={g.geoid}>{geographyLabel(g.geoid)}</option>)}</select></label></div>
       {selected && <p className="selected-indicator" aria-live="polite"><strong>You are exploring:</strong> {indicatorLabel(selected)}</p>}
       {tracts.next && <button type="button" disabled={tracts.loading} onClick={tracts.more}>Show more small areas</button>}
-      <Feedback error={error || tracts.error} retry={() => { setAttempt(v => v + 1); tracts.retry() }} />
+      <Feedback error={error || tracts.error} retry={() => { setError(''); setAttempt(v => v + 1); tracts.retry() }} />
       <div className="notice"><p>Each result describes one small census area (a census tract), not the whole county. Do not add or average these estimates to make a county figure.</p><p>Each number is the published estimate with its range of uncertainty (margin of error or confidence interval); the range is not a count of people.</p></div>
     </section>
     {selected && <section className="definition-panel" aria-label="Indicator definition"><h2>{indicatorLabel(selected)}</h2><p>{selected.definition}</p><p className="fine-print">Publisher label: {selected.label}</p><p><strong>Who or what is counted:</strong> {selected.universe}</p><p><strong>Time covered by the question:</strong> {selected.case_definition_period}</p><p><strong>What to keep in mind:</strong> {selected.interpretation_limit}</p><a href={safeSource(selected.definition_url)} target="_blank" rel="noopener noreferrer">Read the source definition ↗</a></section>}

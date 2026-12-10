@@ -30,7 +30,6 @@ beforeEach(() => {
   ranking = { items: [{ ...ISSUES.distress.issue, score: 9 }, { ...ISSUES.rent.issue, score: 3 }, { ...ISSUES.crashes.issue, score: 0 }], fallback: false }
   vi.spyOn(api, 'issues').mockImplementation(async (q, _after, _signal, category) =>
     ({ items: ids.filter(id => (!category || ISSUES[id].topic === category) && matches(id, q)).map(id => ISSUES[id].issue), next: null }))
-  vi.spyOn(api, 'issueCount').mockImplementation(async category => ids.filter(id => !category || ISSUES[id].topic === category).length)
   vi.spyOn(api, 'issue').mockImplementation(async id => ({
     ...issueFixture, ...ISSUES[id].issue, categories: [{ category_id: ISSUES[id].topic, name: ISSUES[id].topic }], scope: [{ geography_id: ISSUES[id].scope }],
     citations: Array.from({ length: ISSUES[id].citations }, (_, i) => ({ ...issueFixture.citations[0], evidence_id: `e${i}` })), citations_next: null,

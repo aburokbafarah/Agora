@@ -95,6 +95,11 @@ it('correlation results say the strength in words, how many counties, and that r
   expect(within(card).getByText("Related doesn't mean one causes the other.")).toBeInTheDocument()
   expect(within(card).getByRole('img', { name: /Scatter chart of 5 areas/ })).toBeInTheDocument()
   expect(card.querySelectorAll('circle')).toHaveLength(5)
+  // Tick values (lowest, middle, highest) on both axes, plus the axis labels.
+  const ticks = [...card.querySelectorAll('.ex-tick')].map(t => t.textContent)
+  expect(ticks).toEqual(['10%', '30%', '50%', '20%', '60%', '100%'])
+  const labels = [...card.querySelectorAll('.ex-axis-label')].map(t => t.textContent)
+  expect(labels).toEqual(['Housing insecurity →', '↑ Frequent mental distress'])
 })
 
 it('a trend the data cannot support shows a friendly info card and a comparison instead', async () => {
