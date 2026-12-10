@@ -48,6 +48,13 @@ it('the banner opens the existing sign-in drawer', async () => {
   expect(onOpenAuth.mock.calls).toEqual([['login'], ['signup']])
 })
 
+it('a signed-in person exploring the preview sees no sign-in banner', async () => {
+  render(<MemoryRouter initialEntries={['/for-you?explore=1']}><Routes><Route path="/for-you" element={<ForYou signedIn />} /></Routes></MemoryRouter>)
+  expect(await screen.findByRole('heading', { level: 1 })).toBeInTheDocument()
+  expect(screen.queryByRole('group', { name: 'Sign in' })).not.toBeInTheDocument()
+  expect(screen.queryByRole('button', { name: 'Log in' })).not.toBeInTheDocument()
+})
+
 it('county and topic narrow the issues, name the county in the heading, and replace the URL', async () => {
   renderAt()
   await waitFor(() => expect(titles()).toHaveLength(3))

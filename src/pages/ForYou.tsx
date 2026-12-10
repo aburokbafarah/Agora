@@ -19,7 +19,7 @@ const COUNTIES = Object.entries(indianaCounties).sort(([, a], [, b]) => a.locale
  * For you, signed out: pick a county and a topic to see matching published issues (the public
  * /for-you ranking), as the same cards the Issues page uses, with a prompt to sign in.
  */
-export default function ForYou({ onOpenAuth = () => {} }: { onOpenAuth?: OpenAuth }) {
+export default function ForYou({ onOpenAuth = () => {}, signedIn = false }: { onOpenAuth?: OpenAuth; signedIn?: boolean }) {
   const [params, setParams] = useSearchParams()
   const areaParam = params.get('area') ?? ''
   const area = COUNTY.test(areaParam) && indianaCounties[areaParam] ? areaParam : ''
@@ -66,14 +66,15 @@ export default function ForYou({ onOpenAuth = () => {} }: { onOpenAuth?: OpenAut
         <TopicChips label="Filter by topic" value={topic ? [topic] : []} onToggle={id => set({ topic: id === topic ? '' : id })} />
       </section>
 
-      <div className="fy-signin-banner" role="group" aria-label="Sign in">
+      {/* Signed-in people can open this preview too (Explore interests and areas); they don't need the prompt. */}
+      {!signedIn && <div className="fy-signin-banner" role="group" aria-label="Sign in">
         <LockOutlinedIcon aria-hidden="true" />
         <p>Sign in to save your area and get issues ranked for you</p>
         <div className="fy-actions">
           <button type="button" className="fy-button" onClick={() => onOpenAuth('login')}>Log in</button>
           <button type="button" className="fy-button-secondary" onClick={() => onOpenAuth('signup')}>Sign up</button>
         </div>
-      </div>
+      </div>}
 
       <section className="fy-section" aria-labelledby="fy-preview-issues" aria-busy={!current}>
         <h2 id="fy-preview-issues">Issues{topic ? ` about ${topicChoice(topic)?.label.toLowerCase()}` : ''}{area ? ` in ${place}` : ' across Indiana'}</h2>
