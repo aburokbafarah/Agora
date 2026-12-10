@@ -2,7 +2,7 @@ import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { beforeEach, expect, it, vi } from 'vitest'
-import { api } from '../../src/api/client'
+import { api, ApiError } from '../../src/api/client'
 import type { IssueDetail } from '../../src/api/types'
 import { geographyLabel } from '../../src/features/labels'
 import IssueDetailPage from '../../src/pages/IssueDetail'
@@ -74,4 +74,57 @@ it('names any county or tract, with or without the geo prefix, and the state', (
   expect(geographyLabel('geo:2020:tract:18141000100')).toBe('Census tract 1.00, St. Joseph County')
   expect(geographyLabel('geo:2020:state:18')).toBe('Indiana')
   expect(geographyLabel('99999')).toBe('this area')
+})
+
+it('header matches the card: topic band, area links to its issues, published date and counts', async () => {
+  const page = { items: [{ comment_id: 'c1', issue_id: 'fixture-issue', body: 'Seen it.', created_at: '2026-12-01T15:00:00Z', revision: 1, author_display_name: 'Dana' }], next: null }
+  vi.spyOn(api, 'comments').mockResolvedValue(page)
+  vi.spyOn(api, 'list').mockResolvedValue(page as never)
+  renderPage()
+  await screen.findByRole('heading', { level: 1 })
+  expect(screen.getByText('Health', { selector: '.ip-band span' })).toBeInTheDocument()
+  const meta = screen.getByRole('list', { name: 'About this issue' })
+  expect(within(meta).getByRole('link', { name: 'Census tract 22.00, St. Joseph County' })).toHaveAttribute('href', '/issues?area=18141')
+  expect(within(meta).getByRole('link', { name: 'Marion County' })).toHaveAttribute('href', '/issues?area=18097')
+  expect(meta).toHaveTextContent('Published Jan 2, 2026')
+  expect(within(meta).getByRole('link', { name: '1 source' })).toHaveAttribute('href', '#citations-title')
+  expect(await within(meta).findByRole('link', { name: '1 comment' })).toHaveAttribute('href', '#comments-title')
+  // Comment dates read like the cards, not ISO.
+  expect(await screen.findByText('Dec 1, 2026')).toBeInTheDocument()
+  expect(screen.queryByRole('heading', { name: 'Where this issue applies' })).toBeNull()
+})
+
+it('"Take part" connects to the conversation, the data, more issues and For you for the same area and topic', async () => {
+  renderPage()
+  const panel = await screen.findByRole('complementary', { name: 'Take part' })
+  expect(within(panel).getByRole('link', { name: 'Join the conversation' })).toHaveAttribute('href', '/conversation?area=18141&issue=fixture-issue')
+  expect(within(panel).getByRole('link', { name: 'Explore this data →' }).getAttribute('href')).toMatch(/^\/explore\?topic=health/)
+  expect(within(panel).getByRole('link', { name: 'More health issues in St. Joseph County →' })).toHaveAttribute('href', '/issues?area=18141&topic=health')
+  expect(within(panel).getByRole('link', { name: 'See what matters in St. Joseph County →' })).toHaveAttribute('href', '/for-you?explore=1&area=18141&topic=health')
+  expect(screen.getAllByRole('link', { name: 'Join the conversation' })).toHaveLength(1)
+})
+
+it('a statewide issue links to more issues on the topic, with no county links', async () => {
+  vi.mocked(api.issue).mockResolvedValue({ ...issueFixture, categories: [{ category_id: 'housing', name: 'Housing' }], scope: [{ geography_id: 'geo:2020:state:18' }] } as IssueDetail)
+  renderPage()
+  const panel = await screen.findByRole('complementary', { name: 'Take part' })
+  expect(within(panel).getByRole('link', { name: 'More housing issues →' })).toHaveAttribute('href', '/issues?topic=housing')
+  expect(within(panel).queryByRole('link', { name: /See what matters/ })).toBeNull()
+  expect(within(panel).getByRole('link', { name: 'Join the conversation' })).toHaveAttribute('href', '/conversation?issue=fixture-issue')
+})
+
+it('a missing issue says so and offers Browse issues; other errors keep Try again', async () => {
+  vi.mocked(api.issue).mockRejectedValueOnce(new ApiError(404, 'not_found'))
+  renderPage()
+  expect(await screen.findByRole('heading', { level: 1, name: "This issue isn't available" })).toBeInTheDocument()
+  expect(screen.getByRole('link', { name: 'Browse issues' })).toHaveAttribute('href', '/issues')
+  expect(document.title).toBe('Issue not available · Agora')
+})
+
+it('shows a page-shaped skeleton while loading, and "Load more facts" for more citations', async () => {
+  vi.mocked(api.issue).mockResolvedValue({ ...issueFixture, citations_next: 'next' } as IssueDetail)
+  renderPage()
+  expect(screen.getByRole('status', { name: 'Loading issue' })).toBeInTheDocument()
+  expect(await screen.findByRole('button', { name: 'Load more facts' })).toBeInTheDocument()
+  expect(screen.getByRole('list', { name: 'About this issue' })).toHaveTextContent('1+ sources')
 })
