@@ -46,7 +46,7 @@ describe('Public interface fixtures', () => {
     vi.spyOn(api, 'issue').mockResolvedValue(issue); vi.spyOn(api, 'comments').mockResolvedValue({ items: [], next: null })
     const { container } = render(<MemoryRouter initialEntries={['/issues/fixture-issue']}><Routes><Route path="/issues/:issueId" element={<IssueDetailPage />} /></Routes></MemoryRouter>)
     await screen.findByRole('heading', { name: issue.title }); expect(screen.getByText(issue.description)).toBeInTheDocument(); expect(container.querySelector('script')).toBeNull()
-    expect(screen.getByText('Fixture housing')).toBeInTheDocument(); expect(screen.getByText(/Area covered: St. Joseph County/)).toBeInTheDocument(); expect(screen.getByText('Fixture rationale')).toBeInTheDocument()
+    expect(screen.getByText('Fixture housing')).toBeInTheDocument(); expect(screen.getByRole('list', { name: 'About this issue' })).toHaveTextContent('Area covered: St. Joseph County'); expect(screen.getByText('Fixture rationale')).toBeInTheDocument()
   })
   it('makes unavailable auth explicit without fake forms or success', async () => {
     render(<LoginSignupDrawer open onClose={() => {}} />)

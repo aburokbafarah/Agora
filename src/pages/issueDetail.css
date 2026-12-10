@@ -1,0 +1,351 @@
+/* Issue page (/issues/:id), the page each card's "Read more" opens. Everything is scoped to
+   .issue-page so the shared .record-card / .definition-panel styles elsewhere are unchanged.
+   --chip comes from the issue's topic, as on the cards. */
+
+.issue-page {
+  --chip: #59513f;
+}
+
+/* Header: the card's topic band, title, one info row and the description. */
+.ip-header {
+  max-width: 900px;
+  margin-bottom: 36px;
+}
+
+.ip-band {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: var(--chip);
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 750;
+}
+
+.ip-header h1 {
+  margin: 18px 0 16px;
+  font-size: clamp(2.1rem, 5vw, 3.4rem);
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+}
+
+.ip-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: #514c44;
+  font-size: 0.95rem;
+}
+
+.ip-meta li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ip-meta svg {
+  color: var(--chip);
+}
+
+.issue-page .ip-meta a {
+  color: inherit;
+}
+
+.ip-description {
+  margin: 22px 0 0;
+  font-size: 1.12rem;
+  line-height: 1.65;
+}
+
+.ip-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The info row's source and comment links jump here; keep the heading clear of the fixed navbar. */
+.issue-page h2[id] {
+  scroll-margin-top: 100px;
+}
+
+.ip-error-title {
+  margin: 0 0 12px;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+}
+
+/* Layout: one column on phones (facts, Take part, what you can do, comments);
+   from 1024px a sticky Take part panel on the right. */
+.ip-layout {
+  display: grid;
+  gap: 40px;
+}
+
+.ip-layout > section {
+  min-width: 0;
+}
+
+.ip-layout h2 {
+  margin: 0 0 16px;
+  font-size: 1.45rem;
+}
+
+@media (min-width: 1024px) {
+  .ip-layout {
+    grid-template-columns: minmax(0, 1fr) 300px;
+    column-gap: 48px;
+  }
+
+  .ip-layout > section {
+    grid-column: 1;
+  }
+
+  .ip-aside {
+    position: sticky;
+    top: 110px;
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    align-self: start;
+  }
+}
+
+/* Facts: numbered cards with the topic colour on the left edge. */
+.ip-fact-list {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: fact;
+}
+
+.ip-fact {
+  position: relative;
+  padding: 20px 22px 18px 58px;
+  border: 1px solid #d7cec0;
+  border-left: 4px solid var(--chip);
+  border-radius: 14px;
+  background: #fffdf9;
+  counter-increment: fact;
+}
+
+.ip-fact::before {
+  content: counter(fact);
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--chip);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 750;
+}
+
+.ip-fact > p {
+  margin: 0 0 12px;
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.ip-fact .source-trace p {
+  margin: 0 0 6px;
+}
+
+.issue-page .ip-more {
+  margin-top: 16px;
+  background: #fffdf9;
+  color: #1f2937;
+}
+
+.issue-page .ip-more:hover:not(:disabled) {
+  background: #f3eadc;
+}
+
+.ip-empty {
+  color: #514c44;
+}
+
+/* Take part panel */
+.ip-aside {
+  padding: 22px;
+  border: 1px solid #d7cec0;
+  border-top: 4px solid var(--chip);
+  border-radius: 16px;
+  background: #fffdf9;
+}
+
+.ip-aside h2 {
+  margin-bottom: 14px;
+  font-size: 1.2rem;
+}
+
+.issue-page .ip-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  background: #1f2937;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.issue-page .ip-button:hover {
+  background: #111827;
+}
+
+.ip-aside .ip-button {
+  width: 100%;
+}
+
+.ip-links {
+  display: grid;
+  gap: 2px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.issue-page .ip-links a {
+  display: block;
+  padding: 10px 0;
+  border-bottom: 1px solid #ece5d9;
+  font-weight: 650;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.ip-links li:last-child a {
+  border-bottom: 0;
+}
+
+.issue-page .ip-links a:hover {
+  text-decoration: underline;
+}
+
+/* What you can do: equal-height cards with a topic edge. */
+.issue-page #next-steps .record-grid {
+  align-items: stretch;
+}
+
+.issue-page #next-steps .definition-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  border-top: 4px solid var(--chip);
+}
+
+.issue-page #next-steps .definition-panel h3 {
+  margin: 0 0 6px;
+  font-size: 1.1rem;
+}
+
+.issue-page #next-steps .definition-panel p {
+  margin: 0 0 8px;
+  line-height: 1.55;
+}
+
+.issue-page #next-steps .definition-panel .fine-print {
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+/* Comments */
+.issue-page .comment-section {
+  margin-top: 8px;
+}
+
+.issue-page .comment-intro {
+  margin: 0 0 16px;
+  color: #514c44;
+  line-height: 1.6;
+}
+
+.issue-page .comment-card {
+  margin: 14px 0;
+  padding: 18px 22px;
+}
+
+.issue-page .comment-byline {
+  margin: 0 0 8px;
+  color: #514c44;
+  font-size: 0.92rem;
+}
+
+.issue-page .comment-byline strong {
+  color: #201d19;
+}
+
+/* Loading and missing states */
+.ip-skeleton {
+  display: grid;
+  gap: 16px;
+  max-width: 900px;
+}
+
+.ip-skeleton span {
+  height: 18px;
+  border-radius: 9px;
+  background: #ece5d9;
+}
+
+.ip-skeleton span:first-child {
+  width: 140px;
+  height: 32px;
+  border-radius: 999px;
+}
+
+.ip-skeleton span:nth-child(2) {
+  width: 75%;
+  height: 52px;
+}
+
+.ip-skeleton span:nth-child(3) {
+  width: 55%;
+}
+
+.ip-missing {
+  max-width: 640px;
+  padding: 32px 0;
+}
+
+.ip-missing h1 {
+  margin: 0 0 12px;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+}
+
+.ip-missing p {
+  margin: 0 0 20px;
+  line-height: 1.6;
+}
+
+@media (max-width: 760px) {
+  .ip-header {
+    margin-bottom: 28px;
+  }
+
+  .ip-fact {
+    padding: 16px 16px 14px 50px;
+  }
+
+  .ip-fact::before {
+    top: 15px;
+    left: 14px;
+  }
+}
