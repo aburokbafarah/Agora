@@ -360,3 +360,20 @@ Checks: `npx tsc -b` passes; `npx oxlint` exits 0 (10 warnings, none in changed 
 
 - **Live check** (https://agora-seven-livid.vercel.app, production 23b4012, read-only public requests): the engine's first run on real Supabase data. Comparison: St. Joseph County housing insecurity 12.0% vs Indiana county median 10.6%, ~82nd percentile of 92 counties (matches For You). Ranking of highest uninsured rate: Elkhart 12.6%, Cass 12.3%, LaGrange 12.0%, Clinton 11.6%, Daviess 10.8%. Correlation of housing insecurity and frequent mental distress across 92 counties: r = 0.75 (strong positive), 92 scatter points. Trend question: info card plus a St. Joseph comparison. Unmatched question: example chips. Issue page link prefills without sending; navbar icon active on /explore; all navbar items fit at 375 px; five questions added no history entries and one Back returned home; no page errors. Sources are CDC PLACES 2023 (`swc5-untb`).
 - **Fix** (branch fix/explore-question-box): the question box grows with its text up to 220 px (then scrolls), so long questions are not cut off on phones; in the stacked phone layout it no longer flexes to a fixed height. Checked at 375 and 1440 px.
+
+## Final polish from the site-wide quality check — 2026-12-09
+
+Branch fix/final-polish, from main at 500401e; one commit per area, not pushed, merged or deployed. Farah approved all ten areas after the read-only quality check of the live site. No backend, migration, data or environment change; the national figures' lastChecked values are untouched.
+
+- **For You signed out:** a preview with a county select (all 92, default All Indiana), topic chips and a Log in / Sign up banner; issues use the shared [IssueCard](../../src/features/issues/IssueCard.tsx). The old area comparison block was removed.
+- **Site basics:** Agora favicon and apple-touch-icon, meta description and theme colour, a title on every page ([useDocumentTitle](../../src/hooks/useDocumentTitle.ts)) and a [404 page](../../src/pages/NotFound.tsx).
+- **Issue detail:** area names instead of codes, the source record folded under "Technical details", leftover labels and links removed, a primary "Join the conversation" button to the Conversation page, comment Refresh link and a signed-out "Log in to join the conversation" prompt.
+- **My Agora signed out:** a locked card with what you get and Log in / Sign up.
+- **External links:** all open in a new tab with `rel="noopener noreferrer"` (a test scans `src/`).
+- **Community facts:** heading "Understand your community", county names, years instead of dates, the caveat once, text source links.
+- **Consistency:** the hero "Find your area" scrolls to the map; shared topic names; About wording; sentence case; one number format ([numbers.ts](../../src/features/numbers.ts)).
+- **Performance:** hero video `preload="metadata"` (a phone-sized encode is wired but not yet made); Explore, Evidence, Development plan, My Agora, Conversation and 404 load lazily. The main bundle went from 929 kB to 762 kB (225 kB gzip).
+- **Docs:** README rewritten; todo.md archived as [docs/archive/todo-2026-11-29.md](../../docs/archive/todo-2026-11-29.md); "What we built (December 2026)" on the Development plan.
+- **Dead code and polish:** stub auth forms, `public/videos/README.md`, `api.issueCount` and unused CSS removed. Seven of ten lint warnings fixed without behaviour change; three skipped (`usePaged.ts:23`, `AuthContext.tsx:41` and `:60`, core loading/auth logic). The Explore scatter chart has tick values and axis labels, and "Ask the data" is centered.
+
+Checks: `npx tsc -b` passes; `npx oxlint` shows 3 warnings (the skipped ones); `npx vitest run --reporter=default` 29 files / 230 tests pass; `vite build` (to a scratch folder) passes; backend analytics 77/77 and auth 6/6 pass (PGlite). No tracked file under docs/ or dist/ changed by the test runs. Browser (local dev server, stubbed API; signed-out views with dummy non-secret auth settings): home, For You, issue detail, My Agora, Community facts, Explore, Development plan and 404 at 1440×900 and 390×844, no page errors or horizontal overflow.
