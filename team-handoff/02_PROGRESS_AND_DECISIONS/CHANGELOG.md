@@ -377,3 +377,15 @@ Branch fix/final-polish, from main at 500401e; one commit per area, not pushed, 
 - **Dead code and polish:** stub auth forms, `public/videos/README.md`, `api.issueCount` and unused CSS removed. Seven of ten lint warnings fixed without behaviour change; three skipped (`usePaged.ts:23`, `AuthContext.tsx:41` and `:60`, core loading/auth logic). The Explore scatter chart has tick values and axis labels, and "Ask the data" is centered.
 
 Checks: `npx tsc -b` passes; `npx oxlint` shows 3 warnings (the skipped ones); `npx vitest run --reporter=default` 29 files / 231 tests pass; `vite build` (to a scratch folder) passes; backend analytics 77/77 and auth 6/6 pass (PGlite). No tracked file under docs/ or dist/ changed by the test runs. Browser (local dev server, stubbed API; signed-out views with dummy non-secret auth settings): home, For You, issue detail, My Agora, Community facts, Explore, Development plan and 404 at 1440×900 and 390×844, no page errors or horizontal overflow.
+
+## Issue page restyle — 2026-12-09
+
+Final polish (PR #25) merged by Farah as a1f3534 on 2026-12-09; Vercel production deploy succeeded.
+
+Branch feat/issue-page-style, from main at a1f3534; not pushed, merged or deployed. Only the issue page each card's "Read more" opens ([IssueDetail.tsx](../../src/pages/IssueDetail.tsx), new [issueDetail.css](../../src/pages/issueDetail.css) scoped to `.issue-page`) and the comment thread used only there ([Comments.tsx](../../src/features/Comments.tsx)) changed.
+
+- Header like the cards: topic band, title, one info row (area links to that county's issues, published date, source and comment counts), description. The "Where this issue applies" box is gone.
+- Sticky "Take part" panel from 1024 px (after the facts on phones): Join the conversation, Explore this data, More <topic> issues in <county> (`/issues?area=&topic=`), See what matters in <county> (`/for-you?explore=1&area=&topic=`). Statewide issues get topic-only links.
+- Facts as numbered cards in the topic colour, "Load more facts"; equal-height "What you can do" cards; comment dates like "Dec 1, 2026" and a plainer comments intro; skeleton while loading; a missing issue shows "This issue isn't available" with Browse issues.
+
+Checks: `npx tsc -b` passes; `npx oxlint` 3 older warnings; `npx vitest run --reporter=default` 29 files / 238 tests pass; `vite build` (scratch folder) passes. Browser (local dev server, stubbed API) at 1440×900 and 390×844: no page errors or horizontal overflow. Reviewer: all plan items pass; its follow-ups (county from any scope entry, comment count refresh, anchor offset, error heading) are fixed.
