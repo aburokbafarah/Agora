@@ -16,13 +16,15 @@ it('shows a plain wordmark and opens the Get started panel for logged-out visito
   const open = show()
   expect(within(bar()).getByRole('link', { name: 'Agora' })).toHaveAttribute('href', '/')
   const panel = await openPanel()
-  expect(within(panel).getByText('GET STARTED')).toBeInTheDocument()
+  expect(within(panel).getByText('Get started')).toBeInTheDocument()
+  expect(within(panel).queryByText('GET STARTED')).toBeNull()
   expect(open).not.toHaveBeenCalled()
 })
 
-it.each([['SIGN UP', 'signup'], ['Sign up', 'signup'], ['LOG IN', 'login'], ['Log in', 'login']])('panel choice %s opens the existing %s form', async (name, mode) => {
+// The panel has the same two choices in its top bar and in its body (both in sentence case now).
+it.each([['top bar', 'Sign up', 0, 'signup'], ['body', 'Sign up', 1, 'signup'], ['top bar', 'Log in', 0, 'login'], ['body', 'Log in', 1, 'login']] as const)('panel %s "%s" opens the existing form', async (_where, name, index, mode) => {
   const open = show()
-  await userEvent.click(within(await openPanel()).getByRole('button', { name }))
+  await userEvent.click(within(await openPanel()).getAllByRole('button', { name })[index])
   expect(open).toHaveBeenCalledOnce(); expect(open).toHaveBeenCalledWith(mode)
 })
 

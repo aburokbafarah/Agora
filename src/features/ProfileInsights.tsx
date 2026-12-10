@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { api, errorMessage } from '../api/client'
 import { focusAreaLabel, focusAreaMap, safeSource, topicLabels } from './labels'
 import { findLocalActions } from './localActions'
+import { formatNumber, formatPercent } from './numbers'
 import type { Topic } from './labels'
 
 type Insight = {
@@ -106,10 +107,10 @@ function InsightCard({ item, area, rank, scoredCount }: { item: Insight; area: s
   return <article className="insight-card">
     <h3>{topicLabels[item.topic]}</h3>
     <p>You follow this topic in {areaName}.</p>
-    {map && <p><a href={map} referrerPolicy="no-referrer">See your selected area on a map</a></p>}
+    {map && <p><a target="_blank" rel="noopener noreferrer" href={map} referrerPolicy="no-referrer">See your selected area on a map</a></p>}
     {item.reason ? <p>{item.reason}</p> : <>
-      <p className="insight-score"><strong>About {Math.round(item.value ?? 0)} in 100 adults</strong></p>
-      <p>Estimated for {item.period}: {item.label?.toLowerCase().replace(/ among adults$/, '')}. The typical area in the comparison was about {Math.round(item.median ?? 0)} in 100.</p>
+      <p className="insight-score"><strong>About {formatPercent(item.value ?? 0)} of adults</strong></p>
+      <p>Estimated for {item.period}: {item.label?.toLowerCase().replace(/ among adults$/, '')}. The typical area in the comparison was about {formatPercent(item.median ?? 0)}.</p>
       {lower !== null && higher !== null && otherAreas !== null && <>
         <p>Of {otherAreas} {comparisonGroup}, <strong>{lower} had a lower estimate</strong> and {higher} had a higher one.{otherAreas - lower - higher > 0 && ' The rest had the same estimate.'}</p>
         <p>These figures describe adults in the area as a group.</p>
@@ -117,18 +118,18 @@ function InsightCard({ item, area, rank, scoredCount }: { item: Insight; area: s
       {scoredCount > 1 && item.score != null && <p><strong>Priority {rank} of {scoredCount} scored interests.</strong> This is where the topic falls among the issues you chose to follow.</p>}
       <details>
         <summary>See the numbers and how Agora ranked this</summary>
-        <p>Area estimate {item.value}%. Peer median {item.median?.toFixed(1)}%.</p>
+        <p>Area estimate {formatPercent(item.value ?? 0)}. Peer median {formatPercent(item.median ?? 0)}.</p>
         {gap != null && <p>{gap === 0 ? 'The estimated difference rounds to zero.' : <strong>{Math.abs(gap).toFixed(1)} percentage points {gap > 0 ? 'above' : 'below'} the peer median</strong>}</p>}
         {item.score != null && <p>Community Priority Score {item.score.toFixed(1)} out of 100. Agora uses it to order the topics you follow.</p>}
-        <p>{item.low != null && item.high != null && <>The source’s confidence interval is {item.low}–{item.high}%. </>}
+        <p>{item.low != null && item.high != null && <>The source’s confidence interval is {formatPercent(item.low)}–{formatPercent(item.high)}. </>}
           {item.clearly_lower_peers} of {item.interval_peers} peers with compatible intervals fell entirely below this area’s range.</p>
       </details>
-      {item.source_url && <p><a href={safeSource(item.source_url)}>View original evidence</a></p>}
+      {item.source_url && <p><a target="_blank" rel="noopener noreferrer" href={safeSource(item.source_url)}>View original evidence</a></p>}
       {item.value != null && item.median != null && <CommunityBenchmark value={item.value} median={item.median} topic={item.topic} />}
 
     </>}
     <h4>What you can do next</h4>
-    {action ? <><p>{action.nextStep}</p><a href={action.href} referrerPolicy="no-referrer">{action.linkLabel}</a></> :
+    {action ? <><p>{action.nextStep}</p><a target="_blank" rel="noopener noreferrer" href={action.href} referrerPolicy="no-referrer">{action.linkLabel}</a></> :
       <p><a href="#next-steps">Explore resources for your interests</a></p>}
   </article>
 }
@@ -141,10 +142,10 @@ export function CommunityBenchmark({ value, median, topic }: { value: number; me
   return <details>
     <summary>Set a community target</summary>
     <p>Start with the typical area as a benchmark, or enter a different target. Use the same measure and compare it with future published estimates.</p>
-    <label>Target per 100 adults<input type="number" min={0} max={100} step="0.1"
+    <label>Target (% of adults)<input type="number" min={0} max={100} step="0.1"
       placeholder={median.toFixed(1)} value={chosen} onChange={event => setChosen(event.target.value)} /></label>
-    {valid ? <p role="status">{gap > 0 ? <>The current estimate is <strong>{gap.toFixed(1)} per 100 above</strong> your target.</>
-      : gap < 0 ? <>The current estimate is <strong>{Math.abs(gap).toFixed(1)} per 100 below</strong> your target.</>
+    {valid ? <p role="status">{gap > 0 ? <>The current estimate is <strong>{formatNumber(gap)} percentage points above</strong> your target.</>
+      : gap < 0 ? <>The current estimate is <strong>{formatNumber(Math.abs(gap))} percentage points below</strong> your target.</>
       : <>The current estimate is at your target.</>}</p> : <p role="status">Enter a number from 0 to 100.</p>}
     <p>{topic === 'housing'
       ? 'If housing is your priority, ask a local provider about barriers to getting help. Bring what you learn and this benchmark to an issue discussion.'

@@ -1,6 +1,7 @@
 import type { Analysis, MeasureCode } from '../../api/analytics'
 import { indianaCounties } from '../indianaCounties'
 import { areaName } from '../labels'
+import { formatMeasure } from '../numbers'
 
 // Wording that Ray's rule-based interpreter (backend/analytics/interpret.py) understands. Each phrase
 // below was checked against it; keep them in step if the interpreter's vocabulary changes.
@@ -120,11 +121,5 @@ export function strengthWords(r: number) {
   return { strength, direction: r >= 0 ? 'positive' : 'negative' }
 }
 
-/** Value with its unit: 12.3%, $54,000, 1,234. */
-export function formatValue(value: string | number, unit: string) {
-  const n = Number(value)
-  if (!Number.isFinite(n)) return String(value)
-  if (unit === 'percent') return `${Number(n.toFixed(1))}%`
-  if (/dollar|usd/i.test(unit)) return `$${Math.round(n).toLocaleString('en-US')}`
-  return Number.isInteger(n) ? n.toLocaleString('en-US') : Number(n.toFixed(1)).toLocaleString('en-US')
-}
+/** Value with its unit: 12.3%, $54,000, 1,234 (the site-wide format in ../numbers). */
+export const formatValue = formatMeasure

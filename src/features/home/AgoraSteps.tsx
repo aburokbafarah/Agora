@@ -6,6 +6,7 @@ import { useId, useLayoutEffect, useRef, useState, type CSSProperties, type RefO
 import { Link } from 'react-router-dom'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { useSeenOnce } from '../../hooks/useSeenOnce'
+import { scrollToMap } from './scrollToMap'
 
 const STEPS = [
   { Icon: PlaceOutlinedIcon, title: 'Find your community', text: 'Pick your state or enter your ZIP code.' },
@@ -15,7 +16,6 @@ const STEPS = [
 ]
 // The line takes 1.2s; each step pops in as the line reaches it.
 const DRAW_MS = 1200
-const MAP_HEADING_ID = 'find-community-title'
 
 type Point = { x: number; y: number }
 
@@ -68,13 +68,7 @@ export function AgoraSteps({ signedIn, onOpenAuth }: { signedIn: boolean; onOpen
   const animate = !reducedMotion && typeof IntersectionObserver !== 'undefined'
   const maskId = `agora-line-${useId().replace(/:/g, '')}`
 
-  // Smooth-scrolls to the map section ("Find your community") and moves focus to its heading.
-  const toMap = () => {
-    const heading = document.getElementById(MAP_HEADING_ID)
-    const section = heading?.closest('section') ?? heading
-    section?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' })
-    if (heading) { if (!heading.hasAttribute('tabindex')) heading.setAttribute('tabindex', '-1'); heading.focus({ preventScroll: true }) }
-  }
+  const toMap = () => scrollToMap(reducedMotion)
 
   return (
     <section className="trees-section agora-how" aria-labelledby="agora-how-title">

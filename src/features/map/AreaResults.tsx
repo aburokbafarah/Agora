@@ -8,6 +8,7 @@ import { useAuth } from '../../auth/AuthContext'
 import type { Ranked } from '../../pages/ForYou'
 import { indianaCounties } from '../indianaCounties'
 import { topicLabels } from '../labels'
+import { formatMeasure } from '../numbers'
 
 type Insight = { topic: keyof typeof topicLabels; score?: number; reason?: string }
 type Comparison = { result: { label: string; value: string | null; unit: string; peer_median?: number | null; midrank_percentile: string | null } | null; reason: string | null }
@@ -129,10 +130,9 @@ export function AreaResults({ county, onChange, onOpenAuth }: { county: string; 
 
 function comparisonLine({ result, reason }: Comparison) {
   if (!result || result.value === null) return reason ?? 'No comparison is available for this measure.'
-  const percent = result.unit === 'percent' ? '%' : ''
-  const median = result.peer_median != null ? ` · county median ${Number(result.peer_median).toFixed(1)}${percent}` : ''
+  const median = result.peer_median != null ? ` · county median ${formatMeasure(result.peer_median, result.unit)}` : ''
   const rank = result.midrank_percentile !== null ? ` · higher than about ${Math.round(Number(result.midrank_percentile))}% of counties` : ''
-  return <><strong>{result.label.replace(/ among adults$/, '')}:</strong> {result.value}{percent} here{median}{rank}</>
+  return <><strong>{result.label.replace(/ among adults$/, '')}:</strong> {formatMeasure(result.value, result.unit)} here{median}{rank}</>
 }
 
 /** Signed-out view of the discussion area. Placeholders only: no real data sits behind the blur. */

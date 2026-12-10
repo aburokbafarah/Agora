@@ -1,3 +1,4 @@
+import { useDocumentTitle } from '../hooks/useDocumentTitle'
 import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome'
 import CloseIcon from '@mui/icons-material/Close'
 import PlaceOutlinedIcon from '@mui/icons-material/PlaceOutlined'
@@ -41,6 +42,7 @@ function useAreaIssueIds(area: string | null) {
 
 /** Community issues: topic tiles, live keyword search, an area filter and an interests toggle, all kept in the URL. */
 export default function IssuesPage({ onOpenAuth = () => {} }: { onOpenAuth?: OpenAuth }) {
+  useDocumentTitle('Issues')
   const auth = useAuth()
   const [params, setParams] = useSearchParams()
   const topicParam = params.get('topic')

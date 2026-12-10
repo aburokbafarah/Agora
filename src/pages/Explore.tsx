@@ -1,3 +1,4 @@
+import { useDocumentTitle } from '../hooks/useDocumentTitle'
 import CloseIcon from '@mui/icons-material/Close'
 import HistoryIcon from '@mui/icons-material/History'
 import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined'
@@ -19,6 +20,7 @@ type Entry = { id: number; question: string; area: string | null; answer?: Answe
 
 /** Ask the data: plain-language questions answered by Ray's analytics engine, open to everyone. */
 export default function ExplorePage() {
+  useDocumentTitle('Explore data')
   const [params, setParams] = useSearchParams()
   const areaParam = params.get('area')
   const initialArea = areaParam && AREA.test(areaParam) ? areaParam : null

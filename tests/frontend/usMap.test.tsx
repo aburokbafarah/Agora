@@ -199,7 +199,7 @@ it('signed out: shows the area data and a locked conversation preview with place
   expect(top.map(link => link.getAttribute('href'))).toEqual(['/issues/a', '/issues/b'])
   expect(card).not.toHaveTextContent('Housing in Marion County')
   await waitFor(() => expect(within(card).getByText('Road safety')).toBeInTheDocument())
-  expect(card).toHaveTextContent('12.0% here · county median 10.6% · higher than about 82% of counties')
+  expect(card).toHaveTextContent('12% here · county median 10.6% · higher than about 82% of counties')
 
   const locked = card.querySelector('.area-locked') as HTMLElement
   expect(locked).toHaveTextContent('Log in to see what people in your area are discussing, save your area and join the conversation.')

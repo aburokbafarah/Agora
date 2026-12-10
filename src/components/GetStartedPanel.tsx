@@ -41,11 +41,11 @@ export default function GetStartedPanel({ open, onClose, onChoose }: GetStartedP
       <header className="get-started-bar">
         <div className="get-started-start">
           <button className="nav-icon-button" type="button" aria-label="Close" onClick={onClose}><CloseIcon fontSize="small" /></button>
-          <p className="get-started-label">GET STARTED</p>
+          <p className="get-started-label">Get started</p>
         </div>
         <div className="get-started-links">
-          <button className="get-started-label" type="button" onClick={() => onChoose('signup')}>SIGN UP</button>
-          <button className="get-started-label" type="button" onClick={() => onChoose('login')}>LOG IN</button>
+          <button className="get-started-label" type="button" onClick={() => onChoose('signup')}>Sign up</button>
+          <button className="get-started-label" type="button" onClick={() => onChoose('login')}>Log in</button>
         </div>
       </header>
       <div className="get-started-body">

@@ -22,7 +22,7 @@ export function PreferenceBar({ prefs, onEdit, editing }: { prefs: Preferences |
             return choice && <span key={topic} className="fy-tag fy-topic-tag" style={{ '--chip': choice.color } as CSSProperties}>{choice.label}</span>
           })}
           <button type="button" className="fy-button-secondary" aria-expanded={editing} onClick={onEdit}>Edit</button>
-          {map && <a className="fy-link" href={map} referrerPolicy="no-referrer">See your area on a map</a>}
+          {map && <a target="_blank" rel="noopener noreferrer" className="fy-link" href={map} referrerPolicy="no-referrer">See your area on a map</a>}
         </div>
       )}
     </header>

@@ -35,19 +35,25 @@ function Bars({ rows, unit }: { rows: { label: ReactNode; value: number; key: st
 }
 
 function Scatter({ points, x, y }: { points: { x: number; y: number; geoid: string }[]; x: Measure; y: Measure }) {
-  const W = 360, H = 240, P = 36
+  // Room on the left for y tick values, below for x tick values plus the x-axis label, above for the y-axis label.
+  const W = 380, H = 260, L = 52, R = 14, T = 30, B = 46
   const xs = points.map(p => p.x), ys = points.map(p => p.y)
   const [x0, x1] = [Math.min(...xs), Math.max(...xs)], [y0, y1] = [Math.min(...ys), Math.max(...ys)]
-  const sx = (v: number) => P + ((v - x0) / ((x1 - x0) || 1)) * (W - P * 1.5)
-  const sy = (v: number) => H - P - ((v - y0) / ((y1 - y0) || 1)) * (H - P * 1.5)
+  const I = 10 // inset so the lowest and highest points don't sit on the axis lines
+  const sx = (v: number) => L + I + ((v - x0) / ((x1 - x0) || 1)) * (W - L - R - 2 * I)
+  const sy = (v: number) => H - B - I - ((v - y0) / ((y1 - y0) || 1)) * (H - B - T - 2 * I)
+  // Three ticks per axis (lowest, middle, highest value); one tick when every point has the same value.
+  const ticks = (lo: number, hi: number) => lo === hi ? [lo] : [lo, (lo + hi) / 2, hi]
   return (
     <figure className="ex-scatter">
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Scatter chart of ${points.length} areas: ${name(x.code)} across, ${name(y.code)} up`}>
-        <line x1={P} y1={H - P} x2={W - P / 2} y2={H - P} className="ex-axis" />
-        <line x1={P} y1={P / 2} x2={P} y2={H - P} className="ex-axis" />
+        <line x1={L} y1={H - B} x2={W - R} y2={H - B} className="ex-axis" />
+        <line x1={L} y1={T} x2={L} y2={H - B} className="ex-axis" />
+        {ticks(x0, x1).map(v => <g key={`x${v}`} aria-hidden="true"><line x1={sx(v)} y1={H - B} x2={sx(v)} y2={H - B + 4} className="ex-axis" /><text x={sx(v)} y={H - B + 15} textAnchor="middle" className="ex-tick">{formatValue(v, x.unit)}</text></g>)}
+        {ticks(y0, y1).map(v => <g key={`y${v}`} aria-hidden="true"><line x1={L - 4} y1={sy(v)} x2={L} y2={sy(v)} className="ex-axis" /><text x={L - 7} y={sy(v) + 3} textAnchor="end" className="ex-tick">{formatValue(v, y.unit)}</text></g>)}
         {points.map(p => <circle key={p.geoid} cx={sx(p.x)} cy={sy(p.y)} r={4} className="ex-dot"><title>{`${placeLabel(p.geoid)}: ${formatValue(p.x, x.unit)}, ${formatValue(p.y, y.unit)}`}</title></circle>)}
-        <text x={W - P / 2} y={H - 8} textAnchor="end" className="ex-axis-label">{sentence(name(x.code))} →</text>
-        <text x={8} y={P / 2 - 6} className="ex-axis-label">↑ {sentence(name(y.code))}</text>
+        <text x={(L + W - R) / 2} y={H - 8} textAnchor="middle" className="ex-axis-label">{sentence(name(x.code))} →</text>
+        <text x={L - 44} y={T - 14} className="ex-axis-label">↑ {sentence(name(y.code))}</text>
       </svg>
     </figure>
   )

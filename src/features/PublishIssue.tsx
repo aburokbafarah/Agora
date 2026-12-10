@@ -45,8 +45,8 @@ function PublishForm({ token, onExpire }: { token: string; onExpire: () => void 
         : e instanceof ApiError && e.code === 'conflict' ? 'Each fact can only be cited once per issue.' : errorMessage(e))
     } finally { setPending(false) }
   }
-  if (!open) return <section className="filter-panel"><p className="eyebrow">ADMINISTRATOR</p><button type="button" className="primary-button" onClick={() => setOpen(true)}>Publish a community issue</button></section>
-  return <section className="filter-panel" aria-labelledby="publish-title"><p className="eyebrow">ADMINISTRATOR</p><h2 id="publish-title">Publish a community issue</h2>
+  if (!open) return <section className="filter-panel"><p className="admin-label">For administrators</p><button type="button" className="primary-button" onClick={() => setOpen(true)}>Publish a community issue</button></section>
+  return <section className="filter-panel" aria-labelledby="publish-title"><p className="admin-label">For administrators</p><h2 id="publish-title">Publish a community issue</h2>
     <p className="fine-print">Publishing makes the issue public right away. Every issue needs a topic, one county or tract, and at least one cited fact. Copy fact IDs from Community facts.</p>
     <form className="comment-form" onSubmit={e => { e.preventDefault(); void submit() }}>
       <label>Title<input value={title} maxLength={200} required disabled={pending} onChange={e => { setTitle(e.target.value); setError('') }} /></label>

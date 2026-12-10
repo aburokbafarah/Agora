@@ -1,3 +1,4 @@
+import { useDocumentTitle } from '../hooks/useDocumentTitle'
 import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { api, ApiError, errorMessage } from '../api/client'
@@ -11,12 +12,13 @@ import { AboutData, WhatYouCanDo } from '../features/foryou/WhatYouCanDo'
 import ForYou from './ForYou'
 import './forYou.css'
 
-export default function PersonalizedForYou() {
+export default function PersonalizedForYou({ onOpenAuth }: { onOpenAuth?: (mode: 'login' | 'signup') => void }) {
+  useDocumentTitle('For you')
   const auth = useAuth()
   const [params] = useSearchParams()
-  const preview = ['explore', 'demo', 'area', 'topic', 'submission'].some(name => params.has(name))
+  const preview = ['explore', 'area', 'topic'].some(name => params.has(name))
   if (auth.loading && !preview) return <main className="workspace" id="main-content"><p role="status">Checking your session…</p></main>
-  if (preview || !auth.session) return <ForYou key={auth.identity} />
+  if (preview || !auth.session) return <ForYou key={auth.identity} onOpenAuth={onOpenAuth} signedIn={!!auth.session} />
   if (auth.profileStatus === 'loading') return <main className="workspace" id="main-content"><p role="status">Checking your account…</p></main>
   if (!auth.profile) return <main className="workspace" id="main-content">
     <h1>For you</h1><p>Set up your account profile to save interests and a focus area.</p>

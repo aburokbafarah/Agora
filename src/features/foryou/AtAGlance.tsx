@@ -10,7 +10,7 @@ import { safeSource } from '../labels'
 import { CommunityBenchmark } from '../ProfileInsights'
 import { topicChoice } from '../../components/topicChoices'
 import { AreaPicker } from './AreaPicker'
-import { countyOf, isTract, num, per100, placeName, TOPIC_MEASURE } from './format'
+import { countyOf, isTract, pct, placeName, TOPIC_MEASURE } from './format'
 import { SectionError, SectionSkeleton } from './states'
 
 type Insight = { topic: 'housing' | 'health' | 'road_safety'; reason?: string; label?: string; value?: number; median?: number; low?: string; high?: string; period?: number; comparison_count?: number; area_rank_last?: number; source_url?: string; score?: number }
@@ -89,19 +89,19 @@ function TopicCard({ item, area, first }: { item: Insight; area: string; first: 
         {first && <span className="fy-tag fy-priority">Your #1 priority</span>}
       </div>
       {item.label && <p className="fy-measure">{item.label.replace(/ among adults$/, '').replace(/ in the past 12 months$/, '')}</p>}
-      <p className="fy-big">{per100(value)}</p>
+      <p className="fy-big">{pct(value)}</p>
       {lower !== null && others !== null && <p>Higher than {lower} of {others} {group}</p>}
       <div className="fy-bar-chart" aria-hidden="true">
         <span className="fy-bar-fill" style={{ width: `${(value / scale) * 100}%` }} />
         <span className="fy-bar-median" style={{ left: `${(median / scale) * 100}%` }} />
       </div>
-      <p className="fy-note">{placeName(area)}: {num(value)} · {peer}: {num(median)}</p>
+      <p className="fy-note">{placeName(area)}: {pct(value)} · {peer}: {pct(median)}</p>
       <details className="fy-details">
         <summary>See details</summary>
         {item.period && <p>Estimate for {item.period}.</p>}
-        {item.low != null && item.high != null && <p>Likely between {num(item.low)} and {num(item.high)} in 100 adults.</p>}
-        <p>{peer}: {per100(median)}.</p>
-        {item.source_url && <p><a href={safeSource(item.source_url)}>View the source data</a></p>}
+        {item.low != null && item.high != null && <p>Likely between {pct(item.low)} and {pct(item.high)}.</p>}
+        <p>{peer}: {pct(median)}.</p>
+        {item.source_url && <p><a target="_blank" rel="noopener noreferrer" href={safeSource(item.source_url)}>View the source data</a></p>}
         <CommunityBenchmark value={value} median={median} topic={item.topic as 'housing' | 'health'} />
       </details>
       {exploreLink(item.topic, area) && <Link className="fy-link fy-explore-link" to={exploreLink(item.topic, area) as string}>Explore this data →</Link>}
@@ -122,7 +122,7 @@ function RoadCard({ area, state, onRetry }: { area: string; state: { items?: Cra
           <p>died in traffic crashes in {countyOf(area)} in {latest.crash_year}, in {latest.crashes} fatal {latest.crashes === 1 ? 'crash' : 'crashes'}.</p>
           <details className="fy-details"><summary>See details</summary>
             <p>Fatal crashes only, counted for the whole county. Counts are not adjusted for population or miles driven, so they don&apos;t rank counties.</p>
-            <p><a href="https://www.nhtsa.gov/research-data/fatality-analysis-reporting-system-fars">About the NHTSA FARS source</a></p>
+            <p><a target="_blank" rel="noopener noreferrer" href="https://www.nhtsa.gov/research-data/fatality-analysis-reporting-system-fars">About the NHTSA FARS source</a></p>
           </details>
         </>
       : <p className="fy-empty">No fatal crash records are loaded for {countyOf(area)}.</p>
@@ -165,7 +165,7 @@ function CompareCounty({ token, area, topics, issue }: { token: string; area: st
         {current.items.map(({ topic, comparison }) => <li key={topic}>
           <strong>{topicChoice(topic)?.label}:</strong>{' '}
           {comparison.result?.value != null
-            ? <>{placeName(other as string)}: {per100(comparison.result.value)} · higher than {comparison.result.below} of {comparison.result.usable_records - 1} Indiana counties</>
+            ? <>{placeName(other as string)}: {pct(comparison.result.value)} · higher than {comparison.result.below} of {comparison.result.usable_records - 1} Indiana counties</>
             : comparison.reason ?? 'No comparison is available for this county.'}
         </li>)}
       </ul>}
