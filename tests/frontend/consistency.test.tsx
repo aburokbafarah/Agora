@@ -4,6 +4,7 @@ import { MemoryRouter } from 'react-router-dom'
 import { expect, it } from 'vitest'
 import { formatMeasure, formatNumber, formatPercent } from '../../src/features/numbers'
 import { NextSteps } from '../../src/features/NextSteps'
+import DevPlan from '../../src/pages/DevPlan'
 
 it('one number format: percentages with at most one decimal, dollars, counts', () => {
   expect(formatPercent('12.0')).toBe('12%')
@@ -22,6 +23,15 @@ it('"What you can do" uses the shared topic names, so health issues say Health',
   expect(headings).toContain('Health')
   expect(headings).not.toContain('Mental health')
   expect(section).not.toHaveTextContent('Bring the evidence to a local discussion')
+})
+
+it('the Development plan opens with "What we built", keeping the original plan below as history', () => {
+  render(<MemoryRouter><DevPlan /></MemoryRouter>)
+  const built = screen.getByRole('region', { name: 'What we built (December 2026)' })
+  expect(within(built).getAllByRole('heading', { level: 3 }).map(h => h.textContent)).toEqual(['Built as planned', 'Built differently', 'Not built'])
+  expect(built).toHaveTextContent('about 35,000 evidence rows, well past the 10,000+ target')
+  expect(built).toHaveTextContent('rather than distance or nearby users')
+  expect(screen.getByRole('heading', { level: 1, name: 'Stage 2: Development Plan' })).toBeInTheDocument()
 })
 
 it('About and Get started copy is current and in sentence case', () => {

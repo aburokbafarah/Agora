@@ -15,6 +15,40 @@ export default function DevPlan() {
           </p>
         </header>
 
+        {/* The plan below is kept as history (Stage 2, October 2026); this box says what actually shipped. */}
+        <section className="plan-built" aria-labelledby="plan-built-title">
+          <h2 id="plan-built-title">What we built (December 2026)</h2>
+          <p>The plan below is our original Stage 2 plan, kept as a record. Here is how it turned out.</p>
+          <div className="plan-built-columns">
+            <div>
+              <h3>Built as planned</h3>
+              <ul>
+                <li>Supabase (PostgreSQL) with every query written as raw SQL</li>
+                <li>Public datasets: about 35,000 evidence rows, well past the 10,000+ target</li>
+                <li>Issues and comments with create, edit and delete</li>
+                <li>A recommendation engine that ranks issues for each person</li>
+                <li>Plain-language questions answered from the data</li>
+                <li>Statistics and charts (comparisons, rankings, correlations)</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Built differently</h3>
+              <ul>
+                <li>Ranking uses topic, area and evidence rather than distance or nearby users</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Not built</h3>
+              <ul>
+                <li>Nearby users and opt-in visibility</li>
+                <li>Dataset uploads, profiling and sub-question generation</li>
+                <li>Kaggle data</li>
+                <li>Search by city and state</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
         <div className="plan-sections">
           <section className="plan-section">
             <h2 className="section-title"><span>1.</span> Relational Schema</h2>

@@ -170,7 +170,7 @@ Farah's deployment of main (c9d4b27, requirements inlined in root requirements.t
 
 ## Final-release audit; test issue archived — 2026-11-29
 
-Audited merged PRs #6/#7 against the live site and archived the leftover public "Test 0" issue on Supabase (no deletion, no schema/code change). Findings and remaining finish list: [CURRENT_STATE](CURRENT_STATE.md), [todo.md](../../todo.md).
+Audited merged PRs #6/#7 against the live site and archived the leftover public "Test 0" issue on Supabase (no deletion, no schema/code change). Findings and remaining finish list: [CURRENT_STATE](CURRENT_STATE.md), [todo.md](../../docs/archive/todo-2026-11-29.md).
 
 ## County comparisons live — 2026-11-29/30
 
